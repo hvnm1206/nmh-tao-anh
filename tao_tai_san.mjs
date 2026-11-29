@@ -16,7 +16,7 @@ for (const a of S.anh) {
   if (a.tu && !fs.existsSync(path.join(OUT, a.tu + '.png'))) { console.error(a.ten, 'thiếu ảnh gốc', a.tu); process.exitCode = 1; continue; }
   if (a.tu) {
     const fd = new FormData(); fd.append('model', MA); fd.append('prompt', prompt); fd.append('size', a.size);
-    fd.append('background', a.background); fd.append('quality', 'medium'); fd.append('input_fidelity', 'high');
+    fd.append('background', a.background); fd.append('quality', 'medium');
     fd.append('image', new Blob([fs.readFileSync(path.join(OUT, a.tu + '.png'))], { type: 'image/png' }), a.tu + '.png');
     r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: H, body: fd });
   } else {

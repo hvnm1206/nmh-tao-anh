@@ -1,3 +1,3 @@
-khóa: dài 27 → 27 · có khoảng trắng trong false · có xuống dòng false · dạng uuid false
-s12 tạo việc lỗi 401 {"error":{"code":"AuthenticationError","message":"The API key format is incorrect. Request id: 021795951190379718115c1869987166c12ff7f50db9b4e76e1ca","param":"","type":"Unauthorized"}}
+khóa: dài 46 → 46 · có khoảng trắng trong false · có xuống dòng false · dạng uuid false
+s12 tạo việc lỗi 404 {"error":{"code":"ModelNotOpen","message":"Your account 3005684062 has not activated the model seedance-1-0-pro-fast-251015. Please activate the model service in the Ark Console. Request id: 0217959513668967afbd658227445da69c5198dc2d1b7081e23ed","param":"","type":"Not Found"}}
 tổng token lần này 0

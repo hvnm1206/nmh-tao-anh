@@ -21,7 +21,7 @@ def tim_video(x):
 for ten, sp in SPACES:
     print('=====', ten, sp, flush=True); t0 = time.time()
     try:
-        c = Client(sp, hf_token=tok, verbose=False)
+        c = Client(sp, token=tok) if tok else Client(sp)
         api = c.view_api(return_format='dict', print_info=False)
         eps = api['named_endpoints']
         # chọn endpoint có tham số ảnh

@@ -6,7 +6,7 @@ set "GOC=%~dp0nmh_video"
 mkdir "%GOC%" 2>nul & cd /d "%GOC%"
 set "HF_HOME=%GOC%\mo_hinh"
 echo === NMH: thu tao 1 doan video ngan tu anh, chay tren card NVIDIA cua may ===
-echo Can khoang 30 GB o dia trong o thu muc: %GOC%
+echo Can khoang 40 GB o dia trong o thu muc: %GOC%
 nvidia-smi >nul 2>&1 || (echo [LOI] Khong thay card NVIDIA hoac driver. & pause & exit /b 1)
 
 where uv >nul 2>&1 || (

@@ -7,7 +7,7 @@ anh, ra = sys.argv[1], sys.argv[2]
 W, H, KHUNG, BUOC = 960, 544, 49, 30          # ~2 giây ở 24 khung/giây
 t0 = time.time()
 mid = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
-print("Đang nạp mô hình (lần đầu tải khoảng 23 GB)...", flush=True)
+print("Đang nạp mô hình (lần đầu tải khoảng 30 GB)...", flush=True)
 vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
 pipe = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.bfloat16)
 pipe.enable_sequential_cpu_offload()           # card 6 GB: đưa từng lớp lên GPU, phần còn lại nằm ở RAM

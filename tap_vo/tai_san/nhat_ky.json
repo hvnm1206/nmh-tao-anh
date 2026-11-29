@@ -232,5 +232,23 @@
   "ten": "t02",
   "ky_tu": 78,
   "giay": 1.519
+ },
+ {
+  "loai": "anh",
+  "ten": "s05",
+  "giay": 21.527,
+  "usage": {
+   "input_tokens": 1720,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 184
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 2852
+  }
  }
 ]

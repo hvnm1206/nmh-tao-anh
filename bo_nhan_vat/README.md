@@ -94,6 +94,7 @@ Tên là **đề xuất**, anh Hải duyệt hoặc đổi.
 ## 4. Tồn tại (v1)
 - Kiến: ảnh xoay và tư thế có lúc vẽ 4 chân + 2 tay (kiểu ngụ ngôn) thay vì 6 chân đúng giải phẫu. Chấp nhận như quy ước, hoặc tạo lại nếu anh muốn giải phẫu thật.
 - 5 bối cảnh dựng từ `boi_rung` giữ cùng bố cục (cây lớn bên trái, núi đá bên phải): nhất quán thế giới nhưng lặp khung hình; khi vẽ cảnh tập, prompt cần nêu góc máy khác.
+- Quy tắc lời thoại: lời nhân vật là lời ngụ ngôn tự nhiên, không dùng từ chuyên môn quản trị (xem `00_DOC_TRUOC`).
 - Giọng mẫu chưa chọn chính thức; nghe `giong_mau_6_nhan_vat.mp3` (Cú, Hổ, Trâu, Cáo, Kiến, Hải ly; đã tăng tốc 1,3 và cân độ to).
 
 ## 5. Tạo lại / bổ sung

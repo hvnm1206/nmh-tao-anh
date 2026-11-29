@@ -1,0 +1,29 @@
+// Biến từng ảnh cảnh thành đoạn video 5 giây bằng Seedance (BytePlus ModelArk). Đoạn đã có thì bỏ qua. Ghi token đã dùng.
+import fs from 'node:fs';
+const K = process.env.BYTEPLUS_API_KEY; if (!K) throw new Error('thiếu BYTEPLUS_API_KEY');
+const BASE = process.env.ARK_BASE || 'https://ark.ap-southeast.bytepluses.com/api/v3';
+const S = JSON.parse(fs.readFileSync('tap_ho/video/spec_video.json', 'utf8'));
+const chi = (process.env.CHI || '').split(',').filter(Boolean); const H = { authorization: 'Bearer ' + K, 'content-type': 'application/json' };
+const nk = []; const ngu = ms => new Promise(r => setTimeout(r, ms));
+async function mot(id, prompt) {
+  const ra = `tap_ho/video/${id}.mp4`; if (fs.existsSync(ra)) return console.log('có rồi', id);
+  const img = 'data:image/png;base64,' + fs.readFileSync(`tap_ho/tai_san/${id}.png`).toString('base64');
+  const r = await fetch(BASE + '/contents/generations/tasks', { method: 'POST', headers: H, body: JSON.stringify({ model: S.model,
+    content: [{ type: 'text', text: prompt + ' ' + S.co }, { type: 'image_url', image_url: { url: img } }] }) });
+  const j = await r.json(); if (!r.ok || !j.id) { console.error(id, 'tạo việc lỗi', r.status, JSON.stringify(j).slice(0, 500)); process.exitCode = 1; return; }
+  const t0 = Date.now();
+  for (;;) {
+    await ngu(8000); const q = await (await fetch(BASE + '/contents/generations/tasks/' + j.id, { headers: H })).json();
+    if (q.status === 'succeeded') {
+      const v = await fetch(q.content.video_url); fs.writeFileSync(ra, Buffer.from(await v.arrayBuffer()));
+      nk.push({ id, giay: (Date.now() - t0) / 1000, usage: q.usage }); console.log('XONG', id, ((Date.now() - t0) / 1000).toFixed(0) + 's', JSON.stringify(q.usage)); return;
+    }
+    if (['failed', 'cancelled', 'expired'].includes(q.status)) { console.error(id, q.status, JSON.stringify(q.error || q).slice(0, 400)); process.exitCode = 1; return; }
+    if (Date.now() - t0 > 600000) { console.error(id, 'quá 10 phút'); process.exitCode = 1; return; }
+  }
+}
+const ds = Object.entries(S.canh).filter(([id]) => !chi.length || chi.includes(id));
+for (let i = 0; i < ds.length; i += 4) await Promise.all(ds.slice(i, i + 4).map(([id, p]) => mot(id, p)));
+const f = 'tap_ho/video/nhat_ky.json'; const cu = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : [];
+fs.writeFileSync(f, JSON.stringify([...cu, ...nk], null, 1));
+console.log('tổng token lần này', nk.reduce((s, x) => s + (x.usage?.total_tokens || x.usage?.completion_tokens || 0), 0));

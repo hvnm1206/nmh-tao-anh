@@ -1,0 +1,28 @@
+name: video
+on:
+  push:
+    branches: [main]
+    paths: ['tap_ho/video/spec_video.json', 'tap_ho/video/tao_video.mjs', '.github/workflows/video.yml']
+  workflow_dispatch:
+    inputs:
+      chi: { description: 'Chỉ các cảnh (vd s12,s03); trống = tất cả', required: false, default: '' }
+permissions:
+  contents: write
+concurrency: video
+jobs:
+  tao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tạo video từ ảnh
+        env:
+          BYTEPLUS_API_KEY: ${{ secrets.BYTEPLUS_API_KEY }}
+          CHI: ${{ github.event.inputs.chi || 's12' }}
+        run: node tap_ho/video/tao_video.mjs 2>&1 | tee tap_ho/video/log.txt
+      - name: Ghi vào kho
+        if: always()
+        run: |
+          git config user.name "nmh-bot"; git config user.email "nmh-bot@users.noreply.github.com"
+          git add -A tap_ho/video; git commit -qm "video: kết quả" || true
+          git pull -q --rebase origin main || true; git push

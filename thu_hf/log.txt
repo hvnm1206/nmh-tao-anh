@@ -1,0 +1,8 @@
+===== wan14b_fast zerogpu-aoti/wan2-2-fp8da-aoti-faster
+LỖI wan14b_fast TypeError Client.__init__() got an unexpected keyword argument 'hf_token'
+===== wan14b_fast_b r3gm/wan2-2-fp8da-aoti-preview
+LỖI wan14b_fast_b TypeError Client.__init__() got an unexpected keyword argument 'hf_token'
+===== wan5b_fast KingNish/wan2-2-fast
+LỖI wan5b_fast TypeError Client.__init__() got an unexpected keyword argument 'hf_token'
+===== wan5b Smikke/wan2-video-generation
+LỖI wan5b TypeError Client.__init__() got an unexpected keyword argument 'hf_token'

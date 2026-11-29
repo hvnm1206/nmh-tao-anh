@@ -28,36 +28,31 @@ có rồi tap_ho/tai_san/s15.png
 có rồi tap_ho/tai_san/s16.png
 mô hình ảnh/giọng có: chatgpt-image-latest, gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-1-mini, gpt-image-1.5, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
 dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
-tạo bo_nhan_vat/tai_san/ho.png 23.4s {"input_tokens":1189,"input_tokens_details":{"image_tokens":1024,"text_tokens":165},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2638}
-tạo bo_nhan_vat/tai_san/kien.png 22.0s {"input_tokens":165,"input_tokens_details":{"image_tokens":0,"text_tokens":165},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1614}
-tạo bo_nhan_vat/tai_san/hai_ly.png 18.7s {"input_tokens":182,"input_tokens_details":{"image_tokens":0,"text_tokens":182},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1631}
-tạo bo_nhan_vat/tai_san/ho_xoay.png 19.0s {"input_tokens":1188,"input_tokens_details":{"image_tokens":1024,"text_tokens":164},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2320}
-tạo bo_nhan_vat/tai_san/ho_bieu_cam.png 18.7s {"input_tokens":1247,"input_tokens_details":{"image_tokens":1024,"text_tokens":223},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2379}
-tạo bo_nhan_vat/tai_san/ho_tu_the.png 17.1s {"input_tokens":1218,"input_tokens_details":{"image_tokens":1024,"text_tokens":194},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2350}
-tạo bo_nhan_vat/tai_san/trau_xoay.png 17.8s {"input_tokens":1189,"input_tokens_details":{"image_tokens":1024,"text_tokens":165},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2321}
-tạo bo_nhan_vat/tai_san/trau_bieu_cam.png 21.3s {"input_tokens":1248,"input_tokens_details":{"image_tokens":1024,"text_tokens":224},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2380}
-tạo bo_nhan_vat/tai_san/trau_tu_the.png 19.6s {"input_tokens":1219,"input_tokens_details":{"image_tokens":1024,"text_tokens":195},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2351}
-tạo bo_nhan_vat/tai_san/cao_xoay.png 20.4s {"input_tokens":1189,"input_tokens_details":{"image_tokens":1024,"text_tokens":165},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2321}
-tạo bo_nhan_vat/tai_san/cao_bieu_cam.png 18.4s {"input_tokens":1248,"input_tokens_details":{"image_tokens":1024,"text_tokens":224},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2380}
-tạo bo_nhan_vat/tai_san/cao_tu_the.png 19.6s {"input_tokens":1225,"input_tokens_details":{"image_tokens":1024,"text_tokens":201},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2357}
-tạo bo_nhan_vat/tai_san/cu_xoay.png 20.4s {"input_tokens":1190,"input_tokens_details":{"image_tokens":1024,"text_tokens":166},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2322}
-tạo bo_nhan_vat/tai_san/cu_bieu_cam.png 20.8s {"input_tokens":1249,"input_tokens_details":{"image_tokens":1024,"text_tokens":225},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2381}
-tạo bo_nhan_vat/tai_san/cu_tu_the.png 21.5s {"input_tokens":1217,"input_tokens_details":{"image_tokens":1024,"text_tokens":193},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2349}
-tạo bo_nhan_vat/tai_san/kien_xoay.png 20.9s {"input_tokens":1189,"input_tokens_details":{"image_tokens":1024,"text_tokens":165},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2321}
-tạo bo_nhan_vat/tai_san/kien_bieu_cam.png 23.8s {"input_tokens":1248,"input_tokens_details":{"image_tokens":1024,"text_tokens":224},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2380}
-tạo bo_nhan_vat/tai_san/kien_tu_the.png 25.6s {"input_tokens":1215,"input_tokens_details":{"image_tokens":1024,"text_tokens":191},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2347}
-tạo bo_nhan_vat/tai_san/hai_ly_xoay.png 19.8s {"input_tokens":1189,"input_tokens_details":{"image_tokens":1024,"text_tokens":165},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2321}
-tạo bo_nhan_vat/tai_san/hai_ly_bieu_cam.png 19.6s {"input_tokens":1248,"input_tokens_details":{"image_tokens":1024,"text_tokens":224},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2380}
-tạo bo_nhan_vat/tai_san/hai_ly_tu_the.png 22.0s {"input_tokens":1215,"input_tokens_details":{"image_tokens":1024,"text_tokens":191},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2347}
-tạo bo_nhan_vat/tai_san/boi_rung.png 18.9s {"input_tokens":124,"input_tokens_details":{"image_tokens":0,"text_tokens":124},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1256}
-tạo bo_nhan_vat/tai_san/boi_hop.png 17.4s {"input_tokens":1685,"input_tokens_details":{"image_tokens":1536,"text_tokens":149},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2817}
-tạo bo_nhan_vat/tai_san/boi_kho.png 25.1s {"input_tokens":1684,"input_tokens_details":{"image_tokens":1536,"text_tokens":148},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2816}
-tạo bo_nhan_vat/tai_san/boi_xuong.png 24.0s {"input_tokens":1689,"input_tokens_details":{"image_tokens":1536,"text_tokens":153},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2821}
-tạo bo_nhan_vat/tai_san/boi_dap.png 21.6s {"input_tokens":1674,"input_tokens_details":{"image_tokens":1536,"text_tokens":138},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2806}
-tạo bo_nhan_vat/tai_san/boi_to_kien.png 24.4s {"input_tokens":1693,"input_tokens_details":{"image_tokens":1536,"text_tokens":157},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2825}
-giọng bo_nhan_vat/tai_san/giong_ho.wav
-giọng bo_nhan_vat/tai_san/giong_trau.wav
+có rồi bo_nhan_vat/tai_san/ho.png
+có rồi bo_nhan_vat/tai_san/kien.png
+có rồi bo_nhan_vat/tai_san/hai_ly.png
+có rồi bo_nhan_vat/tai_san/ho_xoay.png
+có rồi bo_nhan_vat/tai_san/ho_bieu_cam.png
+có rồi bo_nhan_vat/tai_san/ho_tu_the.png
+có rồi bo_nhan_vat/tai_san/trau_xoay.png
+có rồi bo_nhan_vat/tai_san/trau_bieu_cam.png
+có rồi bo_nhan_vat/tai_san/trau_tu_the.png
+có rồi bo_nhan_vat/tai_san/cao_xoay.png
+có rồi bo_nhan_vat/tai_san/cao_bieu_cam.png
+có rồi bo_nhan_vat/tai_san/cao_tu_the.png
+có rồi bo_nhan_vat/tai_san/cu_xoay.png
+có rồi bo_nhan_vat/tai_san/cu_bieu_cam.png
+có rồi bo_nhan_vat/tai_san/cu_tu_the.png
+có rồi bo_nhan_vat/tai_san/kien_xoay.png
+có rồi bo_nhan_vat/tai_san/kien_bieu_cam.png
+có rồi bo_nhan_vat/tai_san/kien_tu_the.png
+có rồi bo_nhan_vat/tai_san/hai_ly_xoay.png
+có rồi bo_nhan_vat/tai_san/hai_ly_bieu_cam.png
+có rồi bo_nhan_vat/tai_san/hai_ly_tu_the.png
+có rồi bo_nhan_vat/tai_san/boi_rung.png
+có rồi bo_nhan_vat/tai_san/boi_hop.png
+có rồi bo_nhan_vat/tai_san/boi_kho.png
+có rồi bo_nhan_vat/tai_san/boi_xuong.png
+có rồi bo_nhan_vat/tai_san/boi_dap.png
+có rồi bo_nhan_vat/tai_san/boi_to_kien.png
 giọng bo_nhan_vat/tai_san/giong_cao.wav
-giọng bo_nhan_vat/tai_san/giong_cu.wav
-giọng bo_nhan_vat/tai_san/giong_kien.wav
-giọng bo_nhan_vat/tai_san/giong_hai_ly.wav

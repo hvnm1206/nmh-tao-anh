@@ -520,5 +520,11 @@
   "ten": "giong_hai_ly",
   "ky_tu": 44,
   "giay": 1.343
+ },
+ {
+  "loai": "giong",
+  "ten": "giong_cao",
+  "ky_tu": 71,
+  "giay": 1.684
  }
 ]

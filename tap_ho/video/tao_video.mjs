@@ -9,10 +9,13 @@ const chi = (process.env.CHI || '').split(',').filter(Boolean); const H = { auth
 // Liệt kê mô hình video tài khoản thấy được, để chọn đúng mã đã kích hoạt.
 try { const m = await (await fetch(BASE + '/models', { headers: H })).json();
   const ds = (m.data || []).map(x => x.id).filter(x => /seedance/i.test(x)); console.log('mô hình seedance thấy được:', ds.join(', ') || JSON.stringify(m).slice(0, 300)); } catch (e) { console.log('không liệt kê được mô hình', e.message); }
-const MO_HINH = [S.model, 'dreamina-seedance-2-0-mini-260615', 'dreamina-seedance-2-5-flash-261115', 'dreamina-seedance-2-0-fast-260128'];
+// Chỉ dùng mô hình có token miễn phí (anh Hải: chỉ trong khung free). Chặn cứng khi tổng token đã dùng vượt TRAN.
+const MO_HINH = [S.model]; const TRAN = 1800000;
+const daDung = () => { const f = 'tap_ho/video/nhat_ky.json'; return (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : []).concat(nk).reduce((a, x) => a + (x.usage?.total_tokens || 0), 0); };
 const nk = []; const ngu = ms => new Promise(r => setTimeout(r, ms));
 async function mot(id, prompt) {
   const ra = `tap_ho/video/${id}.mp4`; if (fs.existsSync(ra)) return console.log('có rồi', id);
+  if (daDung() + 50000 > TRAN) { console.error(id, 'DỪNG: sắp vượt khung token miễn phí', daDung()); process.exitCode = 1; return; }
   const img = 'data:image/png;base64,' + fs.readFileSync(`tap_ho/tai_san/${id}.png`).toString('base64');
   // Thử lần lượt các mô hình (rẻ trước); mô hình chưa kích hoạt thì sang mô hình sau. Kiểu tham số: cờ trong câu lệnh, hoặc trường riêng.
   let j, r, dung;

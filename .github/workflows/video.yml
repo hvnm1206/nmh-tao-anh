@@ -1,8 +1,5 @@
 name: video
 on:
-  push:
-    branches: [main]
-    paths: ['tap_ho/video/spec_video.json', 'tap_ho/video/tao_video.mjs', '.github/workflows/video.yml']
   workflow_dispatch:
     inputs:
       chi: { description: 'Chỉ các cảnh (vd s12,s03); trống = tất cả', required: false, default: '' }
@@ -25,4 +22,4 @@ jobs:
         run: |
           git config user.name "nmh-bot"; git config user.email "nmh-bot@users.noreply.github.com"
           git add -A tap_ho/video; git commit -qm "video: kết quả" || true
-          git pull -q --rebase origin main || true; git push
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push && break; sleep 5; done

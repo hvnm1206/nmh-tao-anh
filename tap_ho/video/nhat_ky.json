@@ -7,5 +7,11 @@
    "completion_tokens": 49005,
    "total_tokens": 49005
   }
+ },
+ {
+  "id": "15 cảnh lần 1 (tạo xong nhưng mất khi ghi kho)",
+  "usage": {
+   "total_tokens": 735075
+  }
  }
 ]

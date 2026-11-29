@@ -6,6 +6,9 @@ console.log('khóa: dài', K0.length, '→', K.length, '· có khoảng trắng 
 const BASE = process.env.ARK_BASE || 'https://ark.ap-southeast.bytepluses.com/api/v3';
 const S = JSON.parse(fs.readFileSync('tap_ho/video/spec_video.json', 'utf8'));
 const chi = (process.env.CHI || '').split(',').filter(Boolean); const H = { authorization: 'Bearer ' + K, 'content-type': 'application/json' };
+// Liệt kê mô hình video tài khoản thấy được, để chọn đúng mã đã kích hoạt.
+try { const m = await (await fetch(BASE + '/models', { headers: H })).json();
+  const ds = (m.data || []).map(x => x.id).filter(x => /seedance/i.test(x)); console.log('mô hình seedance thấy được:', ds.join(', ') || JSON.stringify(m).slice(0, 300)); } catch (e) { console.log('không liệt kê được mô hình', e.message); }
 const nk = []; const ngu = ms => new Promise(r => setTimeout(r, ms));
 async function mot(id, prompt) {
   const ra = `tap_ho/video/${id}.mp4`; if (fs.existsSync(ra)) return console.log('có rồi', id);

@@ -1,6 +1,8 @@
 // Biến từng ảnh cảnh thành đoạn video 5 giây bằng Seedance (BytePlus ModelArk). Đoạn đã có thì bỏ qua. Ghi token đã dùng.
 import fs from 'node:fs';
-const K = process.env.BYTEPLUS_API_KEY; if (!K) throw new Error('thiếu BYTEPLUS_API_KEY');
+const K0 = process.env.BYTEPLUS_API_KEY || ''; const K = K0.trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, ''); if (!K) throw new Error('thiếu BYTEPLUS_API_KEY');
+// Chỉ in hình dạng khóa (độ dài, có khoảng trắng/dấu nháy/xuống dòng), không in nội dung.
+console.log('khóa: dài', K0.length, '→', K.length, '· có khoảng trắng trong', /\s/.test(K), '· có xuống dòng', /\n/.test(K0), '· dạng uuid', /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(K));
 const BASE = process.env.ARK_BASE || 'https://ark.ap-southeast.bytepluses.com/api/v3';
 const S = JSON.parse(fs.readFileSync('tap_ho/video/spec_video.json', 'utf8'));
 const chi = (process.env.CHI || '').split(',').filter(Boolean); const H = { authorization: 'Bearer ' + K, 'content-type': 'application/json' };

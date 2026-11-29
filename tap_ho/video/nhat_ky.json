@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "id": "s12",
+  "mo_hinh": "seedance-1-0-pro-fast-251015 (co)",
+  "giay": 30.384,
+  "usage": {
+   "completion_tokens": 49005,
+   "total_tokens": 49005
+  }
+ }
+]

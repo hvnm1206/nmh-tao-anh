@@ -1,7 +1,5 @@
 khóa: dài 46 → 46 · có khoảng trắng trong false · có xuống dòng false · dạng uuid false
 mô hình seedance thấy được: dreamina-seedance-2-5-flash-261115, dreamina-seedance-2-5-260628, dreamina-seedance-2-0-mini-260615, dreamina-seedance-2-0-fast-260128, dreamina-seedance-2-0-260128, seedance-1-0-pro-fast-251015, seedance-1-0-pro-250528
-s12 seedance-1-0-pro-fast-251015 co 404 {"code":"ModelNotOpen","message":"Your account 3005684062 has not activated the model seedance-1-0-pro-fast-251015. Please activate the model service in the Ark Console. Request id: 021795952182387337dd80e214c02e2e5c4590cd6b9313c3e1309","param":"","type":"Not Found"}
-s12 dreamina-seedance-2-0-mini-260615 co 404 {"code":"ModelNotOpen","message":"Your account 3005684062 has not activated the model dreamina-seedance-2-0-mini-260615. Please activate the model service in the Ark Console. Request id: 021795952183919337dd80e214c02e2e5c4590cd6b9313cbfd1f9","param":"","type":"Not Found"}
-s12 dreamina-seedance-2-5-flash-261115 co 404 {"code":"ModelNotOpen","message":"Your account 3005684062 has not activated the model dreamina-seedance-2-5-flash-261115. Please activate the model service in the Ark Console. Request id: 021795952184363337dd80e214c02e2e5c4590cd6b9313cb035f4","param":"","type":"Not Found"}
-s12 dreamina-seedance-2-0-fast-260128 co 404 {"code":"ModelNotOpen","message":"Your account 3005684062 has not activated the model dreamina-seedance-2-0-fast-260128. Please activate the model service in the Ark Console. Request id: 021795952184812337dd80e214c02e2e5c4590cd6b9313c466528","param":"","type":"Not Found"}
-tổng token lần này 0
+s12 dùng seedance-1-0-pro-fast-251015 (co)
+XONG s12 30s {"completion_tokens":49005,"total_tokens":49005}
+tổng token lần này 49005

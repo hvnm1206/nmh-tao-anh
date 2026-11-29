@@ -82,5 +82,41 @@
   "ten": "k2",
   "ky_tu": 68,
   "giay": 1.599
+ },
+ {
+  "loai": "anh",
+  "ten": "ho_ra_lenh",
+  "giay": 22.026,
+  "usage": {
+   "input_tokens": 1173,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 149
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2622
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "trau_cui",
+  "giay": 24.195,
+  "usage": {
+   "input_tokens": 1167,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 143
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2616
+  }
  }
 ]

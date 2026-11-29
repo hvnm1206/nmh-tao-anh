@@ -1,12 +1,7 @@
 mô hình ảnh/giọng có: chatgpt-image-latest, gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-1-mini, gpt-image-1.5, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
 dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
-tạo tai_san/nen.png 19.4s {"input_tokens":163,"input_tokens_details":{"image_tokens":0,"text_tokens":163},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1295}
-tạo tai_san/ho.png 16.1s {"input_tokens":151,"input_tokens_details":{"image_tokens":0,"text_tokens":151},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1600}
-ho_ra_lenh {"error":{"message":"The model 'gpt-image-2.6-sunburst' does not support the 'input_fidelity' parameter.","type":"image_generation_user_error","param":"input_fidelity","code":"invalid_input_fidelity_model"}}
-tạo tai_san/trau.png 21.0s {"input_tokens":145,"input_tokens_details":{"image_tokens":0,"text_tokens":145},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1594}
-trau_cui {"error":{"message":"The model 'gpt-image-2.6-sunburst' does not support the 'input_fidelity' parameter.","type":"image_generation_user_error","param":"input_fidelity","code":"invalid_input_fidelity_model"}}
-giọng tai_san/k1.wav
-giọng tai_san/h1.wav
-giọng tai_san/t1.wav
-giọng tai_san/h2.wav
-giọng tai_san/k2.wav
+có rồi tai_san/nen.png
+có rồi tai_san/ho.png
+tạo tai_san/ho_ra_lenh.png 22.0s {"input_tokens":1173,"input_tokens_details":{"image_tokens":1024,"text_tokens":149},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2622}
+có rồi tai_san/trau.png
+tạo tai_san/trau_cui.png 24.2s {"input_tokens":1167,"input_tokens_details":{"image_tokens":1024,"text_tokens":143},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2616}

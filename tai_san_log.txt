@@ -28,6 +28,29 @@ có rồi tap_ho/tai_san/s15.png
 có rồi tap_ho/tai_san/s16.png
 mô hình ảnh/giọng có: chatgpt-image-latest, gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-1-mini, gpt-image-1.5, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
 dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo tap_vo/tai_san/kien_nho.png 21.5s {"input_tokens":1183,"input_tokens_details":{"image_tokens":1024,"text_tokens":159},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2632}
+tạo tap_vo/tai_san/s01.png 20.5s {"input_tokens":2741,"input_tokens_details":{"image_tokens":2560,"text_tokens":181},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3873}
+tạo tap_vo/tai_san/s02.png 24.0s {"input_tokens":2765,"input_tokens_details":{"image_tokens":2560,"text_tokens":205},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3897}
+tạo tap_vo/tai_san/s03.png 22.2s {"input_tokens":2748,"input_tokens_details":{"image_tokens":2560,"text_tokens":188},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3880}
+tạo tap_vo/tai_san/s04.png 24.6s {"input_tokens":2738,"input_tokens_details":{"image_tokens":2560,"text_tokens":178},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3870}
+tạo tap_vo/tai_san/s05.png 26.4s {"input_tokens":2740,"input_tokens_details":{"image_tokens":2560,"text_tokens":180},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3872}
+tạo tap_vo/tai_san/s06.png 23.6s {"input_tokens":2748,"input_tokens_details":{"image_tokens":2560,"text_tokens":188},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3880}
+tạo tap_vo/tai_san/s07.png 23.5s {"input_tokens":3791,"input_tokens_details":{"image_tokens":3584,"text_tokens":207},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4923}
+tạo tap_vo/tai_san/s08.png 20.5s {"input_tokens":2732,"input_tokens_details":{"image_tokens":2560,"text_tokens":172},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3864}
+giọng tap_vo/tai_san/l01.wav
+giọng tap_vo/tai_san/l02.wav
+giọng tap_vo/tai_san/l03.wav
+giọng tap_vo/tai_san/l04.wav
+giọng tap_vo/tai_san/l05.wav
+giọng tap_vo/tai_san/l06.wav
+giọng tap_vo/tai_san/l07.wav
+giọng tap_vo/tai_san/l08.wav
+giọng tap_vo/tai_san/l09.wav
+giọng tap_vo/tai_san/l10.wav
+giọng tap_vo/tai_san/t01.wav
+giọng tap_vo/tai_san/t02.wav
+mô hình ảnh/giọng có: chatgpt-image-latest, gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-1-mini, gpt-image-1.5, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
 có rồi bo_nhan_vat/tai_san/ho.png
 có rồi bo_nhan_vat/tai_san/kien.png
 có rồi bo_nhan_vat/tai_san/hai_ly.png
@@ -55,4 +78,3 @@ có rồi bo_nhan_vat/tai_san/boi_kho.png
 có rồi bo_nhan_vat/tai_san/boi_xuong.png
 có rồi bo_nhan_vat/tai_san/boi_dap.png
 có rồi bo_nhan_vat/tai_san/boi_to_kien.png
-giọng bo_nhan_vat/tai_san/giong_cao.wav

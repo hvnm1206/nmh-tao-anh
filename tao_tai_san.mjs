@@ -2,7 +2,7 @@
 // Tệp đã có thì bỏ qua (không tốn tiền hai lần). Ghi nhật ký chi phí vào tai_san/nhat_ky.json.
 import fs from 'node:fs'; import path from 'node:path';
 const K = process.env.OPENAI_API_KEY; if (!K) throw new Error('thiếu OPENAI_API_KEY');
-const S = JSON.parse(fs.readFileSync('spec.json', 'utf8')); const OUT = 'tai_san'; fs.mkdirSync(OUT, { recursive: true });
+const D = process.argv[2] || '.'; const S = JSON.parse(fs.readFileSync(path.join(D, 'spec.json'), 'utf8')); const OUT = path.join(D, 'tai_san'); fs.mkdirSync(OUT, { recursive: true });
 const nk = []; const H = { authorization: 'Bearer ' + K };
 // Chọn mô hình theo danh sách thật của tài khoản (không đoán tên): ảnh = gpt-image mới nhất, giọng = *tts mới nhất.
 const ds = (await (await fetch('https://api.openai.com/v1/models', { headers: H })).json()).data.map(m => m.id).sort();
@@ -13,11 +13,12 @@ console.log('dùng ảnh:', MA, '· giọng:', MG); if (!MA) throw new Error('t�
 for (const a of S.anh) {
   const f = path.join(OUT, a.ten + '.png'); if (fs.existsSync(f)) { console.log('có rồi', f); continue; }
   const prompt = S.phong_cach + '\n' + a.prompt; const t0 = Date.now(); let r;
-  if (a.tu && !fs.existsSync(path.join(OUT, a.tu + '.png'))) { console.error(a.ten, 'thiếu ảnh gốc', a.tu); process.exitCode = 1; continue; }
-  if (a.tu) {
+  const tu = a.tu ? [].concat(a.tu) : []; const thieu = tu.filter(x => !fs.existsSync(path.join(OUT, x + '.png')));
+  if (thieu.length) { console.error(a.ten, 'thiếu ảnh gốc', thieu.join(',')); process.exitCode = 1; continue; }
+  if (tu.length) {
     const fd = new FormData(); fd.append('model', MA); fd.append('prompt', prompt); fd.append('size', a.size);
     fd.append('background', a.background); fd.append('quality', 'medium');
-    fd.append('image', new Blob([fs.readFileSync(path.join(OUT, a.tu + '.png'))], { type: 'image/png' }), a.tu + '.png');
+    for (const x of tu) fd.append(tu.length > 1 ? 'image[]' : 'image', new Blob([fs.readFileSync(path.join(OUT, x + '.png'))], { type: 'image/png' }), x + '.png');
     r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: H, body: fd });
   } else {
     r = await fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers: { ...H, 'content-type': 'application/json' },

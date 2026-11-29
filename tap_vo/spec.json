@@ -1,0 +1,179 @@
+{
+ "phong_cach": "Cinematic mature editorial illustration for an adult business fable film. Painterly, realistic animal anatomy, dramatic natural light, muted earthy palette (ochre, rust, deep green, slate), subtle paper grain, film still composition. Not cute, not childish, no chibi, no anime, no text, no letters, no logo, no watermark.",
+ "anh": [
+  {
+   "ten": "kien_nho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "kien",
+   "prompt": "A different, much smaller and younger worker ant of the SAME species and art style as the reference: slender, light caramel-brown chitin, large dark eyes, slightly curved antennae, no strap, no pouch, holding a tiny grass seed. Front three-quarter view. Isolated character only, full body, no ground, no shadow, no background."
+  },
+  {
+   "ten": "s01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "boi_to_kien",
+    "kien"
+   ],
+   "prompt": "Macro ground-level film still at ant scale, same place as the forest-floor reference (huge tree roots, packed-earth trail, fallen leaves as big as boulders). The trail leading to the ant nest entrance is perfectly clean. A neat single line of worker ants of the same species and colors as the reference ant (plain, no strap) march toward the nest, each carrying a seed. Golden morning light."
+  },
+  {
+   "ten": "s02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "kien",
+    "boi_to_kien"
+   ],
+   "prompt": "Macro ground-level film still at ant scale, same place as the forest-floor reference (huge tree roots, packed-earth trail, fallen leaves as big as boulders). Medium close shot: the big strong worker ant from the reference (same brick-red chitin, same leather strap with seed pouch) stands on the trail, has just cracked a seed and eaten it, and flicks the empty brown seed husk with one leg into the middle of the trail. Harsh midday light. Other ants pass behind, out of focus."
+  },
+  {
+   "ten": "s03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "kien",
+    "boi_to_kien"
+   ],
+   "prompt": "Macro ground-level film still at ant scale, same place as the forest-floor reference (huge tree roots, packed-earth trail, fallen leaves as big as boulders). An ordinary worker ant (same species, no strap) stops on the trail and stares at one empty seed husk lying in the middle of the path, its own seed cracked open in its mandibles; behind it a second ant notices two husks. Midday light."
+  },
+  {
+   "ten": "s04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "boi_to_kien",
+    "kien"
+   ],
+   "prompt": "Macro ground-level film still at ant scale, same place as the forest-floor reference (huge tree roots, packed-earth trail, fallen leaves as big as boulders). Afternoon: the same trail is now littered with dozens of empty seed husks; a crowded line of plain worker ants climbs over the husks, bumping into each other, one dropping its seed. Congestion and disorder."
+  },
+  {
+   "ten": "s05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "boi_to_kien",
+    "kien"
+   ],
+   "prompt": "Macro ground-level film still at ant scale, same place as the forest-floor reference (huge tree roots, packed-earth trail, fallen leaves as big as boulders). Night, just inside the nest entrance: dim blue moonlight, a communal store chamber with a neat pile of seeds; one plain worker ant glances sideways and quietly pulls a seed from the shared pile for itself. Secretive deep shadows."
+  },
+  {
+   "ten": "s06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "kien_nho",
+    "boi_to_kien"
+   ],
+   "prompt": "Macro ground-level film still at ant scale, same place as the forest-floor reference (huge tree roots, packed-earth trail, fallen leaves as big as boulders). Early dawn: the small light-brown ant from the reference has set its tiny grass seed down and leans its shoulder against an empty seed husk almost as big as itself, pushing it off the trail. Effort. Husks still scattered everywhere. Soft pink dawn light."
+  },
+  {
+   "ten": "s07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "kien_nho",
+    "kien",
+    "boi_to_kien"
+   ],
+   "prompt": "Macro ground-level film still at ant scale, same place as the forest-floor reference (huge tree roots, packed-earth trail, fallen leaves as big as boulders). Morning: the small light-brown ant from the reference keeps pushing a husk off the trail; behind it, several plain worker ants have put down their seeds and push husks off the trail too; the big brick-red ant with the leather strap from the reference bends down toward a husk. Hopeful warm light."
+  },
+  {
+   "ten": "s08",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "boi_to_kien",
+    "kien"
+   ],
+   "prompt": "Macro ground-level film still at ant scale, same place as the forest-floor reference (huge tree roots, packed-earth trail, fallen leaves as big as boulders). Late afternoon: the trail to the nest is clean again, empty husks piled neatly at the side; a smooth single line of plain worker ants marches into the nest carrying seeds. Golden backlight."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "canh": "s01",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Lối mòn về tổ kiến xưa nay sạch bóng."
+  },
+  {
+   "ten": "l02",
+   "canh": "s02",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Một trưa, con kiến khỏe nhất đàn ăn vội hạt của mình, rồi hất cái vỏ ra giữa lối."
+  },
+  {
+   "ten": "l03",
+   "canh": "s02",
+   "voice": "ash",
+   "huong_dan": "Kiến thợ khỏe, giọng nam trẻ, thản nhiên, hơi xuề xòa, nói nhanh.",
+   "text": "Một cái vỏ thôi mà."
+  },
+  {
+   "ten": "l04",
+   "canh": "s03",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Con đi sau thấy một cái vỏ, cũng hất vỏ của mình. Con sau nữa thấy hai."
+  },
+  {
+   "ten": "l05",
+   "canh": "s04",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Đến chiều, lối mòn ngập vỏ. Cả đàn vấp nhau mà đi."
+  },
+  {
+   "ten": "l06",
+   "canh": "s05",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Đến tối, có con lén lấy hạt trong kho chung."
+  },
+  {
+   "ten": "l07",
+   "canh": "s06",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Sáng hôm sau, con kiến nhỏ nhất đàn dừng lại, ghé vai đẩy cái vỏ đầu tiên ra khỏi lối."
+  },
+  {
+   "ten": "l08",
+   "canh": "s07",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Con đi sau thấy, cũng đẩy một cái. Con sau nữa thấy hai con đang đẩy."
+  },
+  {
+   "ten": "l09",
+   "canh": "s08",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Đến chiều, lối mòn sạch bóng như xưa."
+  },
+  {
+   "ten": "l10",
+   "canh": "s09",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Cái vỏ nằm trên lối dạy cả đàn cách vứt. Cái vỏ được nhặt lên dạy cả đàn cách giữ."
+  },
+  {
+   "ten": "t01",
+   "canh": "the",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Một sai phạm nhỏ, ai cũng thấy mà không ai sửa, sẽ báo cho mọi người rằng ở đây quy tắc không còn hiệu lực. Sửa sớm, sửa cho mọi người thấy, và người trên giữ chuẩn trước."
+  },
+  {
+   "ten": "t02",
+   "canh": "the",
+   "voice": "sage",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.",
+   "text": "Ở đơn vị anh chị, cái vỏ đầu tiên đang nằm trên lối nào, và đã nằm đó bao lâu?"
+  }
+ ]
+}

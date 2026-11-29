@@ -1,0 +1,27 @@
+name: thu-hf
+on:
+  push:
+    branches: [main]
+    paths: ['thu_hf/thu.py', '.github/workflows/thu-hf.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: thu-hf
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chạy thử Wan 2.2 qua Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q gradio_client
+          python thu_hf/thu.py 2>&1 | tee thu_hf/log.txt
+      - name: Ghi vào kho
+        if: always()
+        run: |
+          git config user.name "nmh-bot"; git config user.email "nmh-bot@users.noreply.github.com"
+          git add -A thu_hf; git commit -qm "thu-hf: kết quả" || true
+          git pull -q --rebase origin main || true; git push

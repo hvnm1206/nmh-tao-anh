@@ -11,14 +11,14 @@ concurrency: tao
 jobs:
   tao:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Tạo tài sản
         working-directory: .
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: for d in . tap_*; do [ -f $d/spec.json ] && node tao_tai_san.mjs $d; done 2>&1 | tee tai_san_log.txt
+        run: for d in . tap_* bo_*; do [ -f $d/spec.json ] && node tao_tai_san.mjs $d; done 2>&1 | tee tai_san_log.txt
       - name: Ghi vào kho
         if: always()
         run: |

@@ -1,0 +1,229 @@
+{
+ "phong_cach": "Cinematic mature editorial illustration for an adult business fable film. Painterly, realistic animal anatomy, dramatic natural light, muted earthy palette (ochre, rust, deep green, slate), subtle paper grain, film still composition. Not cute, not childish, no chibi, no anime, no text, no letters, no logo, no watermark.",
+ "anh": [
+  {
+   "ten": "ho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ho_vua",
+   "prompt": "The SAME tiger from the reference image: identical stripes, fur colors, face and the same short dark-crimson cape with bronze clasp, but WITHOUT any crown or headwear. Front three-quarter view, standing on four legs, head high, calm stern gaze, mouth closed. Isolated character only, full body visible from ears to tail tip, no ground, no shadow, no background."
+  },
+  {
+   "ten": "kien",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Single full-body character: a big strong adult worker ant, realistic insect anatomy with six legs, glossy brick-red chitin with warm orange highlights, large head with strong mandibles, two long antennae raised high, chest pushed forward with confidence. Wears a thin worn leather strap across the thorax with a tiny seed pouch. Front three-quarter view. Isolated character only, full body, no ground, no shadow, no background."
+  },
+  {
+   "ten": "hai_ly",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Single full-body character: a sturdy adult beaver craftsman standing upright on hind legs, realistic beaver anatomy, dense dark-brown fur with damp sheen, flat scaly tail, orange incisors, focused practical eyes. Wears a worn canvas work apron with tool loops holding a small chisel and a wooden folding ruler, and a small brass-rimmed magnifying lens on a cord around the neck. Front three-quarter view. Isolated character only, full body, no ground, no shadow, no background."
+  },
+  {
+   "ten": "ho_xoay",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "ho",
+   "prompt": "Character turnaround reference sheet of the SAME tiger from the reference image: identical design, colors, markings, clothing and accessories. Three full-body views side by side at the same scale and same height: front view, side view facing right, back view. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "ho_bieu_cam",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "ho",
+   "prompt": "Expression reference sheet of the SAME tiger from the reference image, identical design in every panel. Six head-and-shoulders close-ups arranged in a 3x2 grid: top row (1) calm neutral, (2) angry, (3) worried and anxious; bottom row (4) thinking and doubtful, (5) quietly satisfied, (6) surprised, sudden realization. Expressions shown with realistic animal anatomy (ears, eyes, brows, mouth, posture), adult and subtle, not cartoonish. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers, no panel borders with writing."
+  },
+  {
+   "ten": "ho_tu_the",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "ho",
+   "prompt": "Pose reference sheet of the SAME tiger from the reference image, identical design, colors and accessories in every pose. Three full-body poses side by side at the same scale: (1) walking forward with heavy purposeful steps; (2) giving a forceful command, mouth open, one front paw raised and pointing; (3) sitting down, head tilted, ears forward, actually listening to someone. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "trau_xoay",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "trau",
+   "prompt": "Character turnaround reference sheet of the SAME water buffalo from the reference image: identical design, colors, markings, clothing and accessories. Three full-body views side by side at the same scale and same height: front view, side view facing right, back view. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "trau_bieu_cam",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "trau",
+   "prompt": "Expression reference sheet of the SAME water buffalo from the reference image, identical design in every panel. Six head-and-shoulders close-ups arranged in a 3x2 grid: top row (1) calm neutral, (2) angry, (3) worried and anxious; bottom row (4) thinking and doubtful, (5) quietly satisfied, (6) surprised, sudden realization. Expressions shown with realistic animal anatomy (ears, eyes, brows, mouth, posture), adult and subtle, not cartoonish. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers, no panel borders with writing."
+  },
+  {
+   "ten": "trau_tu_the",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "trau",
+   "prompt": "Pose reference sheet of the SAME water buffalo from the reference image, identical design, colors and accessories in every pose. Three full-body poses side by side at the same scale: (1) leaning hard into the harness pulling a heavy load, head low, straining; (2) walking calmly with steady steps; (3) standing firm, head raised, mouth open, speaking up to disagree respectfully. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "cao_xoay",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "cao",
+   "prompt": "Character turnaround reference sheet of the SAME red fox from the reference image: identical design, colors, markings, clothing and accessories. Three full-body views side by side at the same scale and same height: front view, side view facing right, back view. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "cao_bieu_cam",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "cao",
+   "prompt": "Expression reference sheet of the SAME red fox from the reference image, identical design in every panel. Six head-and-shoulders close-ups arranged in a 3x2 grid: top row (1) calm neutral, (2) angry, (3) worried and anxious; bottom row (4) thinking and doubtful, (5) quietly satisfied, (6) surprised, sudden realization. Expressions shown with realistic animal anatomy (ears, eyes, brows, mouth, posture), adult and subtle, not cartoonish. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers, no panel borders with writing."
+  },
+  {
+   "ten": "cao_tu_the",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "cao",
+   "prompt": "Pose reference sheet of the SAME red fox from the reference image, identical design, colors and accessories in every pose. Three full-body poses side by side at the same scale: (1) standing upright gesturing with one paw while talking persuasively, slight smile; (2) low sneaking walk, eyes glancing sideways; (3) standing upright, paws clasped behind the back, presenting a polished report with confidence. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "cu_xoay",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "cu",
+   "prompt": "Character turnaround reference sheet of the SAME eagle-owl from the reference image: identical design, colors, markings, clothing and accessories. Three full-body views side by side at the same scale and same height: front view, side view facing right, back view. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "cu_bieu_cam",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "cu",
+   "prompt": "Expression reference sheet of the SAME eagle-owl from the reference image, identical design in every panel. Six head-and-shoulders close-ups arranged in a 3x2 grid: top row (1) calm neutral, (2) angry, (3) worried and anxious; bottom row (4) thinking and doubtful, (5) quietly satisfied, (6) surprised, sudden realization. Expressions shown with realistic animal anatomy (ears, eyes, brows, mouth, posture), adult and subtle, not cartoonish. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers, no panel borders with writing."
+  },
+  {
+   "ten": "cu_tu_the",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "cu",
+   "prompt": "Pose reference sheet of the SAME eagle-owl from the reference image, identical design, colors and accessories in every pose. Three full-body poses side by side at the same scale: (1) perched on a branch, one wing half-raised as if explaining a point; (2) flying with wings fully spread; (3) perched, head turned and tilted down, observing something closely. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "kien_xoay",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "kien",
+   "prompt": "Character turnaround reference sheet of the SAME worker ant from the reference image: identical design, colors, markings, clothing and accessories. Three full-body views side by side at the same scale and same height: front view, side view facing right, back view. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "kien_bieu_cam",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "kien",
+   "prompt": "Expression reference sheet of the SAME worker ant from the reference image, identical design in every panel. Six head-and-shoulders close-ups arranged in a 3x2 grid: top row (1) calm neutral, (2) angry, (3) worried and anxious; bottom row (4) thinking and doubtful, (5) quietly satisfied, (6) surprised, sudden realization. Expressions shown with realistic animal anatomy (ears, eyes, brows, mouth, posture), adult and subtle, not cartoonish. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers, no panel borders with writing."
+  },
+  {
+   "ten": "kien_tu_the",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "kien",
+   "prompt": "Pose reference sheet of the SAME worker ant from the reference image, identical design, colors and accessories in every pose. Three full-body poses side by side at the same scale: (1) carrying a seed bigger than itself above its head; (2) rushing forward at speed, legs blurred; (3) standing still, antennae drooping, head lowered, realizing a mistake. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "hai_ly_xoay",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "hai_ly",
+   "prompt": "Character turnaround reference sheet of the SAME beaver from the reference image: identical design, colors, markings, clothing and accessories. Three full-body views side by side at the same scale and same height: front view, side view facing right, back view. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "hai_ly_bieu_cam",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "hai_ly",
+   "prompt": "Expression reference sheet of the SAME beaver from the reference image, identical design in every panel. Six head-and-shoulders close-ups arranged in a 3x2 grid: top row (1) calm neutral, (2) angry, (3) worried and anxious; bottom row (4) thinking and doubtful, (5) quietly satisfied, (6) surprised, sudden realization. Expressions shown with realistic animal anatomy (ears, eyes, brows, mouth, posture), adult and subtle, not cartoonish. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers, no panel borders with writing."
+  },
+  {
+   "ten": "hai_ly_tu_the",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "hai_ly",
+   "prompt": "Pose reference sheet of the SAME beaver from the reference image, identical design, colors and accessories in every pose. Three full-body poses side by side at the same scale: (1) kneeling and measuring a log with the folding ruler; (2) carrying a stack of wooden planks on its shoulder; (3) standing upright with arms crossed, proud of its work. plain flat warm-grey studio background, even soft light, no props, no ground clutter. No text, no labels, no numbers."
+  },
+  {
+   "ten": "boi_rung",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Wide establishing shot of a vast tropical highland forest valley (northern Vietnam feel): giant old trees with buttress roots, a winding stream, limestone cliffs in mist, low golden morning light through haze. No animals, no characters."
+  },
+  {
+   "ten": "boi_hop",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "boi_rung",
+   "prompt": "The council clearing: an open grassy clearing ringed by giant trees, a tall flat boulder at one side used as a speaking platform, worn earth where many animals gather. Same world as the reference image: Rung Khe forest, identical palette, lighting style and vegetation. No animals, no characters."
+  },
+  {
+   "ten": "boi_kho",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "boi_rung",
+   "prompt": "The communal granary: a large wooden granary on stilts with a thatched roof, ramps and stacked sacks and baskets at its base, wooden carts parked nearby. Same world as the reference image: Rung Khe forest, identical palette, lighting style and vegetation. No animals, no characters."
+  },
+  {
+   "ten": "boi_xuong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "boi_rung",
+   "prompt": "The beavers' timber workshop by the stream: a covered work shed with log stacks, sawn planks, workbenches, wooden tools hung on posts, wood chips on the ground. Same world as the reference image: Rung Khe forest, identical palette, lighting style and vegetation. No animals, no characters."
+  },
+  {
+   "ten": "boi_dap",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "boi_rung",
+   "prompt": "A large wood-and-earth dam holding back a calm reservoir, water spilling gently over a spillway, the valley below. Same world as the reference image: Rung Khe forest, identical palette, lighting style and vegetation. No animals, no characters."
+  },
+  {
+   "ten": "boi_to_kien",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "boi_rung",
+   "prompt": "Macro ground-level view at ant scale: the entrance of an ant nest between huge tree roots, a worn trail of packed soil leading in, fallen seeds and leaves as big as boulders, shafts of light. Same world as the reference image: Rung Khe forest, identical palette, lighting style and vegetation. No animals, no characters."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "giong_ho",
+   "voice": "onyx",
+   "huong_dan": "Hổ: giọng nam trầm, uy quyền, dứt khoát, nói nhanh vừa.",
+   "text": "Ta không cần giải thích. Cứ làm cho xong trước khi trời tối."
+  },
+  {
+   "ten": "giong_trau",
+   "voice": "echo",
+   "huong_dan": "Trâu: giọng nam trầm ấm, chậm rãi, thật thà, đôi chỗ ngập ngừng.",
+   "text": "Tôi làm được. Nhưng cho tôi hỏi một câu: xong việc này thì ai dùng nó?"
+  },
+  {
+   "ten": "giong_cao",
+   "voice": "verse",
+   "huong_dan": "Cáo: giọng nam mềm mỏng, khéo léo, hơi cười, ngữ điệu linh hoạt.",
+   "text": "Số liệu tháng này đẹp lắm. Chỗ chưa đẹp, tôi đã để sang tháng sau rồi."
+  },
+  {
+   "ten": "giong_cu",
+   "voice": "sage",
+   "huong_dan": "Cú: người kể chuyện điềm tĩnh, sắc sảo, nhịp vừa hơi nhanh, nhấn vào ý chính.",
+   "text": "Trong rừng, ai cũng chăm chỉ. Vấn đề là chăm chỉ vào đâu."
+  },
+  {
+   "ten": "giong_kien",
+   "voice": "ash",
+   "huong_dan": "Kiến: giọng nam trẻ, hăng hái, nhanh, tự tin, hay dùng con số.",
+   "text": "Hôm nay tôi chở mười chuyến. Gấp đôi hôm qua!"
+  },
+  {
+   "ten": "giong_hai_ly",
+   "voice": "ballad",
+   "huong_dan": "Hải ly: giọng kỹ sư chắc chắn, rõ ràng, hơi khô, chú ý chi tiết.",
+   "text": "Lệch hai phân. Ở đây hai phân là cả con đập."
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # Thử tạo video từ 1 ảnh trên máy nhà (RTX 3050 6GB) bằng mô hình mở Wan 2.2 TI2V-5B. Không cần khóa, không tốn tiền.
-import sys, time, torch
+import sys, time
+sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')  # nhật ký Windows mặc định cp1252, không ghi được tiếng Việt
+import torch
 from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
 from diffusers.utils import export_to_video, load_image
 

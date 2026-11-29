@@ -1,0 +1,28 @@
+# Tạo ảnh và giọng thử nghiệm bằng API OpenAI (khóa NGU_NGON_OPENAI_KEY). Tệp đã có thì không tạo lại.
+name: tao
+on:
+  push:
+    branches: [main]
+    paths: ['spec.json', 'tao_tai_san.mjs', '.github/workflows/tao.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: tao
+jobs:
+  tao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tạo tài sản
+        working-directory: .
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node tao_tai_san.mjs 2>&1 | tee tai_san_log.txt
+      - name: Ghi vào kho
+        if: always()
+        run: |
+          git config user.name "nmh-bot"; git config user.email "nmh-bot@users.noreply.github.com"
+          git add tai_san tai_san_log.txt || true
+          git commit -qm "thu-ai: tài sản thử nghiệm" || echo "không có thay đổi"
+          git pull -q --rebase origin main || true; git push

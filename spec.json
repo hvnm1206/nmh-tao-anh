@@ -1,0 +1,22 @@
+{
+  "phong_cach": "Mature editorial illustration for a business fable film for adult managers. Painterly 2D, cinematic, muted earthy palette (ochre, rust, deep green, slate), soft directional late-afternoon light, subtle paper grain. Not cute, not childish, no chibi, no anime, no text, no logo, no watermark.",
+  "anh": [
+    {"ten": "nen", "size": "1536x1024", "background": "opaque",
+     "prompt": "Wide establishing background, eye-level camera. A dusty clearing at the edge of a dry savanna forest in late afternoon. On the right, a large old wooden granary with its door open and a few half-empty grain sacks. On the left, a flat-topped boulder about chest-high, like a podium. Open, empty flat ground in the foreground and middle for characters to stand. No animals, no people, no characters."},
+    {"ten": "ho", "size": "1024x1024", "background": "transparent",
+     "prompt": "Character turnaround-quality single full-body pose: a powerful adult tiger king, side view facing RIGHT, standing calmly on four legs, head held high, mouth closed, stern expression. Wears a short dark-crimson cape fastened at the chest with a bronze clasp. Isolated character only, full body visible from ears to tail tip, no ground, no shadow, no background."},
+    {"ten": "ho_ra_lenh", "size": "1024x1024", "background": "transparent", "tu": "ho",
+     "prompt": "The SAME tiger king from the reference image, identical design, colors, stripes and crimson cape. Side view facing RIGHT. Now giving a forceful command: mouth open wide, one front paw raised and pointing forward, head pushed forward. Isolated character only, full body, no ground, no shadow, no background."},
+    {"ten": "trau", "size": "1024x1024", "background": "transparent",
+     "prompt": "Single full-body pose: a sturdy adult water buffalo worker, side view facing LEFT, standing on four legs, head slightly raised, attentive and polite expression. Wears a worn leather work harness and a small rope-tied cloth satchel. Isolated character only, full body visible from horns to tail, no ground, no shadow, no background."},
+    {"ten": "trau_cui", "size": "1024x1024", "background": "transparent", "tu": "trau",
+     "prompt": "The SAME water buffalo from the reference image, identical design, colors, horns, harness and satchel. Side view facing LEFT. Now head bowed low, ears down, accepting an order without understanding it. Isolated character only, full body, no ground, no shadow, no background."}
+  ],
+  "giong": [
+    {"ten": "k1", "voice": "sage", "huong_dan": "Giọng người kể chuyện tiếng Việt, trầm, chậm rãi, nghiêm túc như phim tài liệu.", "text": "Vua Hổ gọi Trâu tới trước kho lương."},
+    {"ten": "h1", "voice": "onyx", "huong_dan": "Giọng vua Hổ tiếng Việt: trầm, uy quyền, ra lệnh dứt khoát, hơi gắt.", "text": "Từ mai, kho phải đầy hơn. Làm nhanh lên!"},
+    {"ten": "t1", "voice": "ash", "huong_dan": "Giọng Trâu tiếng Việt: chậm, điềm đạm, lễ phép, thật thà hỏi lại.", "text": "Thưa vua, đầy hơn là bao nhiêu? Và tới khi nào ạ?"},
+    {"ten": "h2", "voice": "onyx", "huong_dan": "Giọng vua Hổ tiếng Việt: gạt đi, mất kiên nhẫn, ngắn gọn.", "text": "Ta nói rồi. Đầy hơn!"},
+    {"ten": "k2", "voice": "sage", "huong_dan": "Giọng người kể chuyện tiếng Việt, trầm, chậm, để lại câu hỏi lơ lửng.", "text": "Trâu cúi đầu nhận lệnh. Nhưng không ai biết thế nào thì gọi là xong."}
+  ]
+}

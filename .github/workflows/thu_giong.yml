@@ -1,0 +1,13 @@
+# Đo cao độ gốc các giọng Google Chirp3-HD tiếng Việt (chạy tay). Kết quả: artifact "do_giong".
+name: thu_giong
+on: { workflow_dispatch: {} }
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node thu_giong/do_giong.mjs
+        env: { GOOGLE_TTS_KEY: '${{ secrets.GOOGLE_TTS_KEY }}' }
+      - uses: actions/upload-artifact@v4
+        with: { name: do_giong, path: thu_giong/ra/ }

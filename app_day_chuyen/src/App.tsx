@@ -154,7 +154,7 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
         phai={<div className="flex gap-2">
           {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram <= 2 && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram2(tap.ma, setTienDo); di(`/tap/${tap.ma}/2`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.truyen ? 'Viết lại trạm 1–2' : 'Chạy trạm 1–2: viết + chấm'}</NutChinh>}
           {tap.trang_thai === 'dang_lam' && tap.tram === 3 && truyenDuyet && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram3(tap.ma, truyenDuyet, setTienDo); di(`/tap/${tap.ma}/3`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.phan_canh ? 'Làm lại trạm 3' : 'Chạy trạm 3: phân cảnh'}</NutChinh>}
-          {tap.trang_thai === 'dang_lam' && tap.tram >= 4 && <NutPhu onClick={() => tramXong(tap.ma)} title="Trạm này chưa nối máy thật: giả lập chạy xong">Thử: trạm {tap.tram} xong →</NutPhu>}
+          {tap.trang_thai === 'dang_lam' && tap.tram >= 4 && tap.mau && <NutPhu onClick={() => tramXong(tap.ma)} title="Trạm này chưa nối máy thật: giả lập chạy xong">Thử: trạm {tap.tram} xong →</NutPhu>}
           {tap.trang_thai === 'cho_duyet' && <NutChinh onClick={() => di('/duyet')}>Đi tới duyệt {cong?.ma}</NutChinh>}
         </div>} />
       <div className="mb-6 flex items-center">

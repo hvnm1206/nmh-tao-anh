@@ -12,10 +12,13 @@ TS = os.path.join(TAP, 'tai_san'); OUT = RA + '.dung'; shutil.rmtree(OUT, ignore
 
 def chay(*a): subprocess.run(a, check=True)
 
-def giong(ten):  # chỉnh tốc độ (giữ cao độ), chuẩn độ to từng câu, trả về (thời lượng, chuỗi miệng mở theo khung)
-    w = f'{OUT}/a/{ten}.wav'
-    chay('ffmpeg', '-loglevel', 'error', '-y', '-i', f'{TS}/{ten}.wav', '-af',
-         f'atempo={K.get("toc_do", 1.3)},loudnorm=I=-16:TP=-2:LRA=7,aresample=48000', '-ac', '1', w)
+SPEC = json.load(open(os.path.join(TAP, 'spec.json'), encoding='utf-8')) if os.path.exists(os.path.join(TAP, 'spec.json')) else {}
+CAO = {g['ten']: g['google'].get('cao_do', 1) for g in SPEC.get('giong', []) if g.get('google')}
+def giong(ten):  # cắt lặng đầu/cuối, đổi cao độ theo vai (cách Ngáo), chỉnh tốc độ nếu kịch bản yêu cầu, chuẩn độ to; trả (thời lượng, chuỗi miệng mở theo khung)
+    w = f'{OUT}/a/{ten}.wav'; cd = CAO.get(ten, 1); td = K.get('toc_do', 1.3)
+    cat = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
+    af = ['aresample=24000', cat] + ([f'asetrate={round(24000 * cd)}', 'aresample=24000'] if cd != 1 else []) + ([f'atempo={td}'] if td != 1 else [])
+    chay('ffmpeg', '-loglevel', 'error', '-y', '-i', f'{TS}/{ten}.wav', '-af', ','.join(af + ['loudnorm=I=-16:TP=-2:LRA=7', 'aresample=48000']), '-ac', '1', w)
     with wave.open(w) as f: sr = f.getframerate(); x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(float)
     n = int(len(x) / sr * FPS); hop = sr // FPS
     rms = np.array([np.sqrt(np.mean(x[i * hop:(i + 1) * hop] ** 2)) for i in range(n)])

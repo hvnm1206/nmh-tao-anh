@@ -29,13 +29,25 @@ for (const a of S.anh) {
   nk.push({ loai: 'anh', ten: a.ten, giay: (Date.now() - t0) / 1000, usage: j.usage });
   console.log('tạo', f, ((Date.now() - t0) / 1000).toFixed(1) + 's', JSON.stringify(j.usage));
 }
+// Giọng: vai có "google" → Google Cloud TTS (Chirp3-HD tiếng Việt, cách của Ngáo), khóa GOOGLE_TTS_KEY; vai cũ chỉ có "voice" → OpenAI.
+const KG = process.env.GOOGLE_TTS_KEY;
 for (const g of S.giong) {
   const f = path.join(OUT, g.ten + '.wav'); if (fs.existsSync(f)) continue; const t0 = Date.now();
-  const r = await fetch('https://api.openai.com/v1/audio/speech', { method: 'POST', headers: { ...H, 'content-type': 'application/json' },
-    body: JSON.stringify({ model: MG, voice: g.voice, input: g.text, instructions: g.huong_dan, response_format: 'wav' }) });
-  if (!r.ok) { console.error(g.ten, (await r.text()).slice(0, 300)); process.exitCode = 1; continue; }
-  fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); nk.push({ loai: 'giong', ten: g.ten, ky_tu: g.text.length, giay: (Date.now() - t0) / 1000 });
-  console.log('giọng', f);
+  if (g.google) {
+    if (!KG) { console.error(g.ten, 'thiếu GOOGLE_TTS_KEY'); process.exitCode = 1; continue; }
+    const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KG },
+      body: JSON.stringify({ input: { text: g.text }, voice: { languageCode: 'vi-VN', name: 'vi-VN-Chirp3-HD-' + g.google.giong },
+        audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: 24000, speakingRate: g.google.toc_do ?? 1 } }) });
+    const j = await r.json(); if (!r.ok) { console.error(g.ten, JSON.stringify(j).slice(0, 400)); process.exitCode = 1; continue; }
+    fs.writeFileSync(f, Buffer.from(j.audioContent, 'base64'));
+    nk.push({ loai: 'giong', nguon: 'google', ten: g.ten, ky_tu: g.text.length, giay: (Date.now() - t0) / 1000 });
+  } else {
+    const r = await fetch('https://api.openai.com/v1/audio/speech', { method: 'POST', headers: { ...H, 'content-type': 'application/json' },
+      body: JSON.stringify({ model: MG, voice: g.voice, input: g.text, instructions: g.huong_dan, response_format: 'wav' }) });
+    if (!r.ok) { console.error(g.ten, (await r.text()).slice(0, 300)); process.exitCode = 1; continue; }
+    fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); nk.push({ loai: 'giong', ten: g.ten, ky_tu: g.text.length, giay: (Date.now() - t0) / 1000 });
+  }
+  console.log('giọng', f, g.google ? g.google.giong : g.voice);
 }
 const cu = fs.existsSync(path.join(OUT, 'nhat_ky.json')) ? JSON.parse(fs.readFileSync(path.join(OUT, 'nhat_ky.json'))) : [];
 fs.writeFileSync(path.join(OUT, 'nhat_ky.json'), JSON.stringify([...cu, ...nk], null, 1));

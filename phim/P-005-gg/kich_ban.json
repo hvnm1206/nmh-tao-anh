@@ -1,0 +1,302 @@
+{
+ "ten": "Chân, Tay, Tai, Mắt, Miệng",
+ "toc_do": 1.0,
+ "nv": {
+  "chan": {
+   "thuong": [
+    "chan",
+    "chan_mo",
+    "chan_nham"
+   ]
+  },
+  "tay": {
+   "thuong": [
+    "tay",
+    null,
+    "tay_nham"
+   ]
+  },
+  "tai": {
+   "thuong": [
+    "tai",
+    "tai_mo",
+    "tai_nham"
+   ]
+  },
+  "mat": {
+   "thuong": [
+    "mat",
+    null,
+    "mat_nham"
+   ]
+  },
+  "mieng": {
+   "thuong": [
+    "mieng",
+    null,
+    "mieng_nham"
+   ],
+   "diu": [
+    "mieng_diu",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Chân đi, Tay kiếm thức ăn, Mắt trông, Tai nghe."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Đến bữa, thức ăn lại vào cả Miệng."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Một hôm, Chân, Tay, Tai và Mắt bảo nhau:"
+  },
+  "l04": {
+   "ai": "chan",
+   "chu": "— Quanh năm chúng ta vất vả, còn Miệng chỉ việc ăn."
+  },
+  "l05": {
+   "ai": "chan",
+   "chu": "Thôi, từ nay chẳng ai làm nữa."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Cả bốn nghỉ thật."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Mấy ngày sau, Chân nhấc không nổi, Tay buông thõng."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Mắt lờ đờ, Tai ù đi."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Miệng chưa kịp than tiếng nào, môi đã khô nứt."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Tai bảo:"
+  },
+  "l11": {
+   "ai": "tai",
+   "chu": "— Miệng có được ăn đâu."
+  },
+  "l12": {
+   "ai": "tai",
+   "chu": "Nó không ăn thì chúng ta lấy sức đâu mà nhấc nổi mình?"
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Cả bốn sang làm lành với Miệng."
+  },
+  "l14": {
+   "ai": "ke",
+   "chu": "Tay gắng kiếm chút thức ăn đưa vào Miệng."
+  },
+  "l15": {
+   "ai": "ke",
+   "chu": "Qua mấy bữa, Tai bớt ù, Mắt nhìn rõ dần."
+  },
+  "l16": {
+   "ai": "ke",
+   "chu": "Chân lại bước, Tay lại đưa thức ăn lên."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang",
+    "la"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_canh_vuon",
+   "loi": [
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "chan",
+     "x": 460,
+     "h": 600
+    },
+    {
+     "id": "tay",
+     "x": 1000,
+     "h": 600
+    },
+    {
+     "id": "tai",
+     "x": 1290,
+     "h": 600
+    },
+    {
+     "id": "mat",
+     "x": 1560,
+     "h": 600
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l06"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l07",
+    "l08",
+    "l09"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_canh_vuon",
+   "loi": [
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "nv": [
+    {
+     "id": "tai",
+     "x": 460,
+     "h": 600
+    },
+    {
+     "id": "chan",
+     "x": 1000,
+     "h": 600
+    },
+    {
+     "id": "tay",
+     "x": 1290,
+     "h": 600
+    },
+    {
+     "id": "mat",
+     "x": 1560,
+     "h": 600
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_canh_vuon",
+   "loi": [
+    "l13"
+   ],
+   "nv": [
+    {
+     "id": "tay",
+     "x": 640,
+     "h": 600
+    },
+    {
+     "id": "mieng",
+     "x": 1280,
+     "h": 600,
+     "bieu": "diu"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l14"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c08",
+   "loi": [
+    "l15",
+    "l16"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [
+    "nang",
+    "la"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Ai cũng có thể làm đúng phần mình mà công việc chung vẫn không xong.",
+  "doan": "Trong cuộc họp rà soát đơn hàng, kinh doanh báo đã chuyển đơn đúng hạn. Kho chưa đóng hàng vì địa chỉ trên đơn khác với địa chỉ khách xác nhận qua email. Kho chờ kinh doanh sửa, kinh doanh tưởng kho đã xử lý, thế là đơn lỡ chuyến. Người quản lý có thể cùng hai bên xem lại hồ sơ: khâu sau cần nhận đủ gì để làm tiếp, ai báo khi thiếu, ai xử lý và sau bao lâu phải báo quản lý nếu vẫn chưa gỡ được?",
+  "lien_he": "Liên hệ quản trị: Quản trị quy trình liên chức năng và trách nhiệm tại điểm bàn giao.",
+  "hoi": "Ở lần bàn giao gần đây nhất bị vướng, khâu sau cần gì để làm tiếp và ai có thể báo cho đúng người xử lý?",
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

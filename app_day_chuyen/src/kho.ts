@@ -24,7 +24,12 @@ const lamMoi = () => { trangThai = doc() }
 if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KHOA) { lamMoi(); nghe.forEach((f) => f()) } })
 const nghe = new Set<() => void>()
 export const dongBo = { loi: '', daTai: false }
+let dangGui = 0
 async function guiMayChu(body: object) {
+  dangGui++
+  try { await guiMayChuThat(body) } finally { dangGui-- }
+}
+async function guiMayChuThat(body: object) {
   for (let thu = 0; thu < 3; thu++) {
     try {
       const r = await fetch('/api/du-lieu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -373,4 +378,16 @@ export async function guiTram2(ma: string) {
 export function chonY(ma: string, chon: number, ghiChu: string) {
   sua(ma, (t) => ({ ...t, y_truyen: { ...t.y_truyen!, chon, ghi_chu: ghiChu }, tram: 2, trang_thai: 'dang_lam',
     lich_su: [...t.lich_su, { luc: bayGio(), cong: 'C0', hanh_dong: 'duyet', ghi_chu: `Chọn ý ${chon + 1}: "${t.y_truyen!.ds[chon].ten_tam}"${ghiChu ? ' — ' + ghiChu : ''}`, tu: 1, den: 2 }] }))
+}
+
+// Máy điều phối trên máy chủ có thể đổi tập lúc app đang mở: tải lại mỗi 20 giây và khi quay lại tab (không tải khi đang lưu dở).
+if (typeof window !== 'undefined') {
+  const tai = () => { if (dangGui === 0 && document.visibilityState === 'visible') void taiMayChu() }
+  setInterval(tai, 20_000)
+  document.addEventListener('visibilitychange', tai)
+}
+export type BaoCaoGiamSat = { luc: string | null; canh_bao: { ma: string; noi_dung: string; luc: string }[]; nhat_ky: { ma: string; viec: string; luc: string }[] }
+export async function docGiamSat(): Promise<BaoCaoGiamSat> {
+  const r = await fetch('/api/giam-sat', { cache: 'no-store' })
+  return r.json()
 }

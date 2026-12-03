@@ -14,7 +14,8 @@ export default async (req: Request) => {
   if (!body || !/^[\w-]{8,64}$/.test(body.id ?? '') || !Array.isArray(body.luat) || JSON.stringify(body).length > 30000) return
   const kho = getStore({ name: 'viec', consistency: 'strong' })
   if ((await kho.get(body.id)) !== null) return // mỗi mã việc chỉ chạy một lần (Netlify có thể tự gọi lại khi lỗi)
-  const ghi = (x: object) => kho.setJSON(body.id, { ...x, cap_nhat: new Date().toISOString() })
+  const { id: _id, ...yeuCau } = body // giữ yêu cầu để máy điều phối gửi lại khi việc lỗi hoặc treo
+  const ghi = (x: object) => kho.setJSON(body.id, { ...x, loai: body.loai, yeu_cau: yeuCau, cap_nhat: new Date().toISOString() })
   let chiPhi = 0
   try {
     if (body.loai === 'cham' && body.truyen) {

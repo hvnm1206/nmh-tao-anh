@@ -80,7 +80,7 @@ gm.onFrame(t => {
   $('pd').textContent = l && l.ai === 'ke' ? l.chu : '';
   const cc = l && D.canh[l.canh], n = cc && cc.nv && cc.nv.find(n => n.id === l.ai);
   if (n && cc._M && t < cc.kt) {
-    const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + (n.x - M.cx) * M.z, hy = 540 + (CY - n.h - 30 - M.cy) * M.z;
+    const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + (n.x - M.cx) * M.z, hy = 540 + (CY - n.h - 50 - M.cy) * M.z;
     bs.textContent = l.chu; const w = bb.offsetWidth, h = bb.offsetHeight;
     const x = cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, 24, 1080 - h - 40);
     const p = sm(t, l.bd - .1, l.bd + .12), q = 1 - sm(t, l.kt + .15, l.kt + .35);

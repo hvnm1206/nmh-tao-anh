@@ -87,73 +87,71 @@ export function datLai() {
 }
 
 // ---------------- Trạm 1–2 chạy thật (Bước B) ----------------
-// Giá gpt-6.2-sol theo bảng giá OpenAI công bố (USD / 1 triệu token): vào 2, ra 10.
-const GIA = { vao: 2, ra: 10 }
-type Usage = { prompt_tokens: number; completion_tokens: number }
-const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
-
-async function goi<T>(duong: string, body: unknown): Promise<T> {
-  let loiCuoi = ''
-  for (let thu = 0; thu < 2; thu++) {
-    try {
-      const r = await fetch(duong, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      const d = await r.json().catch(() => ({ loi: `HTTP ${r.status}` }))
-      if (r.ok) return d as T
-      loiCuoi = d.loi ?? `HTTP ${r.status}`
-      if (r.status < 500 && r.status !== 429) break
-    } catch (e) { loiCuoi = String(e) }
-    await new Promise((ok) => setTimeout(ok, 3000))
-  }
-  throw new Error(loiCuoi)
-}
-
-type KqViet = { truyen: Omit<TruyenMay, 'cham' | 'ket_luan' | 'nhan_xet' | 'so_chu' | 'lan' | 'chi_phi_usd' | 'luc' | 'mo_hinh'>; usage: Usage; mo_hinh: string }
-type KqCham = { cham: KetCham[]; ket_luan: 'dat' | 'truot'; nhan_xet: string; so_chu: number; usage: Usage; mo_hinh: string }
-
+// Máy chạy nền trên Netlify (/api/may, tối đa 15 phút), ghi tiến độ vào kho; app hỏi /api/viec/:id.
+// Đóng trang hay tải lại thì máy vẫn chạy; mở lại trang tập là app tự hỏi tiếp.
 export const SO_LAN_VIET = 3
-export const dangChay = new Set<string>()
+type KqViec = { trang_thai: 'cho' | 'dang_chay' | 'xong' | 'loi'; tien_do?: string; loi?: string; ket_qua?: unknown; chi_phi_usd?: number }
 
-export async function chamTruyen(truyen: { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string }) {
-  const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
-  const kq = await goi<KqCham>('/api/cham', { truyen, luat })
-  return { ...kq, chi_phi_usd: tien(kq.usage) }
+async function guiViec(body: object): Promise<string> {
+  const id = crypto.randomUUID()
+  const r = await fetch('/api/may', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ...body }) })
+  if (r.status !== 202 && !r.ok) throw new Error(r.status === 429 ? 'Gọi quá dày, đợi một phút rồi chạy lại' : `Không gửi được việc (HTTP ${r.status})`)
+  return id
 }
 
-export async function chayTram2(ma: string, baoTienDo: (s: string) => void) {
-  const tap = trangThai.tap.find((t) => t.ma === ma)
-  if (!tap || dangChay.has(ma)) return
-  dangChay.add(ma)
-  const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
-  const traLaiCuoi = [...tap.lich_su].reverse().find((l) => l.hanh_dong === 'tra_lai' && l.cong === 'C1')
-  let gopY = traLaiCuoi ? `Anh Hải trả lại ở cổng duyệt bản chữ: ${traLaiCuoi.ghi_chu}` : ''
-  let banTruoc = traLaiCuoi && tap.truyen ? tap.truyen.ban_chu : ''
-  let chiPhi = 0
-  let cuoi: TruyenMay | null = null
-  try {
-    for (let lan = 1; lan <= SO_LAN_VIET; lan++) {
-      baoTienDo(`Lần ${lan}/${SO_LAN_VIET}: đang viết truyện…`)
-      const v = await goi<KqViet>('/api/viet', { phieu: tap.phieu, luat, gop_y: gopY || undefined, ban_truoc: banTruoc || undefined })
-      chiPhi += tien(v.usage)
-      baoTienDo(`Lần ${lan}/${SO_LAN_VIET}: giám khảo đang chấm "${v.truyen.ten}"…`)
-      const c = await goi<KqCham>('/api/cham', { truyen: v.truyen, luat })
-      chiPhi += tien(c.usage)
-      cuoi = { ...v.truyen, cham: c.cham, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, luc: bayGio(), mo_hinh: v.mo_hinh }
-      if (c.ket_luan === 'dat') break
-      gopY = c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`).join('\n')
-      banTruoc = v.truyen.ban_chu
-    }
-  } catch (e) {
-    dangChay.delete(ma)
-    // Không lưu nửa sản phẩm: lỗi thì giữ nguyên tập, chỉ ghi lịch sử.
-    sua(ma, (t) => ({ ...t, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 1–2, chưa lưu gì: ${String((e as Error).message ?? e)}. Bấm chạy lại.`, tu: t.tram, den: t.tram }] }))
-    throw e
+async function doiViec(id: string, baoTienDo: (s: string) => void): Promise<unknown> {
+  const batDau = Date.now()
+  let loiMang = 0
+  while (Date.now() - batDau < 16 * 60_000) {
+    await new Promise((ok) => setTimeout(ok, 4000))
+    let v: KqViec
+    try { v = await (await fetch(`/api/viec/${id}`, { cache: 'no-store' })).json(); loiMang = 0 } catch { if (++loiMang > 5) throw new Error('Mất kết nối khi hỏi tiến độ'); continue }
+    if (v.trang_thai === 'xong') return v.ket_qua
+    if (v.trang_thai === 'loi') throw new Error(v.loi ?? 'Máy báo lỗi')
+    baoTienDo(v.tien_do ?? 'Đang chờ máy nhận việc…')
   }
-  dangChay.delete(ma)
-  const kq = cuoi!
+  throw new Error('Quá 16 phút chưa xong')
+}
+
+export async function chamTruyen(truyen: { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string }, baoTienDo: (s: string) => void = () => {}) {
+  const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
+  const id = await guiViec({ loai: 'cham', truyen, luat })
+  return (await doiViec(id, baoTienDo)) as { cham: KetCham[]; ket_luan: 'dat' | 'truot'; nhan_xet: string; chi_phi_usd: number }
+}
+
+function luuKetQua(ma: string, kq: TruyenMay) {
   sua(ma, (t) => ({
-    ...t, ten: kq.ten, chu_de: kq.chu_de, truyen: kq, tram: 2,
+    ...t, ten: kq.ten, chu_de: kq.chu_de, truyen: kq, tram: 2, viec: undefined,
     trang_thai: kq.ket_luan === 'dat' ? 'cho_duyet' : 'dang_lam',
     lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: 2,
       ghi_chu: kq.ket_luan === 'dat' ? `Trạm 1–2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan}, chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${SO_LAN_VIET} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }],
   }))
+}
+
+async function theoDoi(ma: string, id: string, baoTienDo: (s: string) => void) {
+  try {
+    const kq = (await doiViec(id, baoTienDo)) as TruyenMay
+    luuKetQua(ma, { ...kq, luc: bayGio() })
+  } catch (e) {
+    const loi = String((e as Error).message ?? e)
+    // Không lưu nửa sản phẩm: giữ nguyên tập, chỉ ghi lịch sử.
+    sua(ma, (t) => ({ ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 1–2, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: t.tram, den: t.tram }] }))
+    throw e
+  }
+}
+
+export async function chayTram2(ma: string, baoTienDo: (s: string) => void) {
+  const tap = trangThai.tap.find((t) => t.ma === ma)
+  if (!tap) return
+  if (tap.viec) return theoDoi(ma, tap.viec, baoTienDo) // đang có việc chạy dở: hỏi tiếp, không gửi trùng
+  const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
+  const traLaiCuoi = [...tap.lich_su].reverse().find((l) => l.hanh_dong === 'tra_lai' && l.cong === 'C1')
+  baoTienDo('Đang gửi việc cho máy…')
+  const id = await guiViec({
+    loai: 'tram2', phieu: tap.phieu, luat,
+    gop_y: traLaiCuoi ? `Anh Hải trả lại ở cổng duyệt bản chữ: ${traLaiCuoi.ghi_chu}` : undefined,
+    ban_truoc: traLaiCuoi && tap.truyen ? tap.truyen.ban_chu : undefined,
+  })
+  sua(ma, (t) => ({ ...t, viec: id }))
+  return theoDoi(ma, id, baoTienDo)
 }

@@ -161,6 +161,7 @@ export type TruyenMay = {
 }
 export type Tap = {
   truyen?: TruyenMay
+  viec?: string // mã việc đang chạy nền
   ma: string
   ten: string
   chu_de: string

@@ -1,0 +1,47 @@
+// Hàm chạy nền (tối đa 15 phút): trạm 1–2 trọn vòng viết → chấm → viết lại (tối đa 3 lần), hoặc chấm một truyện có sẵn.
+// Tiến độ và kết quả ghi vào kho Blobs "viec" theo mã việc; app hỏi qua /api/viec/:id. Đóng trang thì máy vẫn chạy.
+import type { Config } from '@netlify/functions'
+import { getStore } from '@netlify/blobs'
+import { chamTruyen, vietTruyen, type Luat, type Phieu, type Truyen, type Usage } from '../lib/ai.mts'
+
+const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá OpenAI công bố)
+const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
+const SO_LAN = 3
+
+export default async (req: Request) => {
+  const body = await req.json().catch(() => null) as null | { id: string; loai: 'tram2' | 'cham'; phieu?: Phieu; luat: Luat[]; gop_y?: string; ban_truoc?: string; truyen?: Truyen }
+  if (!body || !/^[\w-]{8,64}$/.test(body.id ?? '') || !Array.isArray(body.luat) || JSON.stringify(body).length > 30000) return
+  const kho = getStore({ name: 'viec', consistency: 'strong' })
+  if ((await kho.get(body.id)) !== null) return // mỗi mã việc chỉ chạy một lần (Netlify có thể tự gọi lại khi lỗi)
+  const ghi = (x: object) => kho.setJSON(body.id, { ...x, cap_nhat: new Date().toISOString() })
+  let chiPhi = 0
+  try {
+    if (body.loai === 'cham' && body.truyen) {
+      await ghi({ trang_thai: 'dang_chay', tien_do: 'Giám khảo đang chấm…' })
+      const c = await chamTruyen(body.truyen, body.luat)
+      await ghi({ trang_thai: 'xong', ket_qua: { ...c, chi_phi_usd: tien(c.usage) } })
+      return
+    }
+    if (body.loai !== 'tram2' || !body.phieu?.nhu_cau) throw new Error('Thiếu phiếu')
+    let gopY = body.gop_y, banTruoc = body.ban_truoc
+    let cuoi: object | null = null
+    for (let lan = 1; lan <= SO_LAN; lan++) {
+      await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: đang viết truyện…` })
+      const v = await vietTruyen(body.phieu, body.luat, gopY, banTruoc)
+      chiPhi += tien(v.usage)
+      await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: giám khảo đang chấm "${v.truyen.ten}"…` })
+      const c = await chamTruyen(v.truyen, body.luat)
+      chiPhi += tien(c.usage)
+      cuoi = { ...v.truyen, cham: c.cham, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }
+      if (c.ket_luan === 'dat') break
+      gopY = c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`).join('\n')
+      banTruoc = v.truyen.ban_chu
+    }
+    await ghi({ trang_thai: 'xong', ket_qua: cuoi })
+  } catch (e) {
+    // Không trả nửa sản phẩm: chỉ ghi lỗi và chi phí đã tốn.
+    await ghi({ trang_thai: 'loi', loi: String((e as Error).message ?? e), chi_phi_usd: chiPhi })
+  }
+}
+
+export const config: Config = { path: '/api/may', background: true, rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ['ip', 'domain'] } }

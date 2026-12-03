@@ -75,7 +75,7 @@ function ChamLuat({ truyen }: { truyen: { ten: string; chu_de: string; co_che?: 
   const [loi, setLoi] = useState('')
   return (
     <div className="space-y-3">
-      <BangCham cham={kq?.cham ?? null} phu={<NutPhu className="!px-3 !py-1 text-xs" disabled={dang} onClick={async () => { setDang(true); setLoi(''); try { setKq(await chamTruyen(truyen)) } catch (e) { setLoi(String((e as Error).message)) } setDang(false) }}>{dang ? 'Đang chấm… (~20 giây)' : kq ? 'Chấm lại' : 'Chấm bằng giám khảo'}</NutPhu>} />
+      <BangCham cham={kq?.cham ?? null} phu={<NutPhu className="!px-3 !py-1 text-xs" disabled={dang} onClick={async () => { setDang(true); setLoi(''); try { setKq(await chamTruyen(truyen)) } catch (e) { setLoi(String((e as Error).message)) } setDang(false) }}>{dang ? 'Đang chấm… (~20–40 giây)' : kq ? 'Chấm lại' : 'Chấm bằng giám khảo'}</NutPhu>} />
       {loi && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Lỗi: {loi}</div>}
       {kq && <div className={the('p-3 text-sm')}><b>{kq.ket_luan === 'dat' ? 'Kết luận: đạt' : 'Kết luận: trượt'}</b> · {kq.nhan_xet} <span className="text-xs text-stone-500">· chi phí {kq.chi_phi_usd.toFixed(3)} USD</span></div>}
     </div>

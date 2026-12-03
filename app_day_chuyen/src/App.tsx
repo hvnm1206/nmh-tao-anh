@@ -137,9 +137,14 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
   const cong = congCuaTram(tap.tram)
   const [tienDo, setTienDo] = useState('')
   const [loi, setLoi] = useState('')
+  useEffect(() => { // mở lại trang khi máy đang chạy dở: hỏi tiếp tiến độ
+    if (!tap.viec || tienDo) return
+    setTienDo('Đang hỏi tiến độ máy…')
+    chayTram2(tap.ma, setTienDo).then(() => di(`/tap/${tap.ma}/2`)).catch((e) => setLoi(String((e as Error).message))).finally(() => setTienDo(''))
+  }, [tap.ma]) // eslint-disable-line
   return (
     <>
-      {tienDo && <div className="mb-4 flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><span className="h-3 w-3 animate-pulse rounded-full bg-amber-500" />{tienDo} <span className="text-xs text-amber-700">(mỗi bước ~20 giây; đừng đóng trang)</span></div>}
+      {tienDo && <div className="mb-4 flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><span className="h-3 w-3 animate-pulse rounded-full bg-amber-500" />{tienDo} <span className="text-xs text-amber-700">(mỗi bước ~20–40 giây; đóng trang máy vẫn chạy, mở lại trang tập là thấy kết quả)</span></div>}
       {loi && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Trạm 1–2 lỗi, chưa lưu gì: {loi}. Bấm chạy lại.</div>}
       <div className="mb-2 text-sm"><a href="#/" className="text-[var(--nau)] underline">← Tổng quan</a></div>
       <TieuDe chinh={tap.ten} phu={<>{tap.ma} · {tap.chu_de} · {tap.trang_thai === 'xong' ? 'Đã xong' : tap.trang_thai === 'cho_duyet' ? `Chờ anh duyệt ${cong?.ma}` : `Đang ở trạm ${tap.tram}`}</>}

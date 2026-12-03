@@ -1,6 +1,7 @@
 # Đo cao độ gốc các giọng Google Chirp3-HD tiếng Việt (chạy tay). Kết quả: artifact "do_giong".
 name: thu_giong
 on: { workflow_dispatch: {} }
+permissions: { contents: write }
 jobs:
   chay:
     runs-on: ubuntu-latest
@@ -9,5 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: node thu_giong/do_giong.mjs
         env: { GOOGLE_TTS_KEY: '${{ secrets.GOOGLE_TTS_KEY }}' }
-      - uses: actions/upload-artifact@v4
-        with: { name: do_giong, path: thu_giong/ra/ }
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy
+          python3 thu_giong/do_f0.py
+          git config user.name nmh-bot; git config user.email nmh-bot@users.noreply.github.com
+          git add thu_giong/f0.json; git commit -qm "thu_giong: đo F0 các giọng" && git pull -q --rebase && git push -q

@@ -2,14 +2,14 @@
 // Tiến độ và kết quả ghi vào kho Blobs "viec" theo mã việc; app hỏi qua /api/viec/:id. Đóng trang thì máy vẫn chạy.
 import type { Config } from '@netlify/functions'
 import { getStore } from '@netlify/blobs'
-import { chamTruyen, vietTruyen, type Luat, type Phieu, type Truyen, type Usage } from '../lib/ai.mts'
+import { chamTruyen, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage } from '../lib/ai.mts'
 
 const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá OpenAI công bố)
 const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
 const SO_LAN = 3
 
 export default async (req: Request) => {
-  const body = await req.json().catch(() => null) as null | { id: string; loai: 'tram2' | 'cham'; phieu?: Phieu; luat: Luat[]; gop_y?: string; ban_truoc?: string; truyen?: Truyen }
+  const body = await req.json().catch(() => null) as null | { id: string; loai: 'tram2' | 'cham' | 'tram3'; phieu?: Phieu; luat: Luat[]; gop_y?: string; ban_truoc?: string; truyen?: Truyen }
   if (!body || !/^[\w-]{8,64}$/.test(body.id ?? '') || !Array.isArray(body.luat) || JSON.stringify(body).length > 30000) return
   const kho = getStore({ name: 'viec', consistency: 'strong' })
   if ((await kho.get(body.id)) !== null) return // mỗi mã việc chỉ chạy một lần (Netlify có thể tự gọi lại khi lỗi)
@@ -21,6 +21,23 @@ export default async (req: Request) => {
       const c = await chamTruyen(body.truyen, body.luat)
       await ghi({ trang_thai: 'xong', ket_qua: { ...c, chi_phi_usd: tien(c.usage) } })
       return
+    }
+    if (body.loai === 'tram3' && body.truyen) {
+      // Trạm 3: phân cảnh; mã kiểm nguyên văn (PC-01) và cấu trúc (PC-02); sai thì làm lại kèm lỗi, tối đa 3 lần.
+      let gopY = body.gop_y
+      for (let lan = 1; lan <= SO_LAN; lan++) {
+        await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: đang chia cảnh…` })
+        const { pc, usage, mo_hinh } = await phanCanh(body.truyen, moTaThuVien(), gopY)
+        chiPhi += tien(usage)
+        await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: mã đang kiểm nguyên văn và cấu trúc…` })
+        const loi = [kiemNguyenVan(body.truyen.ban_chu, pc), ...kiemCauTruc(pc)].filter(Boolean) as string[]
+        if (loi.length === 0 || lan === SO_LAN) {
+          const { kich_ban, spec, nhan_vat } = doiSangKichBan(pc, body.truyen.ten)
+          await ghi({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, kiem: loi, dat: loi.length === 0, lan, chi_phi_usd: chiPhi, mo_hinh } })
+          return
+        }
+        gopY = loi.join('\n')
+      }
     }
     if (body.loai !== 'tram2' || !body.phieu?.nhu_cau) throw new Error('Thiếu phiếu')
     let gopY = body.gop_y, banTruoc = body.ban_truoc

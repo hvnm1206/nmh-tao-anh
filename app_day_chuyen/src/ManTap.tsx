@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ANH_HO, GIONG, KICH_BAN_HO, TEN_AI, THE_TRI_THUC, THONG_SO_PHIM_HO, TRAM, TRUYEN_VO, anh, tieng, type Tap } from './du_lieu/mau'
 import { Nhan, NutPhu, Trong, the } from './chung'
-import { chamTruyen, useKho } from './kho'
+import { chamTruyen, useKho, type KetQuaPhanCanh } from './kho'
 import type { KetCham, TruyenMay } from './du_lieu/mau'
 
 export const PHIM_HO = '/phim/vua_ho_2d.mp4' // bản 720p, dựng lại từ tap_2d_ho bằng may_2d
@@ -10,7 +10,7 @@ const kb = KICH_BAN_HO
 const thuTuLoi = Object.keys(kb.loi)
 const TRUYEN_HO = { ten: kb.ten, chu_de: 'Giao việc rõ ràng (SMART)', co_che: 'Mục tiêu mơ hồ thì mỗi người tự chọn thước đo dễ đạt nhất với mình', nguon: 'Sáng tác', vai: 'Hổ, Trâu, Khỉ, Cáo, Cú',
   ban_chu: thuTuLoi.map((k) => (kb.loi[k].ai === 'ke' ? kb.loi[k].chu : `– ${TEN_AI[kb.loi[k].ai]}: ${kb.loi[k].chu}`)).join('\n') }
-const TRUYEN_VO_CHAM = { ten: 'Cái vỏ hạt', chu_de: 'Thuyết cửa sổ vỡ', co_che: 'Vi phạm nhỏ dễ thấy để yên thành chuẩn mực, lan cả sang vi phạm loại khác; việc sửa được nhìn thấy cũng lan', nguon: 'Sáng tác', vai: 'Kiến',
+export const TRUYEN_VO_CHAM = { ten: 'Cái vỏ hạt', chu_de: 'Thuyết cửa sổ vỡ', co_che: 'Vi phạm nhỏ dễ thấy để yên thành chuẩn mực, lan cả sang vi phạm loại khác; việc sửa được nhìn thấy cũng lan', nguon: 'Sáng tác', vai: 'Kiến',
   ban_chu: [...TRUYEN_VO.doan, TRUYEN_VO.chot].join('\n\n') }
 
 function TheTriThucNho({ ma }: { ma: string }) {
@@ -95,6 +95,59 @@ function TruyenMayXem({ t }: { t: TruyenMay }) {
       <div className="space-y-3">
         <BangCham cham={t.cham} />
         <div className={the('p-3 text-sm')}><b>{t.ket_luan === 'dat' ? 'Giám khảo: đạt đủ luật' : 'Giám khảo: còn trượt'}</b> · {t.nhan_xet}</div>
+      </div>
+    </div>
+  )
+}
+
+function taiVe(ten: string, du_lieu: unknown) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(du_lieu, null, 1)], { type: 'application/json' }))
+  const a = document.createElement('a'); a.href = url; a.download = ten; a.click(); URL.revokeObjectURL(url)
+}
+
+export function PhanCanhXem({ pc }: { pc: KetQuaPhanCanh }) {
+  const kb = pc.kich_ban
+  const anhSan = new Set(pc.spec.chep_tu_tap_2d_ho)
+  const theoTen = new Map(pc.spec.anh.map((a) => [a.ten, a]))
+  const tenAi = (ai: string) => (ai === 'ke' ? 'Người kể' : pc.nhan_vat.find((n) => n.id === ai)?.loai ?? ai)
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        {pc.dat ? <Nhan mau="xanh">PC-01 lời trùng nguyên văn ✓</Nhan> : <Nhan mau="do">Chưa đạt kiểm</Nhan>}
+        {pc.dat && <Nhan mau="xanh">PC-02 thoại ở cảnh nhân vật ✓</Nhan>}
+        <Nhan mau="nau">{kb.canh.length} cảnh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'tranh').length} tranh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'nv').length} hoạt hình</Nhan>
+        <span className="text-xs text-stone-500">làm lần {pc.lan} · chi phí trạm 3: {pc.chi_phi_usd.toFixed(3)} USD</span>
+        <span className="ml-auto flex gap-2"><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('kich_ban.json', kb)}>Tải kich_ban.json</NutPhu><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('spec.json', pc.spec)}>Tải spec.json</NutPhu></span>
+      </div>
+      {!pc.dat && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{pc.kiem.join(' · ')}</div>}
+      <div className={the('overflow-hidden')}>
+        <table className="w-full text-sm">
+          <thead className="bg-[var(--nen)] text-left text-xs text-stone-500"><tr><th className="px-3 py-2">#</th><th>Kiểu</th><th>Lời</th><th>Nhân vật · biểu cảm / ảnh cần vẽ</th><th className="pr-3">Hiệu ứng</th></tr></thead>
+          <tbody>
+            {kb.canh.map((c, i) => (
+              <tr key={i} className="border-t border-[var(--vien)] align-top">
+                <td className="px-3 py-3 font-mono text-xs">{String(i + 1).padStart(2, '0')}</td>
+                <td className="py-3 pr-3">{c.kieu === 'tranh' ? <Nhan>tranh</Nhan> : <Nhan mau="xanh">hoạt hình</Nhan>}</td>
+                <td className="py-3 pr-3">{c.loi.map((m) => <div key={m} className="mb-1"><span className="mr-1 text-xs font-semibold text-stone-500">{tenAi(kb.loi[m].ai)}:</span>{kb.loi[m].chu}</div>)}</td>
+                <td className="max-w-md py-3 pr-3 text-xs">
+                  {c.kieu === 'nv' ? <>{c.nv?.map((n) => `${tenAi(n.id)}${n.bieu ? ' · ' + n.bieu : ''}`).join(', ')}<div className="mt-1 text-stone-500">Nền: <span className="font-mono">{c.nen}</span>{anhSan.has(c.nen!) ? ' (đã có)' : ' (vẽ mới)'}</div></>
+                    : <><span className="font-mono">{c.anh}</span> <span className="text-stone-500">— {theoTen.get(c.anh!)?.prompt}</span></>}
+                </td>
+                <td className="py-3 pr-3 text-xs">{c.hieu_ung?.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="rounded-xl border border-[var(--vien)] bg-[#f6efe0] p-5 text-[#4a2e14]">
+        <div className="text-xs font-bold tracking-wide">{kb.the.nhom}</div>
+        <div className="mt-1 text-lg font-bold">{kb.the.tieu_de}</div>
+        <ul className="mt-2 flex flex-wrap gap-3 text-sm">{kb.the.y.map((y) => <li key={y} className="rounded bg-white/70 px-2 py-1">✓ {y}</li>)}</ul>
+        <div className="mt-3 text-sm italic">Câu hỏi: {kb.the.hoi}</div>
+      </div>
+      <div className={the('p-4 text-sm')}>
+        <div className="font-semibold">Đầu vào cho trạm 4: {pc.spec.anh.length} ảnh cần vẽ{pc.spec.chep_tu_tap_2d_ho.length ? `, ${pc.spec.chep_tu_tap_2d_ho.length} ảnh dùng lại từ thư viện` : ''}</div>
+        <div className="mt-1 text-xs text-stone-600">Nhân vật mới: {pc.nhan_vat.filter((n) => !anhSan.has(n.id)).map((n) => `${n.loai} (${n.id})`).join(', ') || 'không'} · Ước chi phí vẽ ≈ {(pc.spec.anh.length * 0.05).toFixed(2)} USD (theo đo 02–03/12, 0,05 USD/ảnh; chưa phải số thật).</div>
       </div>
     </div>
   )
@@ -229,7 +282,7 @@ function DauRaHo({ tram }: { tram: number }) {
   )
 }
 
-function DauRaVo({ tram, tramHienTai }: { tram: number; tramHienTai: number }) {
+function DauRaVo({ tram, tramHienTai, phanCanh }: { tram: number; tramHienTai: number; phanCanh?: KetQuaPhanCanh }) {
   if (tram === 1) return <TheTriThucNho ma="TT-05-01" />
   if (tram === 2) return (
     <div className="grid grid-cols-[1.3fr_1fr] gap-5">
@@ -244,13 +297,14 @@ function DauRaVo({ tram, tramHienTai }: { tram: number; tramHienTai: number }) {
       <ChamLuat truyen={TRUYEN_VO_CHAM} />
     </div>
   )
-  if (tram === tramHienTai) return <Trong>Tập đang ở trạm này. Chưa có phân cảnh 2D. Bước B: máy chuyển bản chữ đã duyệt thành kich_ban.json theo mẫu tập vua Hổ. (Bản video AI cũ 1:17 ở tap_vo/ chỉ để tham khảo, không dùng.)</Trong>
+  if (tram === 3 && phanCanh) return <PhanCanhXem pc={phanCanh} />
+  if (tram === tramHienTai) return <Trong>Tập đang ở trạm này. Chưa có phân cảnh 2D. Bấm "Chạy trạm 3: phân cảnh" ở góc trên. (Bản video AI cũ 1:17 ở tap_vo/ chỉ để tham khảo, không dùng.)</Trong>
   return <Trong>Chưa tới trạm này.</Trong>
 }
 
 export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
   if (tap.mau === 'ho') return <DauRaHo tram={tram} />
-  if (tap.mau === 'vo') return <DauRaVo tram={tram} tramHienTai={tap.tram} />
+  if (tap.mau === 'vo') return <DauRaVo tram={tram} tramHienTai={tap.tram} phanCanh={tap.phan_canh} />
   if (tram === 1) return (
     <div className={the('p-5 text-sm')}>
       <div className="mb-2 font-semibold">Phiếu đặt phim</div>
@@ -266,6 +320,8 @@ export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
     </div>
   )
   if (tram === 2 && tap.truyen) return <TruyenMayXem t={tap.truyen} />
+  if (tram === 3 && tap.phan_canh) return <PhanCanhXem pc={tap.phan_canh} />
+  if (tram === 3 && tap.tram === 3) return <Trong>Bản chữ đã duyệt. Bấm "Chạy trạm 3: phân cảnh" ở góc trên: máy chia cảnh, gán lời, chọn cảnh tranh/hoạt hình, nhân vật cần vẽ và thẻ quản trị; mã kiểm lời trùng nguyên văn bản đã duyệt.</Trong>
   if (tram === 2) return <Trong>Chưa có truyện. Bấm "Chạy trạm 1–2: viết + chấm" ở góc trên: máy chuẩn hóa nhu cầu, sưu tầm hoặc sáng tác, giám khảo chấm từng luật; trượt thì tự viết lại (tối đa 3 lần); đạt thì đưa lên cổng C1.</Trong>
   return <Trong>{tram <= tap.tram ? `Trạm ${tram} chưa nối máy thật (Bước B) nên chưa có sản phẩm.` : 'Chưa tới trạm này.'}</Trong>
 }

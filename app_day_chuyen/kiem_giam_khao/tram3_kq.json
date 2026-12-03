@@ -1,0 +1,793 @@
+[
+ [
+  "vo_v3",
+  42,
+  {
+   "trang_thai": "xong",
+   "ket_qua": {
+    "kich_ban": {
+     "ten": "Cái vỏ hạt",
+     "toc_do": 1.3,
+     "nv": {
+      "kien_khoe": {
+       "thuong": [
+        "kien_khoe",
+        "kien_khoe_mo",
+        "kien_khoe_nham"
+       ],
+       "xue_xoa": [
+        "kien_khoe_xue_xoa",
+        "kien_khoe_xue_xoa_mo",
+        null
+       ]
+      },
+      "kien_nho": {
+       "thuong": [
+        "kien_nho",
+        null,
+        null
+       ]
+      }
+     },
+     "loi": {
+      "l01": {
+       "ai": "ke",
+       "chu": "Lối mòn về tổ kiến xưa nay sạch bóng."
+      },
+      "l02": {
+       "ai": "ke",
+       "chu": "Một trưa, con kiến khỏe nhất đàn ăn vội hạt của mình rồi hất cái vỏ ra giữa lối."
+      },
+      "l03": {
+       "ai": "kien_khoe",
+       "chu": "Một cái vỏ thôi mà."
+      },
+      "l04": {
+       "ai": "ke",
+       "chu": "Con đi sau thấy một cái vỏ, cũng hất vỏ của mình."
+      },
+      "l05": {
+       "ai": "ke",
+       "chu": "Con sau nữa thấy hai."
+      },
+      "l06": {
+       "ai": "ke",
+       "chu": "Đến chiều, lối mòn ngập vỏ, cả đàn vấp nhau mà đi."
+      },
+      "l07": {
+       "ai": "ke",
+       "chu": "Đến tối, có con lén lấy hạt trong kho chung."
+      },
+      "l08": {
+       "ai": "ke",
+       "chu": "Sáng hôm sau, con kiến nhỏ nhất đàn dừng lại, ghé vai đẩy cái vỏ đầu tiên ra khỏi lối."
+      },
+      "l09": {
+       "ai": "ke",
+       "chu": "Con đi sau thấy, cũng đẩy một cái."
+      },
+      "l10": {
+       "ai": "ke",
+       "chu": "Con sau nữa thấy hai con đang đẩy."
+      },
+      "l11": {
+       "ai": "ke",
+       "chu": "Đến chiều, lối mòn sạch bóng như xưa."
+      },
+      "l12": {
+       "ai": "ke",
+       "chu": "Cái vỏ nằm trên lối dạy cả đàn cách vứt."
+      },
+      "l13": {
+       "ai": "ke",
+       "chu": "Cái vỏ được nhặt lên dạy cả đàn cách giữ."
+      }
+     },
+     "canh": [
+      {
+       "kieu": "tranh",
+       "anh": "c01",
+       "loi": [
+        "l01"
+       ],
+       "may": [
+        1,
+        1.1,
+        -0.4,
+        0.4,
+        0,
+        0
+       ],
+       "hieu_ung": [
+        "nang"
+       ]
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c02",
+       "loi": [
+        "l02"
+       ],
+       "may": [
+        1,
+        1.12,
+        0.3,
+        -0.3,
+        0,
+        0
+       ],
+       "hieu_ung": [
+        "nang"
+       ]
+      },
+      {
+       "kieu": "nv",
+       "nen": "loi_mon_trua",
+       "loi": [
+        "l03"
+       ],
+       "nv": [
+        {
+         "id": "kien_khoe",
+         "x": 960,
+         "h": 700,
+         "bieu": "xue_xoa"
+        }
+       ],
+       "hieu_ung": [
+        "nang"
+       ]
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c04",
+       "loi": [
+        "l04",
+        "l05"
+       ],
+       "may": [
+        1.12,
+        1,
+        0,
+        0,
+        0.3,
+        -0.2
+       ],
+       "hieu_ung": [
+        "nang"
+       ]
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c05",
+       "loi": [
+        "l06"
+       ],
+       "may": [
+        1,
+        1.14,
+        -0.3,
+        0.2,
+        0,
+        0
+       ],
+       "hieu_ung": [
+        "bui"
+       ]
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c06",
+       "loi": [
+        "l07"
+       ],
+       "may": [
+        1,
+        1.15,
+        0,
+        0,
+        0,
+        0.3
+       ],
+       "hieu_ung": []
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c07",
+       "loi": [
+        "l08"
+       ],
+       "may": [
+        1,
+        1.1,
+        -0.4,
+        0.4,
+        0,
+        0
+       ],
+       "hieu_ung": [
+        "bui",
+        "nang"
+       ]
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c08",
+       "loi": [
+        "l09",
+        "l10"
+       ],
+       "may": [
+        1,
+        1.12,
+        0.3,
+        -0.3,
+        0,
+        0
+       ],
+       "hieu_ung": [
+        "nang"
+       ]
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c09",
+       "loi": [
+        "l11"
+       ],
+       "may": [
+        1.12,
+        1,
+        0,
+        0,
+        0.3,
+        -0.2
+       ],
+       "hieu_ung": [
+        "nang"
+       ]
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c10",
+       "loi": [
+        "l12"
+       ],
+       "may": [
+        1,
+        1.14,
+        -0.3,
+        0.2,
+        0,
+        0
+       ],
+       "hieu_ung": [
+        "nang"
+       ]
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c11",
+       "loi": [
+        "l13"
+       ],
+       "may": [
+        1,
+        1.15,
+        0,
+        0,
+        0,
+        0.3
+       ],
+       "hieu_ung": [
+        "nang"
+       ]
+      }
+     ],
+     "the": {
+      "nhom": "THẺ QUẢN TRỊ · THUYẾT CỬA SỔ VỠ",
+      "tieu_de": "Vi phạm nhỏ bị bỏ qua dễ thành chuẩn mực; việc sửa sai công khai cũng có thể lan theo gương.",
+      "y": [
+       "Vi phạm dễ thấy mà không được xử lý khiến người sau tưởng đó là điều được phép.",
+       "Sự dễ dãi với một quy tắc có thể lan sang những quy tắc khác.",
+       "Sửa sớm và để mọi người thấy cách sửa để họ có thể làm theo."
+      ],
+      "hoi": "Trong đội của bạn, vi phạm nhỏ nào đang dần thành chuyện bình thường, và bạn sẽ làm gì để mọi người thấy cách sửa?",
+      "loi": []
+     }
+    },
+    "spec": {
+     "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+     "chep_tu_tap_2d_ho": [],
+     "anh": [
+      {
+       "ten": "kien_khoe",
+       "size": "1024x1024",
+       "background": "transparent",
+       "prompt": "Full body character: Flat 2D comic character: a broad-shouldered dark russet ant standing upright on two legs like an office worker, with two bent antennae, a pale button-up shirt with rolled sleeves, slate trousers, and a distinctive mustard tie. Three-quarter face toward screen right. For the dismissive expression, use half-lidded eyes and a crooked smile, with a separate open-mouth shape for speech., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+      },
+      {
+       "ten": "kien_khoe_mo",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "kien_khoe",
+       "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+      },
+      {
+       "ten": "kien_khoe_nham",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "kien_khoe",
+       "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+      },
+      {
+       "ten": "kien_khoe_xue_xoa",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "kien_khoe",
+       "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: xue_xoa. MOUTH CLOSED. Isolated, no background."
+      },
+      {
+       "ten": "kien_khoe_xue_xoa_mo",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "kien_khoe_xue_xoa",
+       "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+      },
+      {
+       "ten": "kien_nho",
+       "size": "1024x1024",
+       "background": "transparent",
+       "prompt": "Full body character: Flat 2D comic character: a tiny amber-brown ant standing upright on two legs like an office worker, with short antennae, a cream office shirt, charcoal trousers, and a moss-green vest fastened with one oversized round wooden button. Three-quarter face toward screen right. Focused effort shows in a steady gaze and a set jaw., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+      },
+      {
+       "ten": "loi_mon_trua",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Background scene only, no characters: Flat 2D comic background of an ochre trail at noon, framed at character height. The trail bends uphill toward a rounded anthill entrance in the upper right; two smooth stones and low grass mark the bend. One pale seed husk with a V-shaped notch lies just right of center in the walking lane. Leave clear, level ground across the lower middle for character placement. Bright overhead light and short shadows. No characters, text, or signage. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+      },
+      {
+       "ten": "c01",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Wide flat 2D comic panel: a smooth ochre path curves from the lower left to a rounded anthill entrance at the upper right. Two smooth stones flank the nearest bend, and grass stops neatly at the path edges. A few tiny upright worker ants from the colony walk in single file under soft daylight. The bare path fills most of the frame. No text, lettering, or signage."
+      },
+      {
+       "ten": "c02",
+       "size": "1536x1024",
+       "background": "opaque",
+       "tu": "kien_khoe",
+       "prompt": "Ground-level medium-wide flat 2D comic panel at the same bend, with short, hard noon shadows. On the left, broad-shouldered kien_khoe in a pale shirt and rolled sleeves finishes the last bite with one hand and flicks an empty seed husk with the other. The husk, marked by a distinctive V-shaped notch, is caught just above the center of the otherwise spotless path. No text, lettering, or signage. Same character design as the reference images."
+      },
+      {
+       "ten": "c04",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Flat 2D comic panel with a slightly overhead view of the bend. A generic upright worker ant at the left flicks away its husk, which is about to land beside the first V-notched husk in the middle of the path. The next generic worker, entering from the lower left, looks directly at the pair. The rest of the path is still clear in bright early-afternoon light. No text, lettering, or signage."
+      },
+      {
+       "ten": "c05",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Wide flat 2D comic panel along the bend in amber afternoon light. Empty seed husks carpet the walking lane from edge to edge. In the foreground, an anonymous upright worker catches a foot on a husk, and the next worker bumps into it; more colony ants crowd behind them, stepping over shells. Long shadows cross the cluttered lane. No text, lettering, or signage."
+      },
+      {
+       "ten": "c06",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Flat 2D comic panel inside the shared earthen storeroom at night. A narrow strip of cool moonlight from the doorway falls across baskets of whole seeds. Half-hidden behind the wall of a storage alcove, one anonymous upright worker ant lifts a seed from a communal basket and tucks it against its chest. The corridor beyond is empty. No text, lettering, or signage."
+      },
+      {
+       "ten": "c07",
+       "size": "1536x1024",
+       "background": "opaque",
+       "tu": "kien_nho",
+       "prompt": "Low-angle flat 2D comic panel in pale morning light. The tiny kien_nho, wearing a cream office shirt and moss-green vest with a round wooden button, has stopped at the bend and planted both feet in the dirt. Its shoulder presses against the oversized V-notched husk, sliding it from the center of the lane onto the grass verge. Other husks still cover the path behind it. No text, lettering, or signage. Same character design as the reference images."
+      },
+      {
+       "ten": "c08",
+       "size": "1536x1024",
+       "background": "opaque",
+       "tu": "kien_nho",
+       "prompt": "Side-on flat 2D comic panel at the bend in clear morning light. Kien_nho is on the right, still shouldering the V-notched husk onto the grass. Just behind, a generic worker glances toward kien_nho while pushing a second husk with both hands. At the lower left, a third worker pauses where it can see both ants pushing. A narrow strip of bare ochre soil opens between them. No text, lettering, or signage. Same character design as the reference images."
+      },
+      {
+       "ten": "c09",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Wide flat 2D comic panel repeating the opening composition: the bare ochre path curves from the lower left past the same two stones to the anthill at the upper right. In warm afternoon light, generic colony workers walk single file without breaking stride. A small pile of husks sits entirely beyond the grass edge. No text, lettering, or signage."
+      },
+      {
+       "ten": "c10",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Close, low flat 2D comic panel recalling the previous noon. The first V-notched husk sits sharply outlined in the middle of the sunlit path. Behind it, two anonymous workers at successive points along the bend are poised to let their own husks fall, repeating the same gesture. Crisp shadows emphasize the husk in the foreground. No text, lettering, or signage."
+      },
+      {
+       "ten": "c11",
+       "size": "1536x1024",
+       "background": "opaque",
+       "tu": "kien_nho",
+       "prompt": "Matching close, low flat 2D comic panel in soft morning light. At the grass edge, the V-notched husk tips just clear of the soil as kien_nho lifts its rim with both hands. Farther along the bend, two generic workers bend to gather other husks. The center of the frame is a clear strip of ochre path. No text, lettering, or signage. Same character design as the reference images."
+      }
+     ]
+    },
+    "nhan_vat": [
+     {
+      "id": "kien_khoe",
+      "loai": "Kiến",
+      "mo_ta_hinh": "Flat 2D comic character: a broad-shouldered dark russet ant standing upright on two legs like an office worker, with two bent antennae, a pale button-up shirt with rolled sleeves, slate trousers, and a distinctive mustard tie. Three-quarter face toward screen right. For the dismissive expression, use half-lidded eyes and a crooked smile, with a separate open-mouth shape for speech.",
+      "huong": "phai",
+      "co": "lon",
+      "bieu_cam": [
+       "thuong",
+       "xue_xoa"
+      ]
+     },
+     {
+      "id": "kien_nho",
+      "loai": "Kiến",
+      "mo_ta_hinh": "Flat 2D comic character: a tiny amber-brown ant standing upright on two legs like an office worker, with short antennae, a cream office shirt, charcoal trousers, and a moss-green vest fastened with one oversized round wooden button. Three-quarter face toward screen right. Focused effort shows in a steady gaze and a set jaw.",
+      "huong": "phai",
+      "co": "nho",
+      "bieu_cam": [
+       "thuong",
+       "quyet_tam"
+      ]
+     }
+    ],
+    "kiem": [],
+    "dat": true,
+    "lan": 1,
+    "chi_phi_usd": 0.029158,
+    "mo_hinh": "gpt-6.2-sol"
+   },
+   "cap_nhat": "2026-12-03T07:00:01.159Z"
+  }
+ ],
+ [
+  "bon_goc",
+  32,
+  {
+   "trang_thai": "xong",
+   "ket_qua": {
+    "kich_ban": {
+     "ten": "Bốn góc lưới",
+     "toc_do": 1.3,
+     "nv": {
+      "vet_dau_dan": {
+       "thuong": [
+        "vet_dau_dan",
+        "vet_dau_dan_mo",
+        "vet_dau_dan_nham"
+       ],
+       "qua_quyet": [
+        "vet_dau_dan_qua_quyet",
+        "vet_dau_dan_qua_quyet_mo",
+        null
+       ]
+      },
+      "vet": {
+       "thuong": [
+        "vet",
+        null,
+        "vet_nham"
+       ],
+       "hoang_hot": [
+        "vet_hoang_hot",
+        null,
+        null
+       ]
+      }
+     },
+     "loi": {
+      "l01": {
+       "ai": "ke",
+       "chu": "Đàn Vẹt vừa sà xuống bãi kê thì tấm lưới ụp xuống."
+      },
+      "l02": {
+       "ai": "ke",
+       "chu": "Một con kêu thất thanh, cả đàn kêu theo."
+      },
+      "l03": {
+       "ai": "ke",
+       "chu": "Góc lưới bên này vừa nhấc lên đã sụp xuống vì bên kia vẫn còn mấy con giãy dưới đất."
+      },
+      "l04": {
+       "ai": "ke",
+       "chu": "Vẹt đầu đàn gọi:"
+      },
+      "l05": {
+       "ai": "vet_dau_dan",
+       "chu": "Móc chân vào mắt lưới. Chờ tiếng ta!"
+      },
+      "l06": {
+       "ai": "ke",
+       "chu": "Bãi kê im bặt."
+      },
+      "l07": {
+       "ai": "ke",
+       "chu": "Vẹt đầu đàn đợi con cuối cùng móc chân vào lưới rồi mới cất tiếng."
+      },
+      "l08": {
+       "ai": "ke",
+       "chu": "Cả đàn đập cánh cùng lúc."
+      },
+      "l09": {
+       "ai": "ke",
+       "chu": "Bốn góc lưới rời mặt đất."
+      },
+      "l10": {
+       "ai": "ke",
+       "chu": "Mấy hạt kê mắc trong lưới rơi lộp bộp xuống lá khi đàn Vẹt bay qua ngọn cây."
+      }
+     },
+     "canh": [
+      {
+       "kieu": "tranh",
+       "anh": "c01",
+       "loi": [
+        "l01"
+       ],
+       "may": [
+        1,
+        1.1,
+        -0.4,
+        0.4,
+        0,
+        0
+       ],
+       "hieu_ung": [
+        "bui"
+       ]
+      },
+      {
+       "kieu": "nv",
+       "nen": "bai_ke_duoi_luoi",
+       "loi": [
+        "l02"
+       ],
+       "nv": [
+        {
+         "id": "vet",
+         "x": 960,
+         "h": 480,
+         "bieu": "hoang_hot"
+        }
+       ],
+       "hieu_ung": []
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c03",
+       "loi": [
+        "l03"
+       ],
+       "may": [
+        1,
+        1.12,
+        0.3,
+        -0.3,
+        0,
+        0
+       ],
+       "hieu_ung": [
+        "bui"
+       ]
+      },
+      {
+       "kieu": "nv",
+       "nen": "bai_ke_duoi_luoi",
+       "loi": [
+        "l04",
+        "l05"
+       ],
+       "nv": [
+        {
+         "id": "vet_dau_dan",
+         "x": 960,
+         "h": 600,
+         "bieu": "qua_quyet"
+        }
+       ],
+       "hieu_ung": []
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c05",
+       "loi": [
+        "l06",
+        "l07"
+       ],
+       "may": [
+        1.12,
+        1,
+        0,
+        0,
+        0.3,
+        -0.2
+       ],
+       "hieu_ung": []
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c06",
+       "loi": [
+        "l08",
+        "l09"
+       ],
+       "may": [
+        1,
+        1.14,
+        -0.3,
+        0.2,
+        0,
+        0
+       ],
+       "hieu_ung": [
+        "nang"
+       ]
+      },
+      {
+       "kieu": "tranh",
+       "anh": "c07",
+       "loi": [
+        "l10"
+       ],
+       "may": [
+        1,
+        1.15,
+        0,
+        0,
+        0,
+        0.3
+       ],
+       "hieu_ung": [
+        "la"
+       ]
+      }
+     ],
+     "the": {
+      "nhom": "THẺ QUẢN TRỊ · PHỐI HỢP ĐỘI NHÓM",
+      "tieu_de": "Sức của cả đội phát huy khi mọi người đã sẵn sàng và cùng hành động theo một tín hiệu chung.",
+      "y": [
+       "Thống nhất tín hiệu bắt đầu.",
+       "Kiểm tra từng người đã sẵn sàng.",
+       "Cùng hành động khi có tín hiệu."
+      ],
+      "hoi": "Ở bước nào trong công việc, đội của bạn cần xác nhận mọi người đã sẵn sàng trước khi phát tín hiệu bắt đầu?",
+      "loi": []
+     }
+    },
+    "spec": {
+     "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+     "chep_tu_tap_2d_ho": [],
+     "anh": [
+      {
+       "ten": "vet_dau_dan",
+       "size": "1024x1024",
+       "background": "transparent",
+       "prompt": "Full body character: Flat 2D comic-style green parrot standing upright on two feet like a person, in a simple navy office vest. A small round brass lapel pin is the signature accessory. Upright posture, wings free to gesture, expressive brows and a clearly articulated beak for dialogue. Three-quarter view facing right., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+      },
+      {
+       "ten": "vet_dau_dan_mo",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "vet_dau_dan",
+       "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+      },
+      {
+       "ten": "vet_dau_dan_nham",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "vet_dau_dan",
+       "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+      },
+      {
+       "ten": "vet_dau_dan_qua_quyet",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "vet_dau_dan",
+       "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: qua_quyet. MOUTH CLOSED. Isolated, no background."
+      },
+      {
+       "ten": "vet_dau_dan_qua_quyet_mo",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "vet_dau_dan_qua_quyet",
+       "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+      },
+      {
+       "ten": "vet",
+       "size": "1024x1024",
+       "background": "transparent",
+       "prompt": "Full body character: Flat 2D comic-style small green parrot standing upright on two feet like a person, in a simple beige office shirt. One yellow cheek patch is its signature feature. Rounded silhouette, wings held free, and a beak that opens wide when startled. Three-quarter view facing left., standing upright on two legs like a person, three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+      },
+      {
+       "ten": "vet_nham",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "vet",
+       "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+      },
+      {
+       "ten": "vet_hoang_hot",
+       "size": "1024x1024",
+       "background": "transparent",
+       "tu": "vet",
+       "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: hoang_hot. MOUTH CLOSED. Isolated, no background."
+      },
+      {
+       "ten": "bai_ke_duoi_luoi",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Background scene only, no characters: Flat 2D comic background viewed at parrot eye level from inside a fallen square net in a golden millet clearing. Coarse mesh hangs across the upper frame and slopes down along the outer edges. Low green trees and sunlit millet stalks sit behind it. Keep the lower center as a broad, open patch of bare ground with no mesh lines crossing the character placement area. Soft morning light, no characters, no text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+      },
+      {
+       "ten": "c01",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Wide three-quarter view of a golden millet clearing bordered by low green trees. A flock of green parrots has just reached the bare patch between the stalks, some with wings still spread from landing. A broad, coarse square net drops over them, its four reinforced corners spread across the frame and its descending shadow darkening the soil. Warm morning light, flat 2D comic shapes, no text."
+      },
+      {
+       "ten": "c03",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Low diagonal view across the net. At left foreground, the near corner is buckling back toward the soil, with a narrow wedge of sunlight still visible beneath its rim. Follow the taut mesh diagonally toward the opposite side, where several green parrots are still scrambling on the ground, holding that edge down. Out-of-step wing poses make the mismatch clear. Golden millet frames the clearing; flat 2D comic art, no text."
+      },
+      {
+       "ten": "c05",
+       "size": "1536x1024",
+       "background": "opaque",
+       "tu": "vet_dau_dan,vet",
+       "prompt": "Side-on view under the motionless mesh in steady morning light. In the right foreground, the small yellow-cheeked parrot in a beige shirt curls its last free foot through a mesh opening. Behind it, the flock holds still with feet already hooked and wings ready. At left, the leader in a navy vest with a brass pin looks directly at the newly secured foot, beak just opening to give the signal. Leave a clear sightline between the leader and the foot. Flat 2D comic art, no text. Same character design as the reference images."
+      },
+      {
+       "ten": "c06",
+       "size": "1536x1024",
+       "background": "opaque",
+       "tu": "vet_dau_dan",
+       "prompt": "Wide three-quarter overhead view showing the entire square net. Every parrot's feet remain hooked through the mesh and every pair of wings is caught in the same downstroke. The leader's navy vest and brass pin stand out on the left. All four reinforced corners are visibly airborne at once, each separated from its small shadow on the bare ground. Golden stalks ring the clearing in warm sunlight. Flat 2D comic art, no text. Same character design as the reference images."
+      },
+      {
+       "ten": "c07",
+       "size": "1536x1024",
+       "background": "opaque",
+       "prompt": "Upward view from the treetop, with a broad sunlit leaf sharp in the lower foreground. Above it, the green flock carries the square net beyond the crown against a pale blue sky. A few golden millet grains slip out of the mesh in a descending trail; the lowest grain is just touching the foreground leaf. Warm rim light on the canopy, flat 2D comic art, no text."
+      }
+     ]
+    },
+    "nhan_vat": [
+     {
+      "id": "vet_dau_dan",
+      "loai": "Vẹt đầu đàn",
+      "mo_ta_hinh": "Flat 2D comic-style green parrot standing upright on two feet like a person, in a simple navy office vest. A small round brass lapel pin is the signature accessory. Upright posture, wings free to gesture, expressive brows and a clearly articulated beak for dialogue. Three-quarter view facing right.",
+      "huong": "phai",
+      "co": "vua",
+      "bieu_cam": [
+       "thuong",
+       "qua_quyet"
+      ]
+     },
+     {
+      "id": "vet",
+      "loai": "Vẹt trong đàn",
+      "mo_ta_hinh": "Flat 2D comic-style small green parrot standing upright on two feet like a person, in a simple beige office shirt. One yellow cheek patch is its signature feature. Rounded silhouette, wings held free, and a beak that opens wide when startled. Three-quarter view facing left.",
+      "huong": "trai",
+      "co": "nho",
+      "bieu_cam": [
+       "thuong",
+       "hoang_hot"
+      ]
+     }
+    ],
+    "kiem": [],
+    "dat": true,
+    "lan": 1,
+    "chi_phi_usd": 0.024362,
+    "mo_hinh": "gpt-6.2-sol"
+   },
+   "cap_nhat": "2026-12-03T06:59:54.416Z"
+  }
+ ]
+]

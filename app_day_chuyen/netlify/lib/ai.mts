@@ -76,3 +76,148 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[]) {
   const { ket, usage, mo_hinh } = await goiGpt(moHinh, HUONG_DAN_CHAM, dauVao, 'cham_truyen', s)
   return { ...(ket as { cham: { ma: string; dat: boolean; bang_chung: string; ly_do: string }[]; ket_luan: 'dat' | 'truot'; nhan_xet: string }), so_chu: soChu, usage, mo_hinh }
 }
+
+// ---------------- Trạm 3 · Phân cảnh ----------------
+// GPT chỉ quyết phần cần đọc hiểu (chia câu, ai nói, cảnh tranh hay hoạt hình, biểu cảm, mô tả ảnh, thẻ quản trị).
+// Bố trí vị trí, chiều cao, máy quay do mã tính theo Visual Bible v2; lời phải trùng nguyên văn bản chữ (mã kiểm PC-01).
+const HUONG_DAN_PHAN_CANH = `Bạn là người phân cảnh của dự án "NMH Ngụ ngôn Quản trị" (hoạt hình 2D phẳng kiểu truyện tranh chuyển động).
+Chuyển bản chữ ĐÃ DUYỆT thành phân cảnh. Quy tắc:
+1. Lời (loi): chia bản chữ thành từng câu hoặc cụm câu ngắn để đọc, theo đúng thứ tự, GIỮ NGUYÊN VĂN từng chữ, không thêm, không bớt, không sửa. Lời thoại (dòng mở bằng "– ") bỏ dấu "– " và gán ai = mã nhân vật nói; lời kể gán ai = "ke". Câu chốt cuối truyện là lời kể.
+2. Cảnh (canh): mỗi cảnh gồm 1–3 lời liền nhau. Cảnh có lời thoại hoặc khoảnh khắc cảm xúc của nhân vật → kieu "nv" (nhân vật đứng trên nền, mấp máy miệng, đổi nét mặt). Các cảnh còn lại → kieu "tranh" (một bức tranh kể chuyện, máy quay trượt chậm). Ưu tiên kể bằng tranh; chỉ dùng "nv" khi cần thần thái.
+3. Cảnh "nv": chọn nền trong danh sách bối cảnh, danh sách nhân vật có mặt (tối đa 4) kèm biểu cảm. Cảnh "tranh": viết mo_ta_anh bằng TIẾNG ANH, tả cụ thể bố cục, hành động, ánh sáng, nhân vật nào có mặt (ghi mã nhân vật vào nv_trong_tranh); không có chữ trong tranh. Đàn/bầy làm nền vẽ thẳng trong tranh, không cần mã nhân vật.
+4. Nhân vật (nhan_vat): chỉ những vai có thoại hoặc cần thần thái. Mã ngắn không dấu (ví dụ "vet", "vet_dau_dan"). Mô tả hình bằng tiếng Anh theo phong cách: con vật đứng hai chân như người, trang phục công sở đơn giản, một món nhận diện; hướng mặt; cỡ (lon/vua/nho); danh sách biểu cảm cần dùng (luôn có "thuong").
+5. Bối cảnh (boi_canh): nền cho cảnh "nv", tả bằng tiếng Anh, không có nhân vật, chừa khoảng đất trống giữa dưới.
+6. Hiệu ứng nhẹ cho mỗi cảnh, chọn từ: mua_nhe, mua, la, la_vang, bui, gio_bui, ruoi, nang, nong (0–2 cái, hợp cảnh).
+7. Thẻ quản trị (the): lớp sau phim, ĐƯỢC dùng thuật ngữ quản trị: nhom (ví dụ "THẺ QUẢN TRỊ · …"), tieu_de (một câu nêu nguyên lý), y (đúng 3 ý ngắn), hoi (một câu hỏi thảo luận cho người quản lý).`
+
+export type PhanCanh = {
+  loi: { ma: string; ai: string; chu: string }[]
+  canh: { kieu: 'tranh' | 'nv'; loi: string[]; nen: string; mo_ta_anh: string; nv_trong_tranh: string[]; nv: { id: string; bieu: string }[]; hieu_ung: string[] }[]
+  nhan_vat: { id: string; loai: string; mo_ta_hinh: string; huong: 'trai' | 'phai'; co: 'lon' | 'vua' | 'nho'; bieu_cam: string[] }[]
+  boi_canh: { ten: string; mo_ta: string }[]
+  the: { nhom: string; tieu_de: string; y: string[]; hoi: string }
+}
+
+export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string) {
+  const moHinh = Netlify.env.get('PHAN_CANH_MO_HINH') || 'gpt-6.2-sol'
+  const dauVao = [`TÊN TẬP: ${truyen.ten}`, `CHỦ ĐỀ: ${truyen.chu_de}`, truyen.co_che ? `CƠ CHẾ: ${truyen.co_che}` : '', `VAI: ${truyen.vai}`,
+    '', `THƯ VIỆN NHÂN VẬT 2D ĐÃ CÓ (dùng lại đúng mã nếu đúng loài và hợp vai): ${thuVien}`, '', 'BẢN CHỮ ĐÃ DUYỆT:', truyen.ban_chu,
+    gopY ? `\nLẦN TRƯỚC SAI, PHẢI SỬA:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
+  const str = { type: 'string' }, arr = (i: object) => ({ type: 'array', items: i })
+  const o = (p: Record<string, object>) => ({ type: 'object', additionalProperties: false, required: Object.keys(p), properties: p })
+  const s = o({
+    loi: arr(o({ ma: str, ai: str, chu: str })),
+    canh: arr(o({ kieu: { type: 'string', enum: ['tranh', 'nv'] }, loi: arr(str), nen: str, mo_ta_anh: str, nv_trong_tranh: arr(str), nv: arr(o({ id: str, bieu: str })), hieu_ung: arr({ type: 'string', enum: ['mua_nhe', 'mua', 'la', 'la_vang', 'bui', 'gio_bui', 'ruoi', 'nang', 'nong'] }) })),
+    nhan_vat: arr(o({ id: str, loai: str, mo_ta_hinh: str, huong: { type: 'string', enum: ['trai', 'phai'] }, co: { type: 'string', enum: ['lon', 'vua', 'nho'] }, bieu_cam: arr(str) })),
+    boi_canh: arr(o({ ten: str, mo_ta: str })),
+    the: o({ nhom: str, tieu_de: str, y: arr(str), hoi: str }),
+  })
+  const { ket, usage, mo_hinh } = await goiGpt(moHinh, HUONG_DAN_PHAN_CANH, dauVao, 'phan_canh', s)
+  return { pc: ket as PhanCanh, usage, mo_hinh }
+}
+
+// PC-01: lời ghép lại phải trùng nguyên văn bản chữ (bỏ khác biệt khoảng trắng và dấu gạch thoại).
+const chuan = (x: string) => x.normalize('NFC').replace(/^[\s–-]+/gm, '').replace(/\s+/g, ' ').trim()
+export function kiemNguyenVan(banChu: string, pc: PhanCanh) {
+  const a = chuan(banChu), b = chuan(pc.loi.map((l) => l.chu).join(' '))
+  if (a === b) return null
+  let i = 0
+  while (i < a.length && a[i] === b[i]) i++
+  return `PC-01 trượt: lời phân cảnh lệch bản chữ từ đoạn "${a.slice(Math.max(0, i - 30), i + 40)}" (phân cảnh: "${b.slice(Math.max(0, i - 30), i + 40)}")`
+}
+export function kiemCauTruc(pc: PhanCanh) {
+  const loi: string[] = []
+  const maLoi = new Set(pc.loi.map((l) => l.ma))
+  const daDung = pc.canh.flatMap((c) => c.loi)
+  if (daDung.join() !== pc.loi.map((l) => l.ma).join()) loi.push('Cảnh phải dùng hết lời, đúng thứ tự, mỗi lời một lần')
+  for (const c of pc.canh) for (const m of c.loi) if (!maLoi.has(m)) loi.push(`Cảnh dùng mã lời không có: ${m}`)
+  const maNv = new Set(pc.nhan_vat.map((n) => n.id))
+  for (const l of pc.loi) if (l.ai !== 'ke' && !maNv.has(l.ai)) loi.push(`Lời ${l.ma} của "${l.ai}" nhưng không có trong danh sách nhân vật`)
+  for (const c of pc.canh) {
+    if (c.kieu === 'tranh' && c.loi.some((m) => pc.loi.find((l) => l.ma === m)?.ai !== 'ke')) loi.push(`PC-02: cảnh tranh chứa lời thoại (${c.loi.join(',')}) — lời thoại phải ở cảnh nhân vật`)
+    if (c.kieu === 'nv' && c.nv.length === 0) loi.push('Cảnh nhân vật không có nhân vật')
+    if (c.kieu === 'nv' && c.nv.length > 4) loi.push('Cảnh nhân vật quá 4 vai')
+  }
+  if (pc.the.y.length !== 3) loi.push('Thẻ quản trị phải có đúng 3 ý')
+  return loi
+}
+
+// ---------------- Đổi phân cảnh → kich_ban.json (máy dựng may_2d) + spec.json (trạm 4 vẽ ảnh) ----------------
+const PHONG_CACH = 'Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.'
+// Nhân vật 2D đã có (tap_2d_ho/tai_san): biểu cảm → [miệng đóng, miệng mở, mắt nhắm]; chiều cao chuẩn (Visual Bible v2 mục 5)
+export const THU_VIEN_2D: Record<string, { loai: string; h: number; huong: 'trai' | 'phai'; bieu: Record<string, (string | null)[]> }> = {
+  ho: { loai: 'Hổ (vest đen, áo choàng đỏ, vương miện nhỏ)', h: 700, huong: 'phai', bieu: { thuong: ['ho', 'ho_mo', 'ho_nham'], gian: ['ho_gian_dong', 'ho_gian', null], vui: ['ho_vui', 'ho_mo', null] } },
+  trau: { loai: 'Trâu (áo gile, cầm sổ)', h: 620, huong: 'trai', bieu: { thuong: ['trau', 'trau_mo', 'trau_nham'], lo: ['trau_lo', 'trau_lo_mo', null] } },
+  khi: { loai: 'Khỉ (sơ mi, cà vạt đỏ, gùi mây; chưa có ảnh miệng mở)', h: 470, huong: 'trai', bieu: { thuong: ['khi', null, 'khi_nham'], cui: ['khi_cui', null, null] } },
+  cao: { loai: 'Cáo (áo khoác ô liu, khăn xanh; chưa có ảnh miệng mở)', h: 560, huong: 'trai', bieu: { thuong: ['cao', null, 'cao_nham'], cui: ['cao_cui', null, null] } },
+  cu: { loai: 'Cú (kính tròn, vest nâu)', h: 500, huong: 'trai', bieu: { thuong: ['cu', 'cu_mo', 'cu_nham'] } },
+}
+export const moTaThuVien = () => Object.entries(THU_VIEN_2D).map(([id, v]) => `${id} = ${v.loai}, biểu cảm có: ${Object.keys(v.bieu).join('/')}`).join('; ')
+
+const X_THEO_SO = [[], [960], [640, 1280], [560, 1000, 1440], [460, 1000, 1290, 1560]]
+const H_THEO_CO = { lon: 700, vua: 600, nho: 480 }
+const MAY_MAU = [[1.0, 1.1, -0.4, 0.4, 0, 0], [1.0, 1.12, 0.3, -0.3, 0, 0], [1.12, 1.0, 0, 0, 0.3, -0.2], [1.0, 1.14, -0.3, 0.2, 0, 0], [1.0, 1.15, 0, 0, 0, 0.3]]
+
+const slug = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'x'
+function chuanMa(pc: PhanCanh): PhanCanh { // mã dùng làm tên tệp ảnh: chỉ a-z, 0-9, _
+  return {
+    ...pc,
+    loi: pc.loi.map((l) => ({ ...l, ai: l.ai === 'ke' ? 'ke' : slug(l.ai) })),
+    canh: pc.canh.map((c) => ({ ...c, nen: c.nen ? slug(c.nen) : c.nen, nv_trong_tranh: c.nv_trong_tranh.map(slug), nv: c.nv.map((n) => ({ id: slug(n.id), bieu: slug(n.bieu || 'thuong') })) })),
+    nhan_vat: pc.nhan_vat.map((n) => ({ ...n, id: slug(n.id) })),
+    boi_canh: pc.boi_canh.map((b) => ({ ...b, ten: slug(b.ten) })),
+  }
+}
+export function doiSangKichBan(pc: PhanCanh, ten: string) {
+  pc = chuanMa(pc)
+  const noi = new Set(pc.loi.filter((l) => l.ai !== 'ke').map((l) => l.ai))
+  // Chỉ giữ nhân vật thật sự xuất hiện (nói, đứng trong cảnh nhân vật, hoặc có mặt trong tranh) — không vẽ ảnh thừa.
+  const coMat = new Set([...noi, ...pc.canh.flatMap((c) => [...c.nv.map((n) => n.id), ...c.nv_trong_tranh])])
+  pc = { ...pc, nhan_vat: pc.nhan_vat.filter((n) => coMat.has(n.id)) }
+  // Biểu cảm thật sự dùng trong cảnh (luôn giữ "thuong")
+  const bieuDung: Record<string, Set<string>> = {}
+  for (const c of pc.canh) for (const n of c.nv) (bieuDung[n.id] ??= new Set(['thuong'])).add(n.bieu || 'thuong')
+  const nv: Record<string, Record<string, (string | null)[]>> = {}
+  const anhNhanVatMoi: { ten: string; size: string; background: string; tu?: string; prompt: string }[] = []
+  const chep: string[] = []
+  const hNv: Record<string, number> = {}
+  for (const n of pc.nhan_vat) {
+    const co = THU_VIEN_2D[n.id]
+    const bieuCan = Array.from(bieuDung[n.id] ?? new Set(['thuong']))
+    nv[n.id] = {}
+    hNv[n.id] = co ? co.h : H_THEO_CO[n.co]
+    for (const b of bieuCan) {
+      const sanCo = co?.bieu[b]
+      if (sanCo) { nv[n.id][b] = sanCo; sanCo.filter(Boolean).forEach((x) => chep.push(x!)); continue }
+      const goc = b === 'thuong' ? n.id : `${n.id}_${b}`
+      const mo = noi.has(n.id) ? `${goc}_mo` : null
+      const nham = b === 'thuong' && bieuDung[n.id] ? `${n.id}_nham` : null // chớp mắt chỉ cần khi nhân vật đứng trong cảnh hoạt hình
+      nv[n.id][b] = [goc, mo, nham]
+      const huong = n.huong === 'phai' ? 'RIGHT' : 'LEFT'
+      if (b === 'thuong') anhNhanVatMoi.push({ ten: goc, size: '1024x1024', background: 'transparent', prompt: `Full body character: ${n.mo_ta_hinh}, standing upright on two legs like a person, three-quarter view facing ${huong}, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background.` })
+      else anhNhanVatMoi.push({ ten: goc, size: '1024x1024', background: 'transparent', tu: co ? co.bieu.thuong[0]! : n.id, prompt: `The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: ${b}. MOUTH CLOSED. Isolated, no background.` })
+      if (mo) anhNhanVatMoi.push({ ten: mo, size: '1024x1024', background: 'transparent', tu: goc, prompt: 'The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background.' })
+      if (nham) anhNhanVatMoi.push({ ten: nham, size: '1024x1024', background: 'transparent', tu: goc, prompt: 'The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background.' })
+    }
+  }
+  const loi: Record<string, { ai: string; chu: string }> = {}
+  const doiMa: Record<string, string> = {}
+  pc.loi.forEach((l, i) => { const m = `l${String(i + 1).padStart(2, '0')}`; doiMa[l.ma] = m; loi[m] = { ai: l.ai, chu: l.chu } })
+  const anhCanh: typeof anhNhanVatMoi = []
+  let soTranh = 0
+  const canh = pc.canh.map((c, i) => {
+    const maLoi = c.loi.map((m) => doiMa[m])
+    if (c.kieu === 'tranh') {
+      const tenAnh = `c${String(i + 1).padStart(2, '0')}`
+      const tu = c.nv_trong_tranh.filter((id) => nv[id]).slice(0, 4).map((id) => nv[id].thuong[0]!)
+      anhCanh.push({ ten: tenAnh, size: '1536x1024', background: 'opaque', ...(tu.length ? { tu: tu.join(',') } : {}), prompt: `${c.mo_ta_anh}${tu.length ? ' Same character design as the reference images.' : ''}` })
+      return { kieu: 'tranh', anh: tenAnh, loi: maLoi, may: MAY_MAU[soTranh++ % MAY_MAU.length], hieu_ung: c.hieu_ung }
+    }
+    const xs = X_THEO_SO[Math.min(c.nv.length, 4)]
+    return { kieu: 'nv', nen: c.nen, loi: maLoi, nv: c.nv.slice(0, 4).map((n, k) => ({ id: n.id, x: xs[k], h: hNv[n.id] ?? 600, ...(n.bieu && n.bieu !== 'thuong' && nv[n.id]?.[n.bieu] ? { bieu: n.bieu } : {}) })), hieu_ung: c.hieu_ung }
+  })
+  const kichBan = { ten, toc_do: 1.3, nv, loi, canh, the: { ...pc.the, loi: [] as string[] } }
+  const boiCanh = pc.boi_canh.map((b) => ({ ten: b.ten, size: '1536x1024', background: 'opaque', prompt: `Background scene only, no characters: ${b.mo_ta} Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand.` }))
+  const spec = { phong_cach: PHONG_CACH, chep_tu_tap_2d_ho: Array.from(new Set(chep)), anh: [...anhNhanVatMoi, ...boiCanh, ...anhCanh] }
+  return { kich_ban: kichBan, spec, nhan_vat: pc.nhan_vat }
+}

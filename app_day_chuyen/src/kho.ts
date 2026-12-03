@@ -143,7 +143,7 @@ async function theoDoi(ma: string, id: string, baoTienDo: (s: string) => void) {
 export async function chayTram2(ma: string, baoTienDo: (s: string) => void) {
   const tap = trangThai.tap.find((t) => t.ma === ma)
   if (!tap) return
-  if (tap.viec) return theoDoi(ma, tap.viec, baoTienDo) // đang có việc chạy dở: hỏi tiếp, không gửi trùng
+  if (tap.viec && tap.tram <= 2) return theoDoi(ma, tap.viec, baoTienDo) // đang có việc chạy dở: hỏi tiếp, không gửi trùng
   const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
   const traLaiCuoi = [...tap.lich_su].reverse().find((l) => l.hanh_dong === 'tra_lai' && l.cong === 'C1')
   baoTienDo('Đang gửi việc cho máy…')
@@ -154,4 +154,34 @@ export async function chayTram2(ma: string, baoTienDo: (s: string) => void) {
   })
   sua(ma, (t) => ({ ...t, viec: id }))
   return theoDoi(ma, id, baoTienDo)
+}
+
+// ---------------- Trạm 3 · Phân cảnh (chạy nền) ----------------
+export type KetQuaPhanCanh = {
+  kich_ban: { ten: string; nv: Record<string, Record<string, (string | null)[]>>; loi: Record<string, { ai: string; chu: string }>; canh: { kieu: string; anh?: string; nen?: string; loi: string[]; nv?: { id: string; bieu?: string }[]; hieu_ung?: string[] }[]; the: { nhom: string; tieu_de: string; y: string[]; hoi: string } }
+  spec: { anh: { ten: string; size: string; tu?: string; prompt: string }[]; chep_tu_tap_2d_ho: string[] }
+  nhan_vat: { id: string; loai: string; mo_ta_hinh: string }[]
+  kiem: string[]; dat: boolean; lan: number; chi_phi_usd: number; luc?: string
+}
+export async function chayTram3(ma: string, truyen: { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string }, baoTienDo: (s: string) => void) {
+  const tap = trangThai.tap.find((t) => t.ma === ma)
+  if (!tap) return
+  let id = tap.viec
+  if (!id) {
+    baoTienDo('Đang gửi việc phân cảnh cho máy…')
+    id = await guiViec({ loai: 'tram3', truyen, luat: [] })
+    sua(ma, (t) => ({ ...t, viec: id }))
+  }
+  try {
+    const kq = (await doiViec(id, baoTienDo)) as KetQuaPhanCanh
+    sua(ma, (t) => ({
+      ...t, viec: undefined, phan_canh: { ...kq, luc: bayGio() }, tram: kq.dat ? 4 : 3,
+      lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 3, den: kq.dat ? 4 : 3,
+        ghi_chu: kq.dat ? `Trạm 3 xong: ${kq.kich_ban.canh.length} cảnh, lời trùng nguyên văn bản đã duyệt; cần vẽ ${kq.spec.anh.length} ảnh ở trạm 4. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trạm 3 chưa đạt sau ${kq.lan} lần: ${kq.kiem.join('; ')}` }],
+    }))
+  } catch (e) {
+    const loi = String((e as Error).message ?? e)
+    sua(ma, (t) => ({ ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 3, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: 3, den: 3 }] }))
+    throw e
+  }
 }

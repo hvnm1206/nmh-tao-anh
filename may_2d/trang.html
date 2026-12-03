@@ -49,6 +49,33 @@ function mayNV(c, t) { // máy quay cảnh nhân vật: đẩy nhẹ, nghiêng v
   for (const l of D.loi) { const n = c.nv.find(n => n.id === l.ai); if (!n) continue; const q = sm(t, l.bd - .45, l.bd + .15) * (1 - sm(t, l.kt + .1, l.kt + .7)); if (q > w) { w = q; sx = n.x; } }
   z += .08 * w; const W = 1920 * 1.2 / 2, H = 1080 * 1.2 / 2;   // nền phóng 1,2 lần; giữ khung hình luôn nằm trong nền
   return { cx: cl(lp(cx, lp(cx, sx, .45), w), 960 - W + 960 / z, 960 + W - 960 / z), cy: cl(560, 540 - H + 540 / z, 540 + H - 540 / z), z }; }
+
+// Lớp chuyển động nhẹ cho cảnh (vẽ bằng mã, không tốn tiền): mỗi hạt là hàm của thời gian nên dựng khung nào cũng ra đúng một hình
+const R = (() => { let x = 12345; return () => (x = (x * 16807) % 2147483647) / 2147483647; })(), HAT = Array.from({ length: 220 }, () => [R(), R(), R(), R()]);
+const md = (v, m) => ((v % m) + m) % m;
+function hieuUng(ds, s, a) {
+  for (const h of ds || []) {
+    ctx.save(); ctx.globalAlpha = a;
+    if (h === 'mua' || h === 'mua_nhe') { const n = h === 'mua' ? 200 : 90; ctx.strokeStyle = 'rgba(225,238,255,.7)'; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (const [p, q, r] of HAT.slice(0, n)) { const v = 1300 + r * 700, x = md(p * 2200 - s * v * .25, 2200) - 140, y = md(q * 1200 + s * v, 1200) - 60; ctx.moveTo(x, y); ctx.lineTo(x - 9, y + 34); } ctx.stroke(); }
+    if (h === 'la' || h === 'la_vang') for (const [p, q, r, u] of HAT.slice(0, 18)) {
+      const v = 70 + r * 80, y = md(q * 1300 + s * v, 1300) - 100, x = md(p * 2000 + s * (30 + u * 40) + Math.sin(s * (1 + u) + p * 9) * 60, 2000) - 40;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(s * (1 + r * 2) + p * 6); ctx.scale(1, .45 + .4 * Math.sin(s * 3 + q * 7));
+      ctx.fillStyle = h === 'la' ? (u > .5 ? '#5f9e3a' : '#7fb84a') : (u > .5 ? '#d9a23a' : '#c9762f'); ctx.strokeStyle = '#1d1d1f'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, 26, 12, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    if (h === 'bui') for (const [p, q, r, u] of HAT.slice(0, 70)) {
+      const x = md(p * 1920 + s * (8 + r * 14), 1920), y = md(q * 1080 - s * (6 + u * 10), 1080);
+      ctx.fillStyle = 'rgba(255,240,200,' + (.25 + .35 * Math.abs(Math.sin(s * (1 + r) + p * 20))) + ')'; ctx.beginPath(); ctx.arc(x, y, 1.5 + r * 2.5, 0, 7); ctx.fill(); }
+    if (h === 'gio_bui') for (const [p, q, r] of HAT.slice(0, 60)) {
+      const x = md(p * 2400 + s * (260 + r * 260), 2400) - 240, y = 640 + q * 440 + Math.sin(s * 2 + p * 9) * 12;
+      ctx.strokeStyle = 'rgba(225,165,100,' + (.35 + .25 * r) + ')'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 50 - r * 60, y + 3); ctx.stroke(); }
+    if (h === 'ruoi') for (const [p, q, r] of HAT.slice(0, 7)) {
+      const x = 960 + p * 260 - 130 + Math.sin(s * (4 + r * 5) + p * 9) * (70 + q * 60), y = 640 + q * 120 - 60 + Math.cos(s * (5 + q * 4) + q * 9) * 45;
+      ctx.fillStyle = '#16120f'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(x - 4, y - 5, 5, 3, Math.sin(s * 60 + p) , 0, 7); ctx.ellipse(x + 4, y - 5, 5, 3, -Math.sin(s * 60 + p), 0, 7); ctx.fill(); }
+    if (h === 'nang') { ctx.fillStyle = 'rgba(255,214,140,' + (.08 + .04 * Math.sin(s * .9)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
+    if (h === 'nong') { ctx.fillStyle = 'rgba(255,110,30,' + (.06 + .03 * Math.sin(s * 3)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
+    ctx.restore(); } }
 function veCanh(c, t, a) {
   ctx.save(); ctx.globalAlpha = a; const s = t - c.bd, p = cl((t - c.bd) / (c.kt - c.bd));
   if (c.kieu === 'tranh') { const m = c.may; phu(I[c.anh], lp(m[0], m[1], sm(p, 0, 1)), lp(m[2], m[3], p), lp(m[4], m[5], p)); }
@@ -64,9 +91,7 @@ function veCanh(c, t, a) {
       ctx.save(); ctx.translate(n.x + rung, CY - nhun); ctx.scale(k, k * tho); ctx.drawImage(img, -(b.x0 + b.w / 2), -b.y1); ctx.restore();
     }
   }
-  if (c.nong) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,110,30,' + (.07 + .03 * Math.sin(s * 3)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
-  if (c.nang) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,214,140,' + (.08 + .04 * Math.sin(s * .9)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
-  ctx.restore(); }
+  ctx.restore(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); hieuUng(c.hieu_ung, s, a); ctx.restore(); }
 const bb = $('bb'), du = $('du'), bs = bb.firstChild;
 gm.onFrame(t => {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, 1080);

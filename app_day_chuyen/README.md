@@ -1,11 +1,32 @@
-# App dây chuyền làm phim · Bước A (03/12/2026)
+# React + TypeScript + Vite
 
-Live: https://nmh-day-chuyen-phim.netlify.app · Spec: Project "NMH Ngụ ngôn Quản trị" → `claude/A3_App_Day_chuyen_v2.md`.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-React 19 + Vite + TypeScript + Tailwind v4. Không CSDL: dữ liệu mẫu đóng gói ở `src/du_lieu/` (kịch bản và lệnh ảnh chép từ `tap_2d_ho/`), ảnh/tiếng lấy từ repo này qua raw.githubusercontent.com (ghim commit 51da059). Trạng thái duyệt/phiếu/luật sửa lưu trong localStorage của trình duyệt.
+Currently, two official plugins are available:
 
-Phim `public/phim/vua_ho_2d.mp4` = `python3 may_2d/dung_2d.py tap_2d_ho ra.mp4` rồi hạ 720p (`ffmpeg -vf scale=1280:720 -crf 26 -movflags +faststart`).
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-    npm ci && npm run build   # ra dist/
+## React Compiler
 
-Deploy: site Netlify `nmh-day-chuyen-phim` (netlify.toml: build `npm run build`, publish `dist`).
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
+
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

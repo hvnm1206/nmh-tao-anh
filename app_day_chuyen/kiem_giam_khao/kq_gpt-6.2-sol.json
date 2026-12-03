@@ -1,0 +1,233 @@
+[
+ [
+  "vo_v2",
+  "gpt-6.2-sol",
+  {
+   "cham": [
+    {
+     "ma": "TR-01",
+     "dat": true,
+     "bang_chung": "Con kiến đi sau Râu chạy tới, khựng lại, nhìn cái vỏ hồi lâu. Rồi nó cũng cắn hạt của mình, cũng hất vỏ ra mép lối.",
+     "ly_do": "Bản khai ghi là sáng tác. Truyện có kết cấu ngụ ngôn: một hành động nhỏ của con vật được bắt chước, rồi gây hậu quả cho cả đàn."
+    },
+    {
+     "ma": "TR-02",
+     "dat": true,
+     "bang_chung": "Ngay trong cửa tổ, một con kiến đứng nhìn đống vỏ ngoài kia rất lâu, rồi lặng lẽ thò chân vào kho chung, lấy một hạt cho riêng mình.\n\nCon kiến đi sau dừng lại nhìn. Rồi nó cũng đặt hạt xuống, đẩy một cái vỏ khác. Con thứ ba làm theo, rồi con thứ tư.",
+     "ly_do": "Vỏ bị bỏ mặc khiến việc vứt vỏ trở nên quen mắt, rồi sự dung túng lan sang việc lấy của chung. Chiều ngược lại cũng hiện ra bằng hành động: thấy Mầm dọn vỏ, những con đi sau làm theo."
+    },
+    {
+     "ma": "TR-03",
+     "dat": true,
+     "bang_chung": "Dưới gốc đa già bên bờ khe có một tổ kiến.",
+     "ly_do": "Bản khai xác định đây là truyện sáng tác, không phải truyện sưu tầm, nên các yêu cầu về nguồn bản gốc, phạm vi công cộng và ghi «phỏng theo» không áp dụng."
+    },
+    {
+     "ma": "TR-04",
+     "dat": false,
+     "bang_chung": "– Cái vỏ đầu tiên không làm tắc đường. Nó chỉ nói với những đứa đi sau rằng ở đây chẳng ai giữ lối. Còn cái vỏ đầu tiên được nhặt lên thì nói điều ngược lại.",
+     "ly_do": "Hình ảnh lối kiến và cái vỏ giản dị, nhưng lời Kiến Già giảng thẳng ý nghĩa của cả hai lượt bắt chước. Đoạn này nói hộ điều mà hành động của đàn kiến đã gợi ra."
+    },
+    {
+     "ma": "TR-05",
+     "dat": true,
+     "bang_chung": "– Một cái vỏ thôi mà.",
+     "ly_do": "Tên tập, lời kể và lời thoại dùng ngôn ngữ đời thường, không đưa thuật ngữ quản trị vào truyện. Lời Kiến Già có tính giảng giải nhưng không dùng ngôn ngữ chuyên môn."
+    },
+    {
+     "ma": "TR-06",
+     "dat": true,
+     "bang_chung": "Đến chiều, lối mòn đã lổn nhổn vỏ. Đàn kiến phải leo qua, vòng lại, vấp vào nhau. Có con đánh rơi hạt xuống khe. Trên vách rễ, những vạch khắc thưa dần.",
+     "ly_do": "Bản chữ tự tạo được hình ảnh và nhịp kể: những bước chân vấp vỏ và các vạch khắc thưa dần cho thấy hậu quả mà không cần minh họa hay lời thuyết minh."
+    },
+    {
+     "ma": "TR-07",
+     "dat": false,
+     "bang_chung": "– Cái vỏ đầu tiên không làm tắc đường. Nó chỉ nói với những đứa đi sau rằng ở đây chẳng ai giữ lối. Còn cái vỏ đầu tiên được nhặt lên thì nói điều ngược lại.\n\nLối mòn nào rồi cũng có ngày rơi một cái vỏ. Điều đáng sợ là nó nằm đó bao lâu.",
+     "ly_do": "Bản 474 chữ vượt xa mốc tham chiếu 80–200 chữ. Kiến Già giảng lại cơ chế đã rõ qua hành động, rồi lời kể chốt thêm hai câu, vượt giới hạn một câu chốt."
+    },
+    {
+     "ma": "TR-08",
+     "dat": true,
+     "bang_chung": "Mầm là con kiến nhỏ nhất đàn. Nó mang về một hạt cỏ bé tí, đi chậm vì phải leo qua từng cái vỏ.",
+     "ly_do": "Vai Kiến có trong bảng 20 loài và phù hợp với tình huống đàn kiến tha hạt trên lối chung. Bản truyện không cho thấy dấu hiệu loài được gán gượng vào tình huống."
+    }
+   ],
+   "ket_luan": "truot",
+   "nhan_xet": "Truyện làm rõ cả hai chiều lây lan: cái vỏ bị bỏ mặc mở đường cho việc lấy của chung, còn việc Mầm dọn vỏ khiến cả đàn làm theo. Bản chữ có hình ảnh, nhưng chưa qua cổng duyệt vì quá dài và đoạn kết giảng lại điều câu chuyện đã cho thấy.",
+   "so_chu": 474,
+   "mo_hinh": "gpt-6.2-sol",
+   "usage": {
+    "prompt_tokens": 1678,
+    "completion_tokens": 1207,
+    "total_tokens": 2885,
+    "prompt_tokens_details": {
+     "cached_tokens": 1675,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 90,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   },
+   "giay": 19.46
+  }
+ ],
+ [
+  "vo_v3",
+  "gpt-6.2-sol",
+  {
+   "cham": [
+    {
+     "ma": "TR-01",
+     "dat": true,
+     "bang_chung": "Một trưa, con kiến khỏe nhất đàn ăn vội hạt của mình rồi hất cái vỏ ra giữa lối.",
+     "ly_do": "Bản sáng tác dùng một việc nhỏ trong đàn kiến để gợi ra chuyện lớn hơn, đúng tính chất ngụ ngôn."
+    },
+    {
+     "ma": "TR-02",
+     "dat": true,
+     "bang_chung": "Con đi sau thấy một cái vỏ, cũng hất vỏ của mình. Con sau nữa thấy hai. Đến chiều, lối mòn ngập vỏ, cả đàn vấp nhau mà đi. Đến tối, có con lén lấy hạt trong kho chung.\n\nSáng hôm sau, con kiến nhỏ nhất đàn dừng lại, ghé vai đẩy cái vỏ đầu tiên ra khỏi lối. Con đi sau thấy, cũng đẩy một cái. Con sau nữa thấy hai con đang đẩy.",
+     "ly_do": "Cái vỏ bị bỏ mặc khiến việc vứt vỏ thành thói quen; việc lấy hạt trong kho chung cho thấy sự lỏng lẻo lan sang một lệ khác. Khi một con công khai dọn vỏ, hành động sửa sai cũng được bắt chước."
+    },
+    {
+     "ma": "TR-03",
+     "dat": true,
+     "bang_chung": "Lối mòn về tổ kiến xưa nay sạch bóng.",
+     "ly_do": "Truyện được khai báo là sáng tác, nên các yêu cầu ghi nguồn bản gốc, kiểm tra phạm vi công cộng và ghi «phỏng theo» không áp dụng."
+    },
+    {
+     "ma": "TR-04",
+     "dat": false,
+     "bang_chung": "Cái vỏ nằm trên lối dạy cả đàn cách vứt. Cái vỏ được nhặt lên dạy cả đàn cách giữ.",
+     "ly_do": "Hình ảnh và lời kể trong phần truyện tự nhiên, nhưng hai câu cuối nói hộ bài học mà chuỗi hành động đã gợi ra. Lời kể vì thế chuyển từ gợi sang giảng."
+    },
+    {
+     "ma": "TR-05",
+     "dat": true,
+     "bang_chung": "– Một cái vỏ thôi mà.",
+     "ly_do": "Tên tập, lời kể và lời thoại đều dùng ngôn ngữ đời thường, không đưa thuật ngữ quản trị vào truyện. Ý quản trị hiện ra qua những việc đàn kiến nhìn thấy rồi làm theo."
+    },
+    {
+     "ma": "TR-06",
+     "dat": true,
+     "bang_chung": "Sáng hôm sau, con kiến nhỏ nhất đàn dừng lại, ghé vai đẩy cái vỏ đầu tiên ra khỏi lối.",
+     "ly_do": "Bản chữ tự đứng được: động tác «ghé vai» tạo hình ảnh cụ thể, còn sự đối lập giữa con khỏe nhất mở đầu và con nhỏ nhất xoay chuyển tình thế tạo sức nặng cho truyện."
+    },
+    {
+     "ma": "TR-07",
+     "dat": false,
+     "bang_chung": "Đến chiều, lối mòn sạch bóng như xưa.\n\nCái vỏ nằm trên lối dạy cả đàn cách vứt. Cái vỏ được nhặt lên dạy cả đàn cách giữ.",
+     "ly_do": "Bản 137 chữ nằm trong khoảng tham chiếu, nhưng có hai câu chốt, vượt mức tối đa một câu. Hình ảnh lối mòn sạch lại đã khép tình huống, nên phần đúc kết lặp điều diễn biến vừa cho thấy."
+    },
+    {
+     "ma": "TR-08",
+     "dat": true,
+     "bang_chung": "Một trưa, con kiến khỏe nhất đàn ăn vội hạt của mình rồi hất cái vỏ ra giữa lối.",
+     "ly_do": "Vai Kiến có trong bảng 20 loài và phù hợp với tình huống lối về tổ, kho chung và hành vi lan trong đàn."
+    }
+   ],
+   "ket_luan": "truot",
+   "nhan_xet": "Truyện dựng rõ hai chiều lan truyền: cái sai được bắt chước, rồi việc sửa sai cũng vậy. Điểm trượt nằm ở phần kết: hai câu chốt vừa vượt giới hạn, vừa nói thẳng điều hình ảnh lối mòn sạch bóng đã cho người đọc tự hiểu.",
+   "so_chu": 137,
+   "mo_hinh": "gpt-6.2-sol",
+   "usage": {
+    "prompt_tokens": 1153,
+    "completion_tokens": 1159,
+    "total_tokens": 2312,
+    "prompt_tokens_details": {
+     "cached_tokens": 1150,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 159,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   },
+   "giay": 18.517
+  }
+ ],
+ [
+  "ho",
+  "gpt-6.2-sol",
+  {
+   "cham": [
+    {
+     "ma": "TR-01",
+     "dat": true,
+     "bang_chung": "Còn Cáo hiểu theo cách khôn nhất. Muốn kho đầy hơn, cứ làm kho nhỏ lại.",
+     "ly_do": "Nguồn khai báo là sáng tác. Cách Cáo lách lời vua bằng việc thu nhỏ kho tạo ra nghịch lý đúng chất ngụ ngôn."
+    },
+    {
+     "ma": "TR-02",
+     "dat": true,
+     "bang_chung": "Còn Cáo hiểu theo cách khôn nhất. Muốn kho đầy hơn, cứ làm kho nhỏ lại.\nCả ba đến báo cùng một câu: thưa vua, kho đã đầy hơn. Và vua Hổ rất hài lòng.",
+     "ly_do": "Trâu lấy số lượng làm chuẩn, Khỉ lấy tốc độ làm chuẩn, còn Cáo lấy độ đầy của kho làm chuẩn. Cùng một lời báo hoàn thành che lấp ba cách hiểu khác nhau, thể hiện đúng cơ chế cốt lõi."
+    },
+    {
+     "ma": "TR-03",
+     "dat": true,
+     "bang_chung": "Kho nhỏ của Cáo cạn sạch chỉ sau mười ngày. Cả rừng bắt đầu đói.",
+     "ly_do": "Bản truyện được khai báo là sáng tác, nên các yêu cầu về dẫn nguồn, phạm vi công cộng và ghi «phỏng theo» không áp dụng."
+    },
+    {
+     "ma": "TR-04",
+     "dat": false,
+     "bang_chung": "– Cú: Mệnh lệnh không có thước đo, thì mỗi người sẽ tự mang thước đo của mình.",
+     "ly_do": "Cảnh kho cạn và cả rừng đói đã cho thấy hậu quả của lời lệnh mơ hồ. Cú lại phát biểu thẳng bài học, khiến truyện chuyển từ gợi sang giảng."
+    },
+    {
+     "ma": "TR-05",
+     "dat": true,
+     "bang_chung": "– Hổ: Trước trăng tròn thứ ba, kho phải có ba trăm bó cỏ khô và một trăm giỏ quả chín, đủ cho cả rừng ăn sáu mươi ngày. Cứ bảy ngày, Cú kiểm một lần.",
+     "ly_do": "Lời giao việc dùng hình ảnh và cách đếm thuộc thế giới truyện, không gọi tên phương pháp quản trị. Cụm «thước đo» trong lời Cú là ẩn dụ thông thường, không phải thuật ngữ chuyên môn trong ngữ cảnh này."
+    },
+    {
+     "ma": "TR-06",
+     "dat": true,
+     "bang_chung": "Kho nhỏ của Cáo cạn sạch chỉ sau mười ngày. Cả rừng bắt đầu đói.",
+     "ly_do": "Bản chữ tự tạo được điểm bật: kho tưởng đã đầy lại cạn sớm chính vì bị thu nhỏ. Sự đảo chiều đủ rõ và có sức nặng mà không cần hình ảnh hay diễn xuất bổ trợ."
+    },
+    {
+     "ma": "TR-07",
+     "dat": false,
+     "bang_chung": "– Cú: Không ai sai lệnh cả, thưa vua. Lệnh của ngài đúng với tất cả bọn họ.\n– Cú: Mệnh lệnh không có thước đo, thì mỗi người sẽ tự mang thước đo của mình.",
+     "ly_do": "Truyện có năm nhân vật tham gia, vượt giới hạn 1–3, và 258 chữ, vượt khoảng tham chiếu 80–200 chữ. Cú còn giảng lại điều diễn biến đã cho thấy, rồi đoạn kết tiếp tục chốt cùng một ý."
+    },
+    {
+     "ma": "TR-08",
+     "dat": true,
+     "bang_chung": "Trâu hiểu, đầy hơn là chở thật nhiều. Nó kéo cỏ ngày đêm, kể cả cỏ còn ướt sũng.\nKhỉ hiểu, làm nhanh là hái ngay. Nó vặt sạch những chùm quả còn xanh.\nCòn Cáo hiểu theo cách khôn nhất. Muốn kho đầy hơn, cứ làm kho nhỏ lại.",
+     "ly_do": "Cả năm vai Hổ, Trâu, Khỉ, Cáo và Cú đều thuộc bảng loài hợp lệ. Các vai đều phục vụ tình huống giao lệnh, thi hành và nhận ra sai sót; không có tuyến truyện riêng chỉ để đưa thêm loài vào."
+    }
+   ],
+   "ket_luan": "truot",
+   "nhan_xet": "Chi tiết Cáo thu nhỏ kho là điểm sắc nhất: nó cho thấy một lời báo hoàn thành có thể đúng câu chữ mà sai mục đích. Bản truyện trượt vì vượt giới hạn nhân vật và giảng lại bài học sau khi diễn biến đã tự nói rõ.",
+   "so_chu": 258,
+   "mo_hinh": "gpt-6.2-sol",
+   "usage": {
+    "prompt_tokens": 1354,
+    "completion_tokens": 1164,
+    "total_tokens": 2518,
+    "prompt_tokens_details": {
+     "cached_tokens": 1351,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 83,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   },
+   "giay": 18.807
+  }
+ ]
+]

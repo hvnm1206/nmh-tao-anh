@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BANG_20_LOAI, BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_VO, KICH_BAN_HO, anh, type Tap } from './du_lieu/mau'
-import { datLai, datPhim, duyet, suaLuat, traLai, tramXong, useKho, congCuaTram } from './kho'
+import { chayTram2, datLai, datPhim, duyet, suaLuat, traLai, tramXong, useKho, congCuaTram } from './kho'
 import { DauRa } from './ManTap'
 import { Nhan, NutChinh, NutPhu, TieuDe, Trong, di, the } from './chung'
 
@@ -56,7 +56,7 @@ export default function App() {
           })}
         </nav>
         <div className="mt-auto space-y-2 px-2 text-xs text-stone-500">
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-amber-800">Bước A · khung xem được. Nút chưa gọi máy thật; trạng thái lưu trong trình duyệt này.</div>
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-amber-800">Trạm 1–2 (viết + giám khảo) đã chạy thật. Trạm 3–6 còn giả lập. Trạng thái lưu trong trình duyệt này.</div>
           <button className="underline" onClick={() => { if (confirm('Đặt lại dữ liệu mẫu? Phiếu thử và luật đã sửa trên máy này sẽ mất.')) datLai() }}>Đặt lại dữ liệu mẫu</button>
         </div>
       </aside></div>
@@ -135,12 +135,17 @@ function ManTongQuan() {
 // ---------------- Trang một tập ----------------
 function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
   const cong = congCuaTram(tap.tram)
+  const [tienDo, setTienDo] = useState('')
+  const [loi, setLoi] = useState('')
   return (
     <>
+      {tienDo && <div className="mb-4 flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><span className="h-3 w-3 animate-pulse rounded-full bg-amber-500" />{tienDo} <span className="text-xs text-amber-700">(mỗi bước ~20 giây; đừng đóng trang)</span></div>}
+      {loi && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Trạm 1–2 lỗi, chưa lưu gì: {loi}. Bấm chạy lại.</div>}
       <div className="mb-2 text-sm"><a href="#/" className="text-[var(--nau)] underline">← Tổng quan</a></div>
       <TieuDe chinh={tap.ten} phu={<>{tap.ma} · {tap.chu_de} · {tap.trang_thai === 'xong' ? 'Đã xong' : tap.trang_thai === 'cho_duyet' ? `Chờ anh duyệt ${cong?.ma}` : `Đang ở trạm ${tap.tram}`}</>}
         phai={<div className="flex gap-2">
-          {tap.trang_thai === 'dang_lam' && <NutPhu onClick={() => tramXong(tap.ma)} title="Bước A: giả lập trạm chạy xong">Thử: trạm {tap.tram} xong →</NutPhu>}
+          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram <= 2 && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram2(tap.ma, setTienDo); di(`/tap/${tap.ma}/2`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.truyen ? 'Viết lại trạm 1–2' : 'Chạy trạm 1–2: viết + chấm'}</NutChinh>}
+          {tap.trang_thai === 'dang_lam' && (tap.mau ? true : tap.tram >= 3) && <NutPhu onClick={() => tramXong(tap.ma)} title="Trạm này chưa nối máy thật: giả lập chạy xong">Thử: trạm {tap.tram} xong →</NutPhu>}
           {tap.trang_thai === 'cho_duyet' && <NutChinh onClick={() => di('/duyet')}>Đi tới duyệt {cong?.ma}</NutChinh>}
         </div>} />
       <div className="mb-6 flex items-center">

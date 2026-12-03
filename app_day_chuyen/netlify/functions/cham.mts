@@ -24,7 +24,7 @@ export default async (req: Request) => {
   const { truyen, luat } = body
   if (!truyen?.ban_chu || !Array.isArray(luat) || luat.length === 0) return Response.json({ loi: 'Thiếu truyen.ban_chu hoặc luat' }, { status: 400 })
   if (truyen.ban_chu.length > GIOI_HAN_CHU || JSON.stringify(luat).length > 8000) return Response.json({ loi: 'Nội dung quá dài' }, { status: 413 })
-  const moHinh = /^gpt-[\w.-]+$/.test(body.mo_hinh ?? '') ? body.mo_hinh! : (Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-4.1')
+  const moHinh = /^gpt-[\w.-]+$/.test(body.mo_hinh ?? '') ? body.mo_hinh! : (Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol')
 
   // Dữ kiện đo bằng mã
   const soChu = truyen.ban_chu.trim().split(/\s+/).length

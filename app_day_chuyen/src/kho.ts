@@ -1,8 +1,8 @@
 // Trạng thái Bước A: lưu trong trình duyệt (chưa có CSDL). Bước B thay bằng CSDL VPS.
 import { useEffect, useState } from 'react'
-import { LUAT, TAP_MAU, TRAM, type Luat, type Phieu, type Tap } from './du_lieu/mau'
+import { LUAT, TAP_MAU, TRAM, type KetCham, type Luat, type Phieu, type Tap, type TruyenMay } from './du_lieu/mau'
 
-const KHOA = 'nmh-day-chuyen-v1'
+const KHOA = 'nmh-day-chuyen-v2' // v2: luật TR-04/05/07 sửa theo anh Hải 03/12
 type TrangThaiApp = { tap: Tap[]; luat: Luat[] }
 
 function doc(): TrangThaiApp {
@@ -31,7 +31,7 @@ export function useKho() {
   return trangThai
 }
 
-const bayGio = () => new Date().toISOString().slice(0, 16)
+const bayGio = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) } // giờ máy người dùng
 export const congCuaTram = (so: number) => TRAM[so - 1]?.cong
 
 export function datPhim(p: Phieu): string {
@@ -84,4 +84,76 @@ export function suaLuat(ma: string, noi_dung: string) {
 
 export function datLai() {
   ghi({ tap: structuredClone(TAP_MAU), luat: structuredClone(LUAT) })
+}
+
+// ---------------- Trạm 1–2 chạy thật (Bước B) ----------------
+// Giá gpt-6.2-sol theo bảng giá OpenAI công bố (USD / 1 triệu token): vào 2, ra 10.
+const GIA = { vao: 2, ra: 10 }
+type Usage = { prompt_tokens: number; completion_tokens: number }
+const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
+
+async function goi<T>(duong: string, body: unknown): Promise<T> {
+  let loiCuoi = ''
+  for (let thu = 0; thu < 2; thu++) {
+    try {
+      const r = await fetch(duong, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      const d = await r.json().catch(() => ({ loi: `HTTP ${r.status}` }))
+      if (r.ok) return d as T
+      loiCuoi = d.loi ?? `HTTP ${r.status}`
+      if (r.status < 500 && r.status !== 429) break
+    } catch (e) { loiCuoi = String(e) }
+    await new Promise((ok) => setTimeout(ok, 3000))
+  }
+  throw new Error(loiCuoi)
+}
+
+type KqViet = { truyen: Omit<TruyenMay, 'cham' | 'ket_luan' | 'nhan_xet' | 'so_chu' | 'lan' | 'chi_phi_usd' | 'luc' | 'mo_hinh'>; usage: Usage; mo_hinh: string }
+type KqCham = { cham: KetCham[]; ket_luan: 'dat' | 'truot'; nhan_xet: string; so_chu: number; usage: Usage; mo_hinh: string }
+
+export const SO_LAN_VIET = 3
+export const dangChay = new Set<string>()
+
+export async function chamTruyen(truyen: { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string }) {
+  const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
+  const kq = await goi<KqCham>('/api/cham', { truyen, luat })
+  return { ...kq, chi_phi_usd: tien(kq.usage) }
+}
+
+export async function chayTram2(ma: string, baoTienDo: (s: string) => void) {
+  const tap = trangThai.tap.find((t) => t.ma === ma)
+  if (!tap || dangChay.has(ma)) return
+  dangChay.add(ma)
+  const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
+  const traLaiCuoi = [...tap.lich_su].reverse().find((l) => l.hanh_dong === 'tra_lai' && l.cong === 'C1')
+  let gopY = traLaiCuoi ? `Anh Hải trả lại ở cổng duyệt bản chữ: ${traLaiCuoi.ghi_chu}` : ''
+  let banTruoc = traLaiCuoi && tap.truyen ? tap.truyen.ban_chu : ''
+  let chiPhi = 0
+  let cuoi: TruyenMay | null = null
+  try {
+    for (let lan = 1; lan <= SO_LAN_VIET; lan++) {
+      baoTienDo(`Lần ${lan}/${SO_LAN_VIET}: đang viết truyện…`)
+      const v = await goi<KqViet>('/api/viet', { phieu: tap.phieu, luat, gop_y: gopY || undefined, ban_truoc: banTruoc || undefined })
+      chiPhi += tien(v.usage)
+      baoTienDo(`Lần ${lan}/${SO_LAN_VIET}: giám khảo đang chấm "${v.truyen.ten}"…`)
+      const c = await goi<KqCham>('/api/cham', { truyen: v.truyen, luat })
+      chiPhi += tien(c.usage)
+      cuoi = { ...v.truyen, cham: c.cham, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, luc: bayGio(), mo_hinh: v.mo_hinh }
+      if (c.ket_luan === 'dat') break
+      gopY = c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`).join('\n')
+      banTruoc = v.truyen.ban_chu
+    }
+  } catch (e) {
+    dangChay.delete(ma)
+    // Không lưu nửa sản phẩm: lỗi thì giữ nguyên tập, chỉ ghi lịch sử.
+    sua(ma, (t) => ({ ...t, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 1–2, chưa lưu gì: ${String((e as Error).message ?? e)}. Bấm chạy lại.`, tu: t.tram, den: t.tram }] }))
+    throw e
+  }
+  dangChay.delete(ma)
+  const kq = cuoi!
+  sua(ma, (t) => ({
+    ...t, ten: kq.ten, chu_de: kq.chu_de, truyen: kq, tram: 2,
+    trang_thai: kq.ket_luan === 'dat' ? 'cho_duyet' : 'dang_lam',
+    lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: 2,
+      ghi_chu: kq.ket_luan === 'dat' ? `Trạm 1–2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan}, chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${SO_LAN_VIET} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }],
+  }))
 }

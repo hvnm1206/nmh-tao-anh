@@ -80,10 +80,10 @@ export const LUAT: Luat[] = [
   { ma: 'TR-01', tram: 2, noi_dung: 'Nguồn truyện: sưu tầm ngụ ngôn gốc trên thế giới (Aesop, La Fontaine, Krylov, Panchatantra, Jataka, Trung Hoa cổ, dân gian Việt Nam…) hoặc sáng tác đúng ngôn ngữ và tính chất ngụ ngôn.', kiem: 'Giám khảo AI', nguon: '00_DOC_TRUOC mục 0.1' },
   { ma: 'TR-02', tram: 2, noi_dung: 'Chỉ chọn truyện thể hiện đúng cơ chế cốt lõi của chủ đề, không gượng ép. Không có truyện hợp thì sáng tác.', kiem: 'Giám khảo AI', nguon: '00_DOC_TRUOC mục 0.2' },
   { ma: 'TR-03', tram: 2, noi_dung: 'Truyện sưu tầm ghi nguồn (tác giả/tuyển tập, số hiệu nếu có), chỉ dùng bản gốc thuộc phạm vi công cộng, kể lại bằng lời mới. Đổi người thành loài vật thì ghi "phỏng theo".', kiem: 'Mã kiểm trường nguồn + giám khảo', nguon: '00_DOC_TRUOC mục 0.3' },
-  { ma: 'TR-04', tram: 2, noi_dung: 'Ngụ ngôn tự nhiên thật sự: chuyện muôn loài, hình ảnh tự nhiên, lời kể giản dị, gợi mà không giảng.', kiem: 'Giám khảo AI', nguon: '00_DOC_TRUOC mục 0.4' },
-  { ma: 'TR-05', tram: 2, noi_dung: 'Lời kể, lời thoại, tên tập, phụ đề không dùng ngôn ngữ chuyên môn quản trị. Ý quản trị nằm trong cấu trúc nhân quả; thuật ngữ chỉ ở thẻ quản trị. Kiểm bằng đọc hiểu cả câu, không lọc theo danh sách từ.', kiem: 'Giám khảo AI đọc hiểu', nguon: '00_DOC_TRUOC mục 0.5' },
+  { ma: 'TR-04', tram: 2, noi_dung: 'Ngụ ngôn tự nhiên thuần: chuyện muôn loài, hình ảnh tự nhiên, lời kể giản dị, gợi mà không giảng. Ý nghĩa phải tự hiện ra từ diễn biến và cấu trúc truyện; nhân vật hay người kể đứng ra giải thích bài học là giảng. Câu chốt duy nhất mà TR-07 cho phép ở cuối truyện không tính là giảng.', kiem: 'Giám khảo AI', nguon: '00_DOC_TRUOC mục 0.4' },
+  { ma: 'TR-05', tram: 2, noi_dung: 'Truyện là ngụ ngôn thuần, không gắn vào ngôn ngữ chuyên môn quản lý, quản trị: lời kể, lời thoại, tên tập, phụ đề nói bằng lời của muôn loài và tự nhiên. Ý quản trị phải do chính nội dung (nhân quả, cấu trúc) nói lên; thuật ngữ chỉ ở thẻ quản trị. Kiểm bằng đọc hiểu cả câu, không lọc theo danh sách từ.', kiem: 'Giám khảo AI đọc hiểu', nguon: '00_DOC_TRUOC mục 0.5' },
   { ma: 'TR-06', tram: 2, noi_dung: 'Phải đủ hay khi còn là chữ thuần. Cổng duyệt đầu tiên là bản chữ.', kiem: 'Giám khảo + cổng C1', nguon: '00_DOC_TRUOC mục 0.6' },
-  { ma: 'TR-07', tram: 2, noi_dung: 'Ngắn, súc tích, sâu sắc: một tình huống, một nút thắt, 1–3 nhân vật; kể hành động; chiều sâu từ cấu trúc; không nhân vật giảng giải, tối đa một câu chốt; bỏ câu nào mà truyện không hỏng thì câu đó thừa. Tham chiếu 80–200 chữ.', kiem: 'Mã kiểm độ dài, số nhân vật + giám khảo', nguon: '00_DOC_TRUOC mục 0.7' },
+  { ma: 'TR-07', tram: 2, noi_dung: 'Ngắn, súc tích, sâu sắc: một tình huống, một nút thắt, 1–3 nhân vật (đàn hay bầy làm nền, không có vai riêng, tính chung là một); kể hành động; chiều sâu từ cấu trúc; không nhân vật giảng giải; tối đa một câu chốt (một cặp câu đối xứng nhau tính là một câu chốt); bỏ câu nào mà truyện không hỏng thì câu đó thừa. Tham chiếu 80–200 chữ.', kiem: 'Mã kiểm độ dài, số nhân vật + giám khảo', nguon: '00_DOC_TRUOC mục 0.7' },
   { ma: 'TR-08', tram: 2, noi_dung: 'Truyện trước, nhân vật sau: vai chọn từ bảng 20 loài (mục V yêu cầu gốc). Không tự đặt lại tiêu chí chọn loài.', kiem: 'Mã kiểm', nguon: '00_DOC_TRUOC mục 0.8' },
   { ma: 'PC-01', tram: 3, noi_dung: 'Lời kể trong phân cảnh trùng nguyên văn bản chữ đã duyệt ở C1.', kiem: 'Mã so chuỗi', nguon: 'A3 dây chuyền mục 4 (T3)' },
   { ma: 'PC-02', tram: 3, noi_dung: 'Hoạt hình chỉ ở cảnh thoại/cảm xúc (kiểu "nv"); còn lại kể bằng tranh (kiểu "tranh") + máy quay chậm + lớp chuyển động nhẹ.', kiem: 'Mã kiểm kiểu cảnh', nguon: 'Visual Bible v2 mục 1' },
@@ -153,7 +153,14 @@ export const THE_TRI_THUC: TheTriThuc[] = [
 export type TrangThai = 'dang_lam' | 'cho_duyet' | 'xong'
 export type GhiChu = { luc: string; cong?: string; hanh_dong: 'duyet' | 'tra_lai' | 'tao' | 'tram_xong'; ghi_chu: string; tu: number; den: number }
 export type Phieu = { nhu_cau: string; nguoi_xem: string; muc_dich: string; nguon: string; ghi_chu: string }
+export type KetCham = { ma: string; dat: boolean; bang_chung: string; ly_do: string }
+export type TruyenMay = {
+  ten: string; chu_de: string; co_che: string; nguon: string; vai: string; ban_chu: string; ly_do_hop_chu_de: string
+  cham: KetCham[]; ket_luan: 'dat' | 'truot'; nhan_xet: string; so_chu: number
+  lan: number; chi_phi_usd: number; luc: string; mo_hinh: string
+}
 export type Tap = {
+  truyen?: TruyenMay
   ma: string
   ten: string
   chu_de: string

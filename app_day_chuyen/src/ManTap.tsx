@@ -1,11 +1,17 @@
 import { useState } from 'react'
-import { ANH_HO, GIONG, KICH_BAN_HO, LUAT, TEN_AI, THE_TRI_THUC, THONG_SO_PHIM_HO, TRAM, TRUYEN_VO, anh, tieng, type Tap } from './du_lieu/mau'
-import { Nhan, Trong, the } from './chung'
+import { ANH_HO, GIONG, KICH_BAN_HO, TEN_AI, THE_TRI_THUC, THONG_SO_PHIM_HO, TRAM, TRUYEN_VO, anh, tieng, type Tap } from './du_lieu/mau'
+import { Nhan, NutPhu, Trong, the } from './chung'
+import { chamTruyen, useKho } from './kho'
+import type { KetCham, TruyenMay } from './du_lieu/mau'
 
 export const PHIM_HO = '/phim/vua_ho_2d.mp4' // bản 720p, dựng lại từ tap_2d_ho bằng may_2d
 
 const kb = KICH_BAN_HO
 const thuTuLoi = Object.keys(kb.loi)
+const TRUYEN_HO = { ten: kb.ten, chu_de: 'Giao việc rõ ràng (SMART)', co_che: 'Mục tiêu mơ hồ thì mỗi người tự chọn thước đo dễ đạt nhất với mình', nguon: 'Sáng tác', vai: 'Hổ, Trâu, Khỉ, Cáo, Cú',
+  ban_chu: thuTuLoi.map((k) => (kb.loi[k].ai === 'ke' ? kb.loi[k].chu : `– ${TEN_AI[kb.loi[k].ai]}: ${kb.loi[k].chu}`)).join('\n') }
+const TRUYEN_VO_CHAM = { ten: 'Cái vỏ hạt', chu_de: 'Thuyết cửa sổ vỡ', co_che: 'Vi phạm nhỏ dễ thấy để yên thành chuẩn mực, lan cả sang vi phạm loại khác; việc sửa được nhìn thấy cũng lan', nguon: 'Sáng tác', vai: 'Kiến',
+  ban_chu: [...TRUYEN_VO.doan, TRUYEN_VO.chot].join('\n\n') }
 
 function TheTriThucNho({ ma }: { ma: string }) {
   const t = THE_TRI_THUC.find((x) => x.ma === ma)!
@@ -36,21 +42,60 @@ function TheQuanTriHo() {
   )
 }
 
-function ChamLuat() {
+export function BangCham({ cham, tieu_de, phu }: { cham: KetCham[] | null; tieu_de?: string; phu?: React.ReactNode }) {
+  const kho = useKho()
+  const theoMa = new Map((cham ?? []).map((c) => [c.ma, c]))
   return (
     <div className={the('overflow-hidden')}>
-      <div className="border-b border-[var(--vien)] bg-[var(--nen)] px-4 py-2 text-sm font-semibold">Điểm từng luật (giám khảo AI)</div>
+      <div className="flex items-center justify-between border-b border-[var(--vien)] bg-[var(--nen)] px-4 py-2 text-sm font-semibold"><span>{tieu_de ?? 'Điểm từng luật (giám khảo AI)'}</span>{phu}</div>
       <table className="w-full text-sm">
         <tbody>
-          {LUAT.filter((l) => l.tram === 2).map((l) => (
-            <tr key={l.ma} className="border-b border-[var(--vien)] last:border-0">
-              <td className="w-20 px-4 py-2 font-mono text-xs">{l.ma}</td>
-              <td className="py-2 pr-4 text-stone-700">{l.noi_dung.split('.')[0]}.</td>
-              <td className="w-36 px-4 py-2"><Nhan mau="vang">Chưa chấm (Bước B)</Nhan></td>
-            </tr>
-          ))}
+          {kho.luat.filter((l) => l.tram === 2).map((l) => {
+            const c = theoMa.get(l.ma)
+            return (
+              <tr key={l.ma} className="border-b border-[var(--vien)] align-top last:border-0">
+                <td className="w-16 px-4 py-2 font-mono text-xs">{l.ma}</td>
+                <td className="py-2 pr-3 text-stone-700">
+                  {!c && <span>{l.noi_dung.split(':')[0].split('.')[0]}.</span>}
+                  {c && <><div className="italic text-stone-800">“{c.bang_chung}”</div><div className="mt-1 text-xs text-stone-600">{c.ly_do}</div></>}
+                </td>
+                <td className="w-28 px-3 py-2 text-right">{!c ? <Nhan mau="vang">Chưa chấm</Nhan> : c.dat ? <Nhan mau="xanh">Đạt</Nhan> : <Nhan mau="do">Trượt</Nhan>}</td>
+              </tr>
+            )
+          })}
         </tbody>
       </table>
+    </div>
+  )
+}
+
+function ChamLuat({ truyen }: { truyen: { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string } }) {
+  const [kq, setKq] = useState<{ cham: KetCham[]; nhan_xet: string; ket_luan: string; chi_phi_usd: number } | null>(null)
+  const [dang, setDang] = useState(false)
+  const [loi, setLoi] = useState('')
+  return (
+    <div className="space-y-3">
+      <BangCham cham={kq?.cham ?? null} phu={<NutPhu className="!px-3 !py-1 text-xs" disabled={dang} onClick={async () => { setDang(true); setLoi(''); try { setKq(await chamTruyen(truyen)) } catch (e) { setLoi(String((e as Error).message)) } setDang(false) }}>{dang ? 'Đang chấm… (~20 giây)' : kq ? 'Chấm lại' : 'Chấm bằng giám khảo'}</NutPhu>} />
+      {loi && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Lỗi: {loi}</div>}
+      {kq && <div className={the('p-3 text-sm')}><b>{kq.ket_luan === 'dat' ? 'Kết luận: đạt' : 'Kết luận: trượt'}</b> · {kq.nhan_xet} <span className="text-xs text-stone-500">· chi phí {kq.chi_phi_usd.toFixed(3)} USD</span></div>}
+    </div>
+  )
+}
+
+function TruyenMayXem({ t }: { t: TruyenMay }) {
+  return (
+    <div className="grid grid-cols-[1.2fr_1fr] gap-5">
+      <div className={the('p-6')}>
+        <div className="mb-1 text-xs text-stone-500">Nguồn: {t.nguon} · Vai: {t.vai}</div>
+        <h3 className="mb-3 text-xl font-bold">{t.ten}</h3>
+        <div className="space-y-3 whitespace-pre-line font-serif text-[15px] leading-7">{t.ban_chu.split(/\n\s*\n/).map((d, i) => <p key={i}>{d}</p>)}</div>
+        <p className="mt-3 text-xs text-stone-500">{t.so_chu} chữ · viết lần {t.lan} · {t.mo_hinh} · chi phí trạm 1–2: {t.chi_phi_usd.toFixed(3)} USD</p>
+        <div className="mt-4 rounded-lg bg-[#f6efe0] p-3 text-xs text-[#4a2e14]"><b>Chủ đề:</b> {t.chu_de}<br /><b>Cơ chế:</b> {t.co_che}<br /><b>Vì sao hợp chủ đề:</b> {t.ly_do_hop_chu_de}</div>
+      </div>
+      <div className="space-y-3">
+        <BangCham cham={t.cham} />
+        <div className={the('p-3 text-sm')}><b>{t.ket_luan === 'dat' ? 'Giám khảo: đạt đủ luật' : 'Giám khảo: còn trượt'}</b> · {t.nhan_xet}</div>
+      </div>
     </div>
   )
 }
@@ -80,7 +125,7 @@ function DauRaHo({ tram }: { tram: number }) {
         </div>
         <p className="mt-3 text-xs text-stone-500">{thuTuLoi.map((k) => kb.loi[k].chu).join(' ').split(/\s+/).length} chữ</p>
       </div>
-      <ChamLuat />
+      <ChamLuat truyen={TRUYEN_HO} />
     </div>
   )
   if (tram === 3) return (
@@ -196,7 +241,7 @@ function DauRaVo({ tram, tramHienTai }: { tram: number; tramHienTai: number }) {
         <p className="mt-3 text-xs text-stone-500">Vai: {TRUYEN_VO.vai} · {[...TRUYEN_VO.doan, TRUYEN_VO.chot].join(' ').split(/\s+/).length} chữ</p>
         <div className="mt-4 rounded-lg bg-[#f6efe0] p-3 text-xs text-[#4a2e14]"><b>Thẻ quản trị (nháp):</b> {TRUYEN_VO.the}<div className="mt-1 italic">Câu hỏi: {TRUYEN_VO.hoi}</div></div>
       </div>
-      <ChamLuat />
+      <ChamLuat truyen={TRUYEN_VO_CHAM} />
     </div>
   )
   if (tram === tramHienTai) return <Trong>Tập đang ở trạm này. Chưa có phân cảnh 2D. Bước B: máy chuyển bản chữ đã duyệt thành kich_ban.json theo mẫu tập vua Hổ. (Bản video AI cũ 1:17 ở tap_vo/ chỉ để tham khảo, không dùng.)</Trong>
@@ -215,10 +260,13 @@ export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
         <dt className="text-stone-500">Mục đích</dt><dd>{tap.phieu.muc_dich}</dd>
         <dt className="text-stone-500">Nguồn truyện</dt><dd>{tap.phieu.nguon}</dd>
         <dt className="text-stone-500">Ghi chú</dt><dd>{tap.phieu.ghi_chu || '—'}</dd>
+        {tap.truyen && <><dt className="text-stone-500">Chủ đề (máy chuẩn hóa)</dt><dd>{tap.truyen.chu_de}</dd><dt className="text-stone-500">Cơ chế cốt lõi</dt><dd>{tap.truyen.co_che}</dd></>}
       </dl>
-      <p className="mt-3 text-xs text-stone-500">Bước B: trạm 1 tự chuẩn hóa phiếu và lấy/soạn thẻ tri thức.</p>
+      <p className="mt-3 text-xs text-stone-500">Thẻ tri thức 16 mục cho chủ đề mới: chưa nối (trạm 1 phần tri thức).</p>
     </div>
   )
+  if (tram === 2 && tap.truyen) return <TruyenMayXem t={tap.truyen} />
+  if (tram === 2) return <Trong>Chưa có truyện. Bấm "Chạy trạm 1–2: viết + chấm" ở góc trên: máy chuẩn hóa nhu cầu, sưu tầm hoặc sáng tác, giám khảo chấm từng luật; trượt thì tự viết lại (tối đa 3 lần); đạt thì đưa lên cổng C1.</Trong>
   return <Trong>{tram <= tap.tram ? `Trạm ${tram} chưa nối máy thật (Bước B) nên chưa có sản phẩm.` : 'Chưa tới trạm này.'}</Trong>
 }
 

@@ -14,6 +14,9 @@ function doc(): TrangThaiApp {
 }
 
 let trangThai: TrangThaiApp = doc()
+// Nhiều tab cùng mở app: mỗi lần sửa phải đọc lại bản mới nhất trong trình duyệt, nếu không tab cũ ghi đè làm mất phiếu tab khác vừa tạo.
+const lamMoi = () => { trangThai = doc() }
+if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KHOA) { lamMoi(); nghe.forEach((f) => f()) } })
 const nghe = new Set<() => void>()
 function ghi(moi: TrangThaiApp) {
   trangThai = moi
@@ -35,7 +38,8 @@ const bayGio = () => { const d = new Date(); return new Date(d.getTime() - d.get
 export const congCuaTram = (so: number) => TRAM[so - 1]?.cong
 
 export function datPhim(p: Phieu): string {
-  const so = trangThai.tap.filter((t) => t.ma.startsWith('P-')).length + 1
+  lamMoi()
+  const so = Math.max(0, ...trangThai.tap.filter((t) => /^P-\d+$/.test(t.ma)).map((t) => Number(t.ma.slice(2)))) + 1
   const ma = `P-${String(so).padStart(3, '0')}`
   const tap: Tap = {
     ma, ten: p.nhu_cau.length > 48 ? p.nhu_cau.slice(0, 48) + '…' : p.nhu_cau, chu_de: 'chờ trạm 1 chuẩn hóa',
@@ -47,6 +51,7 @@ export function datPhim(p: Phieu): string {
 }
 
 function sua(ma: string, f: (t: Tap) => Tap) {
+  lamMoi()
   ghi({ ...trangThai, tap: trangThai.tap.map((t) => (t.ma === ma ? f(t) : t)) })
 }
 
@@ -79,6 +84,7 @@ export function traLai(ma: string, ghiChu: string) {
 }
 
 export function suaLuat(ma: string, noi_dung: string) {
+  lamMoi()
   ghi({ ...trangThai, luat: trangThai.luat.map((l) => (l.ma === ma ? { ...l, noi_dung } : l)) })
 }
 

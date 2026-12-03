@@ -105,11 +105,11 @@ export const LUAT: Luat[] = [
 
 // ---------- Nhân vật 2D (Visual Bible v2 + hồ sơ v1) ----------
 export const NHAN_VAT = [
-  { id: 'ho', ten: 'Hổ', vai: 'vua/sếp', hinh: 'vest đen, áo choàng đỏ thẫm, vương miện vàng nhỏ, khoanh tay', huong: 'phải', giong: 'onyx', disc: 'D cao, C trung bình, S thấp', diem_mu: 'Độc đoán, giao việc không nói mục đích, không nghe phản hồi', anh: ['ho', 'ho_mo', 'ho_nham', 'ho_gian_dong', 'ho_gian', 'ho_vui'] },
-  { id: 'trau', ten: 'Trâu', vai: 'nhân viên chăm', hinh: 'áo gile, sơ mi, cầm sổ', huong: 'trái', giong: 'echo', disc: 'S cao, C trung bình, D thấp', diem_mu: 'Chịu đựng quá mức, ít phản biện, làm đúng lệnh dù lệnh sai', anh: ['trau', 'trau_mo', 'trau_nham', 'trau_lo', 'trau_lo_mo'] },
-  { id: 'khi', ten: 'Khỉ', vai: 'nhanh nhảu', hinh: 'sơ mi, cà vạt đỏ, gùi mây sau lưng', huong: 'trái', giong: '—', disc: 'I (tham chiếu)', diem_mu: 'Thiếu tập trung', anh: ['khi', 'khi_nham', 'khi_cui'] },
-  { id: 'cao', ten: 'Cáo', vai: 'khôn lỏi', hinh: 'áo khoác ô liu, khăn quàng xanh đậm', huong: 'trái', giong: 'verse', disc: 'I cao, D trung bình, C thấp–trung bình', diem_mu: 'Làm đẹp số liệu, thiếu minh bạch; lưu ý: thiết kế cần vẽ lại cho có nét riêng', anh: ['cao', 'cao_nham', 'cao_cui'] },
-  { id: 'cu', ten: 'Cú', vai: 'người kể / cố vấn', hinh: 'lông nâu xám, kính tròn, vest nâu', huong: 'trái', giong: 'sage', disc: 'C cao, S cao, D thấp', diem_mu: 'Phân tích lâu, can thiệp muộn', anh: ['cu', 'cu_mo', 'cu_nham'] },
+  { id: 'ho', ten: 'Hổ', vai: 'vua/sếp', hinh: 'vest đen, áo choàng đỏ thẫm, vương miện vàng nhỏ, khoanh tay', huong: 'phải', giong: 'Google Algenib, trầm khàn ~93 Hz', disc: 'D cao, C trung bình, S thấp', diem_mu: 'Độc đoán, giao việc không nói mục đích, không nghe phản hồi', anh: ['ho', 'ho_mo', 'ho_nham', 'ho_gian_dong', 'ho_gian', 'ho_vui'] },
+  { id: 'trau', ten: 'Trâu', vai: 'nhân viên chăm', hinh: 'áo gile, sơ mi, cầm sổ', huong: 'trái', giong: 'Google Umbriel ~149 Hz', disc: 'S cao, C trung bình, D thấp', diem_mu: 'Chịu đựng quá mức, ít phản biện, làm đúng lệnh dù lệnh sai', anh: ['trau', 'trau_mo', 'trau_nham', 'trau_lo', 'trau_lo_mo'] },
+  { id: 'khi', ten: 'Khỉ', vai: 'nhanh nhảu', hinh: 'sơ mi, cà vạt đỏ, gùi mây sau lưng', huong: 'trái', giong: 'Google Puck ~204 Hz', disc: 'I (tham chiếu)', diem_mu: 'Thiếu tập trung', anh: ['khi', 'khi_nham', 'khi_cui'] },
+  { id: 'cao', ten: 'Cáo', vai: 'khôn lỏi', hinh: 'áo khoác ô liu, khăn quàng xanh đậm', huong: 'trái', giong: 'Google Fenrir ~178 Hz', disc: 'I cao, D trung bình, C thấp–trung bình', diem_mu: 'Làm đẹp số liệu, thiếu minh bạch; lưu ý: thiết kế cần vẽ lại cho có nét riêng', anh: ['cao', 'cao_nham', 'cao_cui'] },
+  { id: 'cu', ten: 'Cú', vai: 'người kể / cố vấn', hinh: 'lông nâu xám, kính tròn, vest nâu', huong: 'trái', giong: 'Google Schedar, trầm ấm ~105 Hz', disc: 'C cao, S cao, D thấp', diem_mu: 'Phân tích lâu, can thiệp muộn', anh: ['cu', 'cu_mo', 'cu_nham'] },
 ]
 export const BOI_CANH = [
   { ten: 'nen', mo_ta: 'Bãi đất trước kho lương, nắng chiều' },

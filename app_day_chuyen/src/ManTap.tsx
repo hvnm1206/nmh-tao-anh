@@ -180,7 +180,7 @@ export function BanNhapXem({ tap }: { tap: TapT }) {
   if (!tap.tai_san) return <Trong>{tap.gh === 'tai_san' ? 'GitHub đang vẽ ảnh và đọc tiếng. Xong sẽ hiện bản nháp ở đây (ảnh từng cảnh + nghe từng câu).' : 'Chưa có ảnh và tiếng.'}</Trong>
   return (
     <div className="space-y-3">
-      <div className="text-sm text-stone-600">Bản nháp: ảnh tĩnh từng cảnh + nghe từng câu (tiếng gốc, chưa tăng tốc 1,3). Vẽ mới {tap.tai_san.so_anh} ảnh, đọc {tap.tai_san.so_giong} câu · ước {tap.tai_san.chi_phi_uoc.toFixed(2)} USD · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/tree/main/phim/${tap.thu_muc}/tai_san`}>xem tệp trên GitHub</a></div>
+      <div className="text-sm text-stone-600">Bản nháp: ảnh tĩnh từng cảnh + nghe từng câu (tiếng gốc Google, chưa chỉnh cao độ theo vai). Vẽ mới {tap.tai_san.so_anh} ảnh, đọc {tap.tai_san.so_giong} câu · ước {tap.tai_san.chi_phi_uoc.toFixed(2)} USD · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/tree/main/phim/${tap.thu_muc}/tai_san`}>xem tệp trên GitHub</a></div>
       {kb.canh.map((c, i) => (
         <div key={i} className={the('grid grid-cols-[360px_1fr] gap-4 p-3')}>
           <div className="relative overflow-hidden rounded-lg bg-stone-100">

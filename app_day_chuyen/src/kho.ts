@@ -266,9 +266,8 @@ export async function chayTram3(ma: string, truyen: { ten: string; chu_de: strin
 }
 
 // ---------------- Trạm 4–6 trên GitHub Actions (workflow day_chuyen, repo nmh-tao-anh) ----------------
-export const NGAN_SACH_TAP = 1.0 // USD/tập cho vẽ ảnh + giọng (anh Hải: 0,5–1 USD/truyện)
-export const GIA_ANH = 0.05 // USD/ảnh, đo 02–03/12 (ước; chưa có bảng giá chính thức của mô hình ảnh)
-export const uocTram45 = (soAnh: number, soCau: number) => soAnh * GIA_ANH + Math.max(0.01, soCau * 0.001)
+import { NGAN_SACH_TAP, GIA_ANH, uocTram45 } from './du_lieu/gia'
+export { NGAN_SACH_TAP, GIA_ANH, uocTram45 }
 
 async function gh<T>(init?: RequestInit, query = ''): Promise<T> {
   const r = await fetch('/api/gh' + query, { cache: 'no-store', ...init })

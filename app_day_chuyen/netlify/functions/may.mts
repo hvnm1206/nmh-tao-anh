@@ -2,6 +2,7 @@
 // Tiến độ và kết quả ghi vào kho Blobs "viec" theo mã việc; app hỏi qua /api/viec/:id. Đóng trang thì máy vẫn chạy.
 import type { Config } from '@netlify/functions'
 import { getStore } from '@netlify/blobs'
+import { GIA_ANH, NGAN_SACH_TAP, soAnhToiDa, uocTram45 } from '../../src/du_lieu/gia.ts'
 import { chamLoiBinh, chamTruyen, deXuatY, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
 
 const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá OpenAI công bố)
@@ -47,12 +48,18 @@ export default async (req: Request) => {
       let gopY = body.gop_y
       for (let lan = 1; lan <= SO_LAN; lan++) {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: đang chia cảnh…` })
-        const { pc, usage, mo_hinh } = await phanCanh(body.truyen, moTaThuVien(), gopY, lb ? `${lb.van_ban}\n${lb.lien_he}` : undefined)
+        const soCauUoc = body.truyen.ban_chu.split(/[.!?…]+\s/).length + 2
+        const { pc, usage, mo_hinh } = await phanCanh(body.truyen, moTaThuVien(), gopY, lb ? `${lb.van_ban}\n${lb.lien_he}` : undefined, soAnhToiDa(soCauUoc))
         chiPhi += tien(usage)
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: mã đang kiểm nguyên văn và cấu trúc…` })
         const loi = [kiemNguyenVan(body.truyen.ban_chu, pc), ...kiemCauTruc(pc)].filter(Boolean) as string[]
+        const { kich_ban, spec, nhan_vat } = doiSangKichBan(pc, body.truyen.ten)
+        const soCau = Object.keys(kich_ban.loi).length + 2, uoc = uocTram45(spec.anh.length, soCau)
+        if (uoc > NGAN_SACH_TAP) {
+          const nvAnh = pc.nhan_vat.map((n) => `${n.id}: ${spec.anh.filter((a: { ten: string }) => a.ten === n.id || a.ten.startsWith(`${n.id}_`)).length}`).join(', ')
+          loi.push(`Vượt ngân sách: ${spec.anh.length} ảnh mới ≈ ${uoc.toFixed(2)} USD > ${NGAN_SACH_TAP} USD (tối đa ${soAnhToiDa(soCau)} ảnh, mỗi ảnh ≈ ${GIA_ANH} USD). Ảnh theo nhân vật — ${nvAnh}. Giảm biểu cảm, bớt nhân vật riêng, dùng lại bối cảnh hoặc gộp cảnh.`)
+        }
         if (loi.length === 0 || lan === SO_LAN) {
-          const { kich_ban, spec, nhan_vat } = doiSangKichBan(pc, body.truyen.ten)
           await ghi({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, loi_binh: lb ? { ...lb, nhan_xet: lbNhanXet } : null, kiem: loi, dat: loi.length === 0, lan, chi_phi_usd: chiPhi, mo_hinh } })
           return
         }

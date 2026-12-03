@@ -101,7 +101,8 @@ Chuyển bản chữ ĐÃ DUYỆT thành phân cảnh. Quy tắc:
 4. Nhân vật (nhan_vat): chỉ những vai có thoại hoặc cần thần thái. Mã ngắn không dấu (ví dụ "vet", "vet_dau_dan"). Mô tả hình bằng tiếng Anh theo phong cách: con vật đứng hai chân như người, trang phục công sở đơn giản, một món nhận diện; hướng mặt; cỡ (lon/vua/nho); danh sách biểu cảm cần dùng (luôn có "thuong").
 5. Bối cảnh (boi_canh): nền cho cảnh "nv", tả bằng tiếng Anh, không có nhân vật, chừa khoảng đất trống giữa dưới.
 6. Hiệu ứng nhẹ cho mỗi cảnh, chọn từ: mua_nhe, mua, la, la_vang, bui, gio_bui, ruoi, nang, nong (0–2 cái, hợp cảnh).
-7. Phần lời bình cuối phim (the) lấy từ LỜI BÌNH đã có (không viết ý mới, không gạch đầu dòng): nhom = "LỜI BÌNH"; tieu_de = câu mở đầu lời bình (giữ nguyên văn hoặc rút gọn sát nghĩa); doan = bản đọc liền mạch 60–100 chữ rút từ lời bình, GIỮ tình huống công việc cụ thể và cách làm, đọc lên trôi chảy như một người cố vấn nói chuyện; lien_he = dòng "Liên hệ quản trị: …" của lời bình; hoi = một câu hỏi mở để người xem tự liên hệ việc của mình.`
+7. Phần lời bình cuối phim (the) lấy từ LỜI BÌNH đã có (không viết ý mới, không gạch đầu dòng): nhom = "LỜI BÌNH"; tieu_de = câu mở đầu lời bình (giữ nguyên văn hoặc rút gọn sát nghĩa); doan = bản đọc liền mạch 60–100 chữ rút từ lời bình, GIỮ tình huống công việc cụ thể và cách làm, đọc lên trôi chảy như một người cố vấn nói chuyện; lien_he = dòng "Liên hệ quản trị: …" của lời bình; hoi = một câu hỏi mở để người xem tự liên hệ việc của mình.
+8. NGÂN SÁCH ẢNH (mỗi tập tối đa 1 USD; số ảnh mới tối đa được ghi trong đầu vào). Cách máy đếm ảnh mới: nhân vật có sẵn trong thư viện không tốn ảnh; mỗi nhân vật MỚI tốn 1 ảnh gốc, +1 ảnh chớp mắt nếu đứng trong cảnh "nv", +1 ảnh cho mỗi biểu cảm khác "thuong"; nhân vật có thoại tốn thêm 1 ảnh miệng mở cho MỖI biểu cảm; mỗi bối cảnh 1 ảnh; mỗi cảnh tranh 1 ảnh. Để vừa ngân sách: giữ ít biểu cảm (thường 1–2 cho vai chính, chỉ "thuong" cho vai phụ), dùng lại bối cảnh, nhân vật chỉ thoáng qua thì vẽ thẳng trong tranh thay vì làm nhân vật riêng, gộp các lời liền mạch vào cùng một cảnh.`
 
 export type PhanCanh = {
   loi: { ma: string; ai: string; chu: string }[]
@@ -111,10 +112,10 @@ export type PhanCanh = {
   the: { nhom: string; tieu_de: string; doan: string; lien_he: string; hoi: string }
 }
 
-export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, loiBinh?: string) {
+export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, loiBinh?: string, anhToiDa?: number) {
   const moHinh = Netlify.env.get('PHAN_CANH_MO_HINH') || 'gpt-6.2-sol'
   const dauVao = [`TÊN TẬP: ${truyen.ten}`, `CHỦ ĐỀ: ${truyen.chu_de}`, truyen.co_che ? `CƠ CHẾ: ${truyen.co_che}` : '', `VAI: ${truyen.vai}`,
-    '', `THƯ VIỆN NHÂN VẬT 2D ĐÃ CÓ (dùng lại đúng mã nếu đúng loài và hợp vai): ${thuVien}`, '', 'BẢN CHỮ ĐÃ DUYỆT:', truyen.ban_chu, loiBinh ? `\nLỜI BÌNH (để rút thẻ cuối phim):\n${loiBinh}` : '',
+    '', `THƯ VIỆN NHÂN VẬT 2D ĐÃ CÓ (dùng lại đúng mã nếu đúng loài và hợp vai): ${thuVien}`, anhToiDa ? `SỐ ẢNH MỚI TỐI ĐA: ${anhToiDa}` : '', '', 'BẢN CHỮ ĐÃ DUYỆT:', truyen.ban_chu, loiBinh ? `\nLỜI BÌNH (để rút thẻ cuối phim):\n${loiBinh}` : '',
     gopY ? `\nLẦN TRƯỚC SAI, PHẢI SỬA:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
   const str = { type: 'string' }, arr = (i: object) => ({ type: 'array', items: i })
   const o = (p: Record<string, object>) => ({ type: 'object', additionalProperties: false, required: Object.keys(p), properties: p })

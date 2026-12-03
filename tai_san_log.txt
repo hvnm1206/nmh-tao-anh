@@ -7,79 +7,33 @@ có rồi tai_san/trau.png
 có rồi tai_san/trau_cui.png
 mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
 dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
-tạo tap_hh/tai_san/nen.png 22.4s {"input_tokens":138,"input_tokens_details":{"image_tokens":0,"text_tokens":138},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1270}
-tạo tap_hh/tai_san/ho.png 21.0s {"input_tokens":141,"input_tokens_details":{"image_tokens":0,"text_tokens":141},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1590}
-tạo tap_hh/tai_san/ho_mo.png 20.9s {"input_tokens":1161,"input_tokens_details":{"image_tokens":1024,"text_tokens":137},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2610}
-tạo tap_hh/tai_san/ho_nham.png 16.6s {"input_tokens":1161,"input_tokens_details":{"image_tokens":1024,"text_tokens":137},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2610}
-tạo tap_hh/tai_san/ho_gian.png 22.9s {"input_tokens":1169,"input_tokens_details":{"image_tokens":1024,"text_tokens":145},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2618}
-tạo tap_hh/tai_san/ho_gian_dong.png 20.6s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
-tạo tap_hh/tai_san/trau.png 19.4s {"input_tokens":140,"input_tokens_details":{"image_tokens":0,"text_tokens":140},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1589}
-tạo tap_hh/tai_san/trau_mo.png 20.5s {"input_tokens":1158,"input_tokens_details":{"image_tokens":1024,"text_tokens":134},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2607}
-tạo tap_hh/tai_san/trau_nham.png 17.6s {"input_tokens":1155,"input_tokens_details":{"image_tokens":1024,"text_tokens":131},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2604}
-tạo tap_hh/tai_san/trau_lo.png 20.5s {"input_tokens":1172,"input_tokens_details":{"image_tokens":1024,"text_tokens":148},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2621}
-tạo tap_hh/tai_san/trau_lo_mo.png 15.1s {"input_tokens":1154,"input_tokens_details":{"image_tokens":1024,"text_tokens":130},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2603}
-giọng tap_hh/tai_san/h1.wav
-giọng tap_hh/tai_san/t1.wav
-giọng tap_hh/tai_san/h2.wav
-giọng tap_hh/tai_san/t2.wav
-mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
-dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
-có rồi tap_ho/tai_san/khi.png
-có rồi tap_ho/tai_san/cao.png
-có rồi tap_ho/tai_san/cu.png
-có rồi tap_ho/tai_san/s01.png
-có rồi tap_ho/tai_san/s02.png
-có rồi tap_ho/tai_san/s03.png
-có rồi tap_ho/tai_san/s04.png
-có rồi tap_ho/tai_san/s05.png
-có rồi tap_ho/tai_san/s06.png
-có rồi tap_ho/tai_san/s07.png
-có rồi tap_ho/tai_san/s08.png
-có rồi tap_ho/tai_san/s09.png
-có rồi tap_ho/tai_san/s10.png
-có rồi tap_ho/tai_san/s11.png
-có rồi tap_ho/tai_san/s12.png
-có rồi tap_ho/tai_san/s13.png
-có rồi tap_ho/tai_san/s14.png
-có rồi tap_ho/tai_san/s15.png
-có rồi tap_ho/tai_san/s16.png
-mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
-dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
-có rồi tap_vo/tai_san/kien_nho.png
-có rồi tap_vo/tai_san/s01.png
-có rồi tap_vo/tai_san/s02.png
-có rồi tap_vo/tai_san/s03.png
-có rồi tap_vo/tai_san/s04.png
-có rồi tap_vo/tai_san/s05.png
-có rồi tap_vo/tai_san/s06.png
-có rồi tap_vo/tai_san/s07.png
-có rồi tap_vo/tai_san/s08.png
-mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
-dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
-có rồi bo_nhan_vat/tai_san/ho.png
-có rồi bo_nhan_vat/tai_san/kien.png
-có rồi bo_nhan_vat/tai_san/hai_ly.png
-có rồi bo_nhan_vat/tai_san/ho_xoay.png
-có rồi bo_nhan_vat/tai_san/ho_bieu_cam.png
-có rồi bo_nhan_vat/tai_san/ho_tu_the.png
-có rồi bo_nhan_vat/tai_san/trau_xoay.png
-có rồi bo_nhan_vat/tai_san/trau_bieu_cam.png
-có rồi bo_nhan_vat/tai_san/trau_tu_the.png
-có rồi bo_nhan_vat/tai_san/cao_xoay.png
-có rồi bo_nhan_vat/tai_san/cao_bieu_cam.png
-có rồi bo_nhan_vat/tai_san/cao_tu_the.png
-có rồi bo_nhan_vat/tai_san/cu_xoay.png
-có rồi bo_nhan_vat/tai_san/cu_bieu_cam.png
-có rồi bo_nhan_vat/tai_san/cu_tu_the.png
-có rồi bo_nhan_vat/tai_san/kien_xoay.png
-có rồi bo_nhan_vat/tai_san/kien_bieu_cam.png
-có rồi bo_nhan_vat/tai_san/kien_tu_the.png
-có rồi bo_nhan_vat/tai_san/hai_ly_xoay.png
-có rồi bo_nhan_vat/tai_san/hai_ly_bieu_cam.png
-có rồi bo_nhan_vat/tai_san/hai_ly_tu_the.png
-có rồi bo_nhan_vat/tai_san/boi_rung.png
-có rồi bo_nhan_vat/tai_san/boi_hop.png
-có rồi bo_nhan_vat/tai_san/boi_kho.png
-có rồi bo_nhan_vat/tai_san/boi_xuong.png
-có rồi bo_nhan_vat/tai_san/boi_dap.png
-có rồi bo_nhan_vat/tai_san/boi_to_kien.png
+có rồi tap_2d_ho/tai_san/nen.png
+có rồi tap_2d_ho/tai_san/ho.png
+có rồi tap_2d_ho/tai_san/ho_mo.png
+có rồi tap_2d_ho/tai_san/ho_nham.png
+có rồi tap_2d_ho/tai_san/ho_gian.png
+có rồi tap_2d_ho/tai_san/ho_gian_dong.png
+có rồi tap_2d_ho/tai_san/trau.png
+có rồi tap_2d_ho/tai_san/trau_mo.png
+có rồi tap_2d_ho/tai_san/trau_nham.png
+có rồi tap_2d_ho/tai_san/trau_lo.png
+có rồi tap_2d_ho/tai_san/trau_lo_mo.png
+tạo tap_2d_ho/tai_san/ho_vui.png 21.5s {"input_tokens":1173,"input_tokens_details":{"image_tokens":1024,"text_tokens":149},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2622}
+tạo tap_2d_ho/tai_san/khi.png 21.2s {"input_tokens":147,"input_tokens_details":{"image_tokens":0,"text_tokens":147},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1596}
+tạo tap_2d_ho/tai_san/khi_nham.png 21.1s {"input_tokens":1159,"input_tokens_details":{"image_tokens":1024,"text_tokens":135},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2608}
+tạo tap_2d_ho/tai_san/khi_cui.png 24.2s {"input_tokens":1171,"input_tokens_details":{"image_tokens":1024,"text_tokens":147},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2620}
+tạo tap_2d_ho/tai_san/cao.png 21.4s {"input_tokens":158,"input_tokens_details":{"image_tokens":0,"text_tokens":158},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1607}
+tạo tap_2d_ho/tai_san/cao_nham.png 15.6s {"input_tokens":1158,"input_tokens_details":{"image_tokens":1024,"text_tokens":134},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2607}
+tạo tap_2d_ho/tai_san/cao_cui.png 18.3s {"input_tokens":1164,"input_tokens_details":{"image_tokens":1024,"text_tokens":140},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2613}
+cu {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+cu_mo thiếu ảnh gốc cu
+cu_nham thiếu ảnh gốc cu
+rung_mua {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+rung_kho thiếu ảnh gốc rung_mua
+nen_kho {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+c05 {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+tạo tap_2d_ho/tai_san/c06.png 20.5s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2288}
+c07 {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+c10 thiếu ảnh gốc nen_kho
+c11 thiếu ảnh gốc nen_kho
+c16 thiếu ảnh gốc cu

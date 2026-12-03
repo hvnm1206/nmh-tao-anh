@@ -4,13 +4,12 @@
 
 export type Gioi = 'nam' | 'nu'
 export type Tuoi = 'tre_con' | 'thanh_nien' | 'trung_nien' | 'gia'
-export type Chat = 'tram_am' | 'tuoi_sang' | 'manh_me' | 'diu_dang' | 'soi_noi' | 'tu_tin' | 'kho_khan'
+export type Chat = 'tram_am' | 'tuoi_sang' | 'manh_me' | 'diu_dang' | 'soi_noi' | 'tu_tin'
 export type GiongNoi = { gioi: Gioi; tuoi: Tuoi; chat: Chat }
 export type CauHinhGiong = { giong: string; toc_do: number; cao_do: number; hz?: number } // hz: cao độ mục tiêu của vai; máy dựng đo giọng thật rồi chỉnh cho trúng
 
 // f0 = cao độ gốc đo thật (Hz, trung vị) trên câu mẫu tiếng Việt — thu_giong/f0.json, đo 04/12/2026.
 export const DANH_MUC: { ten: string; f0: number; gioi: Gioi; chat: Chat[] }[] = [
-  { ten: 'Algenib', f0: 113, gioi: 'nam', chat: ['kho_khan', 'manh_me'] },
   { ten: 'Alnilam', f0: 133, gioi: 'nam', chat: ['manh_me', 'tu_tin'] },
   { ten: 'Orus', f0: 139, gioi: 'nam', chat: ['manh_me', 'tu_tin'] },
   { ten: 'Puck', f0: 146, gioi: 'nam', chat: ['soi_noi', 'tuoi_sang'] },
@@ -23,8 +22,6 @@ export const DANH_MUC: { ten: string; f0: number; gioi: Gioi; chat: Chat[] }[] =
   { ten: 'Schedar', f0: 133, gioi: 'nam', chat: ['tram_am', 'tu_tin'] },
   { ten: 'Rasalgethi', f0: 156, gioi: 'nam', chat: ['tram_am', 'tu_tin'] },
   { ten: 'Zubenelgenubi', f0: 139, gioi: 'nam', chat: ['soi_noi', 'diu_dang'] },
-  { ten: 'Charon', f0: 122, gioi: 'nam', chat: ['tu_tin', 'tram_am'] }, // người kể
-  { ten: 'Sadaltager', f0: 128, gioi: 'nam', chat: ['tram_am', 'tu_tin'] }, // lời bình
   { ten: 'Leda', f0: 233, gioi: 'nu', chat: ['tuoi_sang', 'soi_noi'] },
   { ten: 'Zephyr', f0: 261, gioi: 'nu', chat: ['tuoi_sang', 'soi_noi'] },
   { ten: 'Laomedeia', f0: 245, gioi: 'nu', chat: ['soi_noi', 'tuoi_sang'] },
@@ -39,31 +36,33 @@ export const DANH_MUC: { ten: string; f0: number; gioi: Gioi; chat: Chat[] }[] =
 ]
 
 // Giọng cố định: người kể và lời bình (không nhân vật nào được dùng trùng).
-export const GIONG_KE: CauHinhGiong = { giong: 'Charon', toc_do: 0.95, cao_do: 1 }
-export const GIONG_LOI_BINH: CauHinhGiong = { giong: 'Sadaltager', toc_do: 0.95, cao_do: 1 }
+export const GIONG_KE: CauHinhGiong = { giong: 'Achird', toc_do: 1, cao_do: 1 } // nam trẻ, thân thiện (~171 Hz) — anh Hải 04/12: phim cần giọng trẻ
+export const GIONG_LOI_BINH: CauHinhGiong = { giong: 'Rasalgethi', toc_do: 1, cao_do: 1 } // rõ ràng, trẻ hơn giọng cố vấn già
 
 // Nhân vật đã có trong thư viện 2D: giọng cố định để mọi tập nghe cùng một giọng.
 export const GIONG_THU_VIEN: Record<string, CauHinhGiong & { gioi: Gioi }> = {
-  // Hổ trầm khàn ~93 Hz, Trâu ~148 Hz, Cú già ~100 Hz giọng ấm, Cáo ~178 Hz, Khỉ ~215 Hz (đều cách người kể 122 Hz ≥ 18%)
-  ho: { giong: 'Algenib', cao_do: 0.82, toc_do: 1.15, gioi: 'nam' },
-  trau: { giong: 'Umbriel', cao_do: 1.1, toc_do: 0.91, gioi: 'nam' },
-  cu: { giong: 'Schedar', cao_do: 0.79, toc_do: 1.15, gioi: 'nam' },
-  cao: { giong: 'Fenrir', cao_do: 1.24, toc_do: 0.81, gioi: 'nam' },
-  khi: { giong: 'Puck', cao_do: 1.4, toc_do: 0.71, gioi: 'nam' },
+  // Hổ ~139 Hz rắn rỏi, Cú ~119 Hz ấm, Trâu ~214 Hz, Cáo (nữ) ~245 Hz, Khỉ ~204 Hz — không dùng giọng khàn trầm
+  ho: { giong: 'Orus', cao_do: 1, toc_do: 1, gioi: 'nam' },
+  cu: { giong: 'Enceladus', cao_do: 0.92, toc_do: 1.08, gioi: 'nam' },
+  trau: { giong: 'Sadachbia', cao_do: 1.2, toc_do: 0.85, gioi: 'nam' },
+  cao: { giong: 'Laomedeia', cao_do: 1, toc_do: 1, gioi: 'nu' },
+  khi: { giong: 'Puck', cao_do: 1.4, toc_do: 0.75, gioi: 'nam' },
 }
 
 // Cao độ mục tiêu (Hz) theo giới và tuổi; cỡ người lớn thì trầm hơn, nhỏ thì cao hơn.
 const MUC_TIEU: Record<Gioi, Record<Tuoi, number>> = {
-  nam: { tre_con: 250, thanh_nien: 150, trung_nien: 120, gia: 100 },
-  nu: { tre_con: 300, thanh_nien: 240, trung_nien: 210, gia: 190 },
+  // anh Hải 04/12: truyện ngụ ngôn cần giọng trẻ, không khàn trầm → mục tiêu cao hơn giọng người thật cùng tuổi
+  nam: { tre_con: 250, thanh_nien: 165, trung_nien: 145, gia: 125 },
+  nu: { tre_con: 300, thanh_nien: 250, trung_nien: 225, gia: 205 },
 }
 const THEO_CO: Record<string, number> = { lon: 0.92, vua: 1, nho: 1.08 }
-const GIOI_HAN: Record<Gioi, [number, number]> = { nam: [82, 300], nu: [160, 340] }
-export const CACH_TOI_THIEU = 1.18 // hai vai (kể cả người kể) phải lệch cao độ ít nhất 18% để tai phân biệt rõ
-const F0 = (ten: string) => DANH_MUC.find((d) => d.ten === ten)?.f0 ?? 130
+const GIOI_HAN: Record<Gioi, [number, number]> = { nam: [115, 300], nu: [190, 340] }
+export const CACH_TOI_THIEU = 1.16 // hai vai (kể cả người kể) lệch cao độ ít nhất 16%; cộng với khác giọng gốc thì tai phân biệt rõ
+const F0_RIENG: Record<string, number> = { Achird: 171, Rasalgethi: 156 }
+const F0 = (ten: string) => DANH_MUC.find((d) => d.ten === ten)?.f0 ?? F0_RIENG[ten] ?? 140
 const tron = (x: number) => Math.round(x * 100) / 100
 const cauHinh = (giong: string, hz: number): CauHinhGiong => {
-  const cao = Math.min(1.4, Math.max(0.78, hz / F0(giong)))
+  const cao = Math.min(1.4, Math.max(0.9, hz / F0(giong))) // không hạ sâu: hạ nhiều làm giọng khàn, già
   return { giong, cao_do: tron(cao), toc_do: tron(Math.min(1.15, Math.max(0.7, 1 / cao))), hz: Math.round(hz) }
 }
 export const hzCua = (c: CauHinhGiong) => F0(c.giong) * c.cao_do
@@ -90,6 +89,7 @@ export function phanGiong(vai: { id: string; co?: string; giong_noi?: Partial<Gi
     const hz = thu.find(xa) ?? thu.reduce((a, b) => (Math.min(...hzDaCo.map((h) => Math.abs(Math.log(b / h)))) > Math.min(...hzDaCo.map((h) => Math.abs(Math.log(a / h)))) ? b : a))
     const ung = DANH_MUC.filter((d) => d.gioi === g.gioi && !daDung.has(d.ten))
     const diem = (d: (typeof DANH_MUC)[number]) => Math.abs(Math.log(d.f0 / hz)) + (d.chat[0] === g.chat ? 0 : d.chat.includes(g.chat) ? 0.08 : 0.2)
+      + (hz / d.f0 > 1.4 || hz / d.f0 < 0.9 ? 1 : 0) // giọng gốc phải chỉnh được tới đúng cao độ (0,9–1,4) mà không méo
     const chon = [...(ung.length ? ung : DANH_MUC.filter((d) => !daDung.has(d.ten)))].sort((a, b) => diem(a) - diem(b))[0]
     daDung.add(chon.ten)
     ra[v.id] = cauHinh(chon.ten, hz); hzDaCo.push(hzCua(ra[v.id]))
@@ -97,4 +97,4 @@ export function phanGiong(vai: { id: string; co?: string; giong_noi?: Partial<Gi
   return ra
 }
 
-export const MO_TA_GIONG_NOI = `giong_noi của từng nhân vật có thoại: gioi (nam/nu), tuoi (tre_con/thanh_nien/trung_nien/gia), chat (tram_am/tuoi_sang/manh_me/diu_dang/soi_noi/tu_tin/kho_khan) — chọn theo tính cách và vị thế của nhân vật trong truyện. Loài vật, đồ vật, bộ phận cơ thể vốn không có giới: hãy gán sao cho các nhân vật cùng nói trong tập dễ phân biệt bằng tai (nếu có từ 2 vai trở lên thì nên có cả nam và nữ, hoặc khác hẳn tuổi), trừ khi truyện đã nói rõ giới.`
+export const MO_TA_GIONG_NOI = `giong_noi của từng nhân vật có thoại: gioi (nam/nu), tuoi (tre_con/thanh_nien/trung_nien/gia), chat (tram_am/tuoi_sang/manh_me/diu_dang/soi_noi/tu_tin) — chọn theo tính cách và vị thế của nhân vật trong truyện. Phim dùng giọng trẻ trung; chỉ chọn gia khi truyện nói rõ nhân vật già. Loài vật, đồ vật, bộ phận cơ thể vốn không có giới: hãy gán sao cho các nhân vật cùng nói trong tập dễ phân biệt bằng tai (nếu có từ 2 vai trở lên thì nên có cả nam và nữ, hoặc khác hẳn tuổi), trừ khi truyện đã nói rõ giới.`

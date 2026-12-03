@@ -33,7 +33,7 @@ for ai, ds in vai.items():
     gc = ds[0]['google']; muc = gc.get('hz')
     do = [h for g in ds for h in f0_cau(f'{TS}/{g["ten"]}.wav')]
     goc = float(np.median(do)) if do else 0
-    cd = min(1.4, max(0.78, muc / goc)) if muc and goc else gc.get('cao_do', 1)
+    cd = min(1.4, max(0.88, muc / goc)) if muc and goc else gc.get('cao_do', 1)
     for g in ds:
         CAO[g['ten']] = cd; TEMPO[g['ten']] = 1 / (gc.get('toc_do', 1) * cd) if muc and goc else 1
     HZ[ai] = round(goc * cd)

@@ -1,0 +1,92 @@
+# Dây chuyền làm phim (app nmh-day-chuyen-phim gọi qua API). Mỗi tập một thư mục phim/<thu_muc>.
+#   buoc=tai_san : trạm 4 (ảnh) + trạm 5 (tiếng) bằng tao_tai_san.mjs (tệp đã có thì bỏ qua)
+#   buoc=dung    : trạm 6 dựng hoạt hình 2D bằng may_2d/dung_2d.py → MP4 720p tải lên bản phát hành "phim"
+# Kết quả từng bước ghi phim/<thu_muc>/ket_qua_<buoc>.json để app đọc.
+name: day_chuyen
+on:
+  push:  # TẠM để kiểm khả thi trạm 6 trên runner; xóa sau khi kiểm
+    branches: [main]
+    paths: ['phim/thu_ho/chay_thu.txt']
+  workflow_dispatch:
+    inputs:
+      thu_muc: { description: 'Thư mục trong phim/', required: true }
+      buoc: { description: 'tai_san | dung', required: true }
+permissions:
+  contents: write
+concurrency:
+  group: day_chuyen-${{ inputs.thu_muc || 'thu_ho' }}
+  cancel-in-progress: false
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      D: phim/${{ inputs.thu_muc || 'thu_ho' }}
+      BUOC: ${{ inputs.buoc || 'dung' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm đầu vào
+        run: |
+          [[ "${{ inputs.thu_muc || 'thu_ho' }}" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "thư mục không hợp lệ"; exit 1; }
+          [[ "$BUOC" == tai_san || "$BUOC" == dung ]] || { echo "bước không hợp lệ"; exit 1; }
+          test -f "$D/kich_ban.json"
+      - name: Ghi đang chạy
+        run: |
+          echo "{\"buoc\":\"$BUOC\",\"trang_thai\":\"dang_chay\",\"run\":\"${{ github.run_id }}\",\"luc\":\"$(date -u +%FT%TZ)\"}" > "$D/ket_qua_$BUOC.json"
+          git config user.name "nmh-bot"; git config user.email "nmh-bot@users.noreply.github.com"
+          git add "$D"; git commit -qm "day_chuyen: $D $BUOC bắt đầu" && (git pull -q --rebase origin main; git push -q) || true
+      # ---------- Trạm 4–5 ----------
+      - name: Vẽ ảnh và đọc tiếng
+        if: (inputs.buoc || 'dung') == 'tai_san'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node tao_tai_san.mjs "$D" 2>&1 | tee "$D/log_tai_san.txt"
+      # ---------- Trạm 6 ----------
+      - name: Cài máy dựng
+        if: (inputs.buoc || 'dung') == 'dung'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy
+          cd may_2d/givemotion && npm ci --omit=dev --no-audit --no-fund
+      - name: Dựng phim
+        if: (inputs.buoc || 'dung') == 'dung'
+        env:
+          GIVEMOTION: ${{ github.workspace }}/may_2d/givemotion/src/cli.js
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 may_2d/dung_2d.py "$D" /tmp/goc.mp4 2>&1 | tee "$D/log_dung.txt"
+          ffmpeg -loglevel error -y -i /tmp/goc.mp4 -vf scale=1280:720 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k -movflags +faststart "/tmp/${{ inputs.thu_muc || 'thu_ho' }}.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "/tmp/${{ inputs.thu_muc || 'thu_ho' }}.mp4" > /tmp/thoi_luong
+          gh release view phim >/dev/null 2>&1 || gh release create phim --title "Phim dây chuyền" --notes "MP4 do workflow day_chuyen dựng"
+          gh release upload phim "/tmp/${{ inputs.thu_muc || 'thu_ho' }}.mp4" --clobber
+      - name: Ghi kết quả
+        if: always()
+        run: |
+          export TL=$(cat /tmp/thoi_luong 2>/dev/null || echo 0); export LUC=$(date -u +%FT%TZ)
+          python3 - <<'PY'
+          import json, os, glob
+          D = os.environ['D']; B = os.environ['BUOC']; ok = os.environ['KQ'] == 'success'
+          r = {'buoc': B, 'trang_thai': 'xong' if ok else 'loi', 'run': os.environ['RUN'], 'luc': os.environ['LUC']}
+          ts = os.path.join(D, 'tai_san')
+          if B == 'tai_san':
+              spec = json.load(open(os.path.join(D, 'spec.json')))
+              can = [a['ten'] + '.png' for a in spec['anh']] + [g['ten'] + '.wav' for g in spec['giong']]
+              thieu = [x for x in can if not os.path.exists(os.path.join(ts, x))]
+              nk = json.load(open(os.path.join(ts, 'nhat_ky.json'))) if os.path.exists(os.path.join(ts, 'nhat_ky.json')) else []
+              r.update(thieu=thieu, so_anh=sum(1 for x in nk if x['loai'] == 'anh'), so_giong=sum(1 for x in nk if x['loai'] == 'giong'),
+                       usage_anh=[x.get('usage') for x in nk if x['loai'] == 'anh'], ky_tu_giong=sum(x.get('ky_tu', 0) for x in nk if x['loai'] == 'giong'))
+              if thieu: r['trang_thai'] = 'loi'; r['loi'] = 'Thiếu ' + ', '.join(thieu[:8]) + (' …' if len(thieu) > 8 else '') + ' — xem log_tai_san.txt'
+          else:
+              r.update(phim='https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/' + os.environ['TM'] + '.mp4', thoi_luong=float(os.environ['TL'] or 0))
+          if r['trang_thai'] == 'loi' and 'loi' not in r:
+              lg = os.path.join(D, 'log_' + B + '.txt')
+              r['loi'] = 'Bước ' + B + ' lỗi. ' + (open(lg, encoding='utf-8', errors='ignore').read()[-600:] if os.path.exists(lg) else 'Xem nhật ký workflow.')
+          json.dump(r, open(os.path.join(D, 'ket_qua_' + B + '.json'), 'w'), ensure_ascii=False)
+          PY
+          git add -A "$D"; git commit -qm "day_chuyen: $D $BUOC $KQ" || true
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+        env:
+          KQ: ${{ job.status }}
+          RUN: ${{ github.run_id }}
+          TM: ${{ inputs.thu_muc || 'thu_ho' }}

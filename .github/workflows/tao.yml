@@ -3,7 +3,7 @@ name: tao
 on:
   push:
     branches: [main]
-    paths: ['**/spec.json', 'tao_tai_san.mjs', '.github/workflows/tao.yml']
+    paths: ['**/spec.json', 'tao_tai_san.mjs', '.github/workflows/tao.yml', '!phim/**']  # phim/** do workflow day_chuyen lo
   workflow_dispatch:
 permissions:
   contents: write

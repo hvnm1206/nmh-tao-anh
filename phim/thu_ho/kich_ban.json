@@ -1,0 +1,466 @@
+{
+ "ten": "Mệnh lệnh của vua Hổ",
+ "toc_do": 1.3,
+ "nv": {
+  "ho": {
+   "thuong": [
+    "ho",
+    "ho_mo",
+    "ho_nham"
+   ],
+   "gian": [
+    "ho_gian_dong",
+    "ho_gian",
+    null
+   ],
+   "vui": [
+    "ho_vui",
+    "ho_mo",
+    null
+   ]
+  },
+  "trau": {
+   "thuong": [
+    "trau",
+    "trau_mo",
+    "trau_nham"
+   ],
+   "lo": [
+    "trau_lo",
+    "trau_lo_mo",
+    null
+   ]
+  },
+  "khi": {
+   "thuong": [
+    "khi",
+    null,
+    "khi_nham"
+   ],
+   "cui": [
+    "khi_cui",
+    null,
+    null
+   ]
+  },
+  "cao": {
+   "thuong": [
+    "cao",
+    null,
+    "cao_nham"
+   ],
+   "cui": [
+    "cao_cui",
+    null,
+    null
+   ]
+  },
+  "cu": {
+   "thuong": [
+    "cu",
+    "cu_mo",
+    "cu_nham"
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Cuối mùa mưa năm ấy, khu rừng còn xanh. Ai cũng biết mùa khô sắp đến."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Vua Hổ triệu tập cả rừng, và chỉ nói đúng một câu."
+  },
+  "l03": {
+   "ai": "ho",
+   "chu": "Mùa khô sắp tới. Kho phải đầy hơn. Làm nhanh lên!"
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Không ai hỏi đầy hơn là bao nhiêu. Trước mặt vua Hổ, chẳng ai dám hỏi."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Trâu hiểu, đầy hơn là chở thật nhiều. Nó kéo cỏ ngày đêm, kể cả cỏ còn ướt sũng."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Khỉ hiểu, làm nhanh là hái ngay. Nó vặt sạch những chùm quả còn xanh."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Còn Cáo hiểu theo cách khôn nhất. Muốn kho đầy hơn, cứ làm kho nhỏ lại."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Cả ba đến báo cùng một câu: thưa vua, kho đã đầy hơn. Và vua Hổ rất hài lòng."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Rồi mùa khô đến."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Cỏ ướt mục dần. Quả xanh thối trước khi kịp chín."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Kho nhỏ của Cáo cạn sạch chỉ sau mười ngày. Cả rừng bắt đầu đói."
+  },
+  "l12": {
+   "ai": "ho",
+   "chu": "Đứa nào đã làm sai lệnh của ta?",
+   "rung": true
+  },
+  "l13": {
+   "ai": "cu",
+   "chu": "Không ai sai lệnh cả, thưa vua. Lệnh của ngài đúng với tất cả bọn họ."
+  },
+  "l14": {
+   "ai": "cu",
+   "chu": "Mệnh lệnh không có thước đo, thì mỗi người sẽ tự mang thước đo của mình."
+  },
+  "l15": {
+   "ai": "ho",
+   "chu": "Trước trăng tròn thứ ba, kho phải có ba trăm bó cỏ khô và một trăm giỏ quả chín, đủ cho cả rừng ăn sáu mươi ngày. Cứ bảy ngày, Cú kiểm một lần."
+  },
+  "l16": {
+   "ai": "ke",
+   "chu": "Mùa khô năm sau, kho đầy đúng nghĩa. Vua Hổ không cần gầm to hơn. Chỉ cần nói rõ hơn."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "rung_mua",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1.0,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "mua_nhe",
+    "la"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "nen",
+   "loi": [
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "ho",
+     "x": 460,
+     "h": 700,
+     "bieu": "thuong"
+    },
+    {
+     "id": "trau",
+     "x": 1000,
+     "h": 620
+    },
+    {
+     "id": "khi",
+     "x": 1290,
+     "h": 470
+    },
+    {
+     "id": "cao",
+     "x": 1560,
+     "h": 560
+    }
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "nen",
+   "loi": [
+    "l04"
+   ],
+   "tam": 1200,
+   "nv": [
+    {
+     "id": "ho",
+     "x": 460,
+     "h": 700
+    },
+    {
+     "id": "trau",
+     "x": 1000,
+     "h": 620,
+     "bieu": "lo"
+    },
+    {
+     "id": "khi",
+     "x": 1290,
+     "h": 470,
+     "bieu": "cui"
+    },
+    {
+     "id": "cao",
+     "x": 1560,
+     "h": 560,
+     "bieu": "cui"
+    }
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l05"
+   ],
+   "may": [
+    1.0,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "mua"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l06"
+   ],
+   "may": [
+    1.12,
+    1.0,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l07"
+   ],
+   "may": [
+    1.0,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "nen",
+   "loi": [
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "ho",
+     "x": 460,
+     "h": 700,
+     "bieu": "vui"
+    },
+    {
+     "id": "trau",
+     "x": 1000,
+     "h": 620
+    },
+    {
+     "id": "khi",
+     "x": 1290,
+     "h": 470
+    },
+    {
+     "id": "cao",
+     "x": 1560,
+     "h": 560,
+     "bieu": "cui"
+    }
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "rung_kho",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1.12,
+    1.0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nong",
+    "gio_bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c10",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1.0,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [
+    "ruoi",
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c11",
+   "loi": [
+    "l11"
+   ],
+   "may": [
+    1.0,
+    1.1,
+    0.4,
+    -0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nong",
+    "gio_bui"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "nen_kho",
+   "loi": [
+    "l12"
+   ],
+   "nv": [
+    {
+     "id": "ho",
+     "x": 460,
+     "h": 700,
+     "bieu": "gian"
+    },
+    {
+     "id": "trau",
+     "x": 1000,
+     "h": 620,
+     "bieu": "lo"
+    },
+    {
+     "id": "khi",
+     "x": 1290,
+     "h": 470,
+     "bieu": "cui"
+    },
+    {
+     "id": "cao",
+     "x": 1560,
+     "h": 560,
+     "bieu": "cui"
+    }
+   ],
+   "hieu_ung": [
+    "gio_bui"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "nen_kho",
+   "loi": [
+    "l13",
+    "l14",
+    "l15"
+   ],
+   "nv": [
+    {
+     "id": "ho",
+     "x": 640,
+     "h": 700,
+     "bieu": "gian",
+     "doi": {
+      "l14": "thuong"
+     }
+    },
+    {
+     "id": "cu",
+     "x": 1280,
+     "h": 500
+    }
+   ],
+   "hieu_ung": [
+    "gio_bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c16",
+   "loi": [
+    "l16"
+   ],
+   "may": [
+    1.0,
+    1.08,
+    -0.1,
+    0.1,
+    1.0,
+    0.6
+   ],
+   "hieu_ung": [
+    "nang",
+    "bui"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "THẺ QUẢN TRỊ · GIAO VIỆC (SMART)",
+  "tieu_de": "Mục tiêu mơ hồ thì mỗi người tự chọn thước đo dễ đạt nhất với mình",
+  "y": [
+   "Có con số",
+   "Có hạn chót",
+   "Có người kiểm"
+  ],
+  "hoi": "Lệnh gần nhất anh giao, cấp dưới có thể hiểu theo mấy cách?",
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

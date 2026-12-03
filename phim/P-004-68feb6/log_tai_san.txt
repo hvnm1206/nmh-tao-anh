@@ -1,0 +1,22 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-004-68feb6/tai_san/perrette.png 20.4s {"input_tokens":216,"input_tokens_details":{"image_tokens":0,"text_tokens":216},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1665}
+tạo phim/P-004-68feb6/tai_san/perrette_nham.png 18.1s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-004-68feb6/tai_san/perrette_vui.png 19.8s {"input_tokens":1152,"input_tokens_details":{"image_tokens":1024,"text_tokens":128},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2601}
+tạo phim/P-004-68feb6/tai_san/duong_ra_cho.png 19.7s {"input_tokens":183,"input_tokens_details":{"image_tokens":0,"text_tokens":183},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1315}
+tạo phim/P-004-68feb6/tai_san/c01.png 27.0s {"input_tokens":1253,"input_tokens_details":{"image_tokens":1024,"text_tokens":229},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2385}
+tạo phim/P-004-68feb6/tai_san/c02.png 19.0s {"input_tokens":183,"input_tokens_details":{"image_tokens":0,"text_tokens":183},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1315}
+tạo phim/P-004-68feb6/tai_san/c03.png 21.6s {"input_tokens":185,"input_tokens_details":{"image_tokens":0,"text_tokens":185},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1317}
+tạo phim/P-004-68feb6/tai_san/c04.png 28.5s {"input_tokens":1259,"input_tokens_details":{"image_tokens":1024,"text_tokens":235},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2391}
+tạo phim/P-004-68feb6/tai_san/c05.png 24.2s {"input_tokens":183,"input_tokens_details":{"image_tokens":0,"text_tokens":183},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1315}
+tạo phim/P-004-68feb6/tai_san/c07.png 25.8s {"input_tokens":1252,"input_tokens_details":{"image_tokens":1024,"text_tokens":228},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2384}
+giọng phim/P-004-68feb6/tai_san/l01.wav
+giọng phim/P-004-68feb6/tai_san/l02.wav
+giọng phim/P-004-68feb6/tai_san/l03.wav
+giọng phim/P-004-68feb6/tai_san/l04.wav
+giọng phim/P-004-68feb6/tai_san/l05.wav
+giọng phim/P-004-68feb6/tai_san/l06.wav
+giọng phim/P-004-68feb6/tai_san/l07.wav
+giọng phim/P-004-68feb6/tai_san/l08.wav
+giọng phim/P-004-68feb6/tai_san/t01.wav
+giọng phim/P-004-68feb6/tai_san/t02.wav

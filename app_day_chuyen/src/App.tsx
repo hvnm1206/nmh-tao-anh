@@ -1,0 +1,350 @@
+import { useEffect, useState } from 'react'
+import { BANG_20_LOAI, BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_VO, KICH_BAN_HO, anh, type Tap } from './du_lieu/mau'
+import { datLai, datPhim, duyet, suaLuat, traLai, tramXong, useKho, congCuaTram } from './kho'
+import { DauRa } from './ManTap'
+import { Nhan, NutChinh, NutPhu, TieuDe, Trong, di, the } from './chung'
+
+function useDuong() {
+  const [d, setD] = useState(() => window.location.hash.slice(1) || '/')
+  useEffect(() => {
+    const f = () => { setD(window.location.hash.slice(1) || '/'); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', f)
+    return () => window.removeEventListener('hashchange', f)
+  }, [])
+  return d
+}
+
+const MENU = [
+  ['/', 'Tổng quan dây chuyền'],
+  ['/dat-phim', 'Đặt phim'],
+  ['/duyet', 'Duyệt'],
+  ['/thu-vien', 'Thư viện'],
+  ['/luat', 'Bộ luật'],
+] as const
+
+export default function App() {
+  const duong = useDuong()
+  const kho = useKho()
+  const choDuyet = kho.tap.filter((t) => t.trang_thai === 'cho_duyet').length
+  let man
+  if (duong.startsWith('/tap/')) {
+    const [, , ma, so] = duong.split('/')
+    const tap = kho.tap.find((t) => t.ma === decodeURIComponent(ma))
+    man = tap ? <ManTapChiTiet tap={tap} chon={Number(so) || tap.tram} /> : <Trong>Không tìm thấy tập.</Trong>
+  } else if (duong === '/dat-phim') man = <ManDatPhim />
+  else if (duong === '/duyet') man = <ManDuyet />
+  else if (duong === '/thu-vien') man = <ManThuVien />
+  else if (duong === '/luat') man = <ManLuat />
+  else man = <ManTongQuan />
+
+  return (
+    <div className="flex min-h-screen">
+      <div className="w-52 shrink-0 border-r border-[var(--vien)] bg-[var(--nen)]"><aside className="sticky top-0 flex h-screen flex-col px-4 py-5">
+        <div className="mb-6 px-2">
+          <div className="text-xs font-semibold tracking-widest text-[var(--nau)]">NMH · NGỤ NGÔN QUẢN TRỊ</div>
+          <div className="mt-1 text-lg font-bold leading-tight">Dây chuyền làm phim</div>
+        </div>
+        <nav className="space-y-1">
+          {MENU.map(([d, ten]) => {
+            const dang = d === '/' ? duong === '/' || duong.startsWith('/tap/') : duong === d
+            return (
+              <a key={d} href={`#${d}`} className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm ${dang ? 'bg-white font-semibold text-[var(--nau)] shadow-sm' : 'text-stone-700 hover:bg-white/60'}`}>
+                {ten}
+                {d === '/duyet' && choDuyet > 0 && <span className="rounded-full bg-[var(--do)] px-2 text-xs font-bold text-white">{choDuyet}</span>}
+              </a>
+            )
+          })}
+        </nav>
+        <div className="mt-auto space-y-2 px-2 text-xs text-stone-500">
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-amber-800">Bước A · khung xem được. Nút chưa gọi máy thật; trạng thái lưu trong trình duyệt này.</div>
+          <button className="underline" onClick={() => { if (confirm('Đặt lại dữ liệu mẫu? Phiếu thử và luật đã sửa trên máy này sẽ mất.')) datLai() }}>Đặt lại dữ liệu mẫu</button>
+        </div>
+      </aside></div>
+      <main className="min-w-0 flex-1 px-8 py-7">{man}</main>
+    </div>
+  )
+}
+
+// ---------------- Tổng quan ----------------
+function TheTap({ tap }: { tap: Tap }) {
+  const cong = congCuaTram(tap.tram)
+  return (
+    <a href={`#/tap/${tap.ma}/${tap.tram}`} className="block rounded-lg border border-[var(--vien)] bg-white p-3 shadow-sm hover:border-[var(--nau)]">
+      <div className="flex flex-wrap items-center justify-between gap-1"><span className="font-mono text-[11px] text-stone-500">{tap.ma}</span>
+        {tap.trang_thai === 'xong' ? <Nhan mau="xanh">Xong</Nhan> : tap.trang_thai === 'cho_duyet' ? <Nhan mau="do">Chờ {cong?.ma}</Nhan> : <Nhan mau="vang">Đang làm</Nhan>}
+      </div>
+      <div className="mt-1 text-sm font-semibold leading-snug">{tap.ten}</div>
+      <div className="mt-0.5 text-xs text-stone-500">{tap.chu_de}</div>
+      {tap.mau === 'ho' && <img src={anh('tap_2d_ho', 'c16')} alt="" className="mt-2 aspect-[3/2] w-full rounded object-cover" />}
+      {tap.mau === 'vo' && <img src={anh('tap_vo', 's01')} alt="" className="mt-2 aspect-[3/2] w-full rounded object-cover opacity-60 grayscale" title="Ảnh bản video AI cũ, chỉ tham khảo" />}
+    </a>
+  )
+}
+
+function ManTongQuan() {
+  const kho = useKho()
+  return (
+    <>
+      <TieuDe chinh="Tổng quan dây chuyền" phu="Phiếu đặt phim → 6 trạm → 3 cổng anh duyệt → MP4. Mỗi tập là một thẻ đứng ở trạm hiện tại; bấm thẻ để xem sản phẩm từng trạm."
+        phai={<NutChinh onClick={() => di('/dat-phim')}>+ Đặt phim</NutChinh>} />
+      <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-stone-500">
+        <span className="rounded border-2 border-dashed border-[var(--nau)] px-2 py-1 text-[var(--nau)]">Đầu vào: Phiếu đặt phim</span>
+        <span className="h-px flex-1 bg-[var(--vien)]" />
+        <span>6 trạm · 3 cổng anh duyệt (đỏ)</span>
+        <span className="h-px flex-1 bg-[var(--vien)]" />
+        <span className="rounded bg-[var(--chu)] px-2 py-1 text-white">Đầu ra: MP4 + thẻ quản trị + tài liệu thảo luận</span>
+      </div>
+      <div className="flex items-stretch">
+        {TRAM.map((t) => {
+          const taps = kho.tap.filter((x) => x.tram === t.so)
+          return (
+            <div key={t.so} className="flex min-w-0 flex-1">
+              <div className="flex min-w-0 flex-1 flex-col rounded-xl border border-[var(--vien)] bg-[var(--nen)]">
+                <div className="border-b border-[var(--vien)] p-3">
+                  <div className="text-[11px] font-bold text-[var(--nau)]">TRẠM {t.so}</div>
+                  <div className="text-sm font-bold leading-tight">{t.ten}</div>
+                  <div className="mt-2 space-y-0.5 text-[11px] leading-4 text-stone-600">
+                    <div><b>Ra:</b> {t.ra}</div>
+                    <div><b>Công cụ:</b> {t.cong_cu}</div>
+                    <div><b>Chi phí:</b> {t.chi_phi}</div>
+                    <a href="#/luat" className="text-[var(--nau)] underline">{t.luat.length} luật</a>
+                  </div>
+                </div>
+                <div className="flex-1 space-y-2 p-2" style={{ minHeight: 300 }}>
+                  {taps.map((x) => <TheTap key={x.ma} tap={x} />)}
+                </div>
+              </div>
+              {t.cong ? (
+                <div className="flex w-7 shrink-0 flex-col items-center pt-6">
+                  <div className="flex h-28 w-6 items-center justify-center rounded-md bg-[var(--do)] text-[11px] font-bold text-white [writing-mode:vertical-rl]">{t.cong.ma} · {t.cong.ten}</div>
+                </div>
+              ) : <div className="flex w-5 shrink-0 justify-center pt-10 text-stone-400">›</div>}
+            </div>
+          )
+        })}
+      </div>
+      <div className="mt-6 grid grid-cols-3 gap-4 text-sm">
+        <div className={the('p-4')}><div className="text-xs text-stone-500">Phong cách hình đã chốt (03/12)</div><div className="mt-1 font-semibold">Hoạt hình 2D phẳng, kiểu truyện tranh chuyển động</div><div className="mt-1 text-xs text-stone-600">Hoạt hình chỉ ở cảnh thoại/cảm xúc; còn lại kể bằng tranh. Không video AI.</div></div>
+        <div className={the('p-4')}><div className="text-xs text-stone-500">Chi phí mục tiêu</div><div className="mt-1 font-semibold">≈ 0,5–1 USD / truyện</div><div className="mt-1 text-xs text-stone-600">Ước theo đo 02–03/12. Bước B ghi chi phí thật từng lượt gọi.</div></div>
+        <div className={the('p-4')}><div className="text-xs text-stone-500">Đang có</div><div className="mt-1 font-semibold">{kho.tap.length} tập · {kho.tap.filter((t) => t.trang_thai === 'xong').length} xong · {kho.tap.filter((t) => t.trang_thai === 'cho_duyet').length} chờ duyệt</div><div className="mt-1 text-xs text-stone-600">Thư viện: {NHAN_VAT.length} nhân vật 2D, {THE_TRI_THUC.length} thẻ tri thức.</div></div>
+      </div>
+    </>
+  )
+}
+
+// ---------------- Trang một tập ----------------
+function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
+  const cong = congCuaTram(tap.tram)
+  return (
+    <>
+      <div className="mb-2 text-sm"><a href="#/" className="text-[var(--nau)] underline">← Tổng quan</a></div>
+      <TieuDe chinh={tap.ten} phu={<>{tap.ma} · {tap.chu_de} · {tap.trang_thai === 'xong' ? 'Đã xong' : tap.trang_thai === 'cho_duyet' ? `Chờ anh duyệt ${cong?.ma}` : `Đang ở trạm ${tap.tram}`}</>}
+        phai={<div className="flex gap-2">
+          {tap.trang_thai === 'dang_lam' && <NutPhu onClick={() => tramXong(tap.ma)} title="Bước A: giả lập trạm chạy xong">Thử: trạm {tap.tram} xong →</NutPhu>}
+          {tap.trang_thai === 'cho_duyet' && <NutChinh onClick={() => di('/duyet')}>Đi tới duyệt {cong?.ma}</NutChinh>}
+        </div>} />
+      <div className="mb-6 flex items-center">
+        {TRAM.map((t) => {
+          const xong = tap.trang_thai === 'xong' || t.so < tap.tram
+          const dang = t.so === tap.tram && tap.trang_thai !== 'xong'
+          const dangChon = t.so === chon
+          return (
+            <div key={t.so} className="flex flex-1 items-center">
+              <a href={`#/tap/${tap.ma}/${t.so}`} className={`flex-1 rounded-lg border px-3 py-2 text-left ${dangChon ? 'border-[var(--nau)] bg-white shadow' : 'border-[var(--vien)] bg-[var(--nen)] hover:bg-white'}`}>
+                <div className="flex items-center gap-2 text-[11px] font-bold">
+                  <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] text-white ${xong ? 'bg-emerald-600' : dang ? 'bg-amber-500' : 'bg-stone-300'}`}>{xong ? '✓' : t.so}</span>
+                  <span className={dangChon ? 'text-[var(--nau)]' : 'text-stone-500'}>TRẠM {t.so}</span>
+                </div>
+                <div className="mt-0.5 truncate text-sm font-semibold">{t.ten}</div>
+                <div className="text-[11px] text-stone-500">Chi phí: {tap.mau === 'ho' ? (t.so === 4 ? '≈ 1,5 USD (ước)' : t.so === 5 ? '< 0,02 USD (ước)' : t.so === 6 ? '0' : 'chưa đo') : '—'}</div>
+              </a>
+              {t.cong && <div className={`mx-1 rounded px-1.5 py-1 text-[10px] font-bold ${(xong && !(dang)) ? 'bg-emerald-100 text-emerald-800' : tap.trang_thai === 'cho_duyet' && dang ? 'bg-[var(--do)] text-white' : 'bg-stone-100 text-stone-500'}`}>{t.cong.ma}</div>}
+              {!t.cong && t.so < 6 && <div className="mx-1 text-stone-300">→</div>}
+            </div>
+          )
+        })}
+      </div>
+      <div className="mb-3 flex items-baseline gap-3">
+        <h2 className="text-lg font-bold">Trạm {chon} · {TRAM[chon - 1].ten}</h2>
+        <span className="text-sm text-stone-500">{TRAM[chon - 1].viec}</span>
+      </div>
+      <DauRa tap={tap} tram={chon} />
+      <div className="mt-8">
+        <h3 className="mb-2 text-sm font-bold">Lịch sử</h3>
+        <div className={the('divide-y divide-[var(--vien)] text-sm')}>
+          {[...tap.lich_su].reverse().map((l, i) => (
+            <div key={i} className="flex gap-4 px-4 py-2">
+              <span className="w-36 shrink-0 font-mono text-xs text-stone-500">{l.luc.replace('T', ' ')}</span>
+              <span className="w-28 shrink-0">{l.hanh_dong === 'duyet' ? <Nhan mau="xanh">Duyệt {l.cong}</Nhan> : l.hanh_dong === 'tra_lai' ? <Nhan mau="do">Trả lại {l.cong}</Nhan> : l.hanh_dong === 'tao' ? <Nhan mau="nau">Đặt phim</Nhan> : <Nhan>Trạm xong</Nhan>}</span>
+              <span className="text-stone-700">{l.ghi_chu}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  )
+}
+
+// ---------------- Đặt phim ----------------
+function ManDatPhim() {
+  const [p, setP] = useState({ nhu_cau: '', nguoi_xem: 'Quản lý', muc_dich: 'Đào tạo', nguon: 'Máy chọn', ghi_chu: '' })
+  const o = 'mt-1 w-full rounded-lg border border-[var(--vien)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--nau)]'
+  return (
+    <>
+      <TieuDe chinh="Đặt phim" phu="Đầu vào của dây chuyền. Chỉ ô nhu cầu là bắt buộc; ô khác để trống thì máy dùng mặc định. Phiếu lưu vĩnh viễn, mọi sản phẩm sau mang mã phiếu." />
+      <form className={the('max-w-3xl space-y-4 p-6')} onSubmit={(e) => { e.preventDefault(); const ma = datPhim(p); di(`/tap/${ma}/1`) }}>
+        <label className="block text-sm font-semibold">Nhu cầu / vấn đề quản trị <span className="text-[var(--do)]">*</span>
+          <textarea required rows={4} className={o} value={p.nhu_cau} onChange={(e) => setP({ ...p, nhu_cau: e.target.value })} placeholder="Ví dụ: Tổ trưởng giao việc không nói mục đích, công nhân làm đúng lệnh mà sai việc." />
+        </label>
+        <div className="grid grid-cols-3 gap-4">
+          <label className="block text-sm font-semibold">Người xem<select className={o} value={p.nguoi_xem} onChange={(e) => setP({ ...p, nguoi_xem: e.target.value })}>{['Quản lý', 'Chủ doanh nghiệp', 'Quản lý cấp trung', 'Quản lý sản xuất', 'Người học quản trị'].map((x) => <option key={x}>{x}</option>)}</select></label>
+          <label className="block text-sm font-semibold">Dùng để<select className={o} value={p.muc_dich} onChange={(e) => setP({ ...p, muc_dich: e.target.value })}>{['Đào tạo', 'Thảo luận nội bộ', 'Microlearning', 'Đăng kênh'].map((x) => <option key={x}>{x}</option>)}</select></label>
+          <label className="block text-sm font-semibold">Nguồn truyện<select className={o} value={p.nguon} onChange={(e) => setP({ ...p, nguon: e.target.value })}>{['Máy chọn', 'Sưu tầm', 'Sáng tác', 'Chỉ định truyện'].map((x) => <option key={x}>{x}</option>)}</select></label>
+        </div>
+        <label className="block text-sm font-semibold">Ghi chú (loài muốn dùng, điều cần tránh)
+          <input className={o} value={p.ghi_chu} onChange={(e) => setP({ ...p, ghi_chu: e.target.value })} />
+        </label>
+        <div className="flex items-center gap-3"><NutChinh type="submit" disabled={!p.nhu_cau.trim()}>Gửi phiếu</NutChinh><span className="text-xs text-stone-500">Bước A: phiếu tạo thẻ tập ở trạm 1; chưa gọi máy thật.</span></div>
+      </form>
+    </>
+  )
+}
+
+// ---------------- Duyệt ----------------
+function ManDuyet() {
+  const kho = useKho()
+  const ds = kho.tap.filter((t) => t.trang_thai === 'cho_duyet')
+  const [ghi, setGhi] = useState<Record<string, string>>({})
+  const daDuyet = kho.tap.flatMap((t) => t.lich_su.filter((l) => l.cong).map((l) => ({ ...l, tap: t }))).sort((a, b) => b.luc.localeCompare(a.luc))
+  return (
+    <>
+      <TieuDe chinh="Duyệt" phu="3 cổng: C1 bản chữ · C2 bản nháp (ảnh tĩnh ghép tiếng) · C3 phim. Chưa duyệt cổng thì trạm sau bị khóa. Trả lại thì tập về trạm trước, giữ ghi chú." />
+      <div className="mb-6 grid grid-cols-3 gap-4">
+        {TRAM.filter((t) => t.cong).map((t) => (
+          <div key={t.so} className={the('p-4')}>
+            <div className="flex items-center gap-2"><span className="rounded bg-[var(--do)] px-2 py-0.5 text-xs font-bold text-white">{t.cong!.ma}</span><span className="font-semibold">{t.cong!.ten}</span></div>
+            <div className="mt-1 text-xs text-stone-600">Sau trạm {t.so} · {t.cong!.duyet}</div>
+            <div className="mt-2 text-2xl font-bold">{ds.filter((x) => x.tram === t.so).length}<span className="ml-1 text-sm font-normal text-stone-500">đang chờ</span></div>
+          </div>
+        ))}
+      </div>
+      {ds.length === 0 ? <Trong>Không có tập nào chờ duyệt. Muốn thử: Đặt phim → trên trang tập bấm "Thử: trạm xong" tới trạm 2 → tập vào cổng C1.</Trong> : (
+        <div className="space-y-6">
+          {ds.map((t) => {
+            const cong = congCuaTram(t.tram)!
+            return (
+              <div key={t.ma} className={the('p-5')}>
+                <div className="mb-3 flex items-center gap-3"><span className="rounded bg-[var(--do)] px-2 py-0.5 text-xs font-bold text-white">{cong.ma}</span><span className="text-lg font-bold">{t.ten}</span><span className="font-mono text-xs text-stone-500">{t.ma}</span><a className="ml-auto text-sm text-[var(--nau)] underline" href={`#/tap/${t.ma}/${t.tram}`}>Mở trang tập</a></div>
+                <DauRa tap={t} tram={t.tram} />
+                <div className="mt-4 flex items-end gap-3">
+                  <label className="flex-1 text-sm font-semibold">Ghi chú (bắt buộc khi trả lại)
+                    <input className="mt-1 w-full rounded-lg border border-[var(--vien)] px-3 py-2 text-sm" value={ghi[t.ma] ?? ''} onChange={(e) => setGhi({ ...ghi, [t.ma]: e.target.value })} />
+                  </label>
+                  <NutPhu disabled={!(ghi[t.ma] ?? '').trim()} onClick={() => traLai(t.ma, ghi[t.ma])}>Trả lại</NutPhu>
+                  <NutChinh onClick={() => duyet(t.ma, ghi[t.ma] ?? '')}>Duyệt {cong.ma}</NutChinh>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+      <h3 className="mb-2 mt-8 text-sm font-bold">Đã xử lý ở cổng</h3>
+      <div className={the('divide-y divide-[var(--vien)] text-sm')}>
+        {daDuyet.map((l, i) => (
+          <div key={i} className="flex gap-4 px-4 py-2">
+            <span className="w-36 shrink-0 font-mono text-xs text-stone-500">{l.luc.replace('T', ' ')}</span>
+            <span className="w-28 shrink-0">{l.hanh_dong === 'duyet' ? <Nhan mau="xanh">Duyệt {l.cong}</Nhan> : <Nhan mau="do">Trả lại {l.cong}</Nhan>}</span>
+            <a href={`#/tap/${l.tap.ma}/${l.den}`} className="w-48 shrink-0 font-semibold hover:underline">{l.tap.ten}</a>
+            <span className="text-stone-700">{l.ghi_chu}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
+// ---------------- Thư viện ----------------
+function ManThuVien() {
+  const [tab, setTab] = useState<'nv' | 'bc' | 'tt' | 'tr' | 'loai'>('nv')
+  const TAB = [['nv', `Nhân vật 2D (${NHAN_VAT.length})`], ['bc', `Bối cảnh (${BOI_CANH.length})`], ['tt', `Thẻ tri thức (${THE_TRI_THUC.length})`], ['tr', 'Truyện (2)'], ['loai', 'Bảng 20 loài']] as const
+  return (
+    <>
+      <TieuDe chinh="Thư viện" phu="Tài sản dùng lại cho mọi tập. Nhân vật 2D theo Visual Bible v2 (chốt 03/12); loài mới chỉ vẽ khi truyện đã duyệt cần loài đó." />
+      <div className="mb-5 flex gap-1 border-b border-[var(--vien)]">
+        {TAB.map(([k, ten]) => <button key={k} onClick={() => setTab(k)} className={`-mb-px border-b-2 px-4 py-2 text-sm ${tab === k ? 'border-[var(--nau)] font-semibold text-[var(--nau)]' : 'border-transparent text-stone-600'}`}>{ten}</button>)}
+      </div>
+      {tab === 'nv' && (
+        <div className="space-y-4">
+          {NHAN_VAT.map((n) => (
+            <div key={n.id} className={the('grid grid-cols-[260px_1fr] gap-5 p-4')}>
+              <div className="text-sm">
+                <div className="text-lg font-bold">{n.ten} <span className="text-sm font-normal text-stone-500">· {n.vai}</span></div>
+                <dl className="mt-2 space-y-1 text-xs"><div><b>Hình:</b> {n.hinh}</div><div><b>Hướng mặt:</b> {n.huong}</div><div><b>DISC tham chiếu:</b> {n.disc}</div><div><b>Điểm mù:</b> {n.diem_mu}</div><div><b>Giọng:</b> {n.giong}</div></dl>
+              </div>
+              <div className="flex gap-2 overflow-x-auto">
+                {n.anh.map((a) => <figure key={a} className="w-32 shrink-0 rounded-lg border border-[var(--vien)] bg-[repeating-conic-gradient(#eee_0_25%,#fff_0_50%)_0_0/16px_16px]"><img src={anh('tap_2d_ho', a)} alt={a} loading="lazy" className="aspect-square w-full object-contain" /><figcaption className="bg-white px-2 py-0.5 font-mono text-[11px]">{a}</figcaption></figure>)}
+              </div>
+            </div>
+          ))}
+          <div className={the('p-4 text-xs text-stone-600')}><b>Câu phong cách (dán nguyên văn vào mọi spec.json):</b><div className="mt-1 font-mono">{PHONG_CACH}</div></div>
+        </div>
+      )}
+      {tab === 'bc' && <div className="grid grid-cols-2 gap-4">{BOI_CANH.map((b) => <figure key={b.ten} className={the('overflow-hidden')}><img src={anh('tap_2d_ho', b.ten)} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover" /><figcaption className="px-3 py-2 text-sm"><span className="font-mono text-xs">{b.ten}</span> · {b.mo_ta}</figcaption></figure>)}</div>}
+      {tab === 'tt' && <div className="space-y-4">{THE_TRI_THUC.map((t) => (
+        <div key={t.ma} className={the('p-5 text-sm')}>
+          <div className="mb-2 flex items-center gap-2"><Nhan mau="nau">{t.ma}</Nhan><span className="font-semibold">{t.ten}</span><Nhan>{t.nhom}</Nhan><Nhan mau="vang">{t.trang_thai}</Nhan></div>
+          <p><b>Định nghĩa:</b> {t.dinh_nghia}</p><p className="mt-1"><b>Mức bằng chứng:</b> {t.bang_chung}</p>
+        </div>))}
+        <Trong>Còn thiếu thẻ cho các chủ đề khác (ví dụ SMART của tập vua Hổ). Bước B: trạm 1 soạn thẻ khi có phiếu mới.</Trong>
+      </div>}
+      {tab === 'tr' && (
+        <div className={the('overflow-hidden')}>
+          <table className="w-full text-sm"><thead className="bg-[var(--nen)] text-left text-xs text-stone-500"><tr><th className="px-4 py-2">Truyện</th><th>Chủ đề</th><th>Nguồn</th><th>Chữ</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr className="border-t border-[var(--vien)]"><td className="px-4 py-2"><a href="#/tap/T-HO-2D/2" className="font-semibold underline">{KICH_BAN_HO.ten}</a></td><td>SMART, giao việc</td><td>Sáng tác</td><td>{Object.values(KICH_BAN_HO.loi).map((l) => l.chu).join(' ').split(/\s+/).length}</td><td><Nhan mau="xanh">Đã thành phim 2D</Nhan></td></tr>
+              <tr className="border-t border-[var(--vien)]"><td className="px-4 py-2"><a href="#/tap/T003/2" className="font-semibold underline">Cái vỏ hạt (v3)</a></td><td>Cửa sổ vỡ</td><td>Sáng tác</td><td>{[...TRUYEN_VO.doan, TRUYEN_VO.chot].join(' ').split(/\s+/).length}</td><td><Nhan mau="vang">Chờ phân cảnh 2D</Nhan></td></tr>
+            </tbody></table>
+        </div>
+      )}
+      {tab === 'loai' && (
+        <div className={the('overflow-hidden')}>
+          <table className="w-full text-sm"><thead className="bg-[var(--nen)] text-left text-xs text-stone-500"><tr><th className="px-4 py-2">Loài</th><th>Đặc trưng</th><th>Điểm mù / rủi ro</th><th className="pr-4">Ảnh 2D</th></tr></thead>
+            <tbody>{BANG_20_LOAI.map(([l, d, m]) => <tr key={l} className="border-t border-[var(--vien)]"><td className="px-4 py-1.5 font-semibold">{l}</td><td>{d}</td><td>{m}</td><td className="pr-4">{LOAI_CO_2D.includes(l) ? <Nhan mau="xanh">Có</Nhan> : <Nhan>Vẽ khi truyện cần</Nhan>}</td></tr>)}</tbody></table>
+          <div className="border-t border-[var(--vien)] px-4 py-2 text-xs text-stone-500">Nguồn: yêu cầu gốc mục V. Quy ước hư cấu, không phải kết luận khoa học về loài vật.</div>
+        </div>
+      )}
+    </>
+  )
+}
+
+// ---------------- Bộ luật ----------------
+function ManLuat() {
+  const kho = useKho()
+  const [sua, setSua] = useState<string | null>(null)
+  const [nd, setNd] = useState('')
+  return (
+    <>
+      <TieuDe chinh="Bộ luật" phu="Luật là dữ liệu nằm trong máy, không phải lời dặn trong chat. Mỗi trạm kiểm theo luật của mình. Bước A: sửa được nội dung, lưu trong trình duyệt; Bước B: lưu CSDL, có phiên bản và chấm lại mẫu thử khi luật đổi." />
+      <div className="space-y-6">
+        {TRAM.map((t) => (
+          <div key={t.so}>
+            <h2 className="mb-2 text-sm font-bold">Trạm {t.so} · {t.ten}</h2>
+            <div className={the('divide-y divide-[var(--vien)]')}>
+              {kho.luat.filter((l) => l.tram === t.so).map((l) => (
+                <div key={l.ma} className="grid grid-cols-[80px_1fr_200px_80px] items-start gap-4 px-4 py-3 text-sm">
+                  <span className="font-mono text-xs font-bold text-[var(--nau)]">{l.ma}</span>
+                  {sua === l.ma ? (
+                    <div><textarea rows={3} className="w-full rounded-lg border border-[var(--nau)] px-3 py-2 text-sm" value={nd} onChange={(e) => setNd(e.target.value)} />
+                      <div className="mt-2 flex gap-2"><NutChinh onClick={() => { suaLuat(l.ma, nd); setSua(null) }}>Lưu</NutChinh><NutPhu onClick={() => setSua(null)}>Hủy</NutPhu></div></div>
+                  ) : <div><div>{l.noi_dung}</div><div className="mt-1 text-xs text-stone-500">Nguồn: {l.nguon}</div></div>}
+                  <span className="text-xs text-stone-600">{l.kiem}</span>
+                  {sua !== l.ma && <button className="text-xs text-[var(--nau)] underline" onClick={() => { setSua(l.ma); setNd(l.noi_dung) }}>Sửa</button>}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}

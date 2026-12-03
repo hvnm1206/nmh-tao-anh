@@ -1,0 +1,197 @@
+// Dữ liệu thật đóng gói cho Bước A. Nguồn: repo hvnm1206/nmh-tao-anh (commit 51da059, 03/12/2026)
+// và tài liệu trong Project "NMH Ngụ ngôn Quản trị". Không có số liệu tự bịa: chỗ nào chưa có thì ghi "chưa có".
+import kichBanHo from './ho_kich_ban.json'
+import anhHo from './ho_anh.json'
+
+export const KHO = 'https://raw.githubusercontent.com/hvnm1206/nmh-tao-anh/51da05914543f3554b01d783b4c89986579d94ed'
+export const anh = (tap: string, ten: string) => `${KHO}/${tap}/tai_san/${ten}.png`
+export const tieng = (tap: string, ten: string) => `${KHO}/${tap}/tai_san/${ten}.wav`
+
+export type Loi = { ai: string; chu: string; rung?: boolean }
+export type KichBan = {
+  ten: string
+  toc_do: number
+  nv: Record<string, Record<string, (string | null)[]>>
+  loi: Record<string, Loi>
+  canh: {
+    kieu: 'tranh' | 'nv'
+    anh?: string
+    nen?: string
+    loi: string[]
+    may?: number[]
+    tam?: number
+    hieu_ung?: string[]
+    nv?: { id: string; x: number; h: number; bieu?: string; doi?: Record<string, string> }[]
+  }[]
+  the: { nhom: string; tieu_de: string; y: string[]; hoi: string; loi: string[] }
+}
+export const KICH_BAN_HO = kichBanHo as unknown as KichBan
+export const ANH_HO = anhHo as { ten: string; size: string; prompt: string; tu?: string | null }[]
+
+export const PHONG_CACH =
+  'Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.'
+
+// ---------- Trạm và cổng ----------
+export type Tram = {
+  so: number
+  ten: string
+  viec: string
+  ra: string
+  cong_cu: string
+  chi_phi: string
+  luat: string[]
+  cong?: { ma: string; ten: string; duyet: string }
+}
+export const TRAM: Tram[] = [
+  {
+    so: 1, ten: 'Tiếp nhận + tri thức', viec: 'Chuẩn hóa phiếu: chủ đề trọng tâm, cơ chế cốt lõi, người xem; lấy hoặc soạn thẻ tri thức 16 mục.',
+    ra: 'Đơn chuẩn hóa + thẻ tri thức', cong_cu: 'GPT + tra cứu', chi_phi: 'chưa đo', luat: ['TT-01'],
+  },
+  {
+    so: 2, ten: 'Truyện + giám khảo AI', viec: 'Sưu tầm hoặc sáng tác ngụ ngôn hợp chủ đề; giám khảo AI chấm riêng từng luật.',
+    ra: 'Bản chữ + điểm từng luật', cong_cu: 'GPT viết + GPT chấm riêng', chi_phi: 'chưa đo',
+    luat: ['TR-01', 'TR-02', 'TR-03', 'TR-04', 'TR-05', 'TR-06', 'TR-07', 'TR-08'],
+    cong: { ma: 'C1', ten: 'Duyệt bản chữ', duyet: 'Truyện đọc bằng chữ thuần đã đủ hay' },
+  },
+  {
+    so: 3, ten: 'Phân cảnh', viec: 'Chia cảnh, lời từng câu, ai nói, biểu cảm, máy quay, hiệu ứng; thẻ quản trị.',
+    ra: 'kich_ban.json', cong_cu: 'GPT', chi_phi: 'chưa đo', luat: ['PC-01', 'PC-02'],
+  },
+  {
+    so: 4, ten: 'Hình 2D', viec: 'Vẽ nhân vật loài còn thiếu, bối cảnh, ảnh cảnh kể chuyện theo Visual Bible v2.',
+    ra: 'spec.json + ảnh PNG', cong_cu: 'OpenAI ảnh (workflow tao.yml)', chi_phi: '≈ 0,05 USD/ảnh', luat: ['HI-01', 'HI-02', 'HI-03', 'HI-04'],
+  },
+  {
+    so: 5, ten: 'Tiếng', viec: 'Đọc từng câu theo giọng hồ sơ nhân vật, chỉnh tốc độ và độ to.',
+    ra: 'Tệp tiếng từng câu', cong_cu: 'OpenAI TTS + ffmpeg', chi_phi: '< 0,02 USD/tập', luat: ['TI-01', 'TI-02'],
+    cong: { ma: 'C2', ten: 'Duyệt bản nháp', duyet: 'Ảnh tĩnh ghép tiếng đúng ý trước khi dựng' },
+  },
+  {
+    so: 6, ten: 'Dựng hoạt hình 2D', viec: 'Ghép cảnh, mấp máy miệng, bong bóng thoại, máy quay, lớp chuyển động nhẹ, nhạc, thẻ quản trị.',
+    ra: 'MP4 + thẻ quản trị + tài liệu thảo luận', cong_cu: 'may_2d/dung_2d.py (GiveMotion + Chrome)', chi_phi: '0', luat: ['DU-01', 'DU-02', 'DU-03'],
+    cong: { ma: 'C3', ten: 'Duyệt phim', duyet: 'Phim xem được, đúng nguyên văn bản chữ' },
+  },
+]
+
+// ---------- Bộ luật (trích từ tài liệu đã chốt) ----------
+export type Luat = { ma: string; tram: number; noi_dung: string; kiem: string; nguon: string }
+export const LUAT: Luat[] = [
+  { ma: 'TT-01', tram: 1, noi_dung: 'Thẻ tri thức đủ 16 mục (tên, nguồn gốc, định nghĩa, bản chất, mục đích, cơ chế, điều kiện, phương pháp, sai lầm, giới hạn, tranh luận, mức bằng chứng, học thuyết liên quan, ví dụ, tình huống thành truyện, nguồn). Không tuyệt đối hóa học thuyết; phân biệt dữ liệu xác minh và nhận định.', kiem: 'Mã kiểm đủ mục + giám khảo', nguon: 'Yêu cầu gốc mục IV' },
+  { ma: 'TR-01', tram: 2, noi_dung: 'Nguồn truyện: sưu tầm ngụ ngôn gốc trên thế giới (Aesop, La Fontaine, Krylov, Panchatantra, Jataka, Trung Hoa cổ, dân gian Việt Nam…) hoặc sáng tác đúng ngôn ngữ và tính chất ngụ ngôn.', kiem: 'Giám khảo AI', nguon: '00_DOC_TRUOC mục 0.1' },
+  { ma: 'TR-02', tram: 2, noi_dung: 'Chỉ chọn truyện thể hiện đúng cơ chế cốt lõi của chủ đề, không gượng ép. Không có truyện hợp thì sáng tác.', kiem: 'Giám khảo AI', nguon: '00_DOC_TRUOC mục 0.2' },
+  { ma: 'TR-03', tram: 2, noi_dung: 'Truyện sưu tầm ghi nguồn (tác giả/tuyển tập, số hiệu nếu có), chỉ dùng bản gốc thuộc phạm vi công cộng, kể lại bằng lời mới. Đổi người thành loài vật thì ghi "phỏng theo".', kiem: 'Mã kiểm trường nguồn + giám khảo', nguon: '00_DOC_TRUOC mục 0.3' },
+  { ma: 'TR-04', tram: 2, noi_dung: 'Ngụ ngôn tự nhiên thật sự: chuyện muôn loài, hình ảnh tự nhiên, lời kể giản dị, gợi mà không giảng.', kiem: 'Giám khảo AI', nguon: '00_DOC_TRUOC mục 0.4' },
+  { ma: 'TR-05', tram: 2, noi_dung: 'Lời kể, lời thoại, tên tập, phụ đề không dùng ngôn ngữ chuyên môn quản trị. Ý quản trị nằm trong cấu trúc nhân quả; thuật ngữ chỉ ở thẻ quản trị. Kiểm bằng đọc hiểu cả câu, không lọc theo danh sách từ.', kiem: 'Giám khảo AI đọc hiểu', nguon: '00_DOC_TRUOC mục 0.5' },
+  { ma: 'TR-06', tram: 2, noi_dung: 'Phải đủ hay khi còn là chữ thuần. Cổng duyệt đầu tiên là bản chữ.', kiem: 'Giám khảo + cổng C1', nguon: '00_DOC_TRUOC mục 0.6' },
+  { ma: 'TR-07', tram: 2, noi_dung: 'Ngắn, súc tích, sâu sắc: một tình huống, một nút thắt, 1–3 nhân vật; kể hành động; chiều sâu từ cấu trúc; không nhân vật giảng giải, tối đa một câu chốt; bỏ câu nào mà truyện không hỏng thì câu đó thừa. Tham chiếu 80–200 chữ.', kiem: 'Mã kiểm độ dài, số nhân vật + giám khảo', nguon: '00_DOC_TRUOC mục 0.7' },
+  { ma: 'TR-08', tram: 2, noi_dung: 'Truyện trước, nhân vật sau: vai chọn từ bảng 20 loài (mục V yêu cầu gốc). Không tự đặt lại tiêu chí chọn loài.', kiem: 'Mã kiểm', nguon: '00_DOC_TRUOC mục 0.8' },
+  { ma: 'PC-01', tram: 3, noi_dung: 'Lời kể trong phân cảnh trùng nguyên văn bản chữ đã duyệt ở C1.', kiem: 'Mã so chuỗi', nguon: 'A3 dây chuyền mục 4 (T3)' },
+  { ma: 'PC-02', tram: 3, noi_dung: 'Hoạt hình chỉ ở cảnh thoại/cảm xúc (kiểu "nv"); còn lại kể bằng tranh (kiểu "tranh") + máy quay chậm + lớp chuyển động nhẹ.', kiem: 'Mã kiểm kiểu cảnh', nguon: 'Visual Bible v2 mục 1' },
+  { ma: 'HI-01', tram: 4, noi_dung: 'Mọi ảnh dùng nguyên văn câu phong cách của Visual Bible v2 (hoạt hình 2D phẳng, cho người lớn, không chữ trong ảnh).', kiem: 'Mã kiểm', nguon: 'Visual Bible v2 mục 2' },
+  { ma: 'HI-02', tram: 4, noi_dung: 'Nhân vật đã có thì dùng lại ảnh, không vẽ lại. Loài mới chỉ vẽ khi truyện đã duyệt cần loài đó.', kiem: 'Mã kiểm thư viện', nguon: '00_DOC_TRUOC luật 9' },
+  { ma: 'HI-03', tram: 4, noi_dung: 'Biến thể miệng/mắt/biểu cảm làm bằng edit có "tu" = ảnh gốc, "The SAME … Change ONLY …" để khớp từng điểm ảnh.', kiem: 'Mã kiểm trường tu', nguon: 'Visual Bible v2 mục 4' },
+  { ma: 'HI-04', tram: 4, noi_dung: 'Bối cảnh 1536×1024, "no characters", chừa đất trống giữa dưới. Ảnh cảnh có vai vô danh: không đưa ảnh nhân vật chính vào "tu".', kiem: 'Mã kiểm + giám khảo', nguon: 'Visual Bible v2 mục 4' },
+  { ma: 'TI-01', tram: 5, noi_dung: 'Giọng theo hồ sơ nhân vật (Hổ onyx, người kể/Cú sage…).', kiem: 'Mã kiểm', nguon: 'Visual Bible v2 mục 6' },
+  { ma: 'TI-02', tram: 5, noi_dung: 'Tốc độ 1,3 (atempo, giữ cao độ); mỗi câu −16 LUFS; nhạc nền −32 LUFS tự hạ khi có lời; tổng −14 LUFS.', kiem: 'Mã đo LUFS', nguon: 'Visual Bible v2 mục 6' },
+  { ma: 'DU-01', tram: 6, noi_dung: 'Khớp thời lượng theo khung hình; phụ đề đúng nguyên văn; thẻ quản trị ở cuối phim; MP4 mở và phát được.', kiem: 'Mã kiểm', nguon: 'A3 dây chuyền mục 6' },
+  { ma: 'DU-02', tram: 6, noi_dung: 'Sau mỗi lần dựng xem khung hình rải đều cả phim: không cắt mép nhân vật, không hở nền đen, không cắt đầu nhân vật.', kiem: 'Mã trích khung + giám khảo', nguon: 'Bàn giao 29/11 lỗi 15' },
+  { ma: 'DU-03', tram: 6, noi_dung: 'Không dùng video AI cho phim thường. Chi phí mục tiêu ≈ 0,5–1 USD/truyện; máy ghi chi phí thật từng tập.', kiem: 'Mã chặn ngân sách', nguon: 'Visual Bible v2 mục 1, 7' },
+]
+
+// ---------- Nhân vật 2D (Visual Bible v2 + hồ sơ v1) ----------
+export const NHAN_VAT = [
+  { id: 'ho', ten: 'Hổ', vai: 'vua/sếp', hinh: 'vest đen, áo choàng đỏ thẫm, vương miện vàng nhỏ, khoanh tay', huong: 'phải', giong: 'onyx', disc: 'D cao, C trung bình, S thấp', diem_mu: 'Độc đoán, giao việc không nói mục đích, không nghe phản hồi', anh: ['ho', 'ho_mo', 'ho_nham', 'ho_gian_dong', 'ho_gian', 'ho_vui'] },
+  { id: 'trau', ten: 'Trâu', vai: 'nhân viên chăm', hinh: 'áo gile, sơ mi, cầm sổ', huong: 'trái', giong: 'echo', disc: 'S cao, C trung bình, D thấp', diem_mu: 'Chịu đựng quá mức, ít phản biện, làm đúng lệnh dù lệnh sai', anh: ['trau', 'trau_mo', 'trau_nham', 'trau_lo', 'trau_lo_mo'] },
+  { id: 'khi', ten: 'Khỉ', vai: 'nhanh nhảu', hinh: 'sơ mi, cà vạt đỏ, gùi mây sau lưng', huong: 'trái', giong: '—', disc: 'I (tham chiếu)', diem_mu: 'Thiếu tập trung', anh: ['khi', 'khi_nham', 'khi_cui'] },
+  { id: 'cao', ten: 'Cáo', vai: 'khôn lỏi', hinh: 'áo khoác ô liu, khăn quàng xanh đậm', huong: 'trái', giong: 'verse', disc: 'I cao, D trung bình, C thấp–trung bình', diem_mu: 'Làm đẹp số liệu, thiếu minh bạch; lưu ý: thiết kế cần vẽ lại cho có nét riêng', anh: ['cao', 'cao_nham', 'cao_cui'] },
+  { id: 'cu', ten: 'Cú', vai: 'người kể / cố vấn', hinh: 'lông nâu xám, kính tròn, vest nâu', huong: 'trái', giong: 'sage', disc: 'C cao, S cao, D thấp', diem_mu: 'Phân tích lâu, can thiệp muộn', anh: ['cu', 'cu_mo', 'cu_nham'] },
+]
+export const BOI_CANH = [
+  { ten: 'nen', mo_ta: 'Bãi đất trước kho lương, nắng chiều' },
+  { ten: 'nen_kho', mo_ta: 'Kho lương mùa khô' },
+  { ten: 'rung_mua', mo_ta: 'Rừng cuối mùa mưa' },
+  { ten: 'rung_kho', mo_ta: 'Rừng mùa khô' },
+]
+
+// Bảng 20 loài (yêu cầu gốc mục V)
+export const BANG_20_LOAI = [
+  ['Hổ', 'Quyền lực, quyết đoán', 'Độc đoán, áp đặt'], ['Sư tử', 'Vị thế, uy quyền', 'Xa rời hiện trường'],
+  ['Báo', 'Tốc độ, sắc bén', 'Nóng vội, thiếu bền vững'], ['Voi', 'Tầm vóc, trí nhớ', 'Bảo thủ, chậm thay đổi'],
+  ['Kiến', 'Chăm chỉ, kỷ luật', 'Máy móc, tối ưu cục bộ'], ['Ong', 'Tổ chức, đồng đội', 'Cứng nhắc, khó phá khuôn'],
+  ['Trâu', 'Bền bỉ, điềm đạm', 'Chịu đựng quá mức, ít phản biện'], ['Bò', 'Thật thà, ổn định', 'Dễ bị dẫn dắt'],
+  ['Cáo', 'Khôn khéo, linh hoạt', 'Cơ hội, thiếu minh bạch'], ['Cú', 'Quan sát, phân tích', 'Phân tích quá mức'],
+  ['Khỉ', 'Lanh lợi, sáng tạo', 'Thiếu tập trung'], ['Sói', 'Phối hợp, chiến đấu', 'Cạnh tranh cực đoan'],
+  ['Rùa', 'Thận trọng, kiên trì', 'Chậm, quá an toàn'], ['Thỏ', 'Nhanh nhẹn', 'Hấp tấp'],
+  ['Hải ly', 'Xây dựng, kỹ thuật', 'Quá tập trung chuyên môn'], ['Đại bàng', 'Tầm nhìn, quan sát rộng', 'Thiếu sát sao chi tiết'],
+  ['Công', 'Thể hiện, gây chú ý', 'Phô trương'], ['Vẹt', 'Giao tiếp, truyền đạt', 'Lặp lại máy móc'],
+  ['Nhện', 'Chính xác, cấu trúc', 'Quá phụ thuộc cấu trúc'], ['Tắc kè', 'Thích nghi', 'Thiếu nhất quán'],
+] as const
+export const LOAI_CO_2D = ['Hổ', 'Trâu', 'Khỉ', 'Cáo', 'Cú']
+
+// ---------- Thẻ tri thức (trích từ thư viện Project) ----------
+export type TheTriThuc = { ma: string; ten: string; nhom: string; trang_thai: string; dinh_nghia: string; co_che: string; gioi_han: string; bang_chung: string; nguon: string[] }
+export const THE_TRI_THUC: TheTriThuc[] = [
+  {
+    ma: 'TT-05-01', ten: 'Thuyết cửa sổ vỡ (Broken Windows Theory)', nhom: '5. Văn hóa và chuẩn mực', trang_thai: 'v1 · chờ anh duyệt',
+    dinh_nghia: 'Dấu hiệu mất trật tự nhỏ, dễ thấy và không được sửa báo cho mọi người rằng ở đây không ai giữ quy tắc; tín hiệu đó làm tăng vi phạm tiếp theo, kể cả vi phạm loại khác.',
+    co_che: 'Vòng tự củng cố: vi phạm nhỏ để yên → người sau suy ra quy tắc hết hiệu lực → vi phạm theo → tín hiệu dày thêm. Chiều ngược lại: trật tự cũng lan khi việc sửa được nhìn thấy.',
+    gioi_han: 'Bằng chứng mạnh ở vi phạm nhỏ, ngắn hạn; mối nối tới vi phạm nghiêm trọng yếu, còn tranh cãi. Không biến thành trừng phạt không khoan nhượng.',
+    bang_chung: 'Trung bình ở lõi tâm lý (Keizer và cộng sự, Science 2008: 13% → 27%), yếu ở tầm chính sách.',
+    nguon: ['Wilson & Kelling (1982), The Atlantic Monthly', 'Keizer, Lindenberg & Steg (2008), Science 322(5908)', 'Harcourt & Ludwig (2006), U. Chicago Law Review 73(1)'],
+  },
+  {
+    ma: 'TT-07-01', ten: 'Lý thuyết điểm nghẽn (Theory of Constraints)', nhom: '7. Hệ thống và năng suất', trang_thai: 'v1 · chờ anh duyệt',
+    dinh_nghia: 'Mọi hệ thống có mục tiêu đều có ít nhất một ràng buộc giới hạn kết quả cả hệ thống; năng lực cả chuỗi bằng khâu yếu nhất.',
+    co_che: 'Năm bước tập trung: xác định → khai thác → lệ thuộc mọi thứ vào điểm nghẽn → nâng cấp → quay lại bước 1.',
+    gioi_han: 'Khó khi điểm nghẽn di chuyển liên tục; TOC chỉ nói dồn chú ý vào đâu, không nói cách cải tiến chi tiết.',
+    bang_chung: 'Trung bình: cơ chế lõi chắc (lý thuyết hàng đợi); hiệu quả triển khai chủ yếu là nghiên cứu tình huống.',
+    nguon: ['Goldratt & Cox (1984), The Goal', 'Mabin & Balderstone (2003), IJOPM 23(6)'],
+  },
+]
+
+// ---------- Tập ----------
+export type TrangThai = 'dang_lam' | 'cho_duyet' | 'xong'
+export type GhiChu = { luc: string; cong?: string; hanh_dong: 'duyet' | 'tra_lai' | 'tao' | 'tram_xong'; ghi_chu: string; tu: number; den: number }
+export type Phieu = { nhu_cau: string; nguoi_xem: string; muc_dich: string; nguon: string; ghi_chu: string }
+export type Tap = {
+  ma: string
+  ten: string
+  chu_de: string
+  tram: number
+  trang_thai: TrangThai
+  mau?: 'ho' | 'vo'
+  phieu: Phieu
+  lich_su: GhiChu[]
+}
+
+export const TAP_MAU: Tap[] = [
+  {
+    ma: 'T-HO-2D', ten: 'Mệnh lệnh của vua Hổ', chu_de: 'Giao việc rõ ràng (SMART)', tram: 6, trang_thai: 'xong', mau: 'ho',
+    phieu: { nhu_cau: 'Mệnh lệnh của vua Hổ — SMART, giao việc (kho ý tưởng ban đầu, yêu cầu gốc mục IX)', nguoi_xem: 'Quản lý', muc_dich: 'Đào tạo', nguon: 'Sáng tác', ghi_chu: 'Tập mẫu phong cách 2D, anh chốt 03/12 12:27' },
+    lich_su: [{ luc: '2026-12-03T12:27', cong: 'C3', hanh_dong: 'duyet', ghi_chu: 'Anh Hải: "được, chốt phương án này" (bản 2D v2)', tu: 6, den: 6 }],
+  },
+  {
+    ma: 'T003', ten: 'Cái vỏ hạt', chu_de: 'Thuyết cửa sổ vỡ', tram: 3, trang_thai: 'dang_lam', mau: 'vo',
+    phieu: { nhu_cau: 'Thuyết cửa sổ vỡ — anh chọn làm chủ đề tập mới', nguoi_xem: 'Quản lý', muc_dich: 'Đào tạo', nguon: 'Sáng tác', ghi_chu: 'Bản chữ v3 (v2 quá dài)' },
+    lich_su: [{ luc: '2026-11-29T00:00', cong: 'C1', hanh_dong: 'duyet', ghi_chu: 'Bản chữ v3 được anh cho làm thử (đã có bản video AI 1:17); chờ phân cảnh 2D', tu: 2, den: 3 }],
+  },
+]
+
+export const TRUYEN_VO = {
+  nguon: 'Sáng tác (truyện gốc đã tìm — Hàn Phi Tử, Aesop, Krylov — chỉ chạm một phần cơ chế)',
+  vai: 'Kiến (kỷ luật, thực thi; điểm mù: máy móc, làm theo đàn)',
+  doan: [
+    'Lối mòn về tổ kiến xưa nay sạch bóng.',
+    'Một trưa, con kiến khỏe nhất đàn ăn vội hạt của mình rồi hất cái vỏ ra giữa lối.\n– Một cái vỏ thôi mà.',
+    'Con đi sau thấy một cái vỏ, cũng hất vỏ của mình. Con sau nữa thấy hai. Đến chiều, lối mòn ngập vỏ, cả đàn vấp nhau mà đi. Đến tối, có con lén lấy hạt trong kho chung.',
+    'Sáng hôm sau, con kiến nhỏ nhất đàn dừng lại, ghé vai đẩy cái vỏ đầu tiên ra khỏi lối. Con đi sau thấy, cũng đẩy một cái. Con sau nữa thấy hai con đang đẩy.',
+    'Đến chiều, lối mòn sạch bóng như xưa.',
+  ],
+  chot: 'Cái vỏ nằm trên lối dạy cả đàn cách vứt. Cái vỏ được nhặt lên dạy cả đàn cách giữ.',
+  the: 'Thuyết cửa sổ vỡ (Wilson & Kelling, 1982): dấu hiệu sai phạm nhỏ, dễ thấy, để yên sẽ báo cho mọi người rằng quy tắc không còn hiệu lực; sai phạm lan cả sang loại khác (Keizer và cộng sự, Science, 2008). Trật tự cũng lan: việc sửa được nhìn thấy kéo người khác làm theo. Giới hạn: đừng biến thành phạt nặng lỗi nhỏ.',
+  hoi: 'Ở đơn vị anh chị, "cái vỏ đầu tiên" đang nằm trên lối nào, và đã nằm đó bao lâu?',
+}
+
+export const GIONG: Record<string, string> = { ke: 'sage (người kể)', ho: 'onyx', cu: 'sage', trau: 'echo', cao: 'verse' }
+export const TEN_AI: Record<string, string> = { ke: 'Người kể', ho: 'Hổ', cu: 'Cú', trau: 'Trâu', khi: 'Khỉ', cao: 'Cáo' }
+export const THONG_SO_PHIM_HO = { do_dai: '1:55', canh: 13, cau: 16, lufs: '−14,4 LUFS', khung: '1920×1080 (bản gửi anh: 720p)' }

@@ -1,0 +1,225 @@
+import { useState } from 'react'
+import { ANH_HO, GIONG, KICH_BAN_HO, LUAT, TEN_AI, THE_TRI_THUC, THONG_SO_PHIM_HO, TRAM, TRUYEN_VO, anh, tieng, type Tap } from './du_lieu/mau'
+import { Nhan, Trong, the } from './chung'
+
+export const PHIM_HO = '/phim/vua_ho_2d.mp4' // bản 720p, dựng lại từ tap_2d_ho bằng may_2d
+
+const kb = KICH_BAN_HO
+const thuTuLoi = Object.keys(kb.loi)
+
+function TheTriThucNho({ ma }: { ma: string }) {
+  const t = THE_TRI_THUC.find((x) => x.ma === ma)!
+  return (
+    <div className={the('p-5')}>
+      <div className="mb-2 flex items-center gap-2"><Nhan mau="nau">{t.ma}</Nhan><span className="font-semibold">{t.ten}</span><Nhan>{t.trang_thai}</Nhan></div>
+      <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-2 text-sm">
+        <dt className="text-stone-500">Định nghĩa</dt><dd>{t.dinh_nghia}</dd>
+        <dt className="text-stone-500">Cơ chế</dt><dd>{t.co_che}</dd>
+        <dt className="text-stone-500">Giới hạn</dt><dd>{t.gioi_han}</dd>
+        <dt className="text-stone-500">Mức bằng chứng</dt><dd>{t.bang_chung}</dd>
+        <dt className="text-stone-500">Nguồn</dt><dd>{t.nguon.join(' · ')}</dd>
+      </dl>
+      <p className="mt-3 text-xs text-stone-500">Bản đủ 16 mục: thư viện Project, thu_vien/tri_thuc/.</p>
+    </div>
+  )
+}
+
+function TheQuanTriHo() {
+  const t = kb.the
+  return (
+    <div className="rounded-xl border border-[var(--vien)] bg-[#f6efe0] p-5 text-[#4a2e14]">
+      <div className="text-xs font-bold tracking-wide">{t.nhom}</div>
+      <div className="mt-1 text-lg font-bold">{t.tieu_de}</div>
+      <ul className="mt-2 flex gap-3 text-sm">{t.y.map((y) => <li key={y} className="rounded bg-white/70 px-2 py-1">✓ {y}</li>)}</ul>
+      <div className="mt-3 text-sm italic">Câu hỏi: {t.hoi}</div>
+    </div>
+  )
+}
+
+function ChamLuat() {
+  return (
+    <div className={the('overflow-hidden')}>
+      <div className="border-b border-[var(--vien)] bg-[var(--nen)] px-4 py-2 text-sm font-semibold">Điểm từng luật (giám khảo AI)</div>
+      <table className="w-full text-sm">
+        <tbody>
+          {LUAT.filter((l) => l.tram === 2).map((l) => (
+            <tr key={l.ma} className="border-b border-[var(--vien)] last:border-0">
+              <td className="w-20 px-4 py-2 font-mono text-xs">{l.ma}</td>
+              <td className="py-2 pr-4 text-stone-700">{l.noi_dung.split('.')[0]}.</td>
+              <td className="w-36 px-4 py-2"><Nhan mau="vang">Chưa chấm (Bước B)</Nhan></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function DauRaHo({ tram }: { tram: number }) {
+  const [anhMo, setAnhMo] = useState<string | null>(null)
+  if (tram === 1) return (
+    <div className="space-y-4">
+      <div className={the('p-5 text-sm')}>
+        <div className="font-semibold">Đơn chuẩn hóa</div>
+        <dl className="mt-2 grid grid-cols-[160px_1fr] gap-y-1">
+          <dt className="text-stone-500">Chủ đề trọng tâm</dt><dd>Giao việc: mệnh lệnh không có thước đo (SMART)</dd>
+          <dt className="text-stone-500">Cơ chế cốt lõi</dt><dd>Mục tiêu mơ hồ → mỗi người tự chọn thước đo dễ đạt nhất với mình → ai cũng "đạt" mà hệ thống thất bại</dd>
+          <dt className="text-stone-500">Nguồn ý tưởng</dt><dd>Kho ý tưởng ban đầu, yêu cầu gốc mục IX</dd>
+        </dl>
+      </div>
+      <Trong>Thẻ tri thức SMART chưa có trong thư viện (hiện có TT-05-01 Cửa sổ vỡ, TT-07-01 Điểm nghẽn). Tập này làm trước khi có trạm 1 — Bước B trạm 1 sẽ soạn thẻ.</Trong>
+    </div>
+  )
+  if (tram === 2) return (
+    <div className="grid grid-cols-[1.3fr_1fr] gap-5">
+      <div className={the('p-6')}>
+        <div className="mb-1 text-xs text-stone-500">Bản chữ (ghép nguyên văn 16 câu trong kich_ban.json) · Sáng tác</div>
+        <h3 className="mb-3 text-xl font-bold">{kb.ten}</h3>
+        <div className="space-y-2 font-serif text-[15px] leading-7">
+          {thuTuLoi.map((k) => { const l = kb.loi[k]; return l.ai === 'ke' ? <p key={k}>{l.chu}</p> : <p key={k} className="pl-4">– <b className="font-sans text-xs text-stone-500">{TEN_AI[l.ai]}:</b> {l.chu}</p> })}
+        </div>
+        <p className="mt-3 text-xs text-stone-500">{thuTuLoi.map((k) => kb.loi[k].chu).join(' ').split(/\s+/).length} chữ</p>
+      </div>
+      <ChamLuat />
+    </div>
+  )
+  if (tram === 3) return (
+    <div className="space-y-4">
+      <div className="flex gap-2 text-sm"><Nhan mau="nau">{kb.canh.length} cảnh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'tranh').length} cảnh tranh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'nv').length} cảnh nhân vật (hoạt hình)</Nhan><Nhan>tốc độ {kb.toc_do}</Nhan></div>
+      <div className={the('overflow-hidden')}>
+        <table className="w-full text-sm">
+          <thead className="bg-[var(--nen)] text-left text-xs text-stone-500"><tr><th className="px-3 py-2">#</th><th>Hình</th><th>Kiểu</th><th>Lời</th><th>Nhân vật · biểu cảm</th><th className="pr-3">Hiệu ứng</th></tr></thead>
+          <tbody>
+            {kb.canh.map((c, i) => (
+              <tr key={i} className="border-t border-[var(--vien)] align-top">
+                <td className="px-3 py-3 font-mono text-xs">{String(i + 1).padStart(2, '0')}</td>
+                <td className="py-3 pr-3"><img src={anh('tap_2d_ho', c.anh ?? c.nen!)} className="h-16 w-24 rounded object-cover" loading="lazy" alt="" /></td>
+                <td className="py-3 pr-3">{c.kieu === 'tranh' ? <Nhan>tranh</Nhan> : <Nhan mau="xanh">hoạt hình</Nhan>}</td>
+                <td className="py-3 pr-3">{c.loi.map((k) => <div key={k} className="mb-1"><span className="mr-1 text-xs font-semibold text-stone-500">{TEN_AI[kb.loi[k].ai]}:</span>{kb.loi[k].chu}</div>)}</td>
+                <td className="py-3 pr-3 text-xs">{c.nv?.map((n) => `${TEN_AI[n.id]}${n.bieu ? ' · ' + n.bieu : ''}`).join(', ') ?? '—'}</td>
+                <td className="py-3 pr-3 text-xs">{c.hieu_ung?.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <TheQuanTriHo />
+    </div>
+  )
+  if (tram === 4) {
+    const nhom = [
+      ['Nhân vật (nền trong suốt)', ANH_HO.filter((a) => a.size === '1024x1024')],
+      ['Bối cảnh và ảnh cảnh', ANH_HO.filter((a) => a.size !== '1024x1024')],
+    ] as const
+    const mo = ANH_HO.find((a) => a.ten === anhMo)
+    return (
+      <div className="grid grid-cols-[1fr_360px] gap-5">
+        <div className="space-y-5">
+          {nhom.map(([ten, ds]) => (
+            <div key={ten}>
+              <div className="mb-2 text-sm font-semibold">{ten} · {ds.length} ảnh</div>
+              <div className={`grid gap-2 ${ds[0].size === '1024x1024' ? 'grid-cols-7' : 'grid-cols-4'}`}>
+                {ds.map((a) => (
+                  <button key={a.ten} onClick={() => setAnhMo(a.ten)} className={`overflow-hidden rounded-lg border bg-[repeating-conic-gradient(#eee_0_25%,#fff_0_50%)_0_0/16px_16px] text-left ${anhMo === a.ten ? 'border-[var(--nau)] ring-2 ring-[var(--nau)]' : 'border-[var(--vien)]'}`}>
+                    <img src={anh('tap_2d_ho', a.ten)} alt={a.ten} loading="lazy" className={`w-full ${a.size === '1024x1024' ? 'aspect-square object-contain' : 'aspect-[3/2] object-cover'}`} />
+                    <div className="bg-white px-2 py-1 font-mono text-[11px]">{a.ten}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className={the('sticky top-4 h-fit p-4 text-sm')}>
+          {mo ? (<>
+            <img src={anh('tap_2d_ho', mo.ten)} alt="" className="mb-3 w-full rounded" />
+            <div className="font-mono text-xs">{mo.ten} · {mo.size}{mo.tu ? ` · tu = ${mo.tu}` : ''}</div>
+            <p className="mt-2 text-xs leading-5 text-stone-600">{mo.prompt}</p>
+          </>) : <p className="text-stone-500">Bấm một ảnh để xem lệnh vẽ (prompt) và ảnh tham chiếu.</p>}
+          <hr className="my-3 border-[var(--vien)]" />
+          <p className="text-xs text-stone-500">Chi phí: tập lần đầu (5 nhân vật) ≈ 1,5 USD, ước theo đo 02–03/12 (≈ 0,05 USD/ảnh). Chưa ghi chi phí thật từng lượt.</p>
+        </div>
+      </div>
+    )
+  }
+  if (tram === 5) return (
+    <div className={the('overflow-hidden')}>
+      <table className="w-full text-sm">
+        <thead className="bg-[var(--nen)] text-left text-xs text-stone-500"><tr><th className="px-3 py-2">Câu</th><th>Ai</th><th>Giọng</th><th>Lời</th><th className="pr-3">Nghe</th></tr></thead>
+        <tbody>
+          {[...thuTuLoi, ...kb.the.loi].map((k) => {
+            const l = kb.loi[k]
+            return (
+              <tr key={k} className="border-t border-[var(--vien)]">
+                <td className="px-3 py-2 font-mono text-xs">{k}</td>
+                <td className="text-xs">{l ? TEN_AI[l.ai] : 'Thẻ'}</td>
+                <td className="text-xs text-stone-500">{l ? GIONG[l.ai] : 'sage'}</td>
+                <td className="py-2 pr-3">{l ? l.chu : <span className="text-stone-500">Lời đọc thẻ quản trị</span>}</td>
+                <td className="pr-3"><audio controls preload="none" src={tieng('tap_2d_ho', k)} className="h-8 w-56" /></td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      <div className="border-t border-[var(--vien)] bg-[var(--nen)] px-4 py-2 text-xs text-stone-600">Tệp gốc chưa tăng tốc; máy dựng áp atempo {kb.toc_do}, mỗi câu −16 LUFS. Chi phí giọng &lt; 0,02 USD/tập (ước).</div>
+    </div>
+  )
+  return (
+    <div className="grid grid-cols-[1fr_340px] gap-5">
+      <div className="space-y-4">
+        <video controls preload="metadata" poster={anh('tap_2d_ho', 'rung_mua')} src={PHIM_HO} className="w-full rounded-xl bg-black" />
+        <TheQuanTriHo />
+      </div>
+      <div className={the('h-fit p-4 text-sm')}>
+        <div className="mb-2 font-semibold">Thông số phim</div>
+        <dl className="grid grid-cols-[100px_1fr] gap-y-1">
+          <dt className="text-stone-500">Độ dài</dt><dd>{THONG_SO_PHIM_HO.do_dai}</dd>
+          <dt className="text-stone-500">Cảnh / câu</dt><dd>{THONG_SO_PHIM_HO.canh} / {THONG_SO_PHIM_HO.cau}</dd>
+          <dt className="text-stone-500">Độ to</dt><dd>{THONG_SO_PHIM_HO.lufs}</dd>
+          <dt className="text-stone-500">Khung</dt><dd>{THONG_SO_PHIM_HO.khung}</dd>
+        </dl>
+        <div className="mt-3 rounded bg-stone-900 p-2 font-mono text-[11px] text-stone-100">python3 may_2d/dung_2d.py tap_2d_ho ra.mp4</div>
+        <p className="mt-3 text-xs text-stone-500">Tài liệu thảo luận 1 trang và phụ đề .srt: chưa có (Bước B).</p>
+      </div>
+    </div>
+  )
+}
+
+function DauRaVo({ tram, tramHienTai }: { tram: number; tramHienTai: number }) {
+  if (tram === 1) return <TheTriThucNho ma="TT-05-01" />
+  if (tram === 2) return (
+    <div className="grid grid-cols-[1.3fr_1fr] gap-5">
+      <div className={the('p-6')}>
+        <div className="mb-1 text-xs text-stone-500">Bản chữ v3 · {TRUYEN_VO.nguon}</div>
+        <h3 className="mb-3 text-xl font-bold">Cái vỏ hạt</h3>
+        <div className="space-y-3 whitespace-pre-line font-serif text-[15px] leading-7">{TRUYEN_VO.doan.map((d, i) => <p key={i}>{d}</p>)}</div>
+        <p className="mt-4 font-serif italic">{TRUYEN_VO.chot}</p>
+        <p className="mt-3 text-xs text-stone-500">Vai: {TRUYEN_VO.vai} · {[...TRUYEN_VO.doan, TRUYEN_VO.chot].join(' ').split(/\s+/).length} chữ</p>
+        <div className="mt-4 rounded-lg bg-[#f6efe0] p-3 text-xs text-[#4a2e14]"><b>Thẻ quản trị (nháp):</b> {TRUYEN_VO.the}<div className="mt-1 italic">Câu hỏi: {TRUYEN_VO.hoi}</div></div>
+      </div>
+      <ChamLuat />
+    </div>
+  )
+  if (tram === tramHienTai) return <Trong>Tập đang ở trạm này. Chưa có phân cảnh 2D. Bước B: máy chuyển bản chữ đã duyệt thành kich_ban.json theo mẫu tập vua Hổ. (Bản video AI cũ 1:17 ở tap_vo/ chỉ để tham khảo, không dùng.)</Trong>
+  return <Trong>Chưa tới trạm này.</Trong>
+}
+
+export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
+  if (tap.mau === 'ho') return <DauRaHo tram={tram} />
+  if (tap.mau === 'vo') return <DauRaVo tram={tram} tramHienTai={tap.tram} />
+  if (tram === 1) return (
+    <div className={the('p-5 text-sm')}>
+      <div className="mb-2 font-semibold">Phiếu đặt phim</div>
+      <dl className="grid grid-cols-[140px_1fr] gap-y-1">
+        <dt className="text-stone-500">Nhu cầu</dt><dd>{tap.phieu.nhu_cau}</dd>
+        <dt className="text-stone-500">Người xem</dt><dd>{tap.phieu.nguoi_xem}</dd>
+        <dt className="text-stone-500">Mục đích</dt><dd>{tap.phieu.muc_dich}</dd>
+        <dt className="text-stone-500">Nguồn truyện</dt><dd>{tap.phieu.nguon}</dd>
+        <dt className="text-stone-500">Ghi chú</dt><dd>{tap.phieu.ghi_chu || '—'}</dd>
+      </dl>
+      <p className="mt-3 text-xs text-stone-500">Bước B: trạm 1 tự chuẩn hóa phiếu và lấy/soạn thẻ tri thức.</p>
+    </div>
+  )
+  return <Trong>{tram <= tap.tram ? `Trạm ${tram} chưa nối máy thật (Bước B) nên chưa có sản phẩm.` : 'Chưa tới trạm này.'}</Trong>
+}
+
+export const tenTram = (so: number) => TRAM[so - 1].ten

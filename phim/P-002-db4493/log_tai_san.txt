@@ -1,0 +1,32 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-002-db4493/tai_san/su_tu.png 20.9s {"input_tokens":193,"input_tokens_details":{"image_tokens":0,"text_tokens":193},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1642}
+tạo phim/P-002-db4493/tai_san/su_tu_nham.png 24.6s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-002-db4493/tai_san/su_tu_that_vong.png 22.7s {"input_tokens":1154,"input_tokens_details":{"image_tokens":1024,"text_tokens":130},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2603}
+tạo phim/P-002-db4493/tai_san/bo.png 26.7s {"input_tokens":239,"input_tokens_details":{"image_tokens":0,"text_tokens":239},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1688}
+tạo phim/P-002-db4493/tai_san/bo_nham.png 23.2s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-002-db4493/tai_san/bo_ham_huc.png 24.1s {"input_tokens":1154,"input_tokens_details":{"image_tokens":1024,"text_tokens":130},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2603}
+tạo phim/P-002-db4493/tai_san/chan_go.png 22.0s {"input_tokens":170,"input_tokens_details":{"image_tokens":0,"text_tokens":170},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1302}
+tạo phim/P-002-db4493/tai_san/loi_xuong_nuoc.png 23.1s {"input_tokens":180,"input_tokens_details":{"image_tokens":0,"text_tokens":180},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1312}
+tạo phim/P-002-db4493/tai_san/c01.png 38.9s {"input_tokens":2248,"input_tokens_details":{"image_tokens":2048,"text_tokens":200},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3380}
+tạo phim/P-002-db4493/tai_san/c02.png 35.9s {"input_tokens":2256,"input_tokens_details":{"image_tokens":2048,"text_tokens":208},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3388}
+tạo phim/P-002-db4493/tai_san/c04.png 35.1s {"input_tokens":1219,"input_tokens_details":{"image_tokens":1024,"text_tokens":195},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2351}
+tạo phim/P-002-db4493/tai_san/c06.png 30.8s {"input_tokens":2260,"input_tokens_details":{"image_tokens":2048,"text_tokens":212},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3392}
+tạo phim/P-002-db4493/tai_san/c07.png 29.3s {"input_tokens":2257,"input_tokens_details":{"image_tokens":2048,"text_tokens":209},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3389}
+tạo phim/P-002-db4493/tai_san/c08.png 26.7s {"input_tokens":1226,"input_tokens_details":{"image_tokens":1024,"text_tokens":202},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2358}
+giọng phim/P-002-db4493/tai_san/l01.wav
+giọng phim/P-002-db4493/tai_san/l02.wav
+giọng phim/P-002-db4493/tai_san/l03.wav
+giọng phim/P-002-db4493/tai_san/l04.wav
+giọng phim/P-002-db4493/tai_san/l05.wav
+giọng phim/P-002-db4493/tai_san/l06.wav
+giọng phim/P-002-db4493/tai_san/l07.wav
+giọng phim/P-002-db4493/tai_san/l08.wav
+giọng phim/P-002-db4493/tai_san/l09.wav
+giọng phim/P-002-db4493/tai_san/l10.wav
+giọng phim/P-002-db4493/tai_san/l11.wav
+giọng phim/P-002-db4493/tai_san/l12.wav
+giọng phim/P-002-db4493/tai_san/l13.wav
+giọng phim/P-002-db4493/tai_san/l14.wav
+giọng phim/P-002-db4493/tai_san/t01.wav
+giọng phim/P-002-db4493/tai_san/t02.wav

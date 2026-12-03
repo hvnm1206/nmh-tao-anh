@@ -26,20 +26,30 @@ def f0_cau(path):  # cao độ (Hz) từng khung có tiếng của một tệp g
 
 # Mỗi vai: đo cao độ thật trên chính các câu của tập, chỉnh cho trúng cao độ mục tiêu (hz) của vai → các vai cách nhau đúng như đã phân.
 CAO, TEMPO, HZ = {}, {}, {}
+CACH = 1.16  # hai vai (kể cả người kể) phải lệch cao độ ít nhất 16%
 vai = {}
 for g in SPEC.get('giong', []):
     if g.get('google'): vai.setdefault(g.get('ai', g['ten']), []).append(g)
-for ai, ds in vai.items():
-    gc = ds[0]['google']; muc = gc.get('hz')
-    do = [h for g in ds for h in f0_cau(f'{TS}/{g["ten"]}.wav')]
-    goc = float(np.median(do)) if do else 0
-    cd = min(1.4, max(0.88, muc / goc)) if muc and goc else gc.get('cao_do', 1)
+goc = {ai: (float(np.median(x)) if (x := [h for g in ds for h in f0_cau(f'{TS}/{g["ten"]}.wav')]) else 0) for ai, ds in vai.items()}
+# vai không có mục tiêu (người kể, lời bình) giữ nguyên; vai có mục tiêu: lấy mục tiêu, nếu sát vai đã đặt thì dời dần ra xa
+for ai, ds in sorted(vai.items(), key=lambda x: bool(x[1][0]['google'].get('hz'))):
+    gc = ds[0]['google']; muc = gc.get('hz'); g0 = goc[ai]
+    if muc and g0:
+        dat = [h for a2, h in HZ.items() if a2 != 'loi_binh']
+        xa = lambda hz: all(max(h, hz) / min(h, hz) >= CACH for h in dat)
+        ke = HZ.get('ke', muc); thu = [1, 1 / 1.08, 1.08, 1 / 1.16, 1.16, 1 / 1.25, 1.25, 1 / 1.35, 1.35]
+        if muc > ke: thu = [1 / k for k in thu]  # vai cao hơn người kể thì ưu tiên dời lên, thấp hơn thì dời xuống
+        hop = [muc * k for k in thu if 0.88 <= muc * k / g0 <= 1.4]
+        hz = next((x for x in hop if xa(x)), hop[0] if hop else muc)
+        cd = min(1.4, max(0.88, hz / g0))
+    else:
+        cd = 1 if muc else gc.get('cao_do', 1)
     for g in ds:
-        CAO[g['ten']] = cd; TEMPO[g['ten']] = 1 / (gc.get('toc_do', 1) * cd) if muc and goc else 1
-    HZ[ai] = round(goc * cd)
-    print(f'giọng {ai}: {gc["giong"]} gốc {goc:.0f} Hz → {HZ[ai]} Hz (mục tiêu {muc or "-"}), cao độ ×{cd:.2f}')
+        CAO[g['ten']] = cd; TEMPO[g['ten']] = 1 / (gc.get('toc_do', 1) * cd) if muc and g0 else 1
+    HZ[ai] = round(g0 * cd)
+    print(f'giọng {ai}: {gc["giong"]} gốc {g0:.0f} Hz → {HZ[ai]} Hz (mục tiêu {muc or "-"}), cao độ ×{cd:.2f}')
 h = sorted(HZ.items(), key=lambda x: x[1])
-gan = [(a, b, round(hb / ha, 2)) for (a, ha), (b, hb) in zip(h, h[1:]) if a != 'loi_binh' and b != 'loi_binh' and hb / ha < 1.15]
+gan = [(a, b, round(hb / ha, 2)) for (a, ha), (b, hb) in zip(h, h[1:]) if a != 'loi_binh' and b != 'loi_binh' and hb / ha < CACH - 0.01]
 print('KIỂM PHÂN BIỆT GIỌNG:', 'đạt' if not gan else f'CẢNH BÁO các vai gần nhau {gan}')
 
 def giong(ten):  # cắt lặng đầu/cuối, đổi cao độ theo vai (giữ nhịp nói), chỉnh tốc độ nếu kịch bản yêu cầu, chuẩn độ to; trả (thời lượng, chuỗi miệng mở theo khung)

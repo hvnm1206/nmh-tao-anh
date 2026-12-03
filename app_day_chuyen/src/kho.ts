@@ -51,7 +51,14 @@ export async function taiMayChu() {
     const d = (await r.json()) as { tap: Tap[]; luat: Luat[] | null }
     if (!r.ok) throw new Error()
     // Tập chỉ có trong trình duyệt này (chưa lên máy chủ) thì đẩy lên; trùng mã thì bản trên máy chủ thắng.
-    const chiCoODay = trangThai.tap.filter((t) => !d.tap.some((x) => x.ma === t.ma))
+    // Tập ở trình duyệt này trùng mã với tập KHÁC trên máy chủ (hai máy cùng đặt P-001): đổi sang mã mới, không bỏ mất.
+    let soLon = Math.max(0, ...[...d.tap, ...trangThai.tap].filter((t) => /^P-\d+$/.test(t.ma)).map((t) => Number(t.ma.slice(2))))
+    const local = trangThai.tap.map((t) => {
+      const tren = d.tap.find((x) => x.ma === t.ma)
+      if (tren && /^P-/.test(t.ma) && tren.phieu.nhu_cau !== t.phieu.nhu_cau) return { ...t, ma: `P-${String(++soLon).padStart(3, '0')}` }
+      return t
+    })
+    const chiCoODay = local.filter((t) => !d.tap.some((x) => x.ma === t.ma))
     if (chiCoODay.length || !d.luat) await guiMayChu({ tap: chiCoODay, ...(d.luat ? {} : { luat: trangThai.luat }) })
     d.tap = [...d.tap, ...chiCoODay]
     {

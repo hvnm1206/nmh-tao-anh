@@ -1,0 +1,248 @@
+{
+ "ten": "Bốn đôi sừng",
+ "toc_do": 1.3,
+ "nv": {
+  "su_tu": {
+   "thuong": [
+    "su_tu",
+    null,
+    "su_tu_nham"
+   ],
+   "that_vong": [
+    "su_tu_that_vong",
+    null,
+    null
+   ]
+  },
+  "bo": {
+   "thuong": [
+    "bo",
+    null,
+    "bo_nham"
+   ],
+   "ham_huc": [
+    "bo_ham_huc",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Từ trên gò, Sư Tử thấy bốn cái lưng bò phơi giữa bãi cỏ."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Nó rạp mình, men theo đám lau, nhắm cái lưng gần nhất."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Lau vừa động, bốn con Bò đã chụm đuôi, chĩa sừng ra bốn phía."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Sư Tử vòng hết một lượt."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Đến đâu, nó cũng gặp sừng."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Nó quay lên gò."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Trưa ấy, đàn Bò chen nhau xuống một lối hẹp để uống nước."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Hai đôi sừng mắc vào nhau."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Gỡ được sừng ra, chúng vẫn còn hậm hực."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Thấy Sư Tử nằm im trên gò, chúng bỏ đi gặm cỏ, mỗi con một góc bãi."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Lau lại động."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Con Bò gần đám lau nhất vừa ngẩng đầu thì Sư Tử đã vồ tới từ sau lưng."
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Ba con kia cùng quay sừng về phía tiếng rống."
+  },
+  "l14": {
+   "ai": "ke",
+   "chu": "Mỗi đôi sừng ở một góc bãi."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "chan_go",
+   "loi": [
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "su_tu",
+     "x": 960,
+     "h": 700,
+     "bieu": "that_vong"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l07",
+    "l08"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nong"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_xuong_nuoc",
+   "loi": [
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 960,
+     "h": 700,
+     "bieu": "ham_huc"
+    }
+   ],
+   "hieu_ung": [
+    "nong"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nong"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l11",
+    "l12"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c08",
+   "loi": [
+    "l13",
+    "l14"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "THẺ QUẢN TRỊ · PHỐI HỢP ĐỘI NHÓM",
+  "tieu_de": "Đội mạnh hơn khi mỗi người che được điểm yếu của người khác.",
+  "y": [
+   "Xác định phần việc mỗi người có thể đảm đương.",
+   "Phân công người hỗ trợ ở những chỗ dễ bỏ sót.",
+   "Kiểm tra lại ai hỗ trợ ai khi đội tách ra."
+  ],
+  "hoi": "Khi nhóm tách ra làm việc riêng, điểm yếu nào sẽ không còn ai bù đắp?",
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

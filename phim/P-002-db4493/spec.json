@@ -1,0 +1,214 @@
+{
+ "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "su_tu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An anthropomorphic lion who stands and moves on two legs, in flat 2D motion-comic style. Broad shoulders, tawny fur, a simple charcoal office jacket over a cream shirt, and one brass lapel pin. Default three-quarter view facing screen right. For the disappointed pose, angle the body uphill, lower the shoulders, and glance back toward the meadow., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "su_tu_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "su_tu",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "su_tu_that_vong",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "su_tu",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: that_vong. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "bo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: Four anthropomorphic cattle treated as a single ensemble, standing on two legs in flat 2D motion-comic style. Give each a simple office shirt and vest, rounded horn tips, and a single round enamel badge as a shared identifying accessory. Use slate blue, cream, ochre, and olive for the four vests so the same individuals stay recognizable across shots. Default ensemble angled screen left. In the irritated pose, keep the cream and ochre cattle in front with their horns clearly separated and brows lowered; place the other two a half-step behind, looking sidelong rather than at each other., standing upright on two legs like a person, three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bo_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "bo_ham_huc",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: ham_huc. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "chan_go",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Character-free flat 2D meadow at the foot of a low grassy rise. The slope climbs toward screen right; a pale reed bed sits farther back on the left. Warm morning sun casts soft shadows toward the lower left. Leave a broad, clear patch of ground at lower center for the standing character. No lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "loi_xuong_nuoc",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Character-free flat 2D view of the widened landing at the foot of a narrow dirt path. Grassy banks pinch the path in the middle distance, and a sliver of blue water shows at lower left. Hard noon light, short shadows, and dry grass at the margins. Leave the lower-center landing clear and wide enough for four standing figures. No lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "su_tu",
+    "bo"
+   ],
+   "prompt": "Flat 2D motion-comic panel from the lip of a grassy rise. su_tu crouches low just below the crest in the left foreground, with his gaze following a band of pale reeds downhill. Beyond the reeds, four upright cattle bend to graze in warm morning light, their broad backs facing the hill. Place the slate-blue-vested cow closest to the reeds. Let the camera drift from the hill toward that cow. No lettering. Same character design as the reference images."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bo",
+    "su_tu"
+   ],
+   "prompt": "High three-quarter view of the meadow in warm daylight. At the center, bo forms a tight cross: four tails almost touch, four backs face inward, and four pairs of horns point in different directions. Show su_tu once, stopped just outside the horns on the far side of the group. A broken ring of flattened grass traces his circuit, and a tuft at the reed edge still bends into the clearing. A slow lateral drift keeps the four-way formation readable. No lettering or diagram arrows. Same character design as the reference images."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bo"
+   ],
+   "prompt": "Flat 2D motion-comic panel under hard noon light. A narrow dirt path slopes between two grassy banks toward a blue waterhole. bo crowds the path: the cream-vested and ochre-vested cattle try to fit through side by side, one horn from each pair hooked over the other. The slate-blue and olive-vested cattle bunch up a step behind them. Drift slowly downhill from the short shadows on the path toward the crossed horns. No lettering. Same character design as the reference images."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "su_tu",
+    "bo"
+   ],
+   "prompt": "Wide, slightly overhead view of the full meadow at noon. su_tu lies still on the low hill at upper left, his jacket and mane silhouetted against the bright crest. Far below, bo has spread to four corners: slate blue beside the reeds, cream near the water path, ochre at the far edge, and olive in the foreground. All four bend to graze. Open grass fills the space between them. Keep the hill and the reed bed in frame during the slow camera drift. No lettering. Same character design as the reference images."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bo",
+    "su_tu"
+   ],
+   "prompt": "Ground-level flat 2D panel at the reed edge in harsh noon light. The slate-blue-vested member of bo fills the right foreground, lifting its head with its horns still facing the open field. On the left, the reeds bend sharply and the silhouette of su_tu springs into view behind the cow. Use the stalks to obscure the space between them and freeze before contact. The other three cattle are outside the frame. No injury, blood, sound-effect lettering, or other text. Same character design as the reference images."
+  },
+  {
+   "ten": "c08",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bo"
+   ],
+   "prompt": "Return to the wide overhead composition, with the hill empty at upper left. Keep bo in the same four corners established earlier. The cream, ochre, and olive cattle have turned their horns toward the reed bed but remain in their own patches of grass. At that fourth corner, the slate-blue cow's horns are visible above the bent reeds, which hide su_tu and any contact. Pull back slowly so that the empty grass between the four pairs of horns dominates the final frame. Flat noon light, no lettering. Same character design as the reference images."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "voice": "sage",
+   "text": "Từ trên gò, Sư Tử thấy bốn cái lưng bò phơi giữa bãi cỏ.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l02",
+   "voice": "sage",
+   "text": "Nó rạp mình, men theo đám lau, nhắm cái lưng gần nhất.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l03",
+   "voice": "sage",
+   "text": "Lau vừa động, bốn con Bò đã chụm đuôi, chĩa sừng ra bốn phía.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l04",
+   "voice": "sage",
+   "text": "Sư Tử vòng hết một lượt.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l05",
+   "voice": "sage",
+   "text": "Đến đâu, nó cũng gặp sừng.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l06",
+   "voice": "sage",
+   "text": "Nó quay lên gò.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l07",
+   "voice": "sage",
+   "text": "Trưa ấy, đàn Bò chen nhau xuống một lối hẹp để uống nước.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l08",
+   "voice": "sage",
+   "text": "Hai đôi sừng mắc vào nhau.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l09",
+   "voice": "sage",
+   "text": "Gỡ được sừng ra, chúng vẫn còn hậm hực.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l10",
+   "voice": "sage",
+   "text": "Thấy Sư Tử nằm im trên gò, chúng bỏ đi gặm cỏ, mỗi con một góc bãi.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l11",
+   "voice": "sage",
+   "text": "Lau lại động.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l12",
+   "voice": "sage",
+   "text": "Con Bò gần đám lau nhất vừa ngẩng đầu thì Sư Tử đã vồ tới từ sau lưng.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l13",
+   "voice": "sage",
+   "text": "Ba con kia cùng quay sừng về phía tiếng rống.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l14",
+   "voice": "sage",
+   "text": "Mỗi đôi sừng ở một góc bãi.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "t01",
+   "voice": "sage",
+   "text": "Đội mạnh hơn khi mỗi người che được điểm yếu của người khác.. Xác định phần việc mỗi người có thể đảm đương.. Phân công người hỗ trợ ở những chỗ dễ bỏ sót.. Kiểm tra lại ai hỗ trợ ai khi đội tách ra..",
+   "huong_dan": "Giọng điềm tĩnh, rõ, như người cố vấn tổng kết bài học cho người quản lý."
+  },
+  {
+   "ten": "t02",
+   "voice": "sage",
+   "text": "Khi nhóm tách ra làm việc riêng, điểm yếu nào sẽ không còn ai bù đắp?",
+   "huong_dan": "Giọng điềm tĩnh, gợi suy nghĩ, như đặt câu hỏi thảo luận."
+  }
+ ]
+}

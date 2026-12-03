@@ -158,6 +158,7 @@
  "giong": [
   {
    "ten": "l01",
+   "ai": "ke",
    "text": "Chân đi, Tay kiếm thức ăn, Mắt trông, Tai nghe.",
    "google": {
     "giong": "Charon",
@@ -167,6 +168,7 @@
   },
   {
    "ten": "l02",
+   "ai": "ke",
    "text": "Đến bữa, thức ăn lại vào cả Miệng.",
    "google": {
     "giong": "Charon",
@@ -176,6 +178,7 @@
   },
   {
    "ten": "l03",
+   "ai": "ke",
    "text": "Một hôm, Chân, Tay, Tai và Mắt bảo nhau:",
    "google": {
     "giong": "Charon",
@@ -185,24 +188,27 @@
   },
   {
    "ten": "l04",
+   "ai": "chan",
    "text": "Quanh năm chúng ta vất vả, còn Miệng chỉ việc ăn.",
    "google": {
-    "giong": "Iapetus",
-    "toc_do": 1,
-    "cao_do": 1
+    "giong": "Algenib",
+    "cao_do": 0.88,
+    "toc_do": 1.13
    }
   },
   {
    "ten": "l05",
+   "ai": "chan",
    "text": "Thôi, từ nay chẳng ai làm nữa.",
    "google": {
-    "giong": "Iapetus",
-    "toc_do": 1,
-    "cao_do": 1
+    "giong": "Algenib",
+    "cao_do": 0.88,
+    "toc_do": 1.13
    }
   },
   {
    "ten": "l06",
+   "ai": "ke",
    "text": "Cả bốn nghỉ thật.",
    "google": {
     "giong": "Charon",
@@ -212,6 +218,7 @@
   },
   {
    "ten": "l07",
+   "ai": "ke",
    "text": "Mấy ngày sau, Chân nhấc không nổi, Tay buông thõng.",
    "google": {
     "giong": "Charon",
@@ -221,6 +228,7 @@
   },
   {
    "ten": "l08",
+   "ai": "ke",
    "text": "Mắt lờ đờ, Tai ù đi.",
    "google": {
     "giong": "Charon",
@@ -230,6 +238,7 @@
   },
   {
    "ten": "l09",
+   "ai": "ke",
    "text": "Miệng chưa kịp than tiếng nào, môi đã khô nứt.",
    "google": {
     "giong": "Charon",
@@ -239,6 +248,7 @@
   },
   {
    "ten": "l10",
+   "ai": "ke",
    "text": "Tai bảo:",
    "google": {
     "giong": "Charon",
@@ -248,24 +258,27 @@
   },
   {
    "ten": "l11",
+   "ai": "tai",
    "text": "Miệng có được ăn đâu.",
    "google": {
-    "giong": "Puck",
-    "toc_do": 1,
-    "cao_do": 1
+    "giong": "Leda",
+    "cao_do": 1.03,
+    "toc_do": 0.97
    }
   },
   {
    "ten": "l12",
+   "ai": "tai",
    "text": "Nó không ăn thì chúng ta lấy sức đâu mà nhấc nổi mình?",
    "google": {
-    "giong": "Puck",
-    "toc_do": 1,
-    "cao_do": 1
+    "giong": "Leda",
+    "cao_do": 1.03,
+    "toc_do": 0.97
    }
   },
   {
    "ten": "l13",
+   "ai": "ke",
    "text": "Cả bốn sang làm lành với Miệng.",
    "google": {
     "giong": "Charon",
@@ -275,6 +288,7 @@
   },
   {
    "ten": "l14",
+   "ai": "ke",
    "text": "Tay gắng kiếm chút thức ăn đưa vào Miệng.",
    "google": {
     "giong": "Charon",
@@ -284,6 +298,7 @@
   },
   {
    "ten": "l15",
+   "ai": "ke",
    "text": "Qua mấy bữa, Tai bớt ù, Mắt nhìn rõ dần.",
    "google": {
     "giong": "Charon",
@@ -293,6 +308,7 @@
   },
   {
    "ten": "l16",
+   "ai": "ke",
    "text": "Chân lại bước, Tay lại đưa thức ăn lên.",
    "google": {
     "giong": "Charon",
@@ -302,6 +318,7 @@
   },
   {
    "ten": "t01",
+   "ai": "loi_binh",
    "text": "Ai cũng có thể làm đúng phần mình mà công việc chung vẫn không xong. Trong cuộc họp rà soát đơn hàng, kinh doanh báo đã chuyển đơn đúng hạn. Kho chưa đóng hàng vì địa chỉ trên đơn khác với địa chỉ khách xác nhận qua email. Kho chờ kinh doanh sửa, kinh doanh tưởng kho đã xử lý, thế là đơn lỡ chuyến. Người quản lý có thể cùng hai bên xem lại hồ sơ: khâu sau cần nhận đủ gì để làm tiếp, ai báo khi thiếu, ai xử lý và sau bao lâu phải báo quản lý nếu vẫn chưa gỡ được?",
    "google": {
     "giong": "Sadaltager",
@@ -311,6 +328,7 @@
   },
   {
    "ten": "t02",
+   "ai": "loi_binh",
    "text": "Ở lần bàn giao gần đây nhất bị vướng, khâu sau cần gì để làm tiếp và ai có thể báo cho đúng người xử lý?",
    "google": {
     "giong": "Sadaltager",

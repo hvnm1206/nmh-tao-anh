@@ -23,7 +23,7 @@ export type KichBan = {
     hieu_ung?: string[]
     nv?: { id: string; x: number; h: number; bieu?: string; doi?: Record<string, string> }[]
   }[]
-  the: { nhom: string; tieu_de: string; y: string[]; hoi: string; loi: string[] }
+  the: { nhom: string; tieu_de: string; y?: string[]; doan?: string; lien_he?: string; hoi: string; loi: string[] }
 }
 export const KICH_BAN_HO = kichBanHo as unknown as KichBan
 export const ANH_HO = anhHo as { ten: string; size: string; prompt: string; tu?: string | null }[]
@@ -87,8 +87,9 @@ export const LUAT: Luat[] = [
   { ma: 'TR-07', tram: 2, noi_dung: 'Bố cục khai – thừa – chuyển – hợp làm nền (không phải khuôn); khép bằng hình ảnh, hành động hoặc lời thoại có sức nặng, để dư âm; ngắn gọn, hàm súc (tham chiếu 80–220 chữ).', kiem: 'Giám khảo + mã đếm chữ', nguon: 'DNA IP III.3' },
   { ma: 'TR-08', tram: 2, noi_dung: 'Nhân vật có đặc tính nhận diện (bảng loài DNA) nhưng không đóng khung đạo đức; không thiện – ác một chiều.', kiem: 'Giám khảo', nguon: 'DNA IP III.4' },
   { ma: 'TR-09', tram: 2, noi_dung: 'Giá trị văn học: truyện vẫn hay khi bỏ hoàn toàn lời bình; có chiều sâu vượt bề mặt; mở cho người đọc tự suy và áp vào việc của họ. Giám khảo chấm 1–10, dưới 7 thì viết lại.', kiem: 'Giám khảo chấm điểm', nguon: 'DNA IP VI; anh Hải 03/12' },
-  { ma: 'LB-01', tram: 3, noi_dung: 'Lời bình là sản phẩm trí tuệ độc lập, không kể lại truyện; điềm đạm, sắc sảo, khách quan, phản biện; các tầng nhận diện – chiêm nghiệm – liên hệ quản trị – ứng dụng (không bắt buộc đủ). Không giáo điều, không khẩu hiệu.', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV' },
-  { ma: 'LB-02', tram: 3, noi_dung: 'Liên hệ quản trị đúng bản chất, có căn cứ; mở nhiều hướng để người đọc tự áp vào thực tế của họ, không khóa truyện vào một cách hiểu. Ngắn, có giá trị (khoảng 80–160 chữ) + dòng "Liên hệ quản trị".', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV, VI; anh Hải 03/12' },
+  { ma: 'LB-01', tram: 3, noi_dung: 'Lời bình là sản phẩm trí tuệ độc lập, không kể lại truyện; điềm đạm, sắc sảo, khách quan, phản biện; đi qua nhận diện – chiêm nghiệm – liên hệ quản trị – ứng dụng. Không giáo điều, không khẩu hiệu.', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV' },
+  { ma: 'LB-02', tram: 3, noi_dung: 'Liên hệ quản trị đúng bản chất, có căn cứ; mở nhiều hướng để người đọc tự áp vào thực tế của họ, không khóa truyện vào một cách hiểu. Kèm dòng "Liên hệ quản trị".', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV, VI; anh Hải 03/12' },
+  { ma: 'LB-03', tram: 3, noi_dung: 'Gắn với công việc cụ thể: có tình huống công việc người xem nhận ra ngay (vai trò, việc, quyết định, hệ quả) và cách làm áp dụng được ngay. Viết liền mạch, trọn ý, không cụt (khoảng 160–260 chữ). Cuối phim đọc bản liền mạch 60–100 chữ rút từ lời bình, không gạch đầu dòng.', kiem: 'Giám khảo lời bình + mã đếm chữ', nguon: 'Anh Hải 04/12' },
   { ma: 'PC-01', tram: 3, noi_dung: 'Lời kể trong phân cảnh trùng nguyên văn bản chữ đã duyệt ở C1.', kiem: 'Mã so chuỗi', nguon: 'A3 dây chuyền mục 4 (T3)' },
   { ma: 'PC-02', tram: 3, noi_dung: 'Hoạt hình chỉ ở cảnh thoại/cảm xúc (kiểu "nv"); còn lại kể bằng tranh (kiểu "tranh") + máy quay chậm + lớp chuyển động nhẹ.', kiem: 'Mã kiểm kiểu cảnh', nguon: 'Visual Bible v2 mục 1' },
   { ma: 'HI-01', tram: 4, noi_dung: 'Mọi ảnh dùng nguyên văn câu phong cách của Visual Bible v2 (hoạt hình 2D phẳng, cho người lớn, không chữ trong ảnh).', kiem: 'Mã kiểm', nguon: 'Visual Bible v2 mục 2' },

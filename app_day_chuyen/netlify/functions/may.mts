@@ -32,12 +32,13 @@ export default async (req: Request) => {
       // Trạm 3: phân cảnh; mã kiểm nguyên văn (PC-01) và cấu trúc (PC-02); sai thì làm lại kèm lỗi, tối đa 3 lần.
       // Lời bình trước (DNA: thẩm định truyện xong mới viết lời bình), rồi phân cảnh; thẻ cuối phim rút từ lời bình.
       let lb: { van_ban: string; lien_he: string } | null = null, lbNhanXet = '', gopLb: string | undefined
-      for (let lan = 1; lan <= 2; lan++) {
-        await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/2: đang viết…` })
-        const v = await vietLoiBinh(body.truyen, body.phieu?.nhu_cau ?? '', gopLb)
+      for (let lan = 1; lan <= 3; lan++) {
+        await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/3: đang viết…` })
+        const phieuChu = body.phieu ? `nhu cầu: ${body.phieu.nhu_cau}; người xem: ${body.phieu.nguoi_xem ?? ''}; mục đích: ${body.phieu.muc_dich ?? ''}${body.phieu.ghi_chu ? `; ghi chú: ${body.phieu.ghi_chu}` : ''}` : ''
+        const v = await vietLoiBinh(body.truyen, phieuChu, gopLb)
         chiPhi += tien(v.usage)
-        await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/2: giám khảo đang chấm…` })
-        const c = await chamLoiBinh(body.truyen, v.lb)
+        await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/3: giám khảo đang chấm…` })
+        const c = await chamLoiBinh(body.truyen, v.lb, phieuChu)
         chiPhi += tien(c.usage)
         lb = v.lb; lbNhanXet = c.nhan_xet
         if (c.dat) break

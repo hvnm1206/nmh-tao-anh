@@ -37,7 +37,7 @@ function TheQuanTriHo() {
     <div className="rounded-xl border border-[var(--vien)] bg-[#f6efe0] p-5 text-[#4a2e14]">
       <div className="text-xs font-bold tracking-wide">{t.nhom}</div>
       <div className="mt-1 text-lg font-bold">{t.tieu_de}</div>
-      <ul className="mt-2 flex gap-3 text-sm">{t.y.map((y) => <li key={y} className="rounded bg-white/70 px-2 py-1">✓ {y}</li>)}</ul>
+      {t.doan ? <p className="mt-2 font-serif text-[15px] leading-7">{t.doan}</p> : <ul className="mt-2 flex gap-3 text-sm">{(t.y ?? []).map((y) => <li key={y} className="rounded bg-white/70 px-2 py-1">✓ {y}</li>)}</ul>}
       <div className="mt-3 text-sm italic">Câu hỏi: {t.hoi}</div>
     </div>
   )
@@ -157,7 +157,8 @@ export function PhanCanhXem({ pc }: { pc: KetQuaPhanCanh }) {
       <div className="rounded-xl border border-[var(--vien)] bg-[#f6efe0] p-5 text-[#4a2e14]">
         <div className="text-xs font-bold tracking-wide">{kb.the.nhom}</div>
         <div className="mt-1 text-lg font-bold">{kb.the.tieu_de}</div>
-        <ul className="mt-2 flex flex-wrap gap-3 text-sm">{kb.the.y.map((y) => <li key={y} className="rounded bg-white/70 px-2 py-1">✓ {y}</li>)}</ul>
+        {kb.the.doan ? <><p className="mt-2 font-serif text-[15px] leading-7">{kb.the.doan}</p><div className="mt-1 text-sm italic">{kb.the.lien_he}</div></>
+          : <ul className="mt-2 flex flex-wrap gap-3 text-sm">{(kb.the.y ?? []).map((y) => <li key={y} className="rounded bg-white/70 px-2 py-1">✓ {y}</li>)}</ul>}
         <div className="mt-3 text-sm italic">Câu hỏi: {kb.the.hoi}</div>
       </div>
       <div className={the('p-4 text-sm')}>

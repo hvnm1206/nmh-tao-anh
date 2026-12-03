@@ -6,7 +6,7 @@ import type { Config } from '@netlify/functions'
 import { chayWorkflow, docTep, ghiTep } from '../lib/gh.mts'
 
 type Loi = { ai: string; chu: string }
-type KichBan = { ten: string; loi: Record<string, Loi>; the: { tieu_de: string; y: string[]; hoi: string; loi?: string[] }; [k: string]: unknown }
+type KichBan = { ten: string; loi: Record<string, Loi>; the: { tieu_de: string; y?: string[]; doan?: string; hoi: string; loi?: string[] }; [k: string]: unknown }
 type NhanVat = { id: string; loai: string }
 
 // Giọng theo hồ sơ nhân vật (Visual Bible v2 mục 6 + bộ nhân vật v1); loài mới lấy lần lượt giọng còn lại.
@@ -26,7 +26,7 @@ function themGiong(kb: KichBan, nhanVat: NhanVat[]) {
     const loai = nhanVat.find((n) => n.id === l.ai)?.loai ?? l.ai
     return { ten, voice: giongCua(l.ai), text: l.chu, huong_dan: l.ai === 'ke' ? HD_KE : `Nhân vật ${loai} trong truyện ngụ ngôn: đọc lời thoại tiếng Việt tự nhiên, rõ ràng, đúng cảm xúc của câu, nhịp nhanh vừa, không kéo dài.` }
   })
-  giong.push({ ten: 't01', voice: 'sage', text: `${kb.the.tieu_de}. ${kb.the.y.join('. ')}.`, huong_dan: 'Giọng điềm tĩnh, rõ, như người cố vấn tổng kết bài học cho người quản lý.' })
+  giong.push({ ten: 't01', voice: 'sage', text: kb.the.doan ? `${kb.the.tieu_de} ${kb.the.doan}` : `${kb.the.tieu_de}. ${(kb.the.y ?? []).join('. ')}.`, huong_dan: 'Giọng điềm tĩnh, ấm, như người cố vấn trò chuyện với người quản lý; nhịp chậm vừa, ngắt hơi tự nhiên giữa các câu.' })
   giong.push({ ten: 't02', voice: 'sage', text: kb.the.hoi, huong_dan: 'Giọng điềm tĩnh, gợi suy nghĩ, như đặt câu hỏi thảo luận.' })
   return { kb: { ...kb, the: { ...kb.the, loi: ['t01', 't02'] } }, giong }
 }

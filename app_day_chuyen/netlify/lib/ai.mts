@@ -101,14 +101,14 @@ Chuyển bản chữ ĐÃ DUYỆT thành phân cảnh. Quy tắc:
 4. Nhân vật (nhan_vat): chỉ những vai có thoại hoặc cần thần thái. Mã ngắn không dấu (ví dụ "vet", "vet_dau_dan"). Mô tả hình bằng tiếng Anh theo phong cách: con vật đứng hai chân như người, trang phục công sở đơn giản, một món nhận diện; hướng mặt; cỡ (lon/vua/nho); danh sách biểu cảm cần dùng (luôn có "thuong").
 5. Bối cảnh (boi_canh): nền cho cảnh "nv", tả bằng tiếng Anh, không có nhân vật, chừa khoảng đất trống giữa dưới.
 6. Hiệu ứng nhẹ cho mỗi cảnh, chọn từ: mua_nhe, mua, la, la_vang, bui, gio_bui, ruoi, nang, nong (0–2 cái, hợp cảnh).
-7. Thẻ cuối phim (the) rút gọn từ LỜI BÌNH đã có (không viết ý mới): nhom = "LỜI BÌNH"; tieu_de = câu mở đầu lời bình (giữ nguyên văn hoặc rút gọn sát nghĩa); y = đúng 3 ý ngắn rút từ lời bình; hoi = một câu hỏi mở để người xem tự liên hệ việc của mình.`
+7. Phần lời bình cuối phim (the) lấy từ LỜI BÌNH đã có (không viết ý mới, không gạch đầu dòng): nhom = "LỜI BÌNH"; tieu_de = câu mở đầu lời bình (giữ nguyên văn hoặc rút gọn sát nghĩa); doan = bản đọc liền mạch 60–100 chữ rút từ lời bình, GIỮ tình huống công việc cụ thể và cách làm, đọc lên trôi chảy như một người cố vấn nói chuyện; lien_he = dòng "Liên hệ quản trị: …" của lời bình; hoi = một câu hỏi mở để người xem tự liên hệ việc của mình.`
 
 export type PhanCanh = {
   loi: { ma: string; ai: string; chu: string }[]
   canh: { kieu: 'tranh' | 'nv'; loi: string[]; nen: string; mo_ta_anh: string; nv_trong_tranh: string[]; nv: { id: string; bieu: string }[]; hieu_ung: string[] }[]
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string; huong: 'trai' | 'phai'; co: 'lon' | 'vua' | 'nho'; bieu_cam: string[] }[]
   boi_canh: { ten: string; mo_ta: string }[]
-  the: { nhom: string; tieu_de: string; y: string[]; hoi: string }
+  the: { nhom: string; tieu_de: string; doan: string; lien_he: string; hoi: string }
 }
 
 export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, loiBinh?: string) {
@@ -123,7 +123,7 @@ export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, l
     canh: arr(o({ kieu: { type: 'string', enum: ['tranh', 'nv'] }, loi: arr(str), nen: str, mo_ta_anh: str, nv_trong_tranh: arr(str), nv: arr(o({ id: str, bieu: str })), hieu_ung: arr({ type: 'string', enum: ['mua_nhe', 'mua', 'la', 'la_vang', 'bui', 'gio_bui', 'ruoi', 'nang', 'nong'] }) })),
     nhan_vat: arr(o({ id: str, loai: str, mo_ta_hinh: str, huong: { type: 'string', enum: ['trai', 'phai'] }, co: { type: 'string', enum: ['lon', 'vua', 'nho'] }, bieu_cam: arr(str) })),
     boi_canh: arr(o({ ten: str, mo_ta: str })),
-    the: o({ nhom: str, tieu_de: str, y: arr(str), hoi: str }),
+    the: o({ nhom: str, tieu_de: str, doan: str, lien_he: str, hoi: str }),
   })
   const { ket, usage, mo_hinh } = await goiGpt(moHinh, HUONG_DAN_PHAN_CANH, dauVao, 'phan_canh', s)
   return { pc: ket as PhanCanh, usage, mo_hinh }
@@ -151,7 +151,7 @@ export function kiemCauTruc(pc: PhanCanh) {
     if (c.kieu === 'nv' && c.nv.length === 0) loi.push('Cảnh nhân vật không có nhân vật')
     if (c.kieu === 'nv' && c.nv.length > 4) loi.push('Cảnh nhân vật quá 4 vai')
   }
-  if (pc.the.y.length !== 3) loi.push('Thẻ quản trị phải có đúng 3 ý')
+  { const n = pc.the.doan.trim().split(/\s+/).length; if (n < 45 || n > 130) loi.push(`Đoạn lời bình cuối phim ${n} chữ, cần khoảng 60–100`) }
   return loi
 }
 
@@ -273,26 +273,32 @@ ${DNA_IP}
 
 ${TRUYEN_MAU}
 
-Viết lời bình đúng DNA phần lời bình: không kể lại truyện; điềm đạm, sắc sảo, phản biện; đi qua các tầng nhận diện → chiêm nghiệm → liên hệ quản lý, quản trị → ứng dụng (không bắt buộc đủ 4 tầng). Mở nhiều hướng để người đọc tự áp vào việc của họ, không khóa truyện vào một cách hiểu. Học thuyết dùng đúng bản chất, có căn cứ; không gán ghép, không khẩu hiệu. Độ dài như lời bình mẫu (khoảng 80–160 chữ).
+Lời bình là chỗ truyện gắn với CÔNG VIỆC. Yêu cầu (anh Hải 04/12: lời bình phải gắn với công việc cụ thể hơn, không được cụt):
+- Không kể lại truyện. Mở bằng một câu nhận diện bản chất, sắc và gọn.
+- Chiêm nghiệm: vì sao con người hay rơi vào điều đó (động cơ, nhận thức, lợi ích, giới hạn, nghịch lý).
+- Liên hệ công việc CỤ THỂ: dựng 1–2 tình huống công việc mà người xem của phiếu nhận ra ngay — ai (vai trò), đang làm việc gì, đứng trước quyết định gì, điều gì xảy ra. Tình huống phải có chi tiết của công việc thật (cuộc họp, kế hoạch, dự án, khách hàng, ngân sách, giao việc, báo cáo…), chọn theo đúng ý nghĩa của truyện và nhu cầu của phiếu, không chung chung kiểu "trong doanh nghiệp, nhiều nhà quản lý…".
+- Ứng dụng: chỉ ra cách làm cụ thể — một nguyên lý/phương pháp dùng đúng bản chất, và một việc người đọc có thể làm hoặc tự hỏi ngay trong công việc của mình.
+- Mở nhiều hướng: có thể nêu thêm một hướng áp dụng khác (cấp quản lý khác, cá nhân, đội nhóm) để người đọc tự áp vào việc của họ.
+- Viết thành văn xuôi liền mạch, các đoạn nối nhau, đọc xong thấy trọn ý; không gạch đầu dòng, không khẩu hiệu, không lên lớp. Khoảng 160–260 chữ.
 van_ban: lời bình (các đoạn cách nhau một dòng trống). lien_he: một dòng "Liên hệ quản trị: …" nêu tên khái niệm/học thuyết.`
 
 export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
-  const dauVao = [`NHU CẦU CỦA PHIẾU (cảm hứng quản trị): ${nhuCau}`, `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
+  const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
     gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
   const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'lien_he'], properties: { van_ban: { type: 'string' }, lien_he: { type: 'string' } } }
   const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
   return { lb: ket as { van_ban: string; lien_he: string }, usage }
 }
 
-const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Chấm theo phiếu kiểm định DNA, tiêu chí 7–9:
-7 Lời bình mở rộng nhận thức thay vì kể lại câu chuyện; 8 Liên hệ quản trị đúng bản chất và có căn cứ (học thuyết dùng đúng); 9 Người đọc có thể liên hệ với thực tế của họ (mở nhiều hướng, không khóa một cách hiểu). Kèm: không giáo điều, không khẩu hiệu sáo rỗng, không dài dòng.
+const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Chấm nghiêm như biên tập viên, theo phiếu kiểm định DNA và yêu cầu của anh Hải:
+7 Mở rộng nhận thức, không kể lại truyện; 8 Liên hệ quản trị đúng bản chất, có căn cứ (học thuyết dùng đúng, không gán ghép); 9 Người đọc liên hệ được với thực tế của họ (mở nhiều hướng); 10 CỤ THỂ: có ít nhất một tình huống công việc người xem nhận ra ngay (vai trò, việc, quyết định, hệ quả) và một cách làm áp dụng được — câu chung chung kiểu "nhiều nhà quản lý…" không tính; 11 TRỌN Ý: liền mạch, đọc xong không thấy cụt. Kèm: không giáo điều, không khẩu hiệu, không dài dòng.
 ${TRUYEN_MAU}
-Trả dat (true nếu đạt cả 3 tiêu chí và ngang tầm lời bình mẫu), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa).`
+Trả dat (true chỉ khi đạt cả 5 tiêu chí), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa và sửa thế nào).`
 
-export async function chamLoiBinh(truyen: Truyen, lb: { van_ban: string; lien_he: string }) {
+export async function chamLoiBinh(truyen: Truyen, lb: { van_ban: string; lien_he: string }, nhuCau?: string) {
   const moHinh = Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol'
   const s = { type: 'object', additionalProperties: false, required: ['dat', 'nhan_xet'], properties: { dat: { type: 'boolean' }, nhan_xet: { type: 'string' } } }
-  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_CHAM_LB, `TRUYỆN:\n${truyen.ban_chu}\n\nLỜI BÌNH:\n${lb.van_ban}\n${lb.lien_he}`, 'cham_loi_binh', s)
+  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_CHAM_LB, `${nhuCau ? `PHIẾU: ${nhuCau}\n\n` : ''}TRUYỆN:\n${truyen.ban_chu}\n\nLỜI BÌNH:\n${lb.van_ban}\n${lb.lien_he}`, 'cham_loi_binh', s)
   return { ...(ket as { dat: boolean; nhan_xet: string }), usage }
 }

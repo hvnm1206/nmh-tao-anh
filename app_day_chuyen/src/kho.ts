@@ -65,11 +65,14 @@ export async function taiMayChu() {
       const thuTu = (t: Tap) => (TAP_MAU.findIndex((m) => m.ma === t.ma) + 1 || 99) * 1000 + (Number(t.ma.replace(/\D/g, '')) || 0)
       const luatMay = d.luat ?? trangThai.luat
       // Bộ luật DNA (03/12 22:30): luật Truyện cũ trên máy chủ thay bằng bản DNA; luật khác giữ phần anh đã sửa
-      const coDna = luatMay.some((x) => x.ma === 'LB-01')
-      const nen = coDna ? luatMay : luatMay.filter((x) => x.tram !== 2)
+      // Nhóm luật (TR, LB…) mà bản mặc định có mã mới chưa có trên máy chủ → thay cả nhóm bằng bản mặc định; nhóm khác giữ phần anh đã sửa
+      const nhom = (ma: string) => ma.split('-')[0]
+      const cu = new Set(LUAT.filter((l) => !luatMay.some((x) => x.ma === l.ma)).map((l) => nhom(l.ma)).filter((n) => luatMay.some((x) => nhom(x.ma) === n)))
+      if (!luatMay.some((x) => x.ma === 'LB-01')) cu.add('TR')
+      const nen = luatMay.filter((x) => !cu.has(nhom(x.ma)))
       const thieu = LUAT.filter((l) => !nen.some((x) => x.ma === l.ma))
       trangThai = { tap: d.tap.map(chuanHoa).sort((a, b) => thuTu(a) - thuTu(b)), luat: [...nen, ...thieu] }
-      if (thieu.length || !coDna) void guiMayChu({ luat: trangThai.luat })
+      if (thieu.length) void guiMayChu({ luat: trangThai.luat })
       try { localStorage.setItem(KHOA, JSON.stringify(trangThai)) } catch { /* bỏ qua */ }
     }
     dongBo.daTai = true
@@ -219,7 +222,7 @@ export async function chayTram2(ma: string, baoTienDo: (s: string) => void) {
 
 // ---------------- Trạm 3 · Phân cảnh (chạy nền) ----------------
 export type KetQuaPhanCanh = {
-  kich_ban: { ten: string; nv: Record<string, Record<string, (string | null)[]>>; loi: Record<string, { ai: string; chu: string }>; canh: { kieu: string; anh?: string; nen?: string; loi: string[]; nv?: { id: string; bieu?: string }[]; hieu_ung?: string[] }[]; the: { nhom: string; tieu_de: string; y: string[]; hoi: string } }
+  kich_ban: { ten: string; nv: Record<string, Record<string, (string | null)[]>>; loi: Record<string, { ai: string; chu: string }>; canh: { kieu: string; anh?: string; nen?: string; loi: string[]; nv?: { id: string; bieu?: string }[]; hieu_ung?: string[] }[]; the: { nhom: string; tieu_de: string; y?: string[]; doan?: string; lien_he?: string; hoi: string } }
   spec: { anh: { ten: string; size: string; tu?: string; prompt: string }[]; chep_tu_tap_2d_ho: string[] }
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string }[]
   loi_binh?: { van_ban: string; lien_he: string; nhan_xet: string } | null

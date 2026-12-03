@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { ANH_HO, GIONG, KICH_BAN_HO, TEN_AI, THE_TRI_THUC, THONG_SO_PHIM_HO, TRAM, TRUYEN_VO, anh, tieng, type Tap } from './du_lieu/mau'
 import { Nhan, NutPhu, Trong, the } from './chung'
-import { chamTruyen, useKho, type KetQuaPhanCanh } from './kho'
+import { chamTruyen, useKho, uocTram45, NGAN_SACH_TAP, type KetQuaPhanCanh } from './kho'
+import type { Tap as TapT } from './du_lieu/mau'
 import type { KetCham, TruyenMay } from './du_lieu/mau'
 
 export const PHIM_HO = '/phim/vua_ho_2d.mp4' // bản 720p, dựng lại từ tap_2d_ho bằng may_2d
@@ -149,6 +150,69 @@ export function PhanCanhXem({ pc }: { pc: KetQuaPhanCanh }) {
         <div className="font-semibold">Đầu vào cho trạm 4: {pc.spec.anh.length} ảnh cần vẽ{pc.spec.chep_tu_tap_2d_ho.length ? `, ${pc.spec.chep_tu_tap_2d_ho.length} ảnh dùng lại từ thư viện` : ''}</div>
         <div className="mt-1 text-xs text-stone-600">Nhân vật mới: {pc.nhan_vat.filter((n) => !anhSan.has(n.id)).map((n) => `${n.loai} (${n.id})`).join(', ') || 'không'} · Ước chi phí vẽ ≈ {(pc.spec.anh.length * 0.05).toFixed(2)} USD (theo đo 02–03/12, 0,05 USD/ảnh; chưa phải số thật).</div>
       </div>
+    </div>
+  )
+}
+
+const RAW = 'https://raw.githubusercontent.com/hvnm1206/nmh-tao-anh/main/phim'
+
+export function BanNhapXem({ tap }: { tap: TapT }) {
+  const pc = tap.phan_canh!, kb = pc.kich_ban
+  const v = tap.tai_san?.run ?? 'x'
+  const anhUrl = (ten: string) => `${RAW}/${tap.thu_muc}/tai_san/${ten}.png?v=${v}`
+  const tiengUrl = (ten: string) => `${RAW}/${tap.thu_muc}/tai_san/${ten}.wav?v=${v}`
+  const tenAi = (ai: string) => (ai === 'ke' ? 'Người kể' : pc.nhan_vat.find((n) => n.id === ai)?.loai ?? ai)
+  if (!tap.tai_san) return <Trong>{tap.gh === 'tai_san' ? 'GitHub đang vẽ ảnh và đọc tiếng. Xong sẽ hiện bản nháp ở đây (ảnh từng cảnh + nghe từng câu).' : 'Chưa có ảnh và tiếng.'}</Trong>
+  return (
+    <div className="space-y-3">
+      <div className="text-sm text-stone-600">Bản nháp: ảnh tĩnh từng cảnh + nghe từng câu (tiếng gốc, chưa tăng tốc 1,3). Vẽ mới {tap.tai_san.so_anh} ảnh, đọc {tap.tai_san.so_giong} câu · ước {tap.tai_san.chi_phi_uoc.toFixed(2)} USD · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/tree/main/phim/${tap.thu_muc}/tai_san`}>xem tệp trên GitHub</a></div>
+      {kb.canh.map((c, i) => (
+        <div key={i} className={the('grid grid-cols-[360px_1fr] gap-4 p-3')}>
+          <div className="relative overflow-hidden rounded-lg bg-stone-100">
+            <img src={anhUrl(c.kieu === 'tranh' ? c.anh! : c.nen!)} alt="" className="aspect-[3/2] w-full object-cover" loading="lazy" />
+            {c.kieu === 'nv' && <div className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-1">{c.nv?.map((n) => { const b = kb.nv[n.id]?.[n.bieu ?? 'thuong'] ?? kb.nv[n.id]?.thuong; return b?.[0] ? <img key={n.id} src={anhUrl(b[0])} alt="" className="h-28 object-contain" /> : null })}</div>}
+            <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 text-xs text-white">{String(i + 1).padStart(2, '0')} · {c.kieu === 'tranh' ? 'tranh' : 'hoạt hình'}</span>
+          </div>
+          <div className="space-y-2 text-sm">
+            {c.loi.map((m) => <div key={m}><div><span className="mr-1 text-xs font-semibold text-stone-500">{tenAi(kb.loi[m].ai)}:</span>{kb.loi[m].chu}</div><audio controls preload="none" src={tiengUrl(m)} className="mt-1 h-8 w-72" /></div>)}
+          </div>
+        </div>
+      ))}
+      <div className={the('p-3 text-sm')}><b>Lời đọc thẻ quản trị</b><div className="mt-1 flex gap-4"><audio controls preload="none" src={tiengUrl('t01')} className="h-8 w-72" /><audio controls preload="none" src={tiengUrl('t02')} className="h-8 w-72" /></div></div>
+    </div>
+  )
+}
+
+export function PhimXem({ tap }: { tap: TapT }) {
+  if (!tap.phim) return <Trong>{tap.gh === 'dung' ? 'GitHub đang dựng phim (thường 5–10 phút). Xong phim hiện ở đây.' : 'Chưa dựng phim.'}</Trong>
+  const kb = tap.phan_canh!.kich_ban
+  return (
+    <div className="grid grid-cols-[1fr_320px] gap-5">
+      <video controls preload="metadata" src={tap.phim.url} className="w-full rounded-xl bg-black" />
+      <div className={the('h-fit space-y-2 p-4 text-sm')}>
+        <div><b>Độ dài:</b> {Math.floor(tap.phim.thoi_luong / 60)}:{String(Math.round(tap.phim.thoi_luong % 60)).padStart(2, '0')} · 720p</div>
+        <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
+        <div><a className="underline" href={tap.phim.url}>Tải MP4</a> · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
+      </div>
+    </div>
+  )
+}
+
+function Tram4Xem({ tap }: { tap: TapT }) {
+  const pc = tap.phan_canh
+  if (!pc) return <Trong>Chưa có phân cảnh.</Trong>
+  const uoc = uocTram45(pc.spec.anh.length, Object.keys(pc.kich_ban.loi).length + 2)
+  return (
+    <div className="space-y-3">
+      <div className={the('p-4 text-sm')}>
+        <div className="font-semibold">{pc.spec.anh.length} ảnh cần vẽ · {Object.keys(pc.kich_ban.loi).length + 2} câu cần đọc · ước {uoc.toFixed(2)} USD (ngân sách {NGAN_SACH_TAP} USD/tập)</div>
+        <div className="mt-1 text-xs text-stone-600">{uoc <= NGAN_SACH_TAP ? 'Trong ngân sách: máy tự chạy ngay sau trạm 3.' : 'Vượt ngân sách: máy chờ anh bấm duyệt chi ở góc trên.'} Ảnh nhân vật đã có trong thư viện dùng lại, không vẽ lại.</div>
+      </div>
+      {tap.tai_san ? <BanNhapXem tap={tap} /> : (
+        <div className={the('overflow-hidden')}>
+          <table className="w-full text-xs"><tbody>{pc.spec.anh.map((a) => <tr key={a.ten} className="border-t border-[var(--vien)] align-top"><td className="w-40 px-3 py-2 font-mono">{a.ten}</td><td className="w-20">{a.size}</td><td className="py-2 pr-3 text-stone-600">{a.prompt}</td></tr>)}</tbody></table>
+        </div>
+      )}
     </div>
   )
 }
@@ -304,6 +368,7 @@ function DauRaVo({ tram, tramHienTai, phanCanh }: { tram: number; tramHienTai: n
 
 export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
   if (tap.mau === 'ho') return <DauRaHo tram={tram} />
+  if (tram >= 4 && tap.tram >= 4) return tram === 4 ? <Tram4Xem tap={tap} /> : tram === 5 ? <BanNhapXem tap={tap} /> : <PhimXem tap={tap} />
   if (tap.mau === 'vo') return <DauRaVo tram={tram} tramHienTai={tap.tram} phanCanh={tap.phan_canh} />
   if (tram === 1) return (
     <div className={the('p-5 text-sm')}>

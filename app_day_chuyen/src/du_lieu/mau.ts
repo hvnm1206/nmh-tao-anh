@@ -163,6 +163,11 @@ export type Tap = {
   truyen?: TruyenMay
   viec?: string // mã việc đang chạy nền
   phan_canh?: import('../kho').KetQuaPhanCanh
+  thu_muc?: string // phim/<thu_muc> trong repo nmh-tao-anh (trạm 4–6)
+  gh?: 'tai_san' | 'dung' // việc đang chạy trên GitHub
+  tai_san?: { so_anh: number; so_giong: number; run: string; chi_phi_uoc: number }
+  phim?: { url: string; thoi_luong: number; run: string }
+  chi_phi?: Record<string, number> // USD theo trạm: t12, t3 (đo thật), t45 (ước)
   ma: string
   ten: string
   chu_de: string

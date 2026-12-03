@@ -178,7 +178,7 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
   const bieuDung: Record<string, Set<string>> = {}
   for (const c of pc.canh) for (const n of c.nv) (bieuDung[n.id] ??= new Set(['thuong'])).add(n.bieu || 'thuong')
   const nv: Record<string, Record<string, (string | null)[]>> = {}
-  const anhNhanVatMoi: { ten: string; size: string; background: string; tu?: string; prompt: string }[] = []
+  const anhNhanVatMoi: { ten: string; size: string; background: string; tu?: string | string[]; prompt: string }[] = []
   const chep: string[] = []
   const hNv: Record<string, number> = {}
   for (const n of pc.nhan_vat) {
@@ -210,7 +210,7 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
     if (c.kieu === 'tranh') {
       const tenAnh = `c${String(i + 1).padStart(2, '0')}`
       const tu = c.nv_trong_tranh.filter((id) => nv[id]).slice(0, 4).map((id) => nv[id].thuong[0]!)
-      anhCanh.push({ ten: tenAnh, size: '1536x1024', background: 'opaque', ...(tu.length ? { tu: tu.join(',') } : {}), prompt: `${c.mo_ta_anh}${tu.length ? ' Same character design as the reference images.' : ''}` })
+      anhCanh.push({ ten: tenAnh, size: '1536x1024', background: 'opaque', ...(tu.length ? { tu } : {}), prompt: `${c.mo_ta_anh}${tu.length ? ' Same character design as the reference images.' : ''}` })
       return { kieu: 'tranh', anh: tenAnh, loi: maLoi, may: MAY_MAU[soTranh++ % MAY_MAU.length], hieu_ung: c.hieu_ung }
     }
     const xs = X_THEO_SO[Math.min(c.nv.length, 4)]

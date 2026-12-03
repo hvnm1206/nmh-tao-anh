@@ -1,0 +1,139 @@
+{
+ "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "perrette",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A young human woman in flat 2D storybook style, standing upright in a simple cream office blouse, slate-blue skirt and brown loafers, with dark hair in a low bun. Her identifying accessory is a rust-red cloth cushion supporting a round cream earthenware milk jug on her head in the road shots. Three-quarter view facing screen right. The happy pose has a broad smile and both feet briefly clear of the ground in a small hop, with the jug beginning to tilt., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "perrette_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "perrette",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "perrette_vui",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "perrette",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: vui. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "duong_ra_cho",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A flat 2D rural lane in clear morning light, bordered by a low hedge on the left and a grassy verge on the right. Distant canvas market awnings peek above the far bend. Keep the lower center broad, level and unobstructed for a character to stand and hop, with clear space above for a head-carried jug. No characters, animals or lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "perrette"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide flat 2D storybook illustration of a sunny country lane leading toward distant canvas market awnings. Perrette strides to the right in her cream blouse, slate-blue skirt and brown loafers, one hand steadying a round cream earthenware milk jug on the rust-red cloth cushion atop her head. The lane curves gently across the composition, with enough open space ahead for a slow camera glide. Clean outlines, warm morning light, no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Perrette's imagined purchase fills a single flat 2D storybook frame: an unmarked cloth coin purse rests beside a broad wicker basket brimming with eggs on a simple market counter. The basket is the focal point, with the canopy and stall posts receding softly behind it. Warm diffuse light and slightly softened outlines distinguish the imagined market from the real lane. No figures, lettering or numerals."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Inside an imagined straw nest, one yellow chick pushes the cap of its eggshell up with its head while two newly hatched chicks stand nearby. All chicks have the same sex, round body, dot eyes and calm expression; only their tiny neck ribbons differ in color. A soft shaft of light crosses the straw from left to right. Flat 2D storybook illustration with softly faded distant edges and no lettering."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "perrette"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). In Perrette's imagined farmyard, she checks the latch of a sturdy wire run holding the grown hens. The hens share exactly the same body shape, features and calm expression, differing only in the color of their tiny neck ribbons. An empty wicker transport crate waits beside the gate. Perrette wears her cream blouse, slate-blue skirt and brown loafers. A diagonal fence line leads from the latch toward the flock under soft daylight. Flat 2D storybook illustration, no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). In Perrette's imagined farm, a plump pink pig eats from a low wooden trough in the foreground. Beyond the paddock gate, a cow and her calf stand together on a grassy rise, framed by the open gate and picked out by warm light. One continuous landscape connects the trough, gate and pasture, with softer edges in the distance. Flat 2D storybook illustration, no lettering."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "perrette"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A low, close view of the real country lane just after the jug breaks. Perrette's brown loafers and the hem of her slate-blue skirt are still at the top of the frame. Curved cream earthenware fragments lie between her feet and the foreground as milk spreads across the packed dirt and around small pebbles. The rust-red cushion lies just beyond the spill. Clear morning light, crisp flat 2D shapes, no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "voice": "sage",
+   "text": "Perrette lót một miếng đệm lên đầu, đặt bình sữa lên rồi rảo bước ra chợ.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l02",
+   "voice": "sage",
+   "text": "Dọc đường, cô nhẩm tính: bán sữa xong, cô sẽ mua một trăm quả trứng.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l03",
+   "voice": "sage",
+   "text": "Trứng nở ra gà con.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l04",
+   "voice": "sage",
+   "text": "Cô sẽ trông chừng lũ cáo; chỉ cần bán được chỗ gà nuôi lớn là đủ tiền mua một con lợn.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l05",
+   "voice": "sage",
+   "text": "Lợn thì dễ nuôi.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l06",
+   "voice": "sage",
+   "text": "Vỗ cho béo rồi đem bán, cô sẽ mua được cả bò lẫn bê.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l07",
+   "voice": "sage",
+   "text": "Nghĩ đến con bê nhảy nhót giữa đàn, Perrette vui quá, cũng nhảy lên một cái.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l08",
+   "voice": "sage",
+   "text": "Bình vỡ dưới chân cô, sữa loang trên mặt đường.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "t01",
+   "voice": "sage",
+   "text": "Kế hoạch bắt đầu mất chỗ dựa khi một kết quả dự kiến được dùng như thể nó đã có. Trong cuộc họp ngân sách quý, trưởng phòng kinh doanh có thể dự kiến dùng khoản khách hàng thanh toán cuối tháng để mở thêm một điểm bán. Khoản ấy nên có trong dự báo dòng tiền, nhưng phải tách khỏi số tiền hiện có thể chi. Khảo sát mặt bằng và hỏi giá vẫn làm được; còn đặt cọc là một cam kết khác. Nếu tiền về chậm, mốc đặt cọc cũng phải lùi, thay vì lấy tiền dành trả nhà cung cấp để giữ ngày khai trương.",
+   "huong_dan": "Giọng điềm tĩnh, ấm, như người cố vấn trò chuyện với người quản lý; nhịp chậm vừa, ngắt hơi tự nhiên giữa các câu."
+  },
+  {
+   "ten": "t02",
+   "voice": "sage",
+   "text": "Trong kế hoạch bạn đang làm, bước nào có thể tiến hành ngay và bước nào phải chờ một kết quả cụ thể mới được chốt?",
+   "huong_dan": "Giọng điềm tĩnh, gợi suy nghĩ, như đặt câu hỏi thảo luận."
+  }
+ ]
+}

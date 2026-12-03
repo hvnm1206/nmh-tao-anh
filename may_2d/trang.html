@@ -13,13 +13,17 @@
 #the .y{position:absolute;left:140px;top:440px;display:flex;gap:26px}
 #the .y span{font-size:40px;font-weight:800;padding:18px 34px;border:5px solid #2a2118;border-radius:22px;background:#fff;opacity:0}
 #the .h{position:absolute;left:140px;top:650px;font-size:52px;font-weight:600;line-height:1.35;max-width:1640px;opacity:0}
+#the.co_doan h1{font-size:58px;max-width:1640px}
+#the .d{position:absolute;left:140px;top:380px;max-width:1640px;font:500 40px/1.55 Georgia,'Times New Roman',serif;opacity:0}
+#the .lh{position:absolute;left:140px;top:390px;max-width:1640px;font:italic 600 36px/1.4 Inter,sans-serif;color:#8a5a2b;opacity:0}
+#the.co_doan .h{top:520px}
 #the .l{position:absolute;left:140px;bottom:90px;font-size:26px;font-weight:800;letter-spacing:.2em;color:#8a7a63}
 #nh{position:absolute;left:44px;top:34px;font:800 24px Inter,sans-serif;color:#fff;text-shadow:0 2px 6px #000;opacity:.8;letter-spacing:.12em}</style></head>
 <body><main><section data-duration="__TONG__"></section></main><canvas id="cv" width="1920" height="1080"></canvas>
 <div id="nh">NMH · NGỤ NGÔN QUẢN TRỊ</div>
 <div id="td"><b></b><i>NMH · NGỤ NGÔN QUẢN TRỊ</i></div>
 <div id="bb"><span></span><i id="du"></i></div><div id="pd"></div>
-<div id="the"><div class="n"></div><h1></h1><div class="y"></div><div class="h"></div><div class="l">NMH · NGỤ NGÔN QUẢN TRỊ</div></div>
+<div id="the"><div class="n"></div><h1></h1><div class="y"></div><div class="d"></div><div class="lh"></div><div class="h"></div><div class="l">NMH · NGỤ NGÔN QUẢN TRỊ</div></div>
 <script>{
 const D = __D__, I = {}, B = {}, CY = 1035;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), $ = id => document.getElementById(id);
@@ -34,7 +38,8 @@ gm.wait(Promise.all(D.anh.map(n => new Promise((ok, er) => { const i = new Image
 // thẻ quản trị
 $('td').querySelector('b').textContent = D.ten;
 const T = $('the'); T.querySelector('.n').textContent = D.the.nhom; T.querySelector('h1').textContent = D.the.tieu_de; T.querySelector('.h').textContent = D.the.hoi;
-T.querySelector('.y').innerHTML = D.the.y.map(s => '<span>' + s + '</span>').join(''); const SP = [...T.querySelectorAll('.y span')];
+if (D.the.doan) { T.classList.add('co_doan'); T.querySelector('.d').textContent = D.the.doan; T.querySelector('.lh').textContent = D.the.lien_he || ''; }
+T.querySelector('.y').innerHTML = (D.the.doan ? [] : D.the.y || []).map(s => '<span>' + s + '</span>').join(''); const SP = [...T.querySelectorAll('.y span')];
 
 function bieu(c, n, t) { let b = n.bieu || 'thuong'; for (const l of D.loi) if (l.canh === D.canh.indexOf(c) && n.doi && n.doi[l.ma] && t >= l.bd - .15) b = n.doi[l.ma]; return D.nv[n.id][b] ? b : 'thuong'; }
 function anhNV(c, n, t) { // [ảnh cần vẽ, ảnh gốc của biểu cảm] — miệng mở theo khung tiếng, chớp mắt theo lịch
@@ -114,5 +119,6 @@ gm.onFrame(t => {
   } else bb.style.opacity = 0;
   const th = sm(t, D.the.bd, D.the.bd + .7) * (1 - sm(t, D.tong - 1, D.tong)); T.style.opacity = th; $('nh').style.opacity = .8 * (1 - th);
   SP.forEach((s, k) => s.style.opacity = sm(t, D.the.t1 + 2.5 + k * 1.1, D.the.t1 + 3 + k * 1.1)); T.querySelector('.h').style.opacity = sm(t, D.the.t2 - .3, D.the.t2 + .3);
+  if (D.the.doan) { T.querySelector('.d').style.opacity = sm(t, D.the.t1 - .2, D.the.t1 + .5) * (1 - sm(t, D.the.t2 - .7, D.the.t2 - .1)); T.querySelector('.lh').style.opacity = sm(t, D.the.t2 - .3, D.the.t2 + .3); }
 });
 }</script></body></html>

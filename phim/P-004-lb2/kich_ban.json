@@ -1,0 +1,184 @@
+{
+ "ten": "Cô gái và bình sữa",
+ "toc_do": 1.3,
+ "nv": {
+  "perrette": {
+   "thuong": [
+    "perrette",
+    null,
+    "perrette_nham"
+   ],
+   "vui": [
+    "perrette_vui",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Perrette lót một miếng đệm lên đầu, đặt bình sữa lên rồi rảo bước ra chợ."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Dọc đường, cô nhẩm tính: bán sữa xong, cô sẽ mua một trăm quả trứng."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Trứng nở ra gà con."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Cô sẽ trông chừng lũ cáo; chỉ cần bán được chỗ gà nuôi lớn là đủ tiền mua một con lợn."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Lợn thì dễ nuôi."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Vỗ cho béo rồi đem bán, cô sẽ mua được cả bò lẫn bê."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Nghĩ đến con bê nhảy nhót giữa đàn, Perrette vui quá, cũng nhảy lên một cái."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Bình vỡ dưới chân cô, sữa loang trên mặt đường."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l02"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l03"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l04"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l05",
+    "l06"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "duong_ra_cho",
+   "loi": [
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "perrette",
+     "x": 960,
+     "h": 600,
+     "bieu": "vui"
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Kế hoạch bắt đầu mất chỗ dựa khi một kết quả dự kiến được dùng như thể nó đã có.",
+  "doan": "Trong cuộc họp ngân sách quý, trưởng phòng kinh doanh có thể dự kiến dùng khoản khách hàng thanh toán cuối tháng để mở thêm một điểm bán. Khoản ấy nên có trong dự báo dòng tiền, nhưng phải tách khỏi số tiền hiện có thể chi. Khảo sát mặt bằng và hỏi giá vẫn làm được; còn đặt cọc là một cam kết khác. Nếu tiền về chậm, mốc đặt cọc cũng phải lùi, thay vì lấy tiền dành trả nhà cung cấp để giữ ngày khai trương.",
+  "lien_he": "Liên hệ quản trị: Lập kế hoạch theo quan hệ phụ thuộc, dự báo dòng tiền và điều kiện chuyển giai đoạn.",
+  "hoi": "Trong kế hoạch bạn đang làm, bước nào có thể tiến hành ngay và bước nào phải chờ một kết quả cụ thể mới được chốt?",
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

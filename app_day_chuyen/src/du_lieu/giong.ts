@@ -6,7 +6,7 @@ export type Gioi = 'nam' | 'nu'
 export type Tuoi = 'tre_con' | 'thanh_nien' | 'trung_nien' | 'gia'
 export type Chat = 'tram_am' | 'tuoi_sang' | 'manh_me' | 'diu_dang' | 'soi_noi' | 'tu_tin' | 'kho_khan'
 export type GiongNoi = { gioi: Gioi; tuoi: Tuoi; chat: Chat }
-export type CauHinhGiong = { giong: string; toc_do: number; cao_do: number }
+export type CauHinhGiong = { giong: string; toc_do: number; cao_do: number; hz?: number } // hz: cao độ mục tiêu của vai; máy dựng đo giọng thật rồi chỉnh cho trúng
 
 // f0 = cao độ gốc đo thật (Hz, trung vị) trên câu mẫu tiếng Việt — thu_giong/f0.json, đo 04/12/2026.
 export const DANH_MUC: { ten: string; f0: number; gioi: Gioi; chat: Chat[] }[] = [
@@ -64,7 +64,7 @@ const F0 = (ten: string) => DANH_MUC.find((d) => d.ten === ten)?.f0 ?? 130
 const tron = (x: number) => Math.round(x * 100) / 100
 const cauHinh = (giong: string, hz: number): CauHinhGiong => {
   const cao = Math.min(1.4, Math.max(0.78, hz / F0(giong)))
-  return { giong, cao_do: tron(cao), toc_do: tron(Math.min(1.15, Math.max(0.7, 1 / cao))) }
+  return { giong, cao_do: tron(cao), toc_do: tron(Math.min(1.15, Math.max(0.7, 1 / cao))), hz: Math.round(hz) }
 }
 export const hzCua = (c: CauHinhGiong) => F0(c.giong) * c.cao_do
 
@@ -77,7 +77,7 @@ export function phanGiong(vai: { id: string; co?: string; giong_noi?: Partial<Gi
   const xa = (hz: number) => hzDaCo.every((h) => Math.max(h, hz) / Math.min(h, hz) >= CACH_TOI_THIEU)
   for (const v of vai) {
     const tv = GIONG_THU_VIEN[v.id]
-    if (tv && !daDung.has(tv.giong)) { daDung.add(tv.giong); ra[v.id] = { giong: tv.giong, cao_do: tv.cao_do, toc_do: tv.toc_do }; hzDaCo.push(hzCua(ra[v.id])) }
+    if (tv && !daDung.has(tv.giong)) { daDung.add(tv.giong); ra[v.id] = { giong: tv.giong, cao_do: tv.cao_do, toc_do: tv.toc_do, hz: Math.round(F0(tv.giong) * tv.cao_do) }; hzDaCo.push(hzCua(ra[v.id])) }
   }
   let thuTu = 0
   for (const v of vai) {

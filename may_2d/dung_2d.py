@@ -13,11 +13,39 @@ TS = os.path.join(TAP, 'tai_san'); OUT = RA + '.dung'; shutil.rmtree(OUT, ignore
 def chay(*a): subprocess.run(a, check=True)
 
 SPEC = json.load(open(os.path.join(TAP, 'spec.json'), encoding='utf-8')) if os.path.exists(os.path.join(TAP, 'spec.json')) else {}
-CAO = {g['ten']: g['google'].get('cao_do', 1) for g in SPEC.get('giong', []) if g.get('google')}
-def giong(ten):  # cắt lặng đầu/cuối, đổi cao độ theo vai (cách Ngáo), chỉnh tốc độ nếu kịch bản yêu cầu, chuẩn độ to; trả (thời lượng, chuỗi miệng mở theo khung)
-    w = f'{OUT}/a/{ten}.wav'; cd = CAO.get(ten, 1); td = K.get('toc_do', 1.3)
+
+def f0_cau(path):  # cao độ (Hz) từng khung có tiếng của một tệp giọng
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-ac', '1', '-ar', '24000', '-f', 's16le', '-'], capture_output=True, check=True).stdout, np.int16).astype(float)
+    sr, n, o = 24000, 1024, []
+    for i in range(0, len(x) - n, n // 2):
+        s = x[i:i + n]
+        if np.sqrt(np.mean(s ** 2)) < 800: continue
+        s = s - s.mean(); c = np.correlate(s, s, 'full')[n - 1:]; lo, hi = sr // 450, sr // 65; k = lo + np.argmax(c[lo:hi])
+        if c[k] > 0.4 * c[0]: o.append(sr / k)
+    return o
+
+# Mỗi vai: đo cao độ thật trên chính các câu của tập, chỉnh cho trúng cao độ mục tiêu (hz) của vai → các vai cách nhau đúng như đã phân.
+CAO, TEMPO, HZ = {}, {}, {}
+vai = {}
+for g in SPEC.get('giong', []):
+    if g.get('google'): vai.setdefault(g.get('ai', g['ten']), []).append(g)
+for ai, ds in vai.items():
+    gc = ds[0]['google']; muc = gc.get('hz')
+    do = [h for g in ds for h in f0_cau(f'{TS}/{g["ten"]}.wav')]
+    goc = float(np.median(do)) if do else 0
+    cd = min(1.4, max(0.78, muc / goc)) if muc and goc else gc.get('cao_do', 1)
+    for g in ds:
+        CAO[g['ten']] = cd; TEMPO[g['ten']] = 1 / (gc.get('toc_do', 1) * cd) if muc and goc else 1
+    HZ[ai] = round(goc * cd)
+    print(f'giọng {ai}: {gc["giong"]} gốc {goc:.0f} Hz → {HZ[ai]} Hz (mục tiêu {muc or "-"}), cao độ ×{cd:.2f}')
+h = sorted(HZ.items(), key=lambda x: x[1])
+gan = [(a, b, round(hb / ha, 2)) for (a, ha), (b, hb) in zip(h, h[1:]) if a != 'loi_binh' and b != 'loi_binh' and hb / ha < 1.15]
+print('KIỂM PHÂN BIỆT GIỌNG:', 'đạt' if not gan else f'CẢNH BÁO các vai gần nhau {gan}')
+
+def giong(ten):  # cắt lặng đầu/cuối, đổi cao độ theo vai (giữ nhịp nói), chỉnh tốc độ nếu kịch bản yêu cầu, chuẩn độ to; trả (thời lượng, chuỗi miệng mở theo khung)
+    w = f'{OUT}/a/{ten}.wav'; cd = CAO.get(ten, 1); tp = TEMPO.get(ten, 1) * K.get('toc_do', 1.3)
     cat = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
-    af = ['aresample=24000', cat] + ([f'asetrate={round(24000 * cd)}', 'aresample=24000'] if cd != 1 else []) + ([f'atempo={td}'] if td != 1 else [])
+    af = ['aresample=24000', cat] + ([f'asetrate={round(24000 * cd)}', 'aresample=24000'] if abs(cd - 1) > 0.01 else []) + ([f'atempo={tp:.3f}'] if abs(tp - 1) > 0.02 else [])
     chay('ffmpeg', '-loglevel', 'error', '-y', '-i', f'{TS}/{ten}.wav', '-af', ','.join(af + ['loudnorm=I=-16:TP=-2:LRA=7', 'aresample=48000']), '-ac', '1', w)
     with wave.open(w) as f: sr = f.getframerate(); x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(float)
     n = int(len(x) / sr * FPS); hop = sr // FPS

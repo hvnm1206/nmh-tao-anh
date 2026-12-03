@@ -96,7 +96,7 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string) {
 // Bố trí vị trí, chiều cao, máy quay do mã tính theo Visual Bible v2; lời phải trùng nguyên văn bản chữ (mã kiểm PC-01).
 const HUONG_DAN_PHAN_CANH = `Bạn là người phân cảnh của dự án "NMH Ngụ ngôn Quản trị" (hoạt hình 2D phẳng kiểu truyện tranh chuyển động).
 Chuyển bản chữ ĐÃ DUYỆT thành phân cảnh. Quy tắc:
-1. Lời (loi): chia bản chữ thành từng câu hoặc cụm câu ngắn để đọc, theo đúng thứ tự, GIỮ NGUYÊN VĂN từng chữ, không thêm, không bớt, không sửa. Lời thoại (dòng mở bằng "– ") bỏ dấu "– " và gán ai = mã nhân vật nói; lời kể gán ai = "ke". Câu chốt cuối truyện là lời kể.
+1. Lời (loi): chia bản chữ thành từng câu hoặc cụm câu ngắn để đọc, theo đúng thứ tự, GIỮ NGUYÊN VĂN từng chữ, không thêm, không bớt, không sửa. Lời thoại (mở bằng dấu gạch "–" hoặc "—", ở đầu dòng hay ngay sau dấu hai chấm) bỏ dấu gạch đó và gán ai = mã nhân vật nói; lời kể gán ai = "ke". Câu chốt cuối truyện là lời kể.
 2. Cảnh (canh): mỗi cảnh gồm 1–3 lời liền nhau. Cảnh có lời thoại hoặc khoảnh khắc cảm xúc của nhân vật → kieu "nv" (nhân vật đứng trên nền, mấp máy miệng, đổi nét mặt). Các cảnh còn lại → kieu "tranh" (một bức tranh kể chuyện, máy quay trượt chậm). Ưu tiên kể bằng tranh; chỉ dùng "nv" khi cần thần thái.
 3. Cảnh "nv": chọn nền trong danh sách bối cảnh, danh sách nhân vật có mặt (tối đa 4) kèm biểu cảm. Cảnh "tranh": viết mo_ta_anh bằng TIẾNG ANH, tả MỘT cảnh duy nhất trọn khung hình (không chia ô, không lưới, không khung viền, không phải trang truyện tranh — đừng dùng các từ panel/comic page/diptych/split), bố cục, hành động, ánh sáng, nhân vật nào có mặt (ghi mã nhân vật vào nv_trong_tranh); không có chữ trong tranh. Nhiều cá thể cùng một loài trong tranh: tất cả giữ đúng thiết kế của ảnh tham chiếu loài đó (cùng giới, cùng dáng, cùng nét mặt), chỉ khác nhau một chi tiết nhỏ như màu áo. Đàn/bầy làm nền vẽ thẳng trong tranh, không cần mã nhân vật.
 4. Nhân vật (nhan_vat): chỉ những vai có thoại hoặc cần thần thái. Mã ngắn không dấu (ví dụ "vet", "vet_dau_dan"). Mô tả hình bằng tiếng Anh theo phong cách: con vật đứng hai chân như người, trang phục công sở đơn giản, một món nhận diện; hướng mặt; cỡ (lon/vua/nho); danh sách biểu cảm cần dùng (luôn có "thuong"); giọng nói (giong_noi) theo mô tả: ` + MO_TA_GIONG_NOI + `
@@ -132,7 +132,8 @@ export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, l
 }
 
 // PC-01: lời ghép lại phải trùng nguyên văn bản chữ (bỏ khác biệt khoảng trắng và dấu gạch thoại).
-const chuan = (x: string) => x.normalize('NFC').replace(/^[\s–-]+/gm, '').replace(/\s+/g, ' ').trim()
+// Dấu gạch mở lời thoại (– hoặc —, đầu dòng hoặc sau dấu hai chấm/chấm câu) không phải chữ của truyện: bỏ khi so nguyên văn.
+const chuan = (x: string) => x.normalize('NFC').replace(/^[\s–—-]+/gm, '').replace(/([:.!?…])\s*[–—]\s*/g, '$1 ').replace(/\s+/g, ' ').trim()
 export function kiemNguyenVan(banChu: string, pc: PhanCanh) {
   const a = chuan(banChu), b = chuan(pc.loi.map((l) => l.chu).join(' '))
   if (a === b) return null

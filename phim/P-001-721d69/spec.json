@@ -1,0 +1,199 @@
+{
+ "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "su_tu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An upright anthropomorphic lion with a rounded russet mane, a simple ochre office jacket over a cream shirt, and a distinctive brass leaf lapel pin. Flat 2D motion-comic design with a clear silhouette and clean outlines., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "su_tu_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "su_tu",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "su_tu_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "su_tu",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "su_tu_vui",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "su_tu",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: vui. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "su_tu_vui_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "su_tu_vui",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "hai_ly",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An upright anthropomorphic beaver with dark brown fur, visible front teeth, and a broad flat tail. Wears a simple slate-blue office vest over a pale shirt, with one distinctive rolled green neckerchief. Flat 2D motion-comic design with clear outlines., standing upright on two legs like a person, three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "go_nhin_bai_lan",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Flat 2D motion-comic background in soft morning sunlight, viewed from the crest of a grassy mound. The upper riverbank curves across the middle distance on the right, while a raised lip of earth and a dense strip of reeds hide the lower stream. Keep a broad, uncluttered patch of short grass at the lower center for character placement. No characters, lettering, or numerals. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "hai_ly"
+   ],
+   "prompt": "Flat 2D motion-comic panel in soft morning light. On the left bank, a crew of upright rabbits in plain work vests ties branches into bundles. In the foreground, one rabbit braces a finished bundle while another tugs the vine to test the knot; farther right, two rabbits roll an already checked bundle toward the water. At the far right, hai_ly waits in the shallows beside the low dam under construction. No lettering or numerals. Same character design as the reference images."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "su_tu"
+   ],
+   "prompt": "Over-the-shoulder view from behind su_tu on the grassy mound, his ochre jacket and brass leaf pin visible in profile. A sunlit strip of upper bank frames several branch bundles rolling into view. The slope hides the rabbits' tying area, and a dense band of reeds hides the lower stream and dam. No lettering or numerals. Same character design as the reference images."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "su_tu"
+   ],
+   "prompt": "Wide flat 2D panel along the sunny bank. At left, upright rabbits in work vests hurry between branch piles; in the foreground, a rabbit pushes a bundle with its shoulder as soon as the knot is tied, the loose vine tail still swinging. More bundles roll in close succession toward the water at right. Small on the background mound, su_tu leans forward with one paw cupped beside his mouth. No lettering or numerals. Same character design as the reference images."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "hai_ly"
+   ],
+   "prompt": "Low water-level motion-comic panel beneath a curtain of reeds, in cool shade. At left, hai_ly braces against the fast current, gripping the vine of the first bundle. At center, the knot has just slipped open; the vine trails loose and the branches fan apart toward the right in narrow streaks of white foam. No lettering or numerals. Same character design as the reference images."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "hai_ly"
+   ],
+   "prompt": "Wide, low flat 2D panel under the reeds. Dripping and standing on the muddy bank, hai_ly threads a vine around a small pile of recovered branches. A wet drag trail leads from the pile to the stream, where a few loose branches still drift separately out of reach. Cool shade covers the bank, with a thin band of sunlight on the moving water. No lettering or numerals. Same character design as the reference images."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "su_tu",
+    "hai_ly"
+   ],
+   "prompt": "Tall flat 2D closing panel composed for a slow downward camera pan. At the top, su_tu surveys twelve delivered bundles lined up on the sunlit upper bank. A dense diagonal of reeds cuts off his view of the shaded stream below. At the bottom, hai_ly kneels at the waterline beside the first bundle, still retying it; across the water, the place where it should go in the unfinished dam remains empty. No lettering or numerals. Same character design as the reference images."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "voice": "sage",
+   "text": "Đàn Thỏ bó cành trên bờ cho Hải ly kéo xuống suối đắp đập.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l02",
+   "voice": "sage",
+   "text": "Bó xong, cả đàn giật thử dây leo rồi mới lăn cành ra mép nước.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l03",
+   "voice": "sage",
+   "text": "Trên gò, Sư tử chỉ trông thấy những bó cành lăn ra.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l04",
+   "voice": "sage",
+   "text": "Thấy mấy bó lăn liền nhau, Sư tử reo:",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l05",
+   "voice": "ash",
+   "text": "Giỏi! Cứ nhanh thế!",
+   "huong_dan": "Nhân vật Sư tử trong truyện ngụ ngôn: đọc lời thoại tiếng Việt tự nhiên, rõ ràng, đúng cảm xúc của câu, nhịp nhanh vừa, không kéo dài."
+  },
+  {
+   "ten": "l06",
+   "voice": "sage",
+   "text": "Đàn Thỏ thôi giật thử dây.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l07",
+   "voice": "sage",
+   "text": "Vừa thắt nút, chúng đã lăn bó cành đi.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l08",
+   "voice": "sage",
+   "text": "Tiếng khen trên gò mỗi lúc một dồn.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l09",
+   "voice": "sage",
+   "text": "Dưới đám lau, Hải ly kéo bó đầu tiên qua chỗ nước xiết.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l10",
+   "voice": "sage",
+   "text": "Dây tuột, cành bung ra.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l11",
+   "voice": "sage",
+   "text": "Hải ly bơi vớt từng cành, tha lên bờ buộc lại.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l12",
+   "voice": "sage",
+   "text": "Trên gò, Sư tử đã đếm đến mười hai.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "l13",
+   "voice": "sage",
+   "text": "Dưới suối, Hải ly vẫn chưa đặt được bó đầu tiên.",
+   "huong_dan": "Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu."
+  },
+  {
+   "ten": "t01",
+   "voice": "sage",
+   "text": "Chỉ tính việc là xong khi khâu nhận có thể dùng ngay kết quả bàn giao.. Chốt tiêu chí bàn giao với khâu nhận.. Tính thời gian làm lại vào thời gian hoàn thành.. Khen tốc độ đi kèm chất lượng bàn giao..",
+   "huong_dan": "Giọng điềm tĩnh, rõ, như người cố vấn tổng kết bài học cho người quản lý."
+  },
+  {
+   "ten": "t02",
+   "voice": "sage",
+   "text": "Trong nhóm của bạn, việc nào đang được tính là xong trước khi người nhận xác nhận có thể dùng ngay?",
+   "huong_dan": "Giọng điềm tĩnh, gợi suy nghĩ, như đặt câu hỏi thảo luận."
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "ten": "Mười hai bó cành",
+ "toc_do": 1.3,
+ "nv": {
+  "su_tu": {
+   "thuong": [
+    "su_tu",
+    "su_tu_mo",
+    "su_tu_nham"
+   ],
+   "vui": [
+    "su_tu_vui",
+    "su_tu_vui_mo",
+    null
+   ]
+  },
+  "hai_ly": {
+   "thuong": [
+    "hai_ly",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Đàn Thỏ bó cành trên bờ cho Hải ly kéo xuống suối đắp đập."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Bó xong, cả đàn giật thử dây leo rồi mới lăn cành ra mép nước."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Trên gò, Sư tử chỉ trông thấy những bó cành lăn ra."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Thấy mấy bó lăn liền nhau, Sư tử reo:"
+  },
+  "l05": {
+   "ai": "su_tu",
+   "chu": "Giỏi! Cứ nhanh thế!"
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Đàn Thỏ thôi giật thử dây."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Vừa thắt nút, chúng đã lăn bó cành đi."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Tiếng khen trên gò mỗi lúc một dồn."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Dưới đám lau, Hải ly kéo bó đầu tiên qua chỗ nước xiết."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Dây tuột, cành bung ra."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Hải ly bơi vớt từng cành, tha lên bờ buộc lại."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Trên gò, Sư tử đã đếm đến mười hai."
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Dưới suối, Hải ly vẫn chưa đặt được bó đầu tiên."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "go_nhin_bai_lan",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "su_tu",
+     "x": 960,
+     "h": 700,
+     "bieu": "vui"
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l06",
+    "l07",
+    "l08"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09",
+    "l10"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l11"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l12",
+    "l13"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "THẺ QUẢN TRỊ · CHẤT LƯỢNG BÀN GIAO",
+  "tieu_de": "Chỉ tính việc là xong khi khâu nhận có thể dùng ngay kết quả bàn giao.",
+  "y": [
+   "Chốt tiêu chí bàn giao với khâu nhận.",
+   "Tính thời gian làm lại vào thời gian hoàn thành.",
+   "Khen tốc độ đi kèm chất lượng bàn giao."
+  ],
+  "hoi": "Trong nhóm của bạn, việc nào đang được tính là xong trước khi người nhận xác nhận có thể dùng ngay?",
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

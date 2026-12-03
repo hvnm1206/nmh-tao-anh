@@ -4,31 +4,20 @@
 //   GET  ?thu_muc=…                                           → {tai_san: ket_qua|null, dung: ket_qua|null}
 import type { Config } from '@netlify/functions'
 import { chayWorkflow, docTep, ghiTep } from '../lib/gh.mts'
+import { GIONG_KE, GIONG_LOI_BINH, phanGiong, type GiongNoi } from '../../src/du_lieu/giong.ts'
 
 type Loi = { ai: string; chu: string }
 type KichBan = { ten: string; loi: Record<string, Loi>; the: { tieu_de: string; y?: string[]; doan?: string; hoi: string; loi?: string[] }; [k: string]: unknown }
-type NhanVat = { id: string; loai: string }
+type NhanVat = { id: string; loai: string; co?: string; giong_noi?: Partial<GiongNoi> }
 
-// Giọng theo hồ sơ nhân vật (Visual Bible v2 mục 6 + bộ nhân vật v1); loài mới lấy lần lượt giọng còn lại.
-const GIONG_CO: Record<string, string> = { ke: 'sage', cu: 'sage', ho: 'onyx', trau: 'echo', cao: 'verse', khi: 'ash' }
-const GIONG_THEM = ['ash', 'coral', 'echo', 'ballad', 'verse', 'onyx', 'shimmer']
-const HD_KE = 'Người kể chuyện tiếng Việt cuốn hút, nhịp NHANH vừa phải như kể chuyện trên YouTube, giọng rõ, có năng lượng, nhấn nhá cảm xúc, không kéo dài, không ngắt nghỉ lâu giữa các câu.'
-
-function themGiong(kb: KichBan, nhanVat: NhanVat[]) {
-  const dung = new Map<string, string>()
-  let i = 0
-  const giongCua = (ai: string) => {
-    if (GIONG_CO[ai]) return GIONG_CO[ai]
-    if (!dung.has(ai)) dung.set(ai, GIONG_THEM[i++ % GIONG_THEM.length])
-    return dung.get(ai)!
-  }
-  const giong = Object.entries(kb.loi).map(([ten, l]) => {
-    const loai = nhanVat.find((n) => n.id === l.ai)?.loai ?? l.ai
-    return { ten, voice: giongCua(l.ai), text: l.chu, huong_dan: l.ai === 'ke' ? HD_KE : `Nhân vật ${loai} trong truyện ngụ ngôn: đọc lời thoại tiếng Việt tự nhiên, rõ ràng, đúng cảm xúc của câu, nhịp nhanh vừa, không kéo dài.` }
-  })
-  giong.push({ ten: 't01', voice: 'sage', text: kb.the.doan ? `${kb.the.tieu_de} ${kb.the.doan}` : `${kb.the.tieu_de}. ${(kb.the.y ?? []).join('. ')}.`, huong_dan: 'Giọng điềm tĩnh, ấm, như người cố vấn trò chuyện với người quản lý; nhịp chậm vừa, ngắt hơi tự nhiên giữa các câu.' })
-  giong.push({ ten: 't02', voice: 'sage', text: kb.the.hoi, huong_dan: 'Giọng điềm tĩnh, gợi suy nghĩ, như đặt câu hỏi thảo luận.' })
-  return { kb: { ...kb, the: { ...kb.the, loi: ['t01', 't02'] } }, giong }
+// Trạm 5: giọng Google Chirp3-HD tiếng Việt. Mỗi vai có thoại được phân một giọng + cao độ riêng (src/du_lieu/giong.ts).
+export function themGiong(kb: KichBan, nhanVat: NhanVat[]) {
+  const noi = [...new Set(Object.values(kb.loi).map((l) => l.ai).filter((a) => a !== 'ke'))]
+  const cauHinh = phanGiong(noi.map((id) => nhanVat.find((n) => n.id === id) ?? { id }))
+  const giong = Object.entries(kb.loi).map(([ten, l]) => ({ ten, ai: l.ai, text: l.chu.replace(/^[–—-]\s*/, ''), google: l.ai === 'ke' ? GIONG_KE : cauHinh[l.ai] }))
+  giong.push({ ten: 't01', ai: 'loi_binh', text: kb.the.doan ? `${kb.the.tieu_de} ${kb.the.doan}` : `${kb.the.tieu_de}. ${(kb.the.y ?? []).join('. ')}.`, google: GIONG_LOI_BINH })
+  giong.push({ ten: 't02', ai: 'loi_binh', text: kb.the.hoi, google: GIONG_LOI_BINH })
+  return { kb: { ...kb, toc_do: 1, the: { ...kb.the, loi: ['t01', 't02'] } }, giong }
 }
 
 export default async (req: Request) => {

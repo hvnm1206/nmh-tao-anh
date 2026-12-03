@@ -1,0 +1,74 @@
+# Máy dựng phim hoạt hình 2D phẳng từ kịch bản dạng dữ liệu (kich_ban.json).
+# Cảnh "nv": nhân vật đứng trên nền, miệng mở/đóng theo độ to giọng, chớp mắt, đổi biểu cảm, bong bóng thoại, máy quay theo người nói.
+# Cảnh "tranh": một ảnh cảnh, máy quay trượt/đẩy chậm, lời kể thành phụ đề.
+# Dùng: python3 dung_2d.py <thư mục tập> <tệp mp4 ra> [--chi-trang]
+import json, os, shutil, subprocess, sys, wave, numpy as np
+
+TAP, RA = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
+GM = os.environ.get('GIVEMOTION', '/home/claude/goc/may_phim/cong_cu/givemotion/src/cli.js')
+DAY = os.path.dirname(os.path.abspath(__file__)); FPS = 24
+K = json.load(open(os.path.join(TAP, 'kich_ban.json'), encoding='utf-8'))
+TS = os.path.join(TAP, 'tai_san'); OUT = RA + '.dung'; shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/a')
+
+def chay(*a): subprocess.run(a, check=True)
+
+def giong(ten):  # chỉnh tốc độ (giữ cao độ), chuẩn độ to từng câu, trả về (thời lượng, chuỗi miệng mở theo khung)
+    w = f'{OUT}/a/{ten}.wav'
+    chay('ffmpeg', '-loglevel', 'error', '-y', '-i', f'{TS}/{ten}.wav', '-af',
+         f'atempo={K.get("toc_do", 1.3)},loudnorm=I=-16:TP=-2:LRA=7,aresample=48000', '-ac', '1', w)
+    with wave.open(w) as f: sr = f.getframerate(); x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(float)
+    n = int(len(x) / sr * FPS); hop = sr // FPS
+    rms = np.array([np.sqrt(np.mean(x[i * hop:(i + 1) * hop] ** 2)) for i in range(n)])
+    mo = (rms > 0.22 * np.percentile(rms, 95)).astype(int)
+    for i in range(4, n):  # không mở liền quá 4 khung: chèn 1 khung đóng cho ra nhịp nói
+        if mo[i] and mo[i - 1] and mo[i - 2] and mo[i - 3] and mo[i - 4]: mo[i] = 0
+    return len(x) / sr, ''.join(map(str, mo))
+
+# Lịch thời gian: mỗi cảnh nối tiếp, mỗi câu cách nhau một nhịp ngắn
+t, loi, canh = 0.0, [], []
+for ci, c in enumerate(K['canh']):
+    bd = t; t += 1.2 if ci == 0 else 0.45
+    for ma in c['loi']:
+        L = K['loi'][ma]; d, mo = giong(ma)
+        loi.append({'ma': ma, 'ai': L['ai'], 'chu': L['chu'], 'bd': round(t, 3), 'kt': round(t + d, 3), 'mo': mo, 'rung': L.get('rung', False), 'canh': ci})
+        t += d + 0.35
+    t += 0.4; canh.append(dict(c, bd=round(bd, 3), kt=round(t, 3)))
+the = dict(K['the'], bd=round(t, 3)); t += 1.0; am_the = []
+for ma in the['loi']:
+    d, _ = giong(ma); am_the.append((ma, t)); t += d + 0.7
+tong = round(t + 2.0, 3); the['tong'] = tong; the['t1'] = am_the[0][1]; the['t2'] = am_the[-1][1]
+
+rng = np.random.default_rng(7); chop = {}
+for ma in K['nv']:  # lịch chớp mắt riêng cho từng nhân vật
+    s, ds = rng.uniform(0.6, 2.0), []
+    while s < tong: ds.append(round(s, 2)); s += rng.uniform(2.2, 4.2)
+    chop[ma] = ds
+
+anh = sorted({x for c in canh for x in ([c.get('anh')] if c['kieu'] == 'tranh' else [c['nen']]) } |
+             {x for nv in K['nv'].values() for b in nv.values() for x in b if x})
+for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
+D = {'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten']}
+html = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__D__', json.dumps(D, ensure_ascii=False)).replace('__TONG__', f'{tong:.3f}')
+open(OUT + '/index.html', 'w', encoding='utf-8').write(html)
+print(f'tong {tong:.1f}s, {len(canh)} cảnh, {len(loi)} câu')
+if '--chi-trang' in sys.argv: sys.exit()
+
+# Hình: GiveMotion dựng trang thành video (không tiếng)
+chay('node', GM, 'render', OUT + '/index.html', '--no-cache', '-o', OUT + '/hinh.mp4')
+
+# Tiếng: các câu đặt đúng giây, nhạc nền tổng hợp -32 LUFS tự hạ khi có lời, tổng -14 LUFS
+chay('ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
+     f"aevalsrc='0.05*sin(2*PI*55*t)*(0.6+0.4*sin(2*PI*0.07*t))+0.035*sin(2*PI*82.4*t)*(0.6+0.4*sin(2*PI*0.05*t+1))+0.025*sin(2*PI*110*t)*(0.5+0.5*sin(2*PI*0.09*t+2))':s=48000:d={tong:.2f}",
+     '-af', f'lowpass=f=900,afade=t=in:d=3,afade=t=out:st={tong - 4:.2f}:d=4', OUT + '/nhac.wav')
+cau = [(l['ma'], l['bd']) for l in loi] + am_the
+ins, fl = [], []
+for i, (ma, bd) in enumerate(cau):
+    ins += ['-i', f'{OUT}/a/{ma}.wav']; fl.append(f'[{i}:a]adelay={int(bd * 1000)}:all=1[v{i}]')
+n = len(cau); ins += ['-i', OUT + '/nhac.wav', '-i', OUT + '/hinh.mp4']
+fl.append(''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad,atrim=0:{tong:.3f},asplit=2[gong][khoa]')
+fl.append(f'[{n}:a]loudnorm=I=-32:TP=-9,aresample=48000[nhac]')
+fl.append('[nhac][khoa]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[nhacg]')
+fl.append('[gong][nhacg]amix=inputs=2:normalize=0,alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
+chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', f'{n + 1}:v', '-map', '[out]',
+     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{tong:.3f}', '-movflags', '+faststart', RA)
+print('xong', RA)

@@ -1,0 +1,93 @@
+<!doctype html>
+<html data-width="1920" data-height="1080" data-fps="24" data-background="#000"><head><meta charset="utf-8"><title>Phim 2D</title>
+<style>body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;inset:0}
+#bb{position:absolute;left:0;top:0;max-width:760px;padding:22px 36px;background:#fff;border:5px solid #1d1d1f;border-radius:44px;font:800 44px/1.22 Inter,sans-serif;color:#1d1d1f;text-align:center;opacity:0;transform-origin:50% 100%}
+#du{position:absolute;bottom:-21px;width:34px;height:34px;background:#fff;border-right:5px solid #1d1d1f;border-bottom:5px solid #1d1d1f;transform:rotate(45deg)}
+#pd{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);width:1500px;text-align:center;font:700 44px/1.3 Inter,sans-serif;color:#fffdf5;text-shadow:0 0 6px #000,0 3px 10px #000,0 0 22px rgba(0,0,0,.8)}
+#td{position:absolute;left:0;right:0;top:360px;text-align:center;opacity:0}
+#td b{display:inline-block;font:900 118px/1.1 Inter,sans-serif;color:#fff;-webkit-text-stroke:7px #1d1d1f;paint-order:stroke fill;padding:0 30px}
+#td i{display:block;font:800 30px Inter,sans-serif;letter-spacing:.3em;margin-top:22px;font-style:normal;color:#fff;text-shadow:0 2px 8px #000}
+#the{position:absolute;inset:0;background:#f6efe1;opacity:0;color:#2a2118;font-family:Inter,sans-serif}
+#the .n{position:absolute;left:140px;top:120px;font-size:26px;font-weight:800;letter-spacing:.25em;color:#b5542b}
+#the h1{position:absolute;left:136px;top:170px;margin:0;font:900 74px/1.15 Inter,sans-serif;max-width:1650px}
+#the .y{position:absolute;left:140px;top:440px;display:flex;gap:26px}
+#the .y span{font-size:40px;font-weight:800;padding:18px 34px;border:5px solid #2a2118;border-radius:22px;background:#fff;opacity:0}
+#the .h{position:absolute;left:140px;top:650px;font-size:52px;font-weight:600;line-height:1.35;max-width:1640px;opacity:0}
+#the .l{position:absolute;left:140px;bottom:90px;font-size:26px;font-weight:800;letter-spacing:.2em;color:#8a7a63}
+#nh{position:absolute;left:44px;top:34px;font:800 24px Inter,sans-serif;color:#fff;text-shadow:0 2px 6px #000;opacity:.8;letter-spacing:.12em}</style></head>
+<body><main><section data-duration="__TONG__"></section></main><canvas id="cv" width="1920" height="1080"></canvas>
+<div id="nh">NMH · NGỤ NGÔN QUẢN TRỊ</div>
+<div id="td"><b></b><i>NMH · NGỤ NGÔN QUẢN TRỊ</i></div>
+<div id="bb"><span></span><i id="du"></i></div><div id="pd"></div>
+<div id="the"><div class="n"></div><h1></h1><div class="y"></div><div class="h"></div><div class="l">NMH · NGỤ NGÔN QUẢN TRỊ</div></div>
+<script>{
+const D = __D__, I = {}, B = {}, CY = 1035;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), $ = id => document.getElementById(id);
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = (t, a, b) => { const x = cl((t - a) / (b - a)); return x * x * (3 - 2 * x); }, lp = (a, b, x) => a + (b - a) * x;
+function hop(img) { // khung bao phần có hình (bỏ nền trong suốt) để đặt chân nhân vật đúng mặt đất
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height).data; let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
+  for (let y = 0; y < c.height; y += 2) for (let i = 0; i < c.width; i += 2) if (d[(y * c.width + i) * 4 + 3] > 40) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 }; }
+gm.wait(Promise.all(D.anh.map(n => new Promise((ok, er) => { const i = new Image(); i.onload = () => { I[n] = i; ok(); }; i.onerror = () => er(new Error(n)); i.src = 'a/' + n + '.png'; })))
+  .then(() => { for (const nv of Object.values(D.nv)) for (const b of Object.values(nv)) B[b[0]] = hop(I[b[0]]); }));
+// thẻ quản trị
+$('td').querySelector('b').textContent = D.ten;
+const T = $('the'); T.querySelector('.n').textContent = D.the.nhom; T.querySelector('h1').textContent = D.the.tieu_de; T.querySelector('.h').textContent = D.the.hoi;
+T.querySelector('.y').innerHTML = D.the.y.map(s => '<span>' + s + '</span>').join(''); const SP = [...T.querySelectorAll('.y span')];
+
+function bieu(c, n, t) { let b = n.bieu || 'thuong'; for (const l of D.loi) if (l.canh === D.canh.indexOf(c) && n.doi && n.doi[l.ma] && t >= l.bd - .15) b = n.doi[l.ma]; return D.nv[n.id][b] ? b : 'thuong'; }
+function anhNV(c, n, t) { // [ảnh cần vẽ, ảnh gốc của biểu cảm] — miệng mở theo khung tiếng, chớp mắt theo lịch
+  const bs = D.nv[n.id][bieu(c, n, t)], l = D.loi.find(l => l.ai === n.id && t >= l.bd && t < l.kt);
+  if (l && bs[1] && l.mo[Math.floor((t - l.bd) * 24)] === '1') return [bs[1], bs[0]];
+  if (bs[2] && D.chop[n.id].some(s => t >= s && t < s + .13)) return [bs[2], bs[0]];
+  return [bs[0], bs[0]]; }
+function phu(img, z, ox, oy) { const k = Math.max(1920 / img.width, 1080 / img.height) * z, w = img.width * k, h = img.height * k;
+  ctx.drawImage(img, 960 - w / 2 + ox * (w - 1920) / 2, 540 - h / 2 + oy * (h - 1080) / 2, w, h); }
+function mayNV(c, t) { // máy quay cảnh nhân vật: đẩy nhẹ, nghiêng về người đang nói
+  let cx = c.tam || 960, z = 1.0 + .035 * sm(t, c.bd, c.kt), w = 0, sx = cx;
+  for (const l of D.loi) { const n = c.nv.find(n => n.id === l.ai); if (!n) continue; const q = sm(t, l.bd - .45, l.bd + .15) * (1 - sm(t, l.kt + .1, l.kt + .7)); if (q > w) { w = q; sx = n.x; } }
+  z += .08 * w; const W = 1920 * 1.2 / 2, H = 1080 * 1.2 / 2;   // nền phóng 1,2 lần; giữ khung hình luôn nằm trong nền
+  return { cx: cl(lp(cx, lp(cx, sx, .45), w), 960 - W + 960 / z, 960 + W - 960 / z), cy: cl(560, 540 - H + 540 / z, 540 + H - 540 / z), z }; }
+function veCanh(c, t, a) {
+  ctx.save(); ctx.globalAlpha = a; const s = t - c.bd, p = cl((t - c.bd) / (c.kt - c.bd));
+  if (c.kieu === 'tranh') { const m = c.may; phu(I[c.anh], lp(m[0], m[1], sm(p, 0, 1)), lp(m[2], m[3], p), lp(m[4], m[5], p)); }
+  else {
+    const M = mayNV(c, t); ctx.translate(960, 540); ctx.scale(M.z, M.z); ctx.translate(-M.cx, -M.cy); c._M = M;
+    phu(I[c.nen], 1.2, 0, 0);
+    for (const n of [...c.nv].sort((a, b) => a.h - b.h)) {
+      const [ten, goc] = anhNV(c, n, t), b = B[goc], k = n.h / b.h, img = I[ten];
+      const noi = D.loi.some(l => l.ai === n.id && t >= l.bd && t < l.kt), nhun = noi ? Math.abs(Math.sin(t * 9)) * 5 : 0;
+      const tho = 1 + .008 * Math.sin(t * 2.2 + n.x * .01); let rung = 0;
+      const lr = D.loi.find(l => l.rung && l.ai === n.id && t > l.bd && t < l.bd + .5); if (lr) rung = Math.sin(t * 70) * 8 * (1 - (t - lr.bd) / .5);
+      ctx.fillStyle = 'rgba(40,25,10,.22)'; ctx.beginPath(); ctx.ellipse(n.x, CY + 6, b.w * k * .4, 20, 0, 0, 7); ctx.fill();
+      ctx.save(); ctx.translate(n.x + rung, CY - nhun); ctx.scale(k, k * tho); ctx.drawImage(img, -(b.x0 + b.w / 2), -b.y1); ctx.restore();
+    }
+  }
+  if (c.nong) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,110,30,' + (.07 + .03 * Math.sin(s * 3)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
+  if (c.nang) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,214,140,' + (.08 + .04 * Math.sin(s * .9)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
+  ctx.restore(); }
+const bb = $('bb'), du = $('du'), bs = bb.firstChild;
+gm.onFrame(t => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, 1080);
+  const i = D.canh.findIndex(c => t >= c.bd && t < c.kt), c = D.canh[i];
+  if (c) { veCanh(c, t, 1); const n = D.canh[i + 1], X = .4; if (n && t > c.kt - X) veCanh(n, t, sm(t, c.kt - X, c.kt)); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = 'rgba(0,0,0,' + cl((1 - sm(t, 0, 1)) + sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, 1080);
+  $('td').style.opacity = sm(t, .5, 1.1) * (1 - sm(t, 3.2, 3.9));
+  // lời kể: phụ đề dưới; lời nhân vật: bong bóng trên đầu người nói
+  const l = D.loi.find(l => t >= l.bd - .1 && t < l.kt + .35);
+  $('pd').textContent = l && l.ai === 'ke' ? l.chu : '';
+  const cc = l && D.canh[l.canh], n = cc && cc.nv && cc.nv.find(n => n.id === l.ai);
+  if (n && cc._M && t < cc.kt) {
+    const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + (n.x - M.cx) * M.z, hy = 540 + (CY - n.h - 30 - M.cy) * M.z;
+    bs.textContent = l.chu; const w = bb.offsetWidth, h = bb.offsetHeight;
+    const x = cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, 24, 1080 - h - 40);
+    const p = sm(t, l.bd - .1, l.bd + .12), q = 1 - sm(t, l.kt + .15, l.kt + .35);
+    bb.style.left = x + 'px'; bb.style.top = y + 'px'; du.style.left = cl(hx - x - 17, 40, w - 74) + 'px';
+    bb.style.opacity = p * q; bb.style.transform = 'scale(' + (.6 + .4 * p + (p < 1 ? .06 * Math.sin(p * 3.14) : 0)) + ')';
+  } else bb.style.opacity = 0;
+  const th = sm(t, D.the.bd, D.the.bd + .7) * (1 - sm(t, D.tong - 1, D.tong)); T.style.opacity = th; $('nh').style.opacity = .8 * (1 - th);
+  SP.forEach((s, k) => s.style.opacity = sm(t, D.the.t1 + 2.5 + k * 1.1, D.the.t1 + 3 + k * 1.1)); T.querySelector('.h').style.opacity = sm(t, D.the.t2 - .3, D.the.t2 + .3);
+});
+}</script></body></html>

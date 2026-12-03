@@ -3,6 +3,9 @@ import { ANH_HO, GIONG, KICH_BAN_HO, TEN_AI, THE_TRI_THUC, THONG_SO_PHIM_HO, TRA
 import { Nhan, NutPhu, Trong, the } from './chung'
 import { chamTruyen, useKho, uocTram45, NGAN_SACH_TAP, type KetQuaPhanCanh } from './kho'
 import type { Tap as TapT } from './du_lieu/mau'
+
+// Phim trong bản phát hành GitHub phát qua /xem-phim/<tên> của app (đúng nhãn video/mp4, tua được) — Safari iPhone mới phát được.
+const phatPhim = (url: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.mp4)$/); return m ? `/xem-phim/${m[1]}` : url }
 import type { KetCham, TruyenMay } from './du_lieu/mau'
 
 export const PHIM_HO = '/phim/vua_ho_2d.mp4' // bản 720p, dựng lại từ tap_2d_ho bằng may_2d
@@ -204,7 +207,7 @@ export function PhimXem({ tap }: { tap: TapT }) {
   const kb = tap.phan_canh!.kich_ban
   return (
     <div className="grid grid-cols-[1fr_320px] gap-5">
-      <video controls preload="metadata" src={tap.phim.url} className="w-full rounded-xl bg-black" />
+      <video controls playsInline preload="metadata" src={phatPhim(tap.phim.url)} className="w-full rounded-xl bg-black" />
       <div className={the('h-fit space-y-2 p-4 text-sm')}>
         <div><b>Độ dài:</b> {Math.floor(tap.phim.thoi_luong / 60)}:{String(Math.round(tap.phim.thoi_luong % 60)).padStart(2, '0')} · 720p</div>
         <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
@@ -368,7 +371,7 @@ function DauRaHo({ tram }: { tram: number }) {
   return (
     <div className="grid grid-cols-[1fr_340px] gap-5">
       <div className="space-y-4">
-        <video controls preload="metadata" poster={anh('tap_2d_ho', 'rung_mua')} src={PHIM_HO} className="w-full rounded-xl bg-black" />
+        <video controls playsInline preload="metadata" poster={anh('tap_2d_ho', 'rung_mua')} src={phatPhim(PHIM_HO)} className="w-full rounded-xl bg-black" />
         <TheQuanTriHo />
       </div>
       <div className={the('h-fit p-4 text-sm')}>

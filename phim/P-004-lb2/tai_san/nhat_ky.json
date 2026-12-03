@@ -238,5 +238,17 @@
   "ten": "t02",
   "ky_tu": 93,
   "giay": 1.386
+ },
+ {
+  "loai": "giong",
+  "ten": "t01",
+  "ky_tu": 489,
+  "giay": 5.613
+ },
+ {
+  "loai": "giong",
+  "ten": "t02",
+  "ky_tu": 114,
+  "giay": 2.449
  }
 ]

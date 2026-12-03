@@ -107,6 +107,18 @@ function taiVe(ten: string, du_lieu: unknown) {
   const a = document.createElement('a'); a.href = url; a.download = ten; a.click(); URL.revokeObjectURL(url)
 }
 
+export function LoiBinhXem({ lb }: { lb: { van_ban: string; lien_he: string; nhan_xet?: string } | null | undefined }) {
+  if (!lb) return null
+  return (
+    <div className="rounded-xl border border-[var(--vien)] bg-[#f6efe0] p-5 text-[#4a2e14]">
+      <div className="text-xs font-bold tracking-wide">LỜI BÌNH</div>
+      <div className="mt-2 space-y-2 whitespace-pre-line font-serif text-[15px] leading-7">{lb.van_ban}</div>
+      <div className="mt-2 text-sm italic">{lb.lien_he}</div>
+      {lb.nhan_xet && <div className="mt-3 border-t border-[#e6d6b8] pt-2 text-xs text-stone-600"><b>Giám khảo lời bình:</b> {lb.nhan_xet}</div>}
+    </div>
+  )
+}
+
 export function PhanCanhXem({ pc }: { pc: KetQuaPhanCanh }) {
   const kb = pc.kich_ban
   const anhSan = new Set(pc.spec.chep_tu_tap_2d_ho)
@@ -122,6 +134,7 @@ export function PhanCanhXem({ pc }: { pc: KetQuaPhanCanh }) {
         <span className="ml-auto flex gap-2"><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('kich_ban.json', kb)}>Tải kich_ban.json</NutPhu><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('spec.json', pc.spec)}>Tải spec.json</NutPhu></span>
       </div>
       {!pc.dat && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{pc.kiem.join(' · ')}</div>}
+      <LoiBinhXem lb={pc.loi_binh} />
       <div className={the('overflow-hidden')}>
         <table className="w-full text-sm">
           <thead className="bg-[var(--nen)] text-left text-xs text-stone-500"><tr><th className="px-3 py-2">#</th><th>Kiểu</th><th>Lời</th><th>Nhân vật · biểu cảm / ảnh cần vẽ</th><th className="pr-3">Hiệu ứng</th></tr></thead>
@@ -179,7 +192,8 @@ export function BanNhapXem({ tap }: { tap: TapT }) {
           </div>
         </div>
       ))}
-      <div className={the('p-3 text-sm')}><b>Lời đọc thẻ quản trị</b><div className="mt-1 flex gap-4"><audio controls preload="none" src={tiengUrl('t01')} className="h-8 w-72" /><audio controls preload="none" src={tiengUrl('t02')} className="h-8 w-72" /></div></div>
+      <LoiBinhXem lb={pc.loi_binh} />
+      <div className={the('p-3 text-sm')}><b>Lời đọc thẻ cuối phim (rút từ lời bình)</b><div className="mt-1 flex gap-4"><audio controls preload="none" src={tiengUrl('t01')} className="h-8 w-72" /><audio controls preload="none" src={tiengUrl('t02')} className="h-8 w-72" /></div></div>
     </div>
   )
 }
@@ -233,8 +247,8 @@ export function ChonYTruyen({ tap, chon, datChon }: { tap: TapT; chon?: number; 
             <div className="mt-0.5 text-xs text-stone-500">{y.vai} · {y.nguon}</div>
             <p className="mt-2 font-serif leading-6">{y.cot_truyen}</p>
             <div className="mt-2 text-xs"><b>Cú đảo:</b> {y.cu_dao}</div>
-            <div className="mt-1 font-serif text-xs italic">Câu chốt: {y.cau_chot}</div>
-            <div className="mt-2 rounded bg-[#f6efe0] p-2 text-xs text-[#4a2e14]"><b>Cơ chế:</b> {y.co_che}<br /><b>Vì sao đáng làm:</b> {y.vi_sao_hay}</div>
+            <div className="mt-1 font-serif text-xs italic">Khép truyện: {y.cau_chot}</div>
+            <div className="mt-2 rounded bg-[#f6efe0] p-2 text-xs text-[#4a2e14]"><b>Ý nghĩa vận vào quản trị:</b> {y.co_che}<br /><b>Vì sao đáng làm:</b> {y.vi_sao_hay}</div>
           </button>
         )
       })}

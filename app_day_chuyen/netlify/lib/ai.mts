@@ -1,30 +1,34 @@
 // Lõi AI của trạm 1–2, dùng chung cho hàm chạy nền. Luật là dữ liệu gửi kèm; không có danh sách từ hay ngoại lệ viết cứng.
 import { KHO_TRUYEN, tomTatKho } from '../../src/du_lieu/kho_truyen.ts'
+import { DNA_IP, TRUYEN_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
 export type Luat = { ma: string; noi_dung: string }
 export type Phieu = { nhu_cau: string; nguoi_xem?: string; muc_dich?: string; nguon?: string; ghi_chu?: string }
 export type Truyen = { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string; ly_do_hop_chu_de?: string }
 export type Usage = { prompt_tokens: number; completion_tokens: number }
 
-const HUONG_DAN_VIET = `Bạn là người viết ngụ ngôn của dự án "NMH Ngụ ngôn Quản trị": IP dùng truyện ngụ ngôn loài vật để chuyển tải kiến thức quản trị cho người quản lý trưởng thành.
-Nhiệm vụ: từ nhu cầu của người đặt phim, (1) xác định chủ đề quản trị trọng tâm và cơ chế cốt lõi của nó (nhân quả thật, có cơ sở); (2) tìm trong kho ngụ ngôn gốc thuộc phạm vi công cộng của thế giới (Aesop, La Fontaine, Krylov, Panchatantra, Jataka, ngụ ngôn Trung Hoa cổ, ngụ ngôn dân gian Việt Nam…) một truyện thể hiện ĐÚNG cơ chế đó; nếu không có truyện thật sự khớp thì sáng tác mới; (3) viết bản chữ.
-Bản chữ là ngụ ngôn thuần: chuyện muôn loài, hình ảnh tự nhiên, lời kể giản dị. Không dùng ngôn ngữ chuyên môn quản lý, quản trị ở bất cứ đâu trong truyện; để chính diễn biến và cấu trúc truyện nói lên ý quản trị. Truyện sưu tầm phải kể lại bằng lời mới, ghi nguồn cụ thể (tác giả/tuyển tập, số hiệu như Perry Index nếu có); đổi nhân vật người thành loài vật thì ghi "phỏng theo".
-Vai chọn từ bảng 20 loài; đặc trưng và điểm mù của loài phải phục vụ cơ chế của truyện.
-Trước hết truyện phải là MỘT câu chuyện liền mạch, đọc thấy hay: có hình ảnh trung tâm đáng nhớ, có nút thắt hoặc cú đảo ngược, nhân vật hành động theo đúng bản tính loài, kết sắc (câu chốt cuối được phép và nên có nếu làm truyện sắc hơn). Đừng tả chi tiết cơ học rối rắm; người đọc phải hình dung ngay. Tuân thủ toàn bộ bộ luật được cung cấp. Đây là luật bắt buộc; một giám khảo độc lập sẽ chấm từng điều.
-ban_chu: chỉ chứa truyện (các đoạn cách nhau một dòng trống; lời thoại mở bằng "– "), câu chốt nếu có đặt ở đoạn cuối. Không kèm tiêu đề, không kèm giải thích.
-ly_do_hop_chu_de: 1–2 câu giải thích (được dùng thuật ngữ) vì sao truyện thể hiện đúng cơ chế — phần này cho người duyệt đọc, không thuộc truyện.`
+const HUONG_DAN_VIET = `Bạn là người viết của IP "NMH Ngụ ngôn Quản trị". Làm đúng Bộ DNA IP dưới đây.
+${DNA_IP}
 
-const BANG_20 = 'Hổ (quyền lực, quyết đoán; điểm mù độc đoán) · Sư tử (vị thế; xa rời hiện trường) · Báo (tốc độ; nóng vội) · Voi (kinh nghiệm; bảo thủ) · Kiến (kỷ luật, thực thi; máy móc, tối ưu cục bộ) · Ong (tổ chức, đồng đội; cứng nhắc) · Trâu (bền bỉ; chịu đựng quá mức, ít phản biện) · Bò (thật thà; dễ bị dẫn dắt) · Cáo (khôn khéo; cơ hội, thiếu minh bạch) · Cú (quan sát, phân tích; phân tích quá mức) · Khỉ (lanh lợi, sáng tạo; thiếu tập trung) · Sói (phối hợp, bám mục tiêu; cạnh tranh cực đoan) · Rùa (thận trọng, kiên trì; chậm, quá an toàn) · Thỏ (nhanh nhẹn; hấp tấp) · Hải ly (xây dựng, kỹ thuật; quá tập trung chuyên môn) · Đại bàng (tầm nhìn; thiếu sát sao chi tiết) · Công (gây chú ý; phô trương) · Vẹt (truyền đạt; lặp lại máy móc) · Nhện (chính xác, cấu trúc; quá phụ thuộc cấu trúc) · Tắc kè (thích nghi; thiếu nhất quán)'
+NGUỒN TRUYỆN (anh Hải 03/12): ưu tiên truyện ngụ ngôn NGUYÊN BẢN sẵn có (kho truyện gốc). Kể lại TRUNG THÀNH: giữ cốt truyện, nhân vật, tình tiết chính và cách kết của bản gốc; chỉ đổi lời văn sang tiếng Việt theo hành văn DNA. KHÔNG lái truyện, không lái lời văn về phía quản lý quản trị, không thêm tình tiết để "chứng minh" một bài học. Bản gốc là người thì giữ nguyên là người hoặc chuyển sang loài vật nếu tự nhiên — khi chuyển ghi "phỏng theo". Chỉ SÁNG TÁC khi ý đã chọn là sáng tác (kho không có truyện hợp), và sáng tác phải đúng DNA, nguyên bản, không bắt chước máy móc.
+Giá trị quản trị nằm ở chỗ chọn đúng truyện có ý nghĩa vận vào được nhu cầu, và ở lời bình (viết ở bước sau) — không nằm trong lời truyện.
 
-const HUONG_DAN_CHAM = `Bạn là giám khảo độc lập của dự án "NMH Ngụ ngôn Quản trị". Bạn KHÔNG viết hay sửa truyện; bạn chỉ chấm.
-Chấm bản truyện theo TỪNG điều luật được cung cấp, đọc hiểu cả câu chứ không dò theo từ khóa.
-Với mỗi điều luật trả về:
-- dat: true nếu truyện đạt, false nếu vi phạm.
-- bang_chung: trích NGUYÊN VĂN câu (hoặc đoạn ngắn) trong truyện làm căn cứ. Nếu đạt mà không có câu cụ thể để trích thì ghi câu tiêu biểu nhất chứng minh là đạt.
-- ly_do: 1–2 câu tiếng Việt giải thích vì sao đạt/trượt.
-Nghiêm khắc như một biên tập viên ngụ ngôn: một điều luật bị vi phạm dù chỉ ở một câu thì là trượt.
-Ngoài luật, chấm diem_hay (1–10) như một biên tập viên ngụ ngôn khó tính đọc bản chữ thuần: câu chuyện có liền mạch không, có hay không, có hình ảnh trung tâm đáng nhớ, nút thắt/cú đảo, kết sắc không, người đọc có hình dung ngay không, có muốn kể lại không. 7 = đủ hay để đưa người duyệt; truyện đúng luật mà nhạt thì dưới 7. Ghi nhan_xet_hay: 2–3 câu nói thẳng chỗ hay/chỗ nhạt và cách làm hay hơn.
-Cuối cùng cho ket_luan: "dat" nếu mọi điều luật đạt VÀ diem_hay ≥ 7, ngược lại "truot", và nhan_xet: 1–3 câu tổng quát.`
+${TRUYEN_MAU}
 
+ban_chu: chỉ chứa truyện (các đoạn cách nhau một dòng trống; lời thoại mở bằng "— "). Không tiêu đề, không lời bình, không giải thích.
+co_che: ý nghĩa của truyện vận vào quản lý/quản trị thế nào (cho người duyệt đọc, được dùng thuật ngữ, ghi các hướng áp dụng khác nhau).
+ly_do_hop_chu_de: 1–2 câu vì sao truyện này hợp nhu cầu.`
+
+const BANG_20 = bangLoaiChu()
+
+const HUONG_DAN_CHAM = `Bạn là giám khảo độc lập của IP "NMH Ngụ ngôn Quản trị". Bạn KHÔNG viết hay sửa truyện; bạn chỉ chấm theo Bộ DNA IP và bộ luật được cung cấp.
+${DNA_IP}
+
+${TRUYEN_MAU}
+
+Chấm bản truyện theo TỪNG điều luật, đọc hiểu cả câu chứ không dò theo từ khóa. Với mỗi điều luật: dat (true/false); bang_chung: trích NGUYÊN VĂN câu trong truyện làm căn cứ; ly_do: 1–2 câu. Nghiêm khắc như một biên tập viên văn học.
+Truyện sưu tầm: đối chiếu với bản gốc được cung cấp (nếu có) — đổi cốt truyện, cách kết, hoặc chèn ý quản trị vào truyện là trượt.
+diem_hay (1–10): giá trị văn học theo phiếu kiểm định DNA (truyện vẫn hay khi bỏ hoàn toàn lời bình; đúng bản sắc ngụ ngôn; tự nhiên, không gượng ép; hành văn mộc mạc, sinh động, hàm súc; có chiều sâu vượt bề mặt; kết tạo dư âm). Truyện mẫu chuẩn ở trên ≈ 8–9. Đúng luật mà nhạt, khô, hay có câu "có vẻ triết lý" thì dưới 7. nhan_xet_hay: 2–3 câu nói thẳng chỗ hay/chỗ yếu so với truyện mẫu.
+ket_luan: "dat" nếu mọi điều luật đạt VÀ diem_hay ≥ 7, ngược lại "truot"; nhan_xet: 1–3 câu.`
 
 async function goiGpt(moHinh: string, heThong: string, nguoiDung: string, ten: string, schema: object) {
   let loi = ''
@@ -64,14 +68,15 @@ export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banT
   return { truyen: ket as Truyen, usage, mo_hinh }
 }
 
-export async function chamTruyen(truyen: Truyen, luat: Luat[]) {
+export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string) {
   const moHinh = Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol'
   const soChu = truyen.ban_chu.trim().split(/\s+/).length
   const dauVao = [
     `TÊN TẬP: ${truyen.ten}`, `CHỦ ĐỀ TRỌNG TÂM: ${truyen.chu_de}`, truyen.co_che ? `CƠ CHẾ CỐT LÕI: ${truyen.co_che}` : '',
     `NGUỒN (khai báo): ${truyen.nguon}`, `VAI (khai báo): ${truyen.vai}`,
+    khoId && KHO_TRUYEN.find((k) => k.id === khoId) ? `BẢN GỐC (tóm tắt trong kho): ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === khoId))}` : '',
     `DỮ KIỆN ĐO BẰNG MÃ: bản chữ có ${soChu} chữ (tính theo khoảng trắng).`,
-    'BẢNG 20 LOÀI HỢP LỆ: Hổ, Sư tử, Báo, Voi, Kiến, Ong, Trâu, Bò, Cáo, Cú, Khỉ, Sói, Rùa, Thỏ, Hải ly, Đại bàng, Công, Vẹt, Nhện, Tắc kè.',
+    `BẢNG LOÀI (đặc tính nhận diện): ${bangLoaiChu()}`,
     '', 'BỘ LUẬT:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`), '', 'BẢN TRUYỆN:', truyen.ban_chu,
   ].filter((x) => x !== '').join('\n')
   const s = { type: 'object', additionalProperties: false, required: ['cham', 'diem_hay', 'nhan_xet_hay', 'ket_luan', 'nhan_xet'], properties: {
@@ -96,7 +101,7 @@ Chuyển bản chữ ĐÃ DUYỆT thành phân cảnh. Quy tắc:
 4. Nhân vật (nhan_vat): chỉ những vai có thoại hoặc cần thần thái. Mã ngắn không dấu (ví dụ "vet", "vet_dau_dan"). Mô tả hình bằng tiếng Anh theo phong cách: con vật đứng hai chân như người, trang phục công sở đơn giản, một món nhận diện; hướng mặt; cỡ (lon/vua/nho); danh sách biểu cảm cần dùng (luôn có "thuong").
 5. Bối cảnh (boi_canh): nền cho cảnh "nv", tả bằng tiếng Anh, không có nhân vật, chừa khoảng đất trống giữa dưới.
 6. Hiệu ứng nhẹ cho mỗi cảnh, chọn từ: mua_nhe, mua, la, la_vang, bui, gio_bui, ruoi, nang, nong (0–2 cái, hợp cảnh).
-7. Thẻ quản trị (the): lớp sau phim, ĐƯỢC dùng thuật ngữ quản trị: nhom (ví dụ "THẺ QUẢN TRỊ · …"), tieu_de (một câu nêu nguyên lý), y (đúng 3 ý ngắn), hoi (một câu hỏi thảo luận cho người quản lý).`
+7. Thẻ cuối phim (the) rút gọn từ LỜI BÌNH đã có (không viết ý mới): nhom = "LỜI BÌNH"; tieu_de = câu mở đầu lời bình (giữ nguyên văn hoặc rút gọn sát nghĩa); y = đúng 3 ý ngắn rút từ lời bình; hoi = một câu hỏi mở để người xem tự liên hệ việc của mình.`
 
 export type PhanCanh = {
   loi: { ma: string; ai: string; chu: string }[]
@@ -106,10 +111,10 @@ export type PhanCanh = {
   the: { nhom: string; tieu_de: string; y: string[]; hoi: string }
 }
 
-export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string) {
+export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, loiBinh?: string) {
   const moHinh = Netlify.env.get('PHAN_CANH_MO_HINH') || 'gpt-6.2-sol'
   const dauVao = [`TÊN TẬP: ${truyen.ten}`, `CHỦ ĐỀ: ${truyen.chu_de}`, truyen.co_che ? `CƠ CHẾ: ${truyen.co_che}` : '', `VAI: ${truyen.vai}`,
-    '', `THƯ VIỆN NHÂN VẬT 2D ĐÃ CÓ (dùng lại đúng mã nếu đúng loài và hợp vai): ${thuVien}`, '', 'BẢN CHỮ ĐÃ DUYỆT:', truyen.ban_chu,
+    '', `THƯ VIỆN NHÂN VẬT 2D ĐÃ CÓ (dùng lại đúng mã nếu đúng loài và hợp vai): ${thuVien}`, '', 'BẢN CHỮ ĐÃ DUYỆT:', truyen.ban_chu, loiBinh ? `\nLỜI BÌNH (để rút thẻ cuối phim):\n${loiBinh}` : '',
     gopY ? `\nLẦN TRƯỚC SAI, PHẢI SỬA:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
   const str = { type: 'string' }, arr = (i: object) => ({ type: 'array', items: i })
   const o = (p: Record<string, object>) => ({ type: 'object', additionalProperties: false, required: Object.keys(p), properties: p })
@@ -231,11 +236,14 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
 }
 
 // ---------------- Trạm 1 · Đề xuất 3 ý truyện (cổng C0) ----------------
-const HUONG_DAN_Y = `Bạn là biên tập viên ngụ ngôn của dự án "NMH Ngụ ngôn Quản trị". Từ nhu cầu của người đặt phim, đề xuất ĐÚNG 3 ý truyện khác nhau để anh Hải chọn trước khi viết.
-Mỗi ý phải là hạt giống của MỘT câu chuyện ngụ ngôn liền mạch, đọc thấy hay: có hình ảnh trung tâm đáng nhớ, nút thắt hoặc cú đảo ngược, nhân vật hành động theo bản tính loài, kết sắc. Ý quản trị nằm trong cấu trúc truyện, không nói ra bằng thuật ngữ.
-Nguồn: nếu kho truyện gốc có truyện thể hiện ĐÚNG cơ chế thì dùng (loai "suu_tam", ghi kho_id đúng mã trong kho, nguon chép từ kho); không có thì sáng tác (loai "sang_tac", kho_id ""). Nên có ít nhất 1 ý sưu tầm nếu kho có truyện hợp; không gượng ép. Nếu phiếu yêu cầu rõ nguồn (sưu tầm/sáng tác) thì theo phiếu.
-Mỗi ý: ten_tam; vai (loài trong bảng 20 loài, 1–3 vai); co_che (cơ chế quản trị cụ thể, được dùng thuật ngữ — phần này cho người duyệt); cot_truyen (3–5 câu kể liền mạch đúng giọng ngụ ngôn, không thuật ngữ); cu_dao (khoảnh khắc bất ngờ/đảo ngược); cau_chot (câu chốt dự kiến, lời ngụ ngôn); vi_sao_hay (1–2 câu: vì sao ý này đáng làm, khác hai ý kia ở đâu).
-Ba ý phải khác nhau thật sự về cơ chế hoặc hình ảnh, không phải ba biến thể của một ý.`
+const HUONG_DAN_Y = `Bạn là biên tập viên của IP "NMH Ngụ ngôn Quản trị". Từ nhu cầu của người đặt phim, đề xuất ĐÚNG 3 truyện để anh Hải chọn trước khi viết.
+${DNA_IP}
+
+CÁCH CHỌN (anh Hải 03/12): ưu tiên truyện ngụ ngôn NGUYÊN BẢN có sẵn trong kho truyện gốc — truyện mà Ý NGHĨA của nó vận được vào nhu cầu quản lý/quản trị của phiếu, chứ không phải truyện bị bẻ cho hợp. Không lái cốt truyện hay lời văn về phía quản trị. Chỉ đề xuất SÁNG TÁC khi kho thật sự không có truyện hợp; truyện sáng tác phải đúng DNA (bắt đầu từ quan sát bản tính con người, cuộc sống; vấn đề quản trị chỉ là cảm hứng).
+Ngụ ngôn để người đọc tự suy và áp vào việc của họ — nêu ý nghĩa mở, có thể nhiều hướng.
+
+Mỗi đề xuất: loai ("suu_tam" kèm kho_id đúng mã trong kho, hoặc "sang_tac" với kho_id ""); ten_tam (tên truyện); nguon (chép từ kho, hoặc "Sáng tác"); vai (loài); cot_truyen (3–5 câu kể đúng bản gốc, giọng mộc mạc, không thuật ngữ); cu_dao (khoảnh khắc chuyển của truyện); cau_chot (hình ảnh/hành động/lời thoại khép truyện — KHÔNG phải câu đạo lý); co_che (ý nghĩa vận vào quản lý, quản trị: các hướng áp dụng, được dùng thuật ngữ); vi_sao_hay (1–2 câu vì sao truyện này đáng làm cho nhu cầu này).
+Ba đề xuất phải khác nhau thật sự (truyện khác, góc ý nghĩa khác).`
 
 export async function deXuatY(phieu: Phieu, luat: Luat[], gopY?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
@@ -257,4 +265,34 @@ export async function deXuatY(phieu: Phieu, luat: Luat[], gopY?: string) {
     return x.loai === 'suu_tam' && !goc ? { ...x, loai: 'sang_tac' as const, kho_id: '', nguon: `Sáng tác (máy ghi nguồn "${x.nguon}" nhưng không có trong kho — chưa kiểm)` } : goc ? { ...x, nguon: goc.nguon } : x
   })
   return { y: ds, usage, mo_hinh }
+}
+
+// ---------------- Lời bình (sau C1) ----------------
+const HUONG_DAN_LOI_BINH = `Bạn là người viết LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Truyện đã được anh Hải duyệt; KHÔNG sửa truyện.
+${DNA_IP}
+
+${TRUYEN_MAU}
+
+Viết lời bình đúng DNA phần lời bình: không kể lại truyện; điềm đạm, sắc sảo, phản biện; đi qua các tầng nhận diện → chiêm nghiệm → liên hệ quản lý, quản trị → ứng dụng (không bắt buộc đủ 4 tầng). Mở nhiều hướng để người đọc tự áp vào việc của họ, không khóa truyện vào một cách hiểu. Học thuyết dùng đúng bản chất, có căn cứ; không gán ghép, không khẩu hiệu. Độ dài như lời bình mẫu (khoảng 80–160 chữ).
+van_ban: lời bình (các đoạn cách nhau một dòng trống). lien_he: một dòng "Liên hệ quản trị: …" nêu tên khái niệm/học thuyết.`
+
+export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string) {
+  const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
+  const dauVao = [`NHU CẦU CỦA PHIẾU (cảm hứng quản trị): ${nhuCau}`, `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
+    gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
+  const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'lien_he'], properties: { van_ban: { type: 'string' }, lien_he: { type: 'string' } } }
+  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
+  return { lb: ket as { van_ban: string; lien_he: string }, usage }
+}
+
+const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Chấm theo phiếu kiểm định DNA, tiêu chí 7–9:
+7 Lời bình mở rộng nhận thức thay vì kể lại câu chuyện; 8 Liên hệ quản trị đúng bản chất và có căn cứ (học thuyết dùng đúng); 9 Người đọc có thể liên hệ với thực tế của họ (mở nhiều hướng, không khóa một cách hiểu). Kèm: không giáo điều, không khẩu hiệu sáo rỗng, không dài dòng.
+${TRUYEN_MAU}
+Trả dat (true nếu đạt cả 3 tiêu chí và ngang tầm lời bình mẫu), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa).`
+
+export async function chamLoiBinh(truyen: Truyen, lb: { van_ban: string; lien_he: string }) {
+  const moHinh = Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol'
+  const s = { type: 'object', additionalProperties: false, required: ['dat', 'nhan_xet'], properties: { dat: { type: 'boolean' }, nhan_xet: { type: 'string' } } }
+  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_CHAM_LB, `TRUYỆN:\n${truyen.ban_chu}\n\nLỜI BÌNH:\n${lb.van_ban}\n${lb.lien_he}`, 'cham_loi_binh', s)
+  return { ...(ket as { dat: boolean; nhan_xet: string }), usage }
 }

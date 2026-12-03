@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { BANG_20_LOAI, BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_VO, KICH_BAN_HO, anh, type Tap } from './du_lieu/mau'
+import { BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_VO, KICH_BAN_HO, anh, type Tap } from './du_lieu/mau'
 import { chayTram1, guiTram2, chonY, chayTram2, chayTram3, guiTram3, guiTram45, guiTram6, theoDoiGh, uocTram45, NGAN_SACH_TAP, dongBo, datPhim, duyet, suaLuat, traLai, useKho, congCuaTram } from './kho'
+import { DNA_IP, TRUYEN_MAU, BANG_LOAI } from './du_lieu/dna'
 import { ChonYTruyen, DauRa, TRUYEN_VO_CHAM } from './ManTap'
 import { Nhan, NutChinh, NutPhu, TieuDe, Trong, di, the } from './chung'
 
@@ -294,14 +295,20 @@ function ManDuyet() {
 
 // ---------------- Thư viện ----------------
 function ManThuVien() {
-  const [tab, setTab] = useState<'nv' | 'bc' | 'tt' | 'tr' | 'loai'>('nv')
-  const TAB = [['nv', `Nhân vật 2D (${NHAN_VAT.length})`], ['bc', `Bối cảnh (${BOI_CANH.length})`], ['tt', `Thẻ tri thức (${THE_TRI_THUC.length})`], ['tr', 'Truyện (2)'], ['loai', 'Bảng 20 loài']] as const
+  const [tab, setTab] = useState<'dna' | 'nv' | 'bc' | 'tt' | 'tr' | 'loai'>('dna')
+  const TAB = [['dna', 'Bộ DNA IP'], ['nv', `Nhân vật 2D (${NHAN_VAT.length})`], ['bc', `Bối cảnh (${BOI_CANH.length})`], ['tt', `Thẻ tri thức (${THE_TRI_THUC.length})`], ['tr', 'Truyện (2)'], ['loai', 'Bảng 20 loài']] as const
   return (
     <>
       <TieuDe chinh="Thư viện" phu="Tài sản dùng lại cho mọi tập. Nhân vật 2D theo Visual Bible v2 (chốt 03/12); loài mới chỉ vẽ khi truyện đã duyệt cần loài đó." />
       <div className="mb-5 flex gap-1 border-b border-[var(--vien)]">
         {TAB.map(([k, ten]) => <button key={k} onClick={() => setTab(k)} className={`-mb-px border-b-2 px-4 py-2 text-sm ${tab === k ? 'border-[var(--nau)] font-semibold text-[var(--nau)]' : 'border-transparent text-stone-600'}`}>{ten}</button>)}
       </div>
+      {tab === 'dna' && (
+        <div className="grid grid-cols-2 gap-5">
+          <div className={the('whitespace-pre-line p-5 text-sm leading-6')}>{DNA_IP}</div>
+          <div className={the('whitespace-pre-line p-5 font-serif text-[15px] leading-7')}>{TRUYEN_MAU}</div>
+        </div>
+      )}
       {tab === 'nv' && (
         <div className="space-y-4">
           {NHAN_VAT.map((n) => (
@@ -338,8 +345,8 @@ function ManThuVien() {
       {tab === 'loai' && (
         <div className={the('overflow-hidden')}>
           <table className="w-full text-sm"><thead className="bg-[var(--nen)] text-left text-xs text-stone-500"><tr><th className="px-4 py-2">Loài</th><th>Đặc trưng</th><th>Điểm mù / rủi ro</th><th className="pr-4">Ảnh 2D</th></tr></thead>
-            <tbody>{BANG_20_LOAI.map(([l, d, m]) => <tr key={l} className="border-t border-[var(--vien)]"><td className="px-4 py-1.5 font-semibold">{l}</td><td>{d}</td><td>{m}</td><td className="pr-4">{LOAI_CO_2D.includes(l) ? <Nhan mau="xanh">Có</Nhan> : <Nhan>Vẽ khi truyện cần</Nhan>}</td></tr>)}</tbody></table>
-          <div className="border-t border-[var(--vien)] px-4 py-2 text-xs text-stone-500">Nguồn: yêu cầu gốc mục V. Quy ước hư cấu, không phải kết luận khoa học về loài vật.</div>
+            <tbody>{BANG_LOAI.map(([l, d, m]) => <tr key={l} className="border-t border-[var(--vien)]"><td className="px-4 py-1.5 font-semibold">{l}</td><td>{d}</td><td>{m}</td><td className="pr-4">{LOAI_CO_2D.includes(l) ? <Nhan mau="xanh">Có</Nhan> : <Nhan>Vẽ khi truyện cần</Nhan>}</td></tr>)}</tbody></table>
+          <div className="border-t border-[var(--vien)] px-4 py-2 text-xs text-stone-500">Nguồn: 12 loài đầu theo Bộ DNA IP 1.0 (03/12), 8 loài sau theo yêu cầu gốc mục V. Nhân vật có đặc tính nhận diện nhưng không đóng khung đạo đức.</div>
         </div>
       )}
     </>

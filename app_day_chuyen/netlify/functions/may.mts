@@ -2,7 +2,7 @@
 // Tiến độ và kết quả ghi vào kho Blobs "viec" theo mã việc; app hỏi qua /api/viec/:id. Đóng trang thì máy vẫn chạy.
 import type { Config } from '@netlify/functions'
 import { getStore } from '@netlify/blobs'
-import { chamTruyen, deXuatY, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
+import { chamLoiBinh, chamTruyen, deXuatY, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
 
 const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá OpenAI công bố)
 const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
@@ -30,16 +30,29 @@ export default async (req: Request) => {
     }
     if (body.loai === 'tram3' && body.truyen) {
       // Trạm 3: phân cảnh; mã kiểm nguyên văn (PC-01) và cấu trúc (PC-02); sai thì làm lại kèm lỗi, tối đa 3 lần.
+      // Lời bình trước (DNA: thẩm định truyện xong mới viết lời bình), rồi phân cảnh; thẻ cuối phim rút từ lời bình.
+      let lb: { van_ban: string; lien_he: string } | null = null, lbNhanXet = '', gopLb: string | undefined
+      for (let lan = 1; lan <= 2; lan++) {
+        await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/2: đang viết…` })
+        const v = await vietLoiBinh(body.truyen, body.phieu?.nhu_cau ?? '', gopLb)
+        chiPhi += tien(v.usage)
+        await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/2: giám khảo đang chấm…` })
+        const c = await chamLoiBinh(body.truyen, v.lb)
+        chiPhi += tien(c.usage)
+        lb = v.lb; lbNhanXet = c.nhan_xet
+        if (c.dat) break
+        gopLb = c.nhan_xet
+      }
       let gopY = body.gop_y
       for (let lan = 1; lan <= SO_LAN; lan++) {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: đang chia cảnh…` })
-        const { pc, usage, mo_hinh } = await phanCanh(body.truyen, moTaThuVien(), gopY)
+        const { pc, usage, mo_hinh } = await phanCanh(body.truyen, moTaThuVien(), gopY, lb ? `${lb.van_ban}\n${lb.lien_he}` : undefined)
         chiPhi += tien(usage)
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: mã đang kiểm nguyên văn và cấu trúc…` })
         const loi = [kiemNguyenVan(body.truyen.ban_chu, pc), ...kiemCauTruc(pc)].filter(Boolean) as string[]
         if (loi.length === 0 || lan === SO_LAN) {
           const { kich_ban, spec, nhan_vat } = doiSangKichBan(pc, body.truyen.ten)
-          await ghi({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, kiem: loi, dat: loi.length === 0, lan, chi_phi_usd: chiPhi, mo_hinh } })
+          await ghi({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, loi_binh: lb ? { ...lb, nhan_xet: lbNhanXet } : null, kiem: loi, dat: loi.length === 0, lan, chi_phi_usd: chiPhi, mo_hinh } })
           return
         }
         gopY = loi.join('\n')
@@ -53,7 +66,7 @@ export default async (req: Request) => {
       const v = await vietTruyen(body.phieu, body.luat, gopY, banTruoc, body.y_chon, body.ghi_chu_y)
       chiPhi += tien(v.usage)
       await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: giám khảo đang chấm "${v.truyen.ten}"…` })
-      const c = await chamTruyen(v.truyen, body.luat)
+      const c = await chamTruyen(v.truyen, body.luat, body.y_chon?.kho_id)
       chiPhi += tien(c.usage)
       cuoi = { ...v.truyen, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }
       if (c.ket_luan === 'dat') break

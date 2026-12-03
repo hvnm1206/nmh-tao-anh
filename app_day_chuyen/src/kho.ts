@@ -169,6 +169,12 @@ export type KetQuaPhanCanh = {
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string }[]
   kiem: string[]; dat: boolean; lan: number; chi_phi_usd: number; luc?: string
 }
+// Sau khi anh duyệt C1: tự giao việc phân cảnh cho máy (dây chuyền kéo — trạm đủ đầu vào thì tự nhận việc).
+export async function guiTram3(ma: string, truyen: { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string }) {
+  const id = await guiViec({ loai: 'tram3', truyen, luat: [] })
+  sua(ma, (t) => ({ ...t, viec: id }))
+}
+
 export async function chayTram3(ma: string, truyen: { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string }, baoTienDo: (s: string) => void) {
   const tap = trangThai.tap.find((t) => t.ma === ma)
   if (!tap) return

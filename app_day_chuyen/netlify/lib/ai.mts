@@ -1,4 +1,5 @@
 // Lõi AI của trạm 1–2, dùng chung cho hàm chạy nền. Luật là dữ liệu gửi kèm; không có danh sách từ hay ngoại lệ viết cứng.
+import { KHO_TRUYEN, tomTatKho } from '../../src/du_lieu/kho_truyen.ts'
 export type Luat = { ma: string; noi_dung: string }
 export type Phieu = { nhu_cau: string; nguoi_xem?: string; muc_dich?: string; nguon?: string; ghi_chu?: string }
 export type Truyen = { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string; ly_do_hop_chu_de?: string }
@@ -8,7 +9,7 @@ const HUONG_DAN_VIET = `Bạn là người viết ngụ ngôn của dự án "NM
 Nhiệm vụ: từ nhu cầu của người đặt phim, (1) xác định chủ đề quản trị trọng tâm và cơ chế cốt lõi của nó (nhân quả thật, có cơ sở); (2) tìm trong kho ngụ ngôn gốc thuộc phạm vi công cộng của thế giới (Aesop, La Fontaine, Krylov, Panchatantra, Jataka, ngụ ngôn Trung Hoa cổ, ngụ ngôn dân gian Việt Nam…) một truyện thể hiện ĐÚNG cơ chế đó; nếu không có truyện thật sự khớp thì sáng tác mới; (3) viết bản chữ.
 Bản chữ là ngụ ngôn thuần: chuyện muôn loài, hình ảnh tự nhiên, lời kể giản dị. Không dùng ngôn ngữ chuyên môn quản lý, quản trị ở bất cứ đâu trong truyện; để chính diễn biến và cấu trúc truyện nói lên ý quản trị. Truyện sưu tầm phải kể lại bằng lời mới, ghi nguồn cụ thể (tác giả/tuyển tập, số hiệu như Perry Index nếu có); đổi nhân vật người thành loài vật thì ghi "phỏng theo".
 Vai chọn từ bảng 20 loài; đặc trưng và điểm mù của loài phải phục vụ cơ chế của truyện.
-Tuân thủ toàn bộ bộ luật được cung cấp. Đây là luật bắt buộc; một giám khảo độc lập sẽ chấm từng điều.
+Trước hết truyện phải là MỘT câu chuyện liền mạch, đọc thấy hay: có hình ảnh trung tâm đáng nhớ, có nút thắt hoặc cú đảo ngược, nhân vật hành động theo đúng bản tính loài, kết sắc (câu chốt cuối được phép và nên có nếu làm truyện sắc hơn). Đừng tả chi tiết cơ học rối rắm; người đọc phải hình dung ngay. Tuân thủ toàn bộ bộ luật được cung cấp. Đây là luật bắt buộc; một giám khảo độc lập sẽ chấm từng điều.
 ban_chu: chỉ chứa truyện (các đoạn cách nhau một dòng trống; lời thoại mở bằng "– "), câu chốt nếu có đặt ở đoạn cuối. Không kèm tiêu đề, không kèm giải thích.
 ly_do_hop_chu_de: 1–2 câu giải thích (được dùng thuật ngữ) vì sao truyện thể hiện đúng cơ chế — phần này cho người duyệt đọc, không thuộc truyện.`
 
@@ -21,7 +22,8 @@ Với mỗi điều luật trả về:
 - bang_chung: trích NGUYÊN VĂN câu (hoặc đoạn ngắn) trong truyện làm căn cứ. Nếu đạt mà không có câu cụ thể để trích thì ghi câu tiêu biểu nhất chứng minh là đạt.
 - ly_do: 1–2 câu tiếng Việt giải thích vì sao đạt/trượt.
 Nghiêm khắc như một biên tập viên ngụ ngôn: một điều luật bị vi phạm dù chỉ ở một câu thì là trượt.
-Cuối cùng cho ket_luan: "dat" nếu mọi điều luật đạt, ngược lại "truot", và nhan_xet: 1–3 câu tổng quát.`
+Ngoài luật, chấm diem_hay (1–10) như một biên tập viên ngụ ngôn khó tính đọc bản chữ thuần: câu chuyện có liền mạch không, có hay không, có hình ảnh trung tâm đáng nhớ, nút thắt/cú đảo, kết sắc không, người đọc có hình dung ngay không, có muốn kể lại không. 7 = đủ hay để đưa người duyệt; truyện đúng luật mà nhạt thì dưới 7. Ghi nhan_xet_hay: 2–3 câu nói thẳng chỗ hay/chỗ nhạt và cách làm hay hơn.
+Cuối cùng cho ket_luan: "dat" nếu mọi điều luật đạt VÀ diem_hay ≥ 7, ngược lại "truot", và nhan_xet: 1–3 câu tổng quát.`
 
 
 async function goiGpt(moHinh: string, heThong: string, nguoiDung: string, ten: string, schema: object) {
@@ -41,7 +43,8 @@ async function goiGpt(moHinh: string, heThong: string, nguoiDung: string, ten: s
   throw new Error(loi)
 }
 
-export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banTruoc?: string) {
+export type YTruyen = { loai: 'suu_tam' | 'sang_tac'; kho_id: string; ten_tam: string; nguon: string; vai: string; co_che: string; cot_truyen: string; cu_dao: string; cau_chot: string; vi_sao_hay: string }
+export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banTruoc?: string, yChon?: YTruyen, ghiChuY?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const dauVao = [
     'PHIẾU ĐẶT PHIM:',
@@ -51,6 +54,7 @@ export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banT
     `- Nguồn truyện mong muốn: ${phieu.nguon || 'Máy chọn'}`,
     phieu.ghi_chu ? `- Ghi chú: ${phieu.ghi_chu}` : '',
     '', `BẢNG 20 LOÀI: ${BANG_20}`, '', 'BỘ LUẬT TRUYỆN:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`),
+    yChon ? `\nÝ TRUYỆN ANH HẢI ĐÃ CHỌN (viết đúng ý này, có thể làm hay hơn nhưng không đổi hướng):\n${JSON.stringify(yChon)}${yChon.kho_id ? `\nTRUYỆN GỐC TRONG KHO: ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === yChon.kho_id) ?? {})}` : ''}${ghiChuY ? `\nGHI CHÚ CỦA ANH HẢI KHI CHỌN Ý: ${ghiChuY}` : ''}` : '',
     banTruoc ? `\nBẢN TRƯỚC (bị trả lại):\n${banTruoc}` : '',
     gopY ? `\nGÓP Ý PHẢI SỬA (viết lại cho đạt, giữ những gì đã tốt):\n${gopY}` : '',
   ].filter((x) => x !== '').join('\n')
@@ -70,11 +74,15 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[]) {
     'BẢNG 20 LOÀI HỢP LỆ: Hổ, Sư tử, Báo, Voi, Kiến, Ong, Trâu, Bò, Cáo, Cú, Khỉ, Sói, Rùa, Thỏ, Hải ly, Đại bàng, Công, Vẹt, Nhện, Tắc kè.',
     '', 'BỘ LUẬT:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`), '', 'BẢN TRUYỆN:', truyen.ban_chu,
   ].filter((x) => x !== '').join('\n')
-  const s = { type: 'object', additionalProperties: false, required: ['cham', 'ket_luan', 'nhan_xet'], properties: {
+  const s = { type: 'object', additionalProperties: false, required: ['cham', 'diem_hay', 'nhan_xet_hay', 'ket_luan', 'nhan_xet'], properties: {
+    diem_hay: { type: 'integer' }, nhan_xet_hay: { type: 'string' },
     cham: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ma', 'dat', 'bang_chung', 'ly_do'], properties: { ma: { type: 'string' }, dat: { type: 'boolean' }, bang_chung: { type: 'string' }, ly_do: { type: 'string' } } } },
     ket_luan: { type: 'string', enum: ['dat', 'truot'] }, nhan_xet: { type: 'string' } } }
   const { ket, usage, mo_hinh } = await goiGpt(moHinh, HUONG_DAN_CHAM, dauVao, 'cham_truyen', s)
-  return { ...(ket as { cham: { ma: string; dat: boolean; bang_chung: string; ly_do: string }[]; ket_luan: 'dat' | 'truot'; nhan_xet: string }), so_chu: soChu, usage, mo_hinh }
+  const k = ket as { cham: { ma: string; dat: boolean; bang_chung: string; ly_do: string }[]; diem_hay: number; nhan_xet_hay: string; ket_luan: 'dat' | 'truot'; nhan_xet: string }
+  // Kết luận do mã quyết theo đúng quy tắc (không phó mặc mô hình): đạt mọi luật và điểm hay ≥ 7
+  k.ket_luan = k.cham.every((c) => c.dat) && k.diem_hay >= 7 ? 'dat' : 'truot'
+  return { ...k, so_chu: soChu, usage, mo_hinh }
 }
 
 // ---------------- Trạm 3 · Phân cảnh ----------------
@@ -220,4 +228,33 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
   const boiCanh = pc.boi_canh.map((b) => ({ ten: b.ten, size: '1536x1024', background: 'opaque', prompt: `Background scene only, no characters: ${b.mo_ta} Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand.` }))
   const spec = { phong_cach: PHONG_CACH, chep_tu_tap_2d_ho: Array.from(new Set(chep)), anh: [...anhNhanVatMoi, ...boiCanh, ...anhCanh] }
   return { kich_ban: kichBan, spec, nhan_vat: pc.nhan_vat }
+}
+
+// ---------------- Trạm 1 · Đề xuất 3 ý truyện (cổng C0) ----------------
+const HUONG_DAN_Y = `Bạn là biên tập viên ngụ ngôn của dự án "NMH Ngụ ngôn Quản trị". Từ nhu cầu của người đặt phim, đề xuất ĐÚNG 3 ý truyện khác nhau để anh Hải chọn trước khi viết.
+Mỗi ý phải là hạt giống của MỘT câu chuyện ngụ ngôn liền mạch, đọc thấy hay: có hình ảnh trung tâm đáng nhớ, nút thắt hoặc cú đảo ngược, nhân vật hành động theo bản tính loài, kết sắc. Ý quản trị nằm trong cấu trúc truyện, không nói ra bằng thuật ngữ.
+Nguồn: nếu kho truyện gốc có truyện thể hiện ĐÚNG cơ chế thì dùng (loai "suu_tam", ghi kho_id đúng mã trong kho, nguon chép từ kho); không có thì sáng tác (loai "sang_tac", kho_id ""). Nên có ít nhất 1 ý sưu tầm nếu kho có truyện hợp; không gượng ép. Nếu phiếu yêu cầu rõ nguồn (sưu tầm/sáng tác) thì theo phiếu.
+Mỗi ý: ten_tam; vai (loài trong bảng 20 loài, 1–3 vai); co_che (cơ chế quản trị cụ thể, được dùng thuật ngữ — phần này cho người duyệt); cot_truyen (3–5 câu kể liền mạch đúng giọng ngụ ngôn, không thuật ngữ); cu_dao (khoảnh khắc bất ngờ/đảo ngược); cau_chot (câu chốt dự kiến, lời ngụ ngôn); vi_sao_hay (1–2 câu: vì sao ý này đáng làm, khác hai ý kia ở đâu).
+Ba ý phải khác nhau thật sự về cơ chế hoặc hình ảnh, không phải ba biến thể của một ý.`
+
+export async function deXuatY(phieu: Phieu, luat: Luat[], gopY?: string) {
+  const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
+  const dauVao = [
+    'PHIẾU ĐẶT PHIM:', `- Nhu cầu: ${phieu.nhu_cau}`, `- Người xem: ${phieu.nguoi_xem || 'Quản lý'}`, `- Nguồn truyện mong muốn: ${phieu.nguon || 'Máy chọn'}`,
+    phieu.ghi_chu ? `- Ghi chú: ${phieu.ghi_chu}` : '',
+    '', `BẢNG 20 LOÀI: ${BANG_20}`, '', 'BỘ LUẬT TRUYỆN (truyện viết ra sau này phải đạt):', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`),
+    '', 'KHO TRUYỆN GỐC (id | tên | nguồn | tóm tắt | cơ chế):', tomTatKho(),
+    gopY ? `\nANH HẢI TRẢ LẠI 3 Ý TRƯỚC, GHI CHÚ:\n${gopY}` : '',
+  ].filter((x) => x !== '').join('\n')
+  const str = { type: 'string' }
+  const y = { type: 'object', additionalProperties: false, required: ['loai', 'kho_id', 'ten_tam', 'nguon', 'vai', 'co_che', 'cot_truyen', 'cu_dao', 'cau_chot', 'vi_sao_hay'],
+    properties: { loai: { type: 'string', enum: ['suu_tam', 'sang_tac'] }, kho_id: str, ten_tam: str, nguon: str, vai: str, co_che: str, cot_truyen: str, cu_dao: str, cau_chot: str, vi_sao_hay: str } }
+  const s = { type: 'object', additionalProperties: false, required: ['y'], properties: { y: { type: 'array', items: y } } }
+  const { ket, usage, mo_hinh } = await goiGpt(moHinh, HUONG_DAN_Y, dauVao, 'y_truyen', s)
+  const ds = ((ket as { y: YTruyen[] }).y ?? []).slice(0, 3).map((x) => {
+    const goc = KHO_TRUYEN.find((k) => k.id === x.kho_id)
+    // kho_id không có trong kho thì không được gọi là sưu tầm từ kho (chặn bịa nguồn)
+    return x.loai === 'suu_tam' && !goc ? { ...x, loai: 'sang_tac' as const, kho_id: '', nguon: `Sáng tác (máy ghi nguồn "${x.nguon}" nhưng không có trong kho — chưa kiểm)` } : goc ? { ...x, nguon: goc.nguon } : x
+  })
+  return { y: ds, usage, mo_hinh }
 }

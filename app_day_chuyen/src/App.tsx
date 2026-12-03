@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BANG_20_LOAI, BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_VO, KICH_BAN_HO, anh, type Tap } from './du_lieu/mau'
-import { chayTram2, chayTram3, guiTram3, guiTram45, guiTram6, theoDoiGh, uocTram45, NGAN_SACH_TAP, dongBo, datPhim, duyet, suaLuat, traLai, useKho, congCuaTram } from './kho'
-import { DauRa, TRUYEN_VO_CHAM } from './ManTap'
+import { chayTram1, guiTram2, chonY, chayTram2, chayTram3, guiTram3, guiTram45, guiTram6, theoDoiGh, uocTram45, NGAN_SACH_TAP, dongBo, datPhim, duyet, suaLuat, traLai, useKho, congCuaTram } from './kho'
+import { ChonYTruyen, DauRa, TRUYEN_VO_CHAM } from './ManTap'
 import { Nhan, NutChinh, NutPhu, TieuDe, Trong, di, the } from './chung'
 
 function useDuong() {
@@ -84,12 +84,12 @@ function ManTongQuan() {
   const kho = useKho()
   return (
     <>
-      <TieuDe chinh="Tổng quan dây chuyền" phu="Phiếu đặt phim → 6 trạm → 3 cổng anh duyệt → MP4. Mỗi tập là một thẻ đứng ở trạm hiện tại; bấm thẻ để xem sản phẩm từng trạm."
+      <TieuDe chinh="Tổng quan dây chuyền" phu="Phiếu đặt phim → 6 trạm → 4 cổng anh duyệt → MP4. Mỗi tập là một thẻ đứng ở trạm hiện tại; bấm thẻ để xem sản phẩm từng trạm."
         phai={<NutChinh onClick={() => di('/dat-phim')}>+ Đặt phim</NutChinh>} />
       <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-stone-500">
         <span className="rounded border-2 border-dashed border-[var(--nau)] px-2 py-1 text-[var(--nau)]">Đầu vào: Phiếu đặt phim</span>
         <span className="h-px flex-1 bg-[var(--vien)]" />
-        <span>6 trạm · 3 cổng anh duyệt (đỏ)</span>
+        <span>6 trạm · 4 cổng anh duyệt (đỏ)</span>
         <span className="h-px flex-1 bg-[var(--vien)]" />
         <span className="rounded bg-[var(--chu)] px-2 py-1 text-white">Đầu ra: MP4 + thẻ quản trị + tài liệu thảo luận</span>
       </div>
@@ -140,8 +140,8 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
   useEffect(() => { // mở lại trang khi máy đang chạy dở: hỏi tiếp tiến độ
     if (!tap.viec || tienDo) return
     setTienDo('Đang hỏi tiến độ máy…')
-    const p = tap.tram === 3 && truyenDuyet ? chayTram3(tap.ma, truyenDuyet, setTienDo) : chayTram2(tap.ma, setTienDo)
-    p.then(() => di(`/tap/${tap.ma}/${tap.tram === 3 ? 3 : 2}`)).catch((e) => setLoi(String((e as Error).message))).finally(() => setTienDo(''))
+    const p = tap.tram === 3 && truyenDuyet ? chayTram3(tap.ma, truyenDuyet, setTienDo) : tap.tram === 1 ? chayTram1(tap.ma, setTienDo) : chayTram2(tap.ma, setTienDo)
+    p.then(() => di(`/tap/${tap.ma}/${tap.tram}`)).catch((e) => setLoi(String((e as Error).message))).finally(() => setTienDo(''))
   }, [tap.ma]) // eslint-disable-line
   useEffect(() => { // trạm 4–6 chạy trên GitHub: hỏi tiến độ (cả khi mở lại trang)
     if (!tap.gh) return
@@ -158,7 +158,8 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
       <div className="mb-2 text-sm"><a href="#/" className="text-[var(--nau)] underline">← Tổng quan</a></div>
       <TieuDe chinh={tap.ten} phu={<>{tap.ma} · {tap.chu_de}{tongChiPhi > 0 ? ` · chi phí ${tongChiPhi.toFixed(2)} USD` : ''} · {tap.trang_thai === 'xong' ? 'Đã xong' : tap.trang_thai === 'cho_duyet' ? `Chờ anh duyệt ${cong?.ma}` : `Đang ở trạm ${tap.tram}`}</>}
         phai={<div className="flex gap-2">
-          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram <= 2 && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram2(tap.ma, setTienDo); di(`/tap/${tap.ma}/2`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.truyen ? 'Viết lại trạm 1–2' : 'Chạy trạm 1–2: viết + chấm'}</NutChinh>}
+          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram === 1 && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram1(tap.ma, setTienDo); di(`/tap/${tap.ma}/1`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.y_truyen ? 'Đề xuất lại 3 ý truyện' : 'Chạy trạm 1: đề xuất 3 ý truyện'}</NutChinh>}
+          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram === 2 && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram2(tap.ma, setTienDo); di(`/tap/${tap.ma}/2`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.truyen ? 'Viết lại trạm 2' : 'Chạy trạm 2: viết + chấm'}</NutChinh>}
           {tap.trang_thai === 'dang_lam' && tap.tram === 3 && truyenDuyet && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram3(tap.ma, truyenDuyet, setTienDo); di(`/tap/${tap.ma}/3`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.phan_canh ? 'Làm lại trạm 3' : 'Chạy trạm 3: phân cảnh'}</NutChinh>}
           {tap.trang_thai === 'dang_lam' && tap.tram === 4 && tap.phan_canh && !tap.gh && <NutChinh disabled={!!tienDo} onClick={chay(() => guiTram45(tap.ma), 4)}>{tap.thu_muc ? 'Chạy lại trạm 4–5' : uoc > NGAN_SACH_TAP ? `Duyệt chi ${uoc.toFixed(2)} USD: vẽ ảnh + đọc tiếng` : 'Chạy trạm 4–5: vẽ ảnh + đọc tiếng'}</NutChinh>}
           {tap.trang_thai === 'dang_lam' && tap.tram === 6 && tap.thu_muc && !tap.gh && !tap.phim && <NutChinh disabled={!!tienDo} onClick={chay(() => guiTram6(tap.ma), 6)}>Chạy trạm 6: dựng phim</NutChinh>}
@@ -236,11 +237,12 @@ function ManDuyet() {
   const kho = useKho()
   const ds = kho.tap.filter((t) => t.trang_thai === 'cho_duyet')
   const [ghi, setGhi] = useState<Record<string, string>>({})
+  const [chonYs, setChonYs] = useState<Record<string, number>>({})
   const daDuyet = kho.tap.flatMap((t) => t.lich_su.filter((l) => l.cong).map((l) => ({ ...l, tap: t }))).sort((a, b) => b.luc.localeCompare(a.luc))
   return (
     <>
-      <TieuDe chinh="Duyệt" phu="3 cổng: C1 bản chữ · C2 bản nháp (ảnh tĩnh ghép tiếng) · C3 phim. Chưa duyệt cổng thì trạm sau bị khóa. Trả lại thì tập về trạm trước, giữ ghi chú." />
-      <div className="mb-6 grid grid-cols-3 gap-4">
+      <TieuDe chinh="Duyệt" phu="4 cổng: C0 ý truyện · C1 bản chữ · C2 bản nháp (ảnh tĩnh ghép tiếng) · C3 phim. Chưa duyệt cổng thì trạm sau bị khóa. Trả lại thì tập về trạm trước, giữ ghi chú." />
+      <div className="mb-6 grid grid-cols-4 gap-4">
         {TRAM.filter((t) => t.cong).map((t) => (
           <div key={t.so} className={the('p-4')}>
             <div className="flex items-center gap-2"><span className="rounded bg-[var(--do)] px-2 py-0.5 text-xs font-bold text-white">{t.cong!.ma}</span><span className="font-semibold">{t.cong!.ten}</span></div>
@@ -256,18 +258,19 @@ function ManDuyet() {
             return (
               <div key={t.ma} className={the('p-5')}>
                 <div className="mb-3 flex items-center gap-3"><span className="rounded bg-[var(--do)] px-2 py-0.5 text-xs font-bold text-white">{cong.ma}</span><span className="text-lg font-bold">{t.ten}</span><span className="font-mono text-xs text-stone-500">{t.ma}</span><a className="ml-auto text-sm text-[var(--nau)] underline" href={`#/tap/${t.ma}/${t.tram}`}>Mở trang tập</a></div>
-                <DauRa tap={t} tram={t.tram} />
+                {cong.ma === 'C0' ? <ChonYTruyen tap={t} chon={chonYs[t.ma] ?? -1} datChon={(i) => setChonYs({ ...chonYs, [t.ma]: i })} /> : <DauRa tap={t} tram={t.tram} />}
                 <div className="mt-4 flex items-end gap-3">
-                  <label className="flex-1 text-sm font-semibold">Ghi chú (bắt buộc khi trả lại)
+                  <label className="flex-1 text-sm font-semibold">Ghi chú (bắt buộc khi trả lại; ở C0 là ghi chú gửi kèm ý đã chọn)
                     <input className="mt-1 w-full rounded-lg border border-[var(--vien)] px-3 py-2 text-sm" value={ghi[t.ma] ?? ''} onChange={(e) => setGhi({ ...ghi, [t.ma]: e.target.value })} />
                   </label>
-                  <NutPhu disabled={!(ghi[t.ma] ?? '').trim()} onClick={async () => { traLai(t.ma, ghi[t.ma]); const truyen = t.truyen ?? (t.mau === 'vo' ? TRUYEN_VO_CHAM : undefined); if (cong.ma !== 'C1' && truyen) { try { await guiTram3(t.ma, truyen) } catch { /* nút trên trang tập */ } di(`/tap/${t.ma}/3`) } }}>Trả lại</NutPhu>
+                  <NutPhu disabled={!(ghi[t.ma] ?? '').trim()} onClick={async () => { traLai(t.ma, ghi[t.ma]); if (cong.ma === 'C0' || cong.ma === 'C1') { di(`/tap/${t.ma}/${cong.ma === 'C0' ? 1 : 2}`); return } const truyen = t.truyen ?? (t.mau === 'vo' ? TRUYEN_VO_CHAM : undefined); if (cong.ma !== 'C1' && truyen) { try { await guiTram3(t.ma, truyen) } catch { /* nút trên trang tập */ } di(`/tap/${t.ma}/3`) } }}>Trả lại</NutPhu>
+                  {cong.ma === 'C0' ? <NutChinh disabled={(chonYs[t.ma] ?? -1) < 0} onClick={async () => { chonY(t.ma, chonYs[t.ma], ghi[t.ma] ?? ''); try { await guiTram2(t.ma) } catch { /* nút trên trang tập */ } di(`/tap/${t.ma}/2`) }}>Chọn ý {(chonYs[t.ma] ?? -1) + 1 || ''} → máy viết luôn</NutChinh> :
                   <NutChinh onClick={async () => {
                     duyet(t.ma, ghi[t.ma] ?? '')
                     const truyen = t.truyen ?? (t.mau === 'vo' ? TRUYEN_VO_CHAM : undefined)
                     if (cong.ma === 'C1' && truyen) { try { await guiTram3(t.ma, truyen) } catch { /* trang tập sẽ cho chạy lại */ } di(`/tap/${t.ma}/3`) }
                     if (cong.ma === 'C2') { try { await guiTram6(t.ma) } catch { /* trang tập có nút chạy lại */ } di(`/tap/${t.ma}/6`) }
-                  }}>Duyệt {cong.ma}{cong.ma === 'C1' ? ' → máy phân cảnh luôn' : cong.ma === 'C2' ? ' → máy dựng phim luôn' : ''}</NutChinh>
+                  }}>Duyệt {cong.ma}{cong.ma === 'C1' ? ' → máy phân cảnh luôn' : cong.ma === 'C2' ? ' → máy dựng phim luôn' : ''}</NutChinh>}
                 </div>
               </div>
             )

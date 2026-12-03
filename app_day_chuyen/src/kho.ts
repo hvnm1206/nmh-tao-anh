@@ -63,7 +63,10 @@ export async function taiMayChu() {
     d.tap = [...d.tap, ...chiCoODay]
     {
       const thuTu = (t: Tap) => (TAP_MAU.findIndex((m) => m.ma === t.ma) + 1 || 99) * 1000 + (Number(t.ma.replace(/\D/g, '')) || 0)
-      trangThai = { tap: d.tap.map(chuanHoa).sort((a, b) => thuTu(a) - thuTu(b)), luat: d.luat ?? trangThai.luat }
+      const luatMay = d.luat ?? trangThai.luat
+      const thieu = LUAT.filter((l) => !luatMay.some((x) => x.ma === l.ma)) // luật mới thêm vào máy (ví dụ TR-09) mà kho chưa có
+      trangThai = { tap: d.tap.map(chuanHoa).sort((a, b) => thuTu(a) - thuTu(b)), luat: [...luatMay, ...thieu] }
+      if (thieu.length) void guiMayChu({ luat: trangThai.luat })
       try { localStorage.setItem(KHOA, JSON.stringify(trangThai)) } catch { /* bỏ qua */ }
     }
     dongBo.daTai = true
@@ -126,7 +129,7 @@ export function traLai(ma: string, ghiChu: string) {
   sua(ma, (t) => {
     const cong = congCuaTram(t.tram)!
     // C1 trả lại → viết lại truyện (trạm 1); C2, C3 trả lại → phân cảnh lại theo ghi chú (trạm 3), vẽ/dựng lại từ đó.
-    const den = cong.ma === 'C1' ? 1 : 3
+    const den = cong.ma === 'C0' ? 1 : cong.ma === 'C1' ? 2 : 3 // C0: đề xuất lại ý; C1: viết lại theo ý đã chọn + ghi chú
     return { ...t, tram: den, trang_thai: 'dang_lam', lich_su: [...t.lich_su, { luc: bayGio(), cong: cong.ma, hanh_dong: 'tra_lai', ghi_chu: ghiChu, tu: t.tram, den }] }
   })
 }
@@ -201,8 +204,9 @@ export async function chayTram2(ma: string, baoTienDo: (s: string) => void) {
   const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
   const traLaiCuoi = [...tap.lich_su].reverse().find((l) => l.hanh_dong === 'tra_lai' && l.cong === 'C1')
   baoTienDo('Đang gửi việc cho máy…')
+  const yChon = tap.y_truyen?.chon !== undefined ? tap.y_truyen.ds[tap.y_truyen.chon] : undefined
   const id = await guiViec({
-    loai: 'tram2', phieu: tap.phieu, luat,
+    loai: 'tram2', phieu: tap.phieu, luat, y_chon: yChon, ghi_chu_y: tap.y_truyen?.ghi_chu || undefined,
     gop_y: traLaiCuoi ? `Anh Hải trả lại ở cổng duyệt bản chữ: ${traLaiCuoi.ghi_chu}` : undefined,
     ban_truoc: traLaiCuoi && tap.truyen ? tap.truyen.ban_chu : undefined,
   })
@@ -321,4 +325,46 @@ export async function theoDoiGh(ma: string, baoTienDo: (s: string) => void) {
     }
     throw new Error('Quá 70 phút GitHub chưa xong')
   } finally { dangTheoDoi.delete(ma) }
+}
+
+// ---------------- Trạm 1 · 3 ý truyện → cổng C0 ----------------
+export async function chayTram1(ma: string, baoTienDo: (s: string) => void) {
+  const tap = trangThai.tap.find((t) => t.ma === ma)
+  if (!tap) return
+  let id = tap.viec
+  if (!id) {
+    const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
+    const tl = [...tap.lich_su].reverse().find((l) => l.hanh_dong === 'tra_lai' && l.cong === 'C0')
+    baoTienDo('Đang gửi việc cho máy…')
+    id = await guiViec({ loai: 'y_truyen', phieu: tap.phieu, luat, gop_y: tl ? tl.ghi_chu : undefined })
+    sua(ma, (t) => ({ ...t, viec: id }))
+  }
+  try {
+    const kq = (await doiViec(id, baoTienDo)) as { y: import('./du_lieu/mau').YTruyen[]; chi_phi_usd: number }
+    sua(ma, (t) => ({ ...t, viec: undefined, y_truyen: { ds: kq.y, chi_phi_usd: kq.chi_phi_usd }, tram: 1, trang_thai: 'cho_duyet',
+      chi_phi: { ...t.chi_phi, t1: (t.chi_phi?.t1 ?? 0) + kq.chi_phi_usd },
+      lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 1, den: 1, ghi_chu: `Trạm 1 xong: 3 ý truyện (${kq.y.map((x) => x.ten_tam).join(' · ')}). Chờ C0. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }] }))
+  } catch (e) {
+    const loi = String((e as Error).message ?? e)
+    sua(ma, (t) => ({ ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 1, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: 1, den: 1 }] }))
+    throw e
+  }
+}
+
+// Gửi việc viết + chấm (không chờ): trang tập tự hỏi tiến độ
+export async function guiTram2(ma: string) {
+  const tap = trangThai.tap.find((t) => t.ma === ma)
+  if (!tap || tap.viec) return
+  const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))
+  const traLaiCuoi = [...tap.lich_su].reverse().find((l) => l.hanh_dong === 'tra_lai' && l.cong === 'C1')
+  const yChon = tap.y_truyen?.chon !== undefined ? tap.y_truyen.ds[tap.y_truyen.chon] : undefined
+  const id = await guiViec({ loai: 'tram2', phieu: tap.phieu, luat, y_chon: yChon, ghi_chu_y: tap.y_truyen?.ghi_chu || undefined,
+    gop_y: traLaiCuoi ? `Anh Hải trả lại ở cổng duyệt bản chữ: ${traLaiCuoi.ghi_chu}` : undefined, ban_truoc: traLaiCuoi && tap.truyen ? tap.truyen.ban_chu : undefined })
+  sua(ma, (t) => ({ ...t, viec: id }))
+}
+
+// C0: anh chọn một ý (kèm ghi chú) → sang trạm 2, máy viết luôn
+export function chonY(ma: string, chon: number, ghiChu: string) {
+  sua(ma, (t) => ({ ...t, y_truyen: { ...t.y_truyen!, chon, ghi_chu: ghiChu }, tram: 2, trang_thai: 'dang_lam',
+    lich_su: [...t.lich_su, { luc: bayGio(), cong: 'C0', hanh_dong: 'duyet', ghi_chu: `Chọn ý ${chon + 1}: "${t.y_truyen!.ds[chon].ten_tam}"${ghiChu ? ' — ' + ghiChu : ''}`, tu: 1, den: 2 }] }))
 }

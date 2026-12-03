@@ -2,14 +2,14 @@
 // Tiến độ và kết quả ghi vào kho Blobs "viec" theo mã việc; app hỏi qua /api/viec/:id. Đóng trang thì máy vẫn chạy.
 import type { Config } from '@netlify/functions'
 import { getStore } from '@netlify/blobs'
-import { chamTruyen, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage } from '../lib/ai.mts'
+import { chamTruyen, deXuatY, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
 
 const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá OpenAI công bố)
 const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
 const SO_LAN = 3
 
 export default async (req: Request) => {
-  const body = await req.json().catch(() => null) as null | { id: string; loai: 'tram2' | 'cham' | 'tram3'; phieu?: Phieu; luat: Luat[]; gop_y?: string; ban_truoc?: string; truyen?: Truyen }
+  const body = await req.json().catch(() => null) as null | { id: string; loai: 'tram2' | 'cham' | 'tram3' | 'y_truyen'; phieu?: Phieu; y_chon?: YTruyen; ghi_chu_y?: string; luat: Luat[]; gop_y?: string; ban_truoc?: string; truyen?: Truyen }
   if (!body || !/^[\w-]{8,64}$/.test(body.id ?? '') || !Array.isArray(body.luat) || JSON.stringify(body).length > 30000) return
   const kho = getStore({ name: 'viec', consistency: 'strong' })
   if ((await kho.get(body.id)) !== null) return // mỗi mã việc chỉ chạy một lần (Netlify có thể tự gọi lại khi lỗi)
@@ -20,6 +20,12 @@ export default async (req: Request) => {
       await ghi({ trang_thai: 'dang_chay', tien_do: 'Giám khảo đang chấm…' })
       const c = await chamTruyen(body.truyen, body.luat)
       await ghi({ trang_thai: 'xong', ket_qua: { ...c, chi_phi_usd: tien(c.usage) } })
+      return
+    }
+    if (body.loai === 'y_truyen' && body.phieu?.nhu_cau) {
+      await ghi({ trang_thai: 'dang_chay', tien_do: 'Đang đề xuất 3 ý truyện (đối chiếu kho truyện gốc)…' })
+      const { y, usage, mo_hinh } = await deXuatY(body.phieu, body.luat, body.gop_y)
+      await ghi({ trang_thai: 'xong', ket_qua: { y, chi_phi_usd: tien(usage), mo_hinh } })
       return
     }
     if (body.loai === 'tram3' && body.truyen) {
@@ -44,14 +50,14 @@ export default async (req: Request) => {
     let cuoi: object | null = null
     for (let lan = 1; lan <= SO_LAN; lan++) {
       await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: đang viết truyện…` })
-      const v = await vietTruyen(body.phieu, body.luat, gopY, banTruoc)
+      const v = await vietTruyen(body.phieu, body.luat, gopY, banTruoc, body.y_chon, body.ghi_chu_y)
       chiPhi += tien(v.usage)
       await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: giám khảo đang chấm "${v.truyen.ten}"…` })
       const c = await chamTruyen(v.truyen, body.luat)
       chiPhi += tien(c.usage)
-      cuoi = { ...v.truyen, cham: c.cham, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }
+      cuoi = { ...v.truyen, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }
       if (c.ket_luan === 'dat') break
-      gopY = c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`).join('\n')
+      gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`), c.diem_hay < 7 ? `Độ hay ${c.diem_hay}/10 (cần ≥ 7): ${c.nhan_xet_hay}` : ''].filter(Boolean).join('\n')
       banTruoc = v.truyen.ban_chu
     }
     await ghi({ trang_thai: 'xong', ket_qua: cuoi })

@@ -95,7 +95,8 @@ function TruyenMayXem({ t }: { t: TruyenMay }) {
       </div>
       <div className="space-y-3">
         <BangCham cham={t.cham} />
-        <div className={the('p-3 text-sm')}><b>{t.ket_luan === 'dat' ? 'Giám khảo: đạt đủ luật' : 'Giám khảo: còn trượt'}</b> · {t.nhan_xet}</div>
+        {t.diem_hay !== undefined && <div className={the('p-3 text-sm')}><b>Độ hay: {t.diem_hay}/10</b> {t.diem_hay >= 7 ? <Nhan mau="xanh">đủ hay</Nhan> : <Nhan mau="do">còn nhạt</Nhan>}<div className="mt-1 text-stone-700">{t.nhan_xet_hay}</div></div>}
+        <div className={the('p-3 text-sm')}><b>{t.ket_luan === 'dat' ? 'Giám khảo: đạt đủ luật và đủ hay' : 'Giám khảo: còn trượt'}</b> · {t.nhan_xet}</div>
       </div>
     </div>
   )
@@ -213,6 +214,30 @@ function Tram4Xem({ tap }: { tap: TapT }) {
           <table className="w-full text-xs"><tbody>{pc.spec.anh.map((a) => <tr key={a.ten} className="border-t border-[var(--vien)] align-top"><td className="w-40 px-3 py-2 font-mono">{a.ten}</td><td className="w-20">{a.size}</td><td className="py-2 pr-3 text-stone-600">{a.prompt}</td></tr>)}</tbody></table>
         </div>
       )}
+    </div>
+  )
+}
+
+export function ChonYTruyen({ tap, chon, datChon }: { tap: TapT; chon?: number; datChon?: (i: number) => void }) {
+  const ds = tap.y_truyen?.ds ?? []
+  if (!ds.length) return <Trong>Chưa có ý truyện. Bấm "Chạy trạm 1: đề xuất 3 ý truyện".</Trong>
+  const daChon = tap.y_truyen?.chon
+  return (
+    <div className="grid grid-cols-3 gap-4">
+      {ds.map((y, i) => {
+        const dangChon = datChon ? chon === i : daChon === i
+        return (
+          <button key={i} type="button" disabled={!datChon} onClick={() => datChon?.(i)} className={`rounded-xl border-2 bg-white p-4 text-left text-sm ${dangChon ? 'border-[var(--nau)] shadow-md' : 'border-[var(--vien)]'} ${datChon ? 'hover:border-[var(--nau)]' : ''}`}>
+            <div className="mb-1 flex items-center gap-2"><span className="rounded bg-[var(--nau)] px-1.5 text-xs font-bold text-white">Ý {i + 1}</span>{y.loai === 'suu_tam' ? <Nhan mau="xanh">Sưu tầm</Nhan> : <Nhan>Sáng tác</Nhan>}{dangChon && <Nhan mau="nau">Đã chọn</Nhan>}</div>
+            <div className="text-base font-bold">{y.ten_tam}</div>
+            <div className="mt-0.5 text-xs text-stone-500">{y.vai} · {y.nguon}</div>
+            <p className="mt-2 font-serif leading-6">{y.cot_truyen}</p>
+            <div className="mt-2 text-xs"><b>Cú đảo:</b> {y.cu_dao}</div>
+            <div className="mt-1 font-serif text-xs italic">Câu chốt: {y.cau_chot}</div>
+            <div className="mt-2 rounded bg-[#f6efe0] p-2 text-xs text-[#4a2e14]"><b>Cơ chế:</b> {y.co_che}<br /><b>Vì sao đáng làm:</b> {y.vi_sao_hay}</div>
+          </button>
+        )
+      })}
     </div>
   )
 }
@@ -384,6 +409,7 @@ export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
       <p className="mt-3 text-xs text-stone-500">Thẻ tri thức 16 mục cho chủ đề mới: chưa nối (trạm 1 phần tri thức).</p>
     </div>
   )
+  if (tram === 1 && tap.y_truyen) return <div className="space-y-3"><ChonYTruyen tap={tap} />{tap.y_truyen.ghi_chu && <div className={the('p-3 text-sm')}><b>Ghi chú của anh khi chọn:</b> {tap.y_truyen.ghi_chu}</div>}</div>
   if (tram === 2 && tap.truyen) return <TruyenMayXem t={tap.truyen} />
   if (tram === 3 && tap.phan_canh) return <PhanCanhXem pc={tap.phan_canh} />
   if (tram === 3 && tap.tram === 3) return <Trong>Bản chữ đã duyệt. Bấm "Chạy trạm 3: phân cảnh" ở góc trên: máy chia cảnh, gán lời, chọn cảnh tranh/hoạt hình, nhân vật cần vẽ và thẻ quản trị; mã kiểm lời trùng nguyên văn bản đã duyệt.</Trong>

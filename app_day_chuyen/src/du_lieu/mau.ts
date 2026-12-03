@@ -44,8 +44,9 @@ export type Tram = {
 }
 export const TRAM: Tram[] = [
   {
-    so: 1, ten: 'Tiếp nhận + tri thức', viec: 'Chuẩn hóa phiếu: chủ đề trọng tâm, cơ chế cốt lõi, người xem; lấy hoặc soạn thẻ tri thức 16 mục.',
-    ra: 'Đơn chuẩn hóa + thẻ tri thức', cong_cu: 'GPT + tra cứu', chi_phi: 'chưa đo', luat: ['TT-01'],
+    so: 1, ten: 'Tiếp nhận + ý truyện', viec: 'Đọc phiếu, đối chiếu kho truyện gốc, đề xuất 3 ý truyện (cốt truyện, cú đảo, câu chốt, nguồn) để anh chọn.',
+    ra: '3 ý truyện', cong_cu: 'GPT + kho truyện gốc', chi_phi: '≈ 0,02 USD', luat: ['TT-01', 'TR-09'],
+    cong: { ma: 'C0', ten: 'Duyệt ý truyện', duyet: 'Chọn 1 trong 3 ý trước khi máy viết' },
   },
   {
     so: 2, ten: 'Truyện + giám khảo AI', viec: 'Sưu tầm hoặc sáng tác ngụ ngôn hợp chủ đề; giám khảo AI chấm riêng từng luật.',
@@ -85,6 +86,7 @@ export const LUAT: Luat[] = [
   { ma: 'TR-06', tram: 2, noi_dung: 'Phải đủ hay khi còn là chữ thuần. Cổng duyệt đầu tiên là bản chữ.', kiem: 'Giám khảo + cổng C1', nguon: '00_DOC_TRUOC mục 0.6' },
   { ma: 'TR-07', tram: 2, noi_dung: 'Ngắn, súc tích, sâu sắc: một tình huống, một nút thắt, 1–3 nhân vật (đàn hay bầy làm nền, không có vai riêng, tính chung là một); kể hành động; chiều sâu từ cấu trúc; không nhân vật giảng giải; tối đa một câu chốt (một cặp câu đối xứng nhau tính là một câu chốt); bỏ câu nào mà truyện không hỏng thì câu đó thừa. Tham chiếu 80–200 chữ.', kiem: 'Mã kiểm độ dài, số nhân vật + giám khảo', nguon: '00_DOC_TRUOC mục 0.7' },
   { ma: 'TR-08', tram: 2, noi_dung: 'Truyện trước, nhân vật sau: vai chọn từ bảng 20 loài (mục V yêu cầu gốc). Không tự đặt lại tiêu chí chọn loài.', kiem: 'Mã kiểm', nguon: '00_DOC_TRUOC mục 0.8' },
+  { ma: 'TR-09', tram: 2, noi_dung: 'Trước hết là MỘT câu chuyện liền mạch, đọc thấy hay (anh Hải 03/12): có hình ảnh trung tâm đáng nhớ, nút thắt hoặc cú đảo ngược, nhân vật hành động theo bản tính loài, kết sắc; người đọc hình dung ngay, muốn kể lại. Đúng luật mà nhạt là chưa đạt. Giám khảo chấm độ hay 1–10, dưới 7 thì viết lại.', kiem: 'Giám khảo chấm điểm hay', nguon: 'Anh Hải 03/12 18:18' },
   { ma: 'PC-01', tram: 3, noi_dung: 'Lời kể trong phân cảnh trùng nguyên văn bản chữ đã duyệt ở C1.', kiem: 'Mã so chuỗi', nguon: 'A3 dây chuyền mục 4 (T3)' },
   { ma: 'PC-02', tram: 3, noi_dung: 'Hoạt hình chỉ ở cảnh thoại/cảm xúc (kiểu "nv"); còn lại kể bằng tranh (kiểu "tranh") + máy quay chậm + lớp chuyển động nhẹ.', kiem: 'Mã kiểm kiểu cảnh', nguon: 'Visual Bible v2 mục 1' },
   { ma: 'HI-01', tram: 4, noi_dung: 'Mọi ảnh dùng nguyên văn câu phong cách của Visual Bible v2 (hoạt hình 2D phẳng, cho người lớn, không chữ trong ảnh).', kiem: 'Mã kiểm', nguon: 'Visual Bible v2 mục 2' },
@@ -153,15 +155,17 @@ export const THE_TRI_THUC: TheTriThuc[] = [
 export type TrangThai = 'dang_lam' | 'cho_duyet' | 'xong'
 export type GhiChu = { luc: string; cong?: string; hanh_dong: 'duyet' | 'tra_lai' | 'tao' | 'tram_xong'; ghi_chu: string; tu: number; den: number }
 export type Phieu = { nhu_cau: string; nguoi_xem: string; muc_dich: string; nguon: string; ghi_chu: string }
+export type YTruyen = { loai: 'suu_tam' | 'sang_tac'; kho_id: string; ten_tam: string; nguon: string; vai: string; co_che: string; cot_truyen: string; cu_dao: string; cau_chot: string; vi_sao_hay: string }
 export type KetCham = { ma: string; dat: boolean; bang_chung: string; ly_do: string }
 export type TruyenMay = {
   ten: string; chu_de: string; co_che: string; nguon: string; vai: string; ban_chu: string; ly_do_hop_chu_de: string
-  cham: KetCham[]; ket_luan: 'dat' | 'truot'; nhan_xet: string; so_chu: number
+  cham: KetCham[]; diem_hay?: number; nhan_xet_hay?: string; ket_luan: 'dat' | 'truot'; nhan_xet: string; so_chu: number
   lan: number; chi_phi_usd: number; luc: string; mo_hinh: string
 }
 export type Tap = {
   truyen?: TruyenMay
   viec?: string // mã việc đang chạy nền
+  y_truyen?: { ds: YTruyen[]; chon?: number; ghi_chu?: string; chi_phi_usd?: number }
   phan_canh?: import('../kho').KetQuaPhanCanh
   thu_muc?: string // phim/<thu_muc> trong repo nmh-tao-anh (trạm 4–6)
   gh?: 'tai_san' | 'dung' // việc đang chạy trên GitHub

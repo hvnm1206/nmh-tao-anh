@@ -1,0 +1,44 @@
+givemotion: 1920x1080 24fps 47.83s (1148 frames) → /tmp/goc.mp4.dung/hinh.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    3%  32/1148 frames  31.6 fps  eta 35s
+    6%  68/1148 frames  33.7 fps  eta 32s
+    8%  97/1148 frames  31.9 fps  eta 33s
+   11%  121/1148 frames  29.9 fps  eta 34s
+   14%  157/1148 frames  30.8 fps  eta 32s
+   16%  189/1148 frames  30.9 fps  eta 31s
+   19%  223/1148 frames  31.0 fps  eta 30s
+   23%  263/1148 frames  32.0 fps  eta 28s
+   25%  292/1148 frames  31.5 fps  eta 27s
+   28%  327/1148 frames  31.8 fps  eta 26s
+   31%  360/1148 frames  31.9 fps  eta 25s
+   35%  400/1148 frames  32.5 fps  eta 23s
+   38%  436/1148 frames  32.8 fps  eta 22s
+   40%  458/1148 frames  32.0 fps  eta 22s
+   43%  498/1148 frames  32.5 fps  eta 20s
+   46%  531/1148 frames  32.5 fps  eta 19s
+   50%  571/1148 frames  32.8 fps  eta 18s
+   53%  606/1148 frames  32.9 fps  eta 16s
+   55%  637/1148 frames  32.8 fps  eta 16s
+   58%  667/1148 frames  32.6 fps  eta 15s
+   61%  698/1148 frames  32.5 fps  eta 14s
+   65%  744/1148 frames  33.1 fps  eta 12s
+   68%  784/1148 frames  33.4 fps  eta 11s
+   72%  827/1148 frames  33.7 fps  eta 10s
+   74%  853/1148 frames  33.4 fps  eta 9s
+   76%  877/1148 frames  33.0 fps  eta 8s
+   80%  922/1148 frames  33.4 fps  eta 7s
+   84%  960/1148 frames  33.6 fps  eta 6s
+   87%  996/1148 frames  33.6 fps  eta 5s
+   90%  1029/1148 frames  33.6 fps  eta 4s
+   92%  1054/1148 frames  33.3 fps  eta 3s
+   95%  1086/1148 frames  33.3 fps  eta 2s
+   97%  1110/1148 frames  32.9 fps  eta 1s
+   99%  1137/1148 frames  32.7 fps  eta 0s
+  100%  1148/1148 frames  32.3 fps  eta 0s
+done in 39.3s (29.2 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh.mp4
+giọng ke: Achird gốc 159 Hz → 159 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 136 Hz → 136 Hz (mục tiêu -), cao độ ×1.00
+giọng ga_trong: Iapetus gốc 130 Hz → 128 Hz (mục tiêu 138), cao độ ×0.98
+KIỂM PHÂN BIỆT GIỌNG: đạt
+tong 47.8s, 3 cảnh, 5 câu
+xong /tmp/goc.mp4
+xong bản dọc /tmp/P-008-d5c4e9-doc.mp4 14 khung chữ

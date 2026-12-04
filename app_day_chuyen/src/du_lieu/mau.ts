@@ -77,7 +77,7 @@ export const TRAM: Tram[] = [
 // ---------- Bộ luật (trích từ tài liệu đã chốt) ----------
 export type Luat = { ma: string; tram: number; noi_dung: string; kiem: string; nguon: string }
 // Phiên bản bộ luật: tăng mỗi khi luật trong mã đổi, để app thay bản cũ đang lưu trên máy chủ (tránh luật chạy thật lệch luật trong mã — audit 04/12)
-export const PHIEN_LUAT = '1.1-04-12'
+export const PHIEN_LUAT = '1.1b-04-12'
 export const LUAT: Luat[] = [
   { ma: 'TT-01', tram: 1, noi_dung: 'Thẻ tri thức đủ 16 mục (tên, nguồn gốc, định nghĩa, bản chất, mục đích, cơ chế, điều kiện, phương pháp, sai lầm, giới hạn, tranh luận, mức bằng chứng, học thuyết liên quan, ví dụ, tình huống thành truyện, nguồn). Không tuyệt đối hóa học thuyết; phân biệt dữ liệu xác minh và nhận định.', kiem: 'Mã kiểm đủ mục + giám khảo', nguon: 'Yêu cầu gốc mục IV' },
   { ma: 'TR-01', tram: 2, noi_dung: 'Nguồn: ưu tiên truyện ngụ ngôn nguyên bản sẵn có (kho truyện gốc). Chỉ sáng tác khi kho không có truyện hợp, và sáng tác phải đúng DNA IP, nguyên bản, không bắt chước máy móc.', kiem: 'Giám khảo + mã kiểm mã kho', nguon: 'Anh Hải 03/12 22:30; DNA IP' },
@@ -92,7 +92,7 @@ export const LUAT: Luat[] = [
   { ma: 'TR-11', tram: 2, noi_dung: 'Nhân vật có tên loài (hoặc vai người) và tính cách rõ; xung đột hiện qua lời nói và việc làm. Truyện sưu tầm: giữ nhân vật và lời thoại như bản gốc; luật này chỉ là lưu ý.', kiem: 'Giám khảo', nguon: 'DNA IP III.4; anh Hải 04/12' },
   { ma: 'TR-10', tram: 2, noi_dung: 'Truyện chứa được khái niệm quản trị đã chọn ở phiếu: diễn biến và cách kết cho thấy đúng bản chất khái niệm ấy, để lời bình gọi tên là người xem thấy khớp ngay; nhưng trong truyện không có thuật ngữ hay tên khái niệm. Phiếu không chọn khái niệm thì đạt.', kiem: 'Giám khảo', nguon: 'Anh Hải 04/12' },
   { ma: 'LB-01', tram: 3, noi_dung: 'Lời bình linh hoạt (Chuẩn 1.1): không có công thức bắt buộc; mẫu tham chiếu là lời bình "Con nhện và dòng suối". Không kể lại truyện; không nói sai điều truyện kể; không giáo điều, không khẩu hiệu, không "hãy…".', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV; anh Hải 04/12' },
-  { ma: 'LB-02', tram: 3, noi_dung: 'Gọi đúng tên MỘT khái niệm quản trị đã chọn ở phiếu, dùng đúng bản chất, khớp với diễn biến chính của truyện; tên khái niệm có trong phần đọc hoặc dòng "Liên hệ quản trị".', kiem: 'Giám khảo lời bình + mã kiểm tên khái niệm', nguon: 'DNA IP IV, VI; anh Hải 04/12' },
+  { ma: 'LB-02', tram: 3, noi_dung: 'BẮT BUỘC nói tên MỘT khái niệm quản trị đã chọn ở phiếu trong phần đọc của phim (vd. Thuyết cửa sổ vỡ, Kaizen, Reaching Out, Maslow) để người xem thấy giá trị và tra cứu thêm; dùng đúng bản chất, khớp diễn biến chính. Dòng "Liên hệ quản trị" máy tự ghi tên và tên gốc.', kiem: 'Giám khảo lời bình + mã kiểm tên khái niệm', nguon: 'DNA IP IV, VI; anh Hải 04/12' },
   { ma: 'LB-03', tram: 3, noi_dung: 'Lời bình đọc trên nền hình ở cuối phim, khoảng 25–60 chữ; câu hỏi cuối không bắt buộc. Cả phim không quá 60 giây; chữ hiện từng câu theo lúc đọc, không có màn chữ đứng yên.', kiem: 'Giám khảo lời bình + mã đếm chữ', nguon: 'Anh Hải 04/12' },
   { ma: 'PC-01', tram: 3, noi_dung: 'Lời kể trong phân cảnh trùng nguyên văn bản chữ đã duyệt ở C1.', kiem: 'Mã so chuỗi', nguon: 'A3 dây chuyền mục 4 (T3)' },
   { ma: 'PC-02', tram: 3, noi_dung: 'Hoạt hình chỉ ở cảnh thoại/cảm xúc (kiểu "nv"); còn lại kể bằng tranh (kiểu "tranh") + máy quay chậm + lớp chuyển động nhẹ.', kiem: 'Mã kiểm kiểu cảnh', nguon: 'Visual Bible v2 mục 1' },

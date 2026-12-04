@@ -320,17 +320,17 @@ CHUẨN 1.1 (anh Hải 04/12) — LỜI BÌNH LINH HOẠT: không có công th�
 BẮT BUỘC:
 (a) Không kể lại truyện.
 (b) Không nói sai điều truyện kể: mọi chi tiết nhắc tới phải có thật trong bản truyện đã duyệt; không suy thêm điều truyện không nói.
-(c) Gọi đúng tên MỘT khái niệm quản trị chính (đã chọn ở phiếu) và dùng đúng bản chất của nó; tên ấy xuất hiện nguyên văn trong van_ban hoặc trong dòng lien_he.
+(c) BẮT BUỘC NÓI TÊN KHÁI NIỆM trong phần đọc (van_ban) — anh Hải 04/12: người xem phải nghe được tên (ví dụ Thuyết cửa sổ vỡ, Kaizen, Reaching Out, tháp nhu cầu Maslow) để thấy giá trị và tự tra cứu thêm. Nói NGUYÊN VĂN tên đã chọn ở phiếu, dùng đúng bản chất, nói bằng lời thường nó ứng vào truyện ra sao.
 (d) Không giáo điều, không "hãy…", không khẩu hiệu, không lên lớp.
 Lời bình đọc trên nền hình ở cuối phim, cả phim không quá 60 giây: van_ban khoảng 25–60 chữ, câu ngắn, nhịp nói tự nhiên.
 hoi: một câu hỏi ngắn để người xem tự soi việc của mình — chỉ viết khi thật sự đáng hỏi; không cần thì để chuỗi rỗng.
-lien_he: một dòng "Liên hệ quản trị: <tên khái niệm>" (có thể kèm tên gốc hoặc tác giả).
+lien_he: để chuỗi rỗng (máy tự ghi tên khái niệm và tên gốc để người xem tra cứu).
 khai_niem: tên khái niệm đúng như danh mục.
 ung_dung: phần cách làm cho bài đăng và tài liệu đào tạo (KHÔNG đọc trong phim), 60–120 chữ, đúng bản chất khái niệm, có 1–2 việc làm được ngay.`
 
 export type LoiBinh = { van_ban: string; hoi: string; khai_niem: string; ung_dung: string; lien_he: string }
 
-// Mã kiểm lời bình (Chuẩn 1.1): phần đọc trong phim 20–70 chữ (phim ≤ 60 giây); tên khái niệm có trong phần đọc hoặc dòng liên hệ; câu hỏi (nếu có) ngắn.
+// Mã kiểm lời bình (Chuẩn 1.1): phần đọc trong phim 20–70 chữ (phim ≤ 60 giây); phần đọc BẮT BUỘC nói nguyên văn tên khái niệm; câu hỏi (nếu có) ngắn.
 export function kiemLoiBinh(lb: LoiBinh): string[] {
   const dem = (x: string) => (x ?? '').trim().split(/\s+/).filter(Boolean).length
   const nho = (x: string) => (x ?? '').normalize('NFC').toLowerCase()
@@ -338,7 +338,7 @@ export function kiemLoiBinh(lb: LoiBinh): string[] {
   if (n < 20 || n > 70) loi.push(`Phần đọc trong phim ${n} chữ, cần khoảng 25–60 chữ (phim không quá 60 giây)`)
   const kn = (lb.khai_niem ?? '').trim()
   if (!kn) loi.push('Thiếu tên khái niệm quản trị (khai_niem)')
-  else if (!nho(lb.van_ban).includes(nho(kn)) && !nho(lb.lien_he).includes(nho(kn))) loi.push(`Tên khái niệm "${kn}" phải có nguyên văn trong phần đọc hoặc dòng liên hệ`)
+  else if (!nho(lb.van_ban).includes(nho(kn))) loi.push(`Phần đọc trong phim phải nói nguyên văn tên khái niệm "${kn}" (anh Hải 04/12: người xem phải nghe được tên để tra cứu)`)
   if (h > 25) loi.push(`Câu hỏi cuối ${h} chữ, cần một câu ngắn (≤ 25 chữ) hoặc bỏ`)
   return loi
 }
@@ -353,12 +353,12 @@ export function theTuLoiBinh(lb: LoiBinh) {
 export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string, khaiNiemId?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const kn = timKhaiNiem(khaiNiemId)
-  const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nTên "${kn.ten}" phải có nguyên văn trong van_ban hoặc lien_he; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '', `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
+  const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nPhần đọc (van_ban) BẮT BUỘC nói nguyên văn cụm "${kn.ten}"; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '', `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
     gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
   const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'khai_niem', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, khai_niem: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }
   const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
   const lb = ket as LoiBinh
-  if (kn) lb.khai_niem = kn.ten // tên khái niệm lấy từ danh mục, không để máy tự đặt
+  if (kn) { lb.khai_niem = kn.ten; lb.lien_he = `Liên hệ quản trị: ${kn.ten} — ${kn.goc}` } // tên và nguồn tra cứu lấy từ danh mục, không để máy tự đặt
   return { lb, usage }
 }
 
@@ -366,7 +366,7 @@ const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ng�
 Tiêu chí (phần đọc trong phim = van_ban + hoi):
 1 KHÔNG KỂ LẠI TRUYỆN.
 2 KHÔNG NÓI SAI TRUYỆN: đối chiếu từng chi tiết với bản truyện; nhắc điều truyện không có, hoặc suy thêm điều truyện không nói là trượt.
-3 GỌI ĐÚNG MỘT KHÁI NIỆM: tên khái niệm có trong phần đọc hoặc dòng liên hệ, dùng đúng bản chất, và khớp với diễn biến chính của truyện (không gán ghép).
+3 NÓI TÊN ĐÚNG MỘT KHÁI NIỆM: phần đọc nói rõ tên khái niệm (thiếu tên trong phần đọc là trượt), dùng đúng bản chất, khớp với diễn biến chính của truyện (không gán ghép), giải thích bằng lời thường đủ để người chưa học quản trị hiểu.
 4 KHÔNG GIÁO ĐIỀU: không "hãy…", không khẩu hiệu, không lên lớp; điềm đạm, sắc, có chiều sâu.
 5 ỨNG DỤNG (ung_dung, không đọc trong phim): đúng bản chất, có việc làm được ngay.
 ${TRUYEN_MAU}

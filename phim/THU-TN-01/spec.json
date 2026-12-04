@@ -1,0 +1,29 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "ga",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: an adult rooster, red comb and wattles, glossy dark-green and copper feathers, long curved tail, standing naturally on its two legs as a real rooster does, three-quarter view facing RIGHT, beak closed, alert proud eyes. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "ga_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ga",
+   "prompt": "The SAME rooster from the reference, identical pose, size, framing and colors. Change ONLY the beak: beak OPEN as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders). A Vietnamese village yard in the morning: packed earth, a bamboo fence, scattered rice straw. The rooster from the reference scratches the dirt with one foot and has just uncovered a small sparkling gemstone half-buried in the soil; he looks down at it with his head tilted. Same character design as the reference image. A natural animal, no clothes."
+  }
+ ],
+ "giong": []
+}

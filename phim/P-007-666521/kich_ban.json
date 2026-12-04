@@ -1,0 +1,258 @@
+{
+ "ten": "Con mèo và người đầu bếp",
+ "toc_do": 1,
+ "nv": {
+  "bep": {
+   "thuong": [
+    "bep",
+    "bep_mo",
+    "bep_nham"
+   ],
+   "gian": [
+    "bep_gian",
+    "bep_gian_mo",
+    null
+   ]
+  },
+  "vaska": {
+   "thuong": [
+    "vaska",
+    null,
+    "vaska_nham"
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Một hôm, bác đầu bếp sang quán rượu làm giỗ cho bà bạn,"
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "để mèo Vaska ở nhà canh thức ăn cho khỏi bị chuột gặm."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Lúc về, bác thấy mấy mẩu bánh nướng vương trên sàn."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Sau thùng giấm, Vaska đang rừ rừ gặm con gà."
+  },
+  "l05": {
+   "ai": "bep",
+   "chu": "A, Vaska!"
+  },
+  "l06": {
+   "ai": "bep",
+   "chu": "Mày làm gì đấy?"
+  },
+  "l07": {
+   "ai": "bep",
+   "chu": "Đồ tham ăn!"
+  },
+  "l08": {
+   "ai": "bep",
+   "chu": "Không biết xấu hổ với người ta thì cũng phải biết xấu hổ với bốn bức tường chứ!"
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Vaska cứ nghe, cứ ăn."
+  },
+  "l10": {
+   "ai": "bep",
+   "chu": "Bấy lâu nay ai cũng khen mày là mèo ngoan."
+  },
+  "l11": {
+   "ai": "bep",
+   "chu": "Giờ thì hàng xóm sẽ bảo: «Vaska là đồ ăn trộm!"
+  },
+  "l12": {
+   "ai": "bep",
+   "chu": "Đừng nói đến cửa bếp, đến ngoài sân cũng chớ cho nó bén mảng."
+  },
+  "l13": {
+   "ai": "bep",
+   "chu": "Cho nó vào khác gì thả sói vào chuồng cừu!»"
+  },
+  "l14": {
+   "ai": "ke",
+   "chu": "Bác đầu bếp còn mắng mãi."
+  },
+  "l15": {
+   "ai": "ke",
+   "chu": "Đến lúc bác dứt lời, Vaska đã ăn hết con gà."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bep_thung_giam",
+   "loi": [
+    "l05",
+    "l06",
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "bep",
+     "x": 640,
+     "h": 700,
+     "bieu": "gian"
+    },
+    {
+     "id": "vaska",
+     "x": 1280,
+     "h": 480
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bep_thung_giam",
+   "loi": [
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "bep",
+     "x": 640,
+     "h": 700,
+     "bieu": "gian"
+    },
+    {
+     "id": "vaska",
+     "x": 1280,
+     "h": 480
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bep_thung_giam",
+   "loi": [
+    "l10",
+    "l11"
+   ],
+   "nv": [
+    {
+     "id": "bep",
+     "x": 640,
+     "h": 700,
+     "bieu": "gian"
+    },
+    {
+     "id": "vaska",
+     "x": 1280,
+     "h": 480
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bep_thung_giam",
+   "loi": [
+    "l12",
+    "l13",
+    "l14"
+   ],
+   "nv": [
+    {
+     "id": "bep",
+     "x": 640,
+     "h": 700,
+     "bieu": "gian"
+    },
+    {
+     "id": "vaska",
+     "x": 1280,
+     "h": 480
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c08",
+   "loi": [
+    "l15"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Với Vaska, bài mắng chỉ là tiếng nền của bữa gà.",
+  "doan": "Người quản lý dễ tưởng mình đã xử lý vì đã lên tiếng. Chuyện nội quy và ý thức bắt đầu từ đó: thấy sai thì chặn ngay, nhưng thành nếp là khi ai cũng hiểu vì sao cần giữ và vẫn giữ lúc không ai nhìn. Trong họp, sếp nhắc, người chen lời vẫn chen. Ở nhà, bố cấm điện thoại, tay vẫn lướt. Mỗi lần phá lệ được bỏ qua, người ta lại học thêm một điều không viết trong nội quy.",
+  "lien_he": "Liên hệ quản trị: nội quy và ý thức",
+  "hoi": "Cách bạn xử lý một lần phá lệ đang dạy mọi người điều gì?",
+  "khai_niem": "nội quy và ý thức",
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

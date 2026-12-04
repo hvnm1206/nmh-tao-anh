@@ -74,9 +74,9 @@ for ci, c in enumerate(K['canh']):
         loi.append({'ma': ma, 'ai': L['ai'], 'chu': L['chu'], 'bd': round(t, 3), 'kt': round(t + d, 3), 'mo': mo, 'rung': L.get('rung', False), 'canh': ci})
         t += d + 0.35
     t += 0.4; canh.append(dict(c, bd=round(bd, 3), kt=round(t, 3)))
-the = dict(K['the'], bd=round(t, 3)); t += 1.0; am_the = []
+the = dict(K['the'], bd=round(t, 3)); t += 1.0; am_the = []; dai_the = []
 for ma in the['loi']:
-    d, _ = giong(ma); am_the.append((ma, t)); t += d + 0.7
+    d, _ = giong(ma); am_the.append((ma, t)); dai_the.append(d); t += d + 0.7
 tong = round(t + 2.0, 3); the['tong'] = tong; the['t1'] = am_the[0][1]; the['t2'] = am_the[-1][1]
 
 rng = np.random.default_rng(7); chop = {}
@@ -92,6 +92,12 @@ D = {'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the':
 html = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__D__', json.dumps(D, ensure_ascii=False)).replace('__TONG__', f'{tong:.3f}')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(html)
 print(f'tong {tong:.1f}s, {len(canh)} cảnh, {len(loi)} câu')
+# Lịch chữ cho bản dọc 9:16 (may_2d/doc_916.py): mỗi câu đọc + thời điểm.
+chu_the = [f"{K['the'].get('tieu_de', '')} {K['the'].get('doan', '')}".strip(), K['the'].get('hoi', '')]
+json.dump({'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'tong': tong,
+           'cau': [{'bd': l['bd'], 'kt': l['kt'], 'chu': l['chu'], 'ai': l['ai']} for l in loi]
+                  + [{'bd': round(b, 3), 'kt': round(b + d, 3), 'chu': c, 'ai': 'loi_binh'} for (_, b), d, c in zip(am_the, dai_the, chu_the)]},
+          open(RA + '.thoi_gian.json', 'w', encoding='utf-8'), ensure_ascii=False)
 if '--chi-trang' in sys.argv: sys.exit()
 
 # Hình: GiveMotion dựng trang thành video (không tiếng)

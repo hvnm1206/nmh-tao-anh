@@ -1,0 +1,66 @@
+# Bản dọc 9:16 cho reels từ phim ngang đã dựng: phim ngang nằm giữa, trên là tên truyện + câu hỏi móc,
+# dưới là chữ lớn của câu đang đọc (lời bình dài thì tách từng câu, chia thời gian theo số chữ).
+# Dùng: python3 doc_916.py <phim ngang.mp4> <lịch chữ .thoi_gian.json> <ra.mp4>
+import json, os, re, subprocess, sys
+from PIL import Image, ImageDraw, ImageFont
+
+VAO, LICH, RA = sys.argv[1], sys.argv[2], sys.argv[3]
+L = json.load(open(LICH, encoding='utf-8'))
+W, H, PW, PH, PY = 1080, 1920, 1080, 608, 640           # khung dọc; phim ngang 1080×608 đặt ở y=640
+NEN, CHU, PHU, NHAN = (26, 21, 16), (250, 245, 235), (232, 196, 120), (190, 175, 150)
+def font(dam, co):
+    for f in ([
+        '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'] if dam else [
+        '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']):
+        if os.path.exists(f): return ImageFont.truetype(f, co)
+    raise SystemExit('thiếu phông chữ tiếng Việt (cài fonts-noto-core hoặc fonts-dejavu-core)')
+
+def ngat(d, chu, f, rong):  # xuống dòng theo bề rộng thật của chữ
+    dong, cur = [], ''
+    for tu in chu.split():
+        thu = (cur + ' ' + tu).strip()
+        if d.textlength(thu, font=f) <= rong or not cur: cur = thu
+        else: dong.append(cur); cur = tu
+    return dong + ([cur] if cur else [])
+
+def viet(d, chu, f, y, mau, rong=W - 120, gian=1.25, toi_da=None):
+    dong = ngat(d, chu, f, rong)
+    if toi_da and len(dong) > toi_da: return None
+    for x in dong:
+        w = d.textlength(x, font=f); d.text(((W - w) / 2, y), x, font=f, fill=mau); y += int(f.size * gian)
+    return y
+
+def khung(dong_duoi):
+    im = Image.new('RGB', (W, H), NEN); d = ImageDraw.Draw(im)
+    y = viet(d, 'NGỤ NGÔN QUẢN TRỊ', font(True, 30), 150, NHAN)
+    y = viet(d, L['ten'], font(True, 62), y + 20, CHU)
+    if L.get('hoi'): viet(d, L['hoi'], font(False, 40), y + 30, PHU, gian=1.3)
+    if dong_duoi:
+        for co in (54, 48, 42, 36):  # chữ to nhất còn vừa 5 dòng
+            if viet(ImageDraw.Draw(Image.new('RGB', (W, H))), dong_duoi, font(True, co), 0, CHU, toi_da=5) is not None: break
+        viet(d, dong_duoi, font(True, co), PY + PH + 90, CHU, toi_da=None)
+    return im
+
+# Đoạn chữ dưới theo thời gian: câu truyện giữ nguyên; lời bình tách câu, chia theo số chữ
+doan = []
+for c in L['cau']:
+    if c['ai'] == 'loi_binh':
+        cs = [x for x in re.split(r'(?<=[.!?…])\s+', c['chu']) if x.strip()]
+        tong = sum(len(x) for x in cs) or 1; t = c['bd']
+        for x in cs:
+            d = (c['kt'] - c['bd']) * len(x) / tong; doan.append((t, t + d, x)); t += d
+    else: doan.append((c['bd'], c['kt'], c['chu']))
+os.makedirs(RA + '.k', exist_ok=True)
+moc, t = [], 0.0
+for i, (bd, kt, chu) in enumerate(doan):  # câu hiện từ lúc bắt đầu đọc đến khi câu sau bắt đầu
+    if bd > t: moc.append((t, bd, ''))
+    moc.append((bd, doan[i + 1][0] if i + 1 < len(doan) else L['tong'], chu)); t = moc[-1][1]
+ds = open(RA + '.k/ds.txt', 'w')
+for i, (a, b, chu) in enumerate(moc):
+    f = f'{RA}.k/{i:03d}.png'; khung(chu).save(f); ds.write(f"file '{f}'\nduration {max(0.04, b - a):.3f}\n")
+ds.write(f"file '{f}'\n"); ds.close()
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', RA + '.k/ds.txt', '-i', VAO,
+                '-filter_complex', f'[0:v]fps=24,format=yuv420p[n];[1:v]scale={PW}:{PH}[p];[n][p]overlay=0:{PY}:shortest=1[v]',
+                '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-c:a', 'aac', '-b:a', '128k',
+                '-movflags', '+faststart', RA], check=True)
+print('xong bản dọc', RA, len(moc), 'khung chữ')

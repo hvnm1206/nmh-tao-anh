@@ -88,7 +88,7 @@ function ChamLuat({ truyen }: { truyen: { ten: string; chu_de: string; co_che?: 
 
 function TruyenMayXem({ t }: { t: TruyenMay }) {
   return (
-    <div className="grid grid-cols-[1.2fr_1fr] gap-5">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-[1.2fr_1fr]">
       <div className={the('p-6')}>
         <div className="mb-1 text-xs text-stone-500">Nguồn: {t.nguon} · Vai: {t.vai}</div>
         <h3 className="mb-3 text-xl font-bold">{t.ten}</h3>
@@ -110,13 +110,15 @@ function taiVe(ten: string, du_lieu: unknown) {
   const a = document.createElement('a'); a.href = url; a.download = ten; a.click(); URL.revokeObjectURL(url)
 }
 
-export function LoiBinhXem({ lb }: { lb: { van_ban: string; lien_he: string; nhan_xet?: string } | null | undefined }) {
+export function LoiBinhXem({ lb }: { lb: { van_ban: string; hoi?: string; ung_dung?: string; lien_he: string; nhan_xet?: string } | null | undefined }) {
   if (!lb) return null
   return (
     <div className="rounded-xl border border-[var(--vien)] bg-[#f6efe0] p-5 text-[#4a2e14]">
       <div className="text-xs font-bold tracking-wide">LỜI BÌNH</div>
       <div className="mt-2 space-y-2 whitespace-pre-line font-serif text-[15px] leading-7">{lb.van_ban}</div>
+      {lb.hoi && <div className="mt-2 font-serif text-[15px] font-semibold leading-7">{lb.hoi}</div>}
       <div className="mt-2 text-sm italic">{lb.lien_he}</div>
+      {lb.ung_dung && <div className="mt-3 border-t border-[#e6d6b8] pt-2 text-sm leading-6"><b>Ứng dụng (cho bài đăng, tài liệu — không đọc trong phim):</b> {lb.ung_dung}</div>}
       {lb.nhan_xet && <div className="mt-3 border-t border-[#e6d6b8] pt-2 text-xs text-stone-600"><b>Giám khảo lời bình:</b> {lb.nhan_xet}</div>}
     </div>
   )
@@ -185,7 +187,7 @@ export function BanNhapXem({ tap }: { tap: TapT }) {
     <div className="space-y-3">
       <div className="text-sm text-stone-600">Bản nháp: ảnh tĩnh từng cảnh + nghe từng câu (tiếng gốc Google, chưa chỉnh cao độ theo vai). Vẽ mới {tap.tai_san.so_anh} ảnh, đọc {tap.tai_san.so_giong} câu · ước {tap.tai_san.chi_phi_uoc.toFixed(2)} USD · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/tree/main/phim/${tap.thu_muc}/tai_san`}>xem tệp trên GitHub</a></div>
       {kb.canh.map((c, i) => (
-        <div key={i} className={the('grid grid-cols-[360px_1fr] gap-4 p-3')}>
+        <div key={i} className={the('grid grid-cols-1 gap-4 p-3 md:grid-cols-[360px_1fr]')}>
           <div className="relative overflow-hidden rounded-lg bg-stone-100">
             <img src={anhUrl(c.kieu === 'tranh' ? c.anh! : c.nen!)} alt="" className="aspect-[3/2] w-full object-cover" loading="lazy" />
             {c.kieu === 'nv' && <div className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-1">{c.nv?.map((n) => { const b = kb.nv[n.id]?.[n.bieu ?? 'thuong'] ?? kb.nv[n.id]?.thuong; return b?.[0] ? <img key={n.id} src={anhUrl(b[0])} alt="" className="h-28 object-contain" /> : null })}</div>}
@@ -205,13 +207,28 @@ export function BanNhapXem({ tap }: { tap: TapT }) {
 export function PhimXem({ tap }: { tap: TapT }) {
   if (!tap.phim) return <Trong>{tap.gh === 'dung' ? 'GitHub đang dựng phim (thường 5–10 phút). Xong phim hiện ở đây.' : 'Chưa dựng phim.'}</Trong>
   const kb = tap.phan_canh!.kich_ban
+  const lb = tap.phan_canh!.loi_binh
   return (
-    <div className="grid grid-cols-[1fr_320px] gap-5">
-      <video controls playsInline preload="metadata" src={phatPhim(tap.phim.url)} className="w-full rounded-xl bg-black" />
-      <div className={the('h-fit space-y-2 p-4 text-sm')}>
-        <div><b>Độ dài:</b> {Math.floor(tap.phim.thoi_luong / 60)}:{String(Math.round(tap.phim.thoi_luong % 60)).padStart(2, '0')} · 720p</div>
-        <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
-        <div><a className="underline" href={tap.phim.url}>Tải MP4</a> · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
+    <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="space-y-4">
+          {tap.phim.doc && (
+            <div>
+              <div className="mb-1 text-sm font-semibold">Bản dọc 9:16 (reels)</div>
+              <video controls playsInline preload="metadata" src={phatPhim(tap.phim.doc)} className="mx-auto aspect-[9/16] w-full max-w-[380px] rounded-xl bg-black" />
+            </div>
+          )}
+          <div>
+            {tap.phim.doc && <div className="mb-1 text-sm font-semibold">Bản ngang 16:9</div>}
+            <video controls playsInline preload="metadata" src={phatPhim(tap.phim.url)} className="w-full rounded-xl bg-black" />
+          </div>
+        </div>
+        <div className={the('h-fit space-y-2 p-4 text-sm')}>
+          <div><b>Độ dài:</b> {Math.floor(tap.phim.thoi_luong / 60)}:{String(Math.round(tap.phim.thoi_luong % 60)).padStart(2, '0')} · 720p</div>
+          <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
+          <div><a className="underline" href={tap.phim.url}>Tải MP4 ngang</a>{tap.phim.doc && <> · <a className="underline" href={tap.phim.doc}>Tải MP4 dọc</a></>} · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
+          {lb?.ung_dung && <div className="border-t border-[var(--vien)] pt-2"><b>Gợi ý chú thích bài đăng:</b> {lb.ung_dung}</div>}
+        </div>
       </div>
     </div>
   )
@@ -276,7 +293,7 @@ function DauRaHo({ tram }: { tram: number }) {
     </div>
   )
   if (tram === 2) return (
-    <div className="grid grid-cols-[1.3fr_1fr] gap-5">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-[1.3fr_1fr]">
       <div className={the('p-6')}>
         <div className="mb-1 text-xs text-stone-500">Bản chữ (ghép nguyên văn 16 câu trong kich_ban.json) · Sáng tác</div>
         <h3 className="mb-3 text-xl font-bold">{kb.ten}</h3>
@@ -318,7 +335,7 @@ function DauRaHo({ tram }: { tram: number }) {
     ] as const
     const mo = ANH_HO.find((a) => a.ten === anhMo)
     return (
-      <div className="grid grid-cols-[1fr_360px] gap-5">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_360px]">
         <div className="space-y-5">
           {nhom.map(([ten, ds]) => (
             <div key={ten}>
@@ -369,7 +386,7 @@ function DauRaHo({ tram }: { tram: number }) {
     </div>
   )
   return (
-    <div className="grid grid-cols-[1fr_340px] gap-5">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_340px]">
       <div className="space-y-4">
         <video controls playsInline preload="metadata" poster={anh('tap_2d_ho', 'rung_mua')} src={phatPhim(PHIM_HO)} className="w-full rounded-xl bg-black" />
         <TheQuanTriHo />
@@ -392,7 +409,7 @@ function DauRaHo({ tram }: { tram: number }) {
 function DauRaVo({ tram, tramHienTai, phanCanh }: { tram: number; tramHienTai: number; phanCanh?: KetQuaPhanCanh }) {
   if (tram === 1) return <TheTriThucNho ma="TT-05-01" />
   if (tram === 2) return (
-    <div className="grid grid-cols-[1.3fr_1fr] gap-5">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-[1.3fr_1fr]">
       <div className={the('p-6')}>
         <div className="mb-1 text-xs text-stone-500">Bản chữ v3 · {TRUYEN_VO.nguon}</div>
         <h3 className="mb-3 text-xl font-bold">Cái vỏ hạt</h3>

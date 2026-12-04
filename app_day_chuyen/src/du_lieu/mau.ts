@@ -87,9 +87,9 @@ export const LUAT: Luat[] = [
   { ma: 'TR-07', tram: 2, noi_dung: 'Bố cục khai – thừa – chuyển – hợp làm nền (không phải khuôn); khép bằng hình ảnh, hành động hoặc lời thoại có sức nặng, để dư âm; ngắn gọn, hàm súc (tham chiếu 80–220 chữ).', kiem: 'Giám khảo + mã đếm chữ', nguon: 'DNA IP III.3' },
   { ma: 'TR-08', tram: 2, noi_dung: 'Nhân vật có đặc tính nhận diện (bảng loài DNA) nhưng không đóng khung đạo đức; không thiện – ác một chiều.', kiem: 'Giám khảo', nguon: 'DNA IP III.4' },
   { ma: 'TR-09', tram: 2, noi_dung: 'Giá trị văn học: truyện vẫn hay khi bỏ hoàn toàn lời bình; có chiều sâu vượt bề mặt; mở cho người đọc tự suy và áp vào việc của họ. Giám khảo chấm 1–10, dưới 7 thì viết lại.', kiem: 'Giám khảo chấm điểm', nguon: 'DNA IP VI; anh Hải 03/12' },
-  { ma: 'LB-01', tram: 3, noi_dung: 'Lời bình là sản phẩm trí tuệ độc lập, không kể lại truyện; điềm đạm, sắc sảo, khách quan, phản biện; đi qua nhận diện – chiêm nghiệm – liên hệ quản trị – ứng dụng. Không giáo điều, không khẩu hiệu.', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV' },
-  { ma: 'LB-02', tram: 3, noi_dung: 'Liên hệ quản trị đúng bản chất, có căn cứ; mở nhiều hướng để người đọc tự áp vào thực tế của họ, không khóa truyện vào một cách hiểu. Kèm dòng "Liên hệ quản trị".', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV, VI; anh Hải 03/12' },
-  { ma: 'LB-03', tram: 3, noi_dung: 'Gắn với công việc cụ thể: có tình huống công việc người xem nhận ra ngay (vai trò, việc, quyết định, hệ quả) và cách làm áp dụng được ngay. Viết liền mạch, trọn ý, không cụt (khoảng 160–260 chữ). Cuối phim đọc bản liền mạch 60–100 chữ rút từ lời bình, không gạch đầu dòng.', kiem: 'Giám khảo lời bình + mã đếm chữ', nguon: 'Anh Hải 04/12' },
+  { ma: 'LB-01', tram: 3, noi_dung: 'Lời bình là sản phẩm trí tuệ độc lập, không kể lại truyện; phải CUỐN: câu đầu lật cách hiểu dễ dãi, bám hình ảnh của truyện; có một câu bừng nhận thức có dư âm. Không giáo điều, không khẩu hiệu, không "hãy…".', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV; anh Hải 04/12' },
+  { ma: 'LB-02', tram: 3, noi_dung: 'Cụ thể ở hành vi, rộng ở bối cảnh: gọi trúng một kiểu hành vi của con người, rồi soi bằng 2–3 chớp ngắn ở các bối cảnh khác nhau (vai trò, cấp bậc, lĩnh vực); không bó vào một vụ việc, không chung chung. Kết bằng câu hỏi mở để người xem tự soi. Kèm dòng "Liên hệ quản trị".', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV, VI; anh Hải 04/12' },
+  { ma: 'LB-03', tram: 3, noi_dung: 'Phần đọc trong phim 55–90 chữ (khoảng 25 giây) + một câu hỏi ngắn; cuối phim đọc nguyên văn phần này. Cách làm chi tiết (60–120 chữ, nguyên lý dùng đúng bản chất + việc làm được ngay) để ở mục Ứng dụng cho bài đăng và tài liệu, không đọc trong phim.', kiem: 'Giám khảo lời bình + mã đếm chữ', nguon: 'Anh Hải 04/12' },
   { ma: 'PC-01', tram: 3, noi_dung: 'Lời kể trong phân cảnh trùng nguyên văn bản chữ đã duyệt ở C1.', kiem: 'Mã so chuỗi', nguon: 'A3 dây chuyền mục 4 (T3)' },
   { ma: 'PC-02', tram: 3, noi_dung: 'Hoạt hình chỉ ở cảnh thoại/cảm xúc (kiểu "nv"); còn lại kể bằng tranh (kiểu "tranh") + máy quay chậm + lớp chuyển động nhẹ.', kiem: 'Mã kiểm kiểu cảnh', nguon: 'Visual Bible v2 mục 1' },
   { ma: 'HI-01', tram: 4, noi_dung: 'Mọi ảnh dùng nguyên văn câu phong cách của Visual Bible v2 (hoạt hình 2D phẳng, cho người lớn, không chữ trong ảnh).', kiem: 'Mã kiểm', nguon: 'Visual Bible v2 mục 2' },
@@ -173,7 +173,7 @@ export type Tap = {
   thu_muc?: string // phim/<thu_muc> trong repo nmh-tao-anh (trạm 4–6)
   gh?: 'tai_san' | 'dung' // việc đang chạy trên GitHub
   tai_san?: { so_anh: number; so_giong: number; run: string; chi_phi_uoc: number }
-  phim?: { url: string; thoi_luong: number; run: string }
+  phim?: { url: string; thoi_luong: number; run: string; doc?: string }
   chi_phi?: Record<string, number> // USD theo trạm: t12, t3 (đo thật), t45 (ước)
   ma: string
   ten: string

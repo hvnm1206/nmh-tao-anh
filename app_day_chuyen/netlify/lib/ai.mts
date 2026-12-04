@@ -102,7 +102,7 @@ Chuyển bản chữ ĐÃ DUYỆT thành phân cảnh. Quy tắc:
 4. Nhân vật (nhan_vat): chỉ những vai có thoại hoặc cần thần thái. Mã ngắn không dấu (ví dụ "vet", "vet_dau_dan"). Mô tả hình bằng tiếng Anh theo phong cách: con vật đứng hai chân như người, trang phục công sở đơn giản, một món nhận diện; hướng mặt; cỡ (lon/vua/nho); danh sách biểu cảm cần dùng (luôn có "thuong"); giọng nói (giong_noi) theo mô tả: ` + MO_TA_GIONG_NOI + `
 5. Bối cảnh (boi_canh): nền cho cảnh "nv", tả bằng tiếng Anh, không có nhân vật, chừa khoảng đất trống giữa dưới.
 6. Hiệu ứng nhẹ cho mỗi cảnh, chọn từ: mua_nhe, mua, la, la_vang, bui, gio_bui, ruoi, nang, nong (0–2 cái, hợp cảnh).
-7. Phần lời bình cuối phim (the) lấy từ LỜI BÌNH đã có (không viết ý mới, không gạch đầu dòng): nhom = "LỜI BÌNH"; tieu_de = câu mở đầu lời bình (giữ nguyên văn hoặc rút gọn sát nghĩa); doan = bản đọc liền mạch 60–100 chữ rút từ lời bình, GIỮ tình huống công việc cụ thể và cách làm, đọc lên trôi chảy như một người cố vấn nói chuyện; lien_he = dòng "Liên hệ quản trị: …" của lời bình; hoi = một câu hỏi mở để người xem tự liên hệ việc của mình.
+7. Phần lời bình cuối phim (the): máy tự chép nguyên văn từ LỜI BÌNH đã duyệt; trường the chỉ cần điền tạm (nhom = "LỜI BÌNH", các trường khác để chuỗi ngắn).
 8. NGÂN SÁCH ẢNH (mỗi tập tối đa 1 USD; số ảnh mới tối đa được ghi trong đầu vào). Cách máy đếm ảnh mới: nhân vật có sẵn trong thư viện không tốn ảnh; mỗi nhân vật MỚI tốn 1 ảnh gốc, +1 ảnh chớp mắt nếu đứng trong cảnh "nv", +1 ảnh cho mỗi biểu cảm khác "thuong"; nhân vật có thoại tốn thêm 1 ảnh miệng mở cho MỖI biểu cảm; mỗi bối cảnh 1 ảnh; mỗi cảnh tranh 1 ảnh. Để vừa ngân sách: giữ ít biểu cảm (thường 1–2 cho vai chính, chỉ "thuong" cho vai phụ), dùng lại bối cảnh, nhân vật chỉ thoáng qua thì vẽ thẳng trong tranh thay vì làm nhân vật riêng, gộp các lời liền mạch vào cùng một cảnh.`
 
 export type PhanCanh = {
@@ -154,7 +154,7 @@ export function kiemCauTruc(pc: PhanCanh) {
     if (c.kieu === 'nv' && c.nv.length === 0) loi.push('Cảnh nhân vật không có nhân vật')
     if (c.kieu === 'nv' && c.nv.length > 4) loi.push('Cảnh nhân vật quá 4 vai')
   }
-  { const n = pc.the.doan.trim().split(/\s+/).length; if (n < 45 || n > 130) loi.push(`Đoạn lời bình cuối phim ${n} chữ, cần khoảng 60–100`) }
+  { const n = `${pc.the.tieu_de} ${pc.the.doan}`.trim().split(/\s+/).length; if (n < 45 || n > 105) loi.push(`Lời bình cuối phim ${n} chữ, cần khoảng 55–90`) }
   return loi
 }
 
@@ -276,32 +276,60 @@ ${DNA_IP}
 
 ${TRUYEN_MAU}
 
-Lời bình là chỗ truyện gắn với CÔNG VIỆC. Yêu cầu (anh Hải 04/12: lời bình phải gắn với công việc cụ thể hơn, không được cụt):
-- Không kể lại truyện. Mở bằng một câu nhận diện bản chất, sắc và gọn.
-- Chiêm nghiệm: vì sao con người hay rơi vào điều đó (động cơ, nhận thức, lợi ích, giới hạn, nghịch lý).
-- Liên hệ công việc CỤ THỂ: dựng 1–2 tình huống công việc mà người xem của phiếu nhận ra ngay — ai (vai trò), đang làm việc gì, đứng trước quyết định gì, điều gì xảy ra. Tình huống phải có chi tiết của công việc thật (cuộc họp, kế hoạch, dự án, khách hàng, ngân sách, giao việc, báo cáo…), chọn theo đúng ý nghĩa của truyện và nhu cầu của phiếu, không chung chung kiểu "trong doanh nghiệp, nhiều nhà quản lý…".
-- Ứng dụng: chỉ ra cách làm cụ thể — một nguyên lý/phương pháp dùng đúng bản chất, và một việc người đọc có thể làm hoặc tự hỏi ngay trong công việc của mình.
-- Mở nhiều hướng: có thể nêu thêm một hướng áp dụng khác (cấp quản lý khác, cá nhân, đội nhóm) để người đọc tự áp vào việc của họ.
-- Viết thành văn xuôi liền mạch, các đoạn nối nhau, đọc xong thấy trọn ý; không gạch đầu dòng, không khẩu hiệu, không lên lớp. Khoảng 160–260 chữ.
-van_ban: lời bình (các đoạn cách nhau một dòng trống). lien_he: một dòng "Liên hệ quản trị: …" nêu tên khái niệm/học thuyết.`
+Lời bình phải CUỐN: người xem nghe một lần là thấy mình trong đó, rồi nghĩ tiếp. Nguyên tắc (anh Hải 04/12): CỤ THỂ Ở HÀNH VI, RỘNG Ở BỐI CẢNH.
+Nếu bó vào một vụ việc của một ngành, người xem khác thấy "không phải chuyện của mình"; nếu nói chung chung, người xem không nhận ra cốt lõi. Vì vậy gọi đúng tên MỘT kiểu hành vi của con người, rồi cho người xem thấy kiểu hành vi ấy ở nhiều chỗ khác nhau.
+
+Đi qua 5 nhịp (không ghi tên nhịp, viết liền như một người cố vấn đang nói):
+1. LẬT — một câu đảo cách hiểu dễ dãi về truyện, bám vào chính hình ảnh/hành động trong truyện (gọi tên nhân vật hoặc hình ảnh đó). Không tóm tắt truyện.
+2. SOI — 1–2 câu gọi tên cơ chế ở con người: vì sao ai cũng dễ như vậy (động cơ, góc nhìn, lợi ích, giới hạn, nghịch lý).
+3. GƯƠNG — 2 đến 3 "chớp" rất ngắn (mỗi chớp một câu, tối đa khoảng 12 chữ), mỗi chớp ở một bối cảnh KHÁC NHAU về vai trò, cấp bậc hoặc lĩnh vực (có thể một chớp ngoài công việc), đủ cụ thể để nhận ra ngay. Tuyệt đối không kể thành một câu chuyện, không chi tiết giờ giấc, con số, quy trình.
+4. BỪNG — một câu nhận thức làm người xem nghĩ khác đi; hàm súc, có dư âm; không phải khẩu hiệu, không phải lời khuyên "hãy…".
+5. (trường hoi) — một câu hỏi ngắn để người xem tự soi việc của mình; câu hỏi mở, không gợi sẵn đáp án.
+Độ dài van_ban (nhịp 1–4): 55–90 chữ, câu ngắn, nhịp nói tự nhiên, đọc lên khoảng 25 giây. Không gạch đầu dòng, không thuật ngữ khi không cần, không lên lớp.
+ung_dung: phần cách làm dành cho bài đăng và tài liệu đào tạo đi kèm (KHÔNG đọc trong phim): 60–120 chữ, nêu nguyên lý/phương pháp quản trị dùng đúng bản chất và 1–2 việc làm được ngay, áp được cho nhiều kiểu tổ chức.
+van_ban: nhịp 1–4 (các câu liền nhau, có thể xuống dòng giữa các nhịp). hoi: câu hỏi nhịp 5. lien_he: một dòng "Liên hệ quản trị: …" nêu tên khái niệm/học thuyết.`
+
+export type LoiBinh = { van_ban: string; hoi: string; ung_dung: string; lien_he: string }
+
+// Mã kiểm độ dài lời bình (LB-03): phần đọc trong phim 55–90 chữ (cho phép 50–100), câu hỏi ngắn.
+export function kiemLoiBinh(lb: LoiBinh): string[] {
+  const dem = (x: string) => (x ?? '').trim().split(/\s+/).filter(Boolean).length
+  const loi: string[] = []; const n = dem(lb.van_ban), h = dem(lb.hoi)
+  if (n < 50 || n > 100) loi.push(`Phần đọc trong phim ${n} chữ, cần 55–90 chữ`)
+  if (h === 0 || h > 25) loi.push(`Câu hỏi cuối ${h} chữ, cần một câu ngắn (≤ 25 chữ)`)
+  return loi
+}
+
+// Thẻ cuối phim = nguyên văn lời bình đã chấm đạt (không để máy phân cảnh viết lại): câu đầu là tiêu đề, phần còn lại là đoạn đọc.
+export function theTuLoiBinh(lb: LoiBinh) {
+  const vb = lb.van_ban.replace(/\s*\n+\s*/g, ' ').trim()
+  const m = vb.match(/^(.+?[.!?…])\s+(.+)$/s)
+  return { nhom: 'LỜI BÌNH', tieu_de: m ? m[1] : vb, doan: m ? m[2] : '', lien_he: lb.lien_he, hoi: lb.hoi }
+}
 
 export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
     gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
-  const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'lien_he'], properties: { van_ban: { type: 'string' }, lien_he: { type: 'string' } } }
+  const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }
   const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
-  return { lb: ket as { van_ban: string; lien_he: string }, usage }
+  return { lb: ket as LoiBinh, usage }
 }
 
-const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Chấm nghiêm như biên tập viên, theo phiếu kiểm định DNA và yêu cầu của anh Hải:
-7 Mở rộng nhận thức, không kể lại truyện; 8 Liên hệ quản trị đúng bản chất, có căn cứ (học thuyết dùng đúng, không gán ghép); 9 Người đọc liên hệ được với thực tế của họ (mở nhiều hướng); 10 CỤ THỂ: có ít nhất một tình huống công việc người xem nhận ra ngay (vai trò, việc, quyết định, hệ quả) và một cách làm áp dụng được — câu chung chung kiểu "nhiều nhà quản lý…" không tính; 11 TRỌN Ý: liền mạch, đọc xong không thấy cụt. Kèm: không giáo điều, không khẩu hiệu, không dài dòng.
+const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Chấm nghiêm như biên tập viên, theo DNA và yêu cầu của anh Hải (04/12: lời bình phải CUỐN; "cụ thể ở hành vi, rộng ở bối cảnh").
+Tiêu chí (phần đọc trong phim = van_ban + hoi):
+1 CUỐN: câu đầu đảo được cách hiểu dễ dãi, bám hình ảnh của truyện; người nghe muốn nghe tiếp. Câu mở tóm tắt truyện hoặc nêu đạo lý là trượt.
+2 ĐÚNG HÀNH VI: gọi trúng một kiểu hành vi/cơ chế của con người mà truyện chứa, không gán ghép.
+3 RỘNG BỐI CẢNH: có 2–3 chớp ngắn ở các bối cảnh khác nhau (vai trò, cấp bậc, lĩnh vực), mỗi chớp nhận ra ngay; trượt nếu chỉ một bối cảnh, nếu một chớp bị kể thành câu chuyện có giờ giấc/con số/quy trình, hoặc nếu chỉ nói chung chung kiểu "nhiều nhà quản lý…".
+4 BỪNG: có một câu nhận thức mới, có dư âm; không khẩu hiệu, không lên lớp, không "hãy…".
+5 CÂU HỎI: mở, ngắn, khiến người xem tự soi việc của mình.
+6 ỨNG DỤNG (ung_dung, không đọc trong phim): nguyên lý dùng đúng bản chất, có việc làm được ngay.
 ${TRUYEN_MAU}
-Trả dat (true chỉ khi đạt cả 5 tiêu chí), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa và sửa thế nào).`
+Trả dat (true chỉ khi đạt cả 6 tiêu chí), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa và sửa thế nào).`
 
-export async function chamLoiBinh(truyen: Truyen, lb: { van_ban: string; lien_he: string }, nhuCau?: string) {
+export async function chamLoiBinh(truyen: Truyen, lb: LoiBinh, nhuCau?: string) {
   const moHinh = Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol'
   const s = { type: 'object', additionalProperties: false, required: ['dat', 'nhan_xet'], properties: { dat: { type: 'boolean' }, nhan_xet: { type: 'string' } } }
-  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_CHAM_LB, `${nhuCau ? `PHIẾU: ${nhuCau}\n\n` : ''}TRUYỆN:\n${truyen.ban_chu}\n\nLỜI BÌNH:\n${lb.van_ban}\n${lb.lien_he}`, 'cham_loi_binh', s)
+  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_CHAM_LB, `${nhuCau ? `PHIẾU: ${nhuCau}\n\n` : ''}TRUYỆN:\n${truyen.ban_chu}\n\nLỜI BÌNH (đọc trong phim):\n${lb.van_ban}\nCâu hỏi: ${lb.hoi}\n\nỨNG DỤNG (bài đăng, tài liệu):\n${lb.ung_dung}\n${lb.lien_he}`, 'cham_loi_binh', s)
   return { ...(ket as { dat: boolean; nhan_xet: string }), usage }
 }

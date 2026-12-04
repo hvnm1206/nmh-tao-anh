@@ -1,0 +1,344 @@
+{
+ "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "chan",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A stylized human leg and foot forming one upright character with two small walking legs, a simple charcoal office vest, and one orange ankle band as its signature detail. Place small expressive eyes and a subtle speaking mouth on the broad upper part of the silhouette. Full-body flat 2D design with clean outlines, facing right in three-quarter view., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chan_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chan",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chan_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chan",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "tay",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An upright anthropomorphic human hand with a broad palm and five clearly separated fingers, two small arms and two walking legs. Dress it in a plain cream office shirt with one teal cuff as its signature detail. Place small eyes and a subtle mouth on the palm. Full-body flat 2D design with clean outlines, facing right in three-quarter view., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "tay_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "tay",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "tai",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An upright anthropomorphic human outer ear with two small arms and two walking legs, a plain olive office jacket, and one round brass lapel pin. Keep the curves of the ear clearly visible, with tiny expressive eyes and a small speaking mouth on the lower lobe. Full-body flat 2D design with clean outlines, facing left in three-quarter view., standing upright on two legs like a person, three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "tai_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "tai",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "tai_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "tai",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "mat",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An upright anthropomorphic human eye with one large almond-shaped eye, a movable upper eyelid, two small arms, and two walking legs. Dress it in a plain blue office vest with one yellow bow tie as its signature detail. Full-body flat 2D design with clean outlines, facing left in three-quarter view., standing upright on two legs like a person, three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "mat_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "mat",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "mieng",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An upright anthropomorphic human mouth with broad rounded lips, two small dot eyes above the lips, two small arms, and two walking legs. Dress it in a plain burgundy office cardigan with one pale pocket square. The softened expression has relaxed eyelids and a slight closed-lip smile. Full-body flat 2D design with clean outlines, facing left in three-quarter view., standing upright on two legs like a person, three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "mieng_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "mieng",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "mieng_diu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "mieng",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: diu. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "san_canh_vuon",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A quiet garden courtyard in a flat 2D style with clean outlines and soft daylight. A low hedge and a wooden gate sit in the background, with a simple meal table set back at the far right. Leave a wide, empty stretch of level ground across the lower center for up to four standing characters. No characters or lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chan",
+    "tay",
+    "mat",
+    "tai"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One continuous full-frame flat 2D illustration of a garden path leading to a shared meal table in warm midday light. On the left, Chân strides up the path, Tai turns toward a rustling hedge, and Mắt watches the path ahead. In the foreground, Tay lifts a small piece of food from a wicker basket toward Miệng, who waits at the table on the right. Use the exact reference silhouettes and office clothes for all five characters. Clean outlines, soft shadows, no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chan",
+    "tay",
+    "tai",
+    "mat"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One continuous full-frame flat 2D illustration of the garden at the start of a work stoppage. Chân, Tay, Tai, and Mắt sit idle together along a low stone ledge in the shade, with an empty wicker basket set aside at their feet. An open gate and a bright, unused path fill the right half of the image. Use the exact reference silhouettes and office clothes. Clean outlines, no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chan",
+    "tay",
+    "mat",
+    "tai"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One continuous full-frame flat 2D illustration around the empty meal table in pale daylight. Chân leans on the table, with one little shoe barely clear of the ground; Tay's arms hang slack. Mắt's eyelid droops, and Tai tilts unsteadily beside Mắt. Miệng sits closest to the viewer in three-quarter view, with closed lips and fine visible cracks. Keep all five reference silhouettes and office clothes recognizable. Muted colors, clear outlines, no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "tay",
+    "mieng",
+    "chan",
+    "tai"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One continuous full-frame flat 2D illustration at the shared meal table in soft late-afternoon light. Tay braces one small arm on the table and uses the other to guide a single morsel toward Miệng. The nearly empty wicker basket sits beside them. Chân, Tai, and Mắt stand close behind Tay. Center the composition on the short distance between the morsel and Miệng. Use exact reference silhouettes and office clothes; no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c08",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chan",
+    "tai",
+    "mat",
+    "tay"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One continuous full-frame flat 2D illustration of the garden and shared meal table in clear morning light. Chân takes a firm step through the open gate. Along the hedge, Tai stands upright and turns toward moving leaves, while Mắt looks clearly down the path with a fully open eye. In the foreground Tay raises food from the wicker basket to Miệng. Repeat the opening composition so the renewed movement is easy to recognize. Use exact reference silhouettes and office clothes; no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Chân đi, Tay kiếm thức ăn, Mắt trông, Tai nghe.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Đến bữa, thức ăn lại vào cả Miệng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Một hôm, Chân, Tay, Tai và Mắt bảo nhau:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "chan",
+   "text": "Quanh năm chúng ta vất vả, còn Miệng chỉ việc ăn.",
+   "google": {
+    "giong": "Orus",
+    "cao_do": 1.04,
+    "toc_do": 0.96,
+    "hz": 145
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "chan",
+   "text": "Thôi, từ nay chẳng ai làm nữa.",
+   "google": {
+    "giong": "Orus",
+    "cao_do": 1.04,
+    "toc_do": 0.96,
+    "hz": 145
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Cả bốn nghỉ thật.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Mấy ngày sau, Chân nhấc không nổi, Tay buông thõng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Mắt lờ đờ, Tai ù đi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Miệng chưa kịp than tiếng nào, môi đã khô nứt.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Tai bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "tai",
+   "text": "Miệng có được ăn đâu.",
+   "google": {
+    "giong": "Zephyr",
+    "cao_do": 0.96,
+    "toc_do": 1.04,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "tai",
+   "text": "Nó không ăn thì chúng ta lấy sức đâu mà nhấc nổi mình?",
+   "google": {
+    "giong": "Zephyr",
+    "cao_do": 0.96,
+    "toc_do": 1.04,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Cả bốn sang làm lành với Miệng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Tay gắng kiếm chút thức ăn đưa vào Miệng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "ke",
+   "text": "Qua mấy bữa, Tai bớt ù, Mắt nhìn rõ dần.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l16",
+   "ai": "ke",
+   "text": "Chân lại bước, Tay lại đưa thức ăn lên.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Thức ăn vào Miệng, nhưng sức đâu chỉ về Miệng. Ta dễ thấy công mình bỏ ra hơn công người khác giúp mình làm được việc. Thế nên, “xong phần tôi” dễ thành “không còn chuyện của tôi”. Kho báo đã xuất, chẳng hỏi bên nhận có đủ. Quản lý chuyển đơn, chẳng xem ai xử lý. Anh chia tiền thuốc, chẳng hỏi ai đưa mẹ đi khám. Tưởng chỉ thôi làm hộ người khác, hóa ra tự cắt mất chỗ dựa của mình.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Việc của bạn đang chạy được nhờ phần việc nào bạn ít để ý?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

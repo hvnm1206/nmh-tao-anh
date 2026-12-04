@@ -3,7 +3,7 @@
 import type { Config } from '@netlify/functions'
 import { getStore } from '@netlify/blobs'
 import { GIA_ANH, NGAN_SACH_TAP, soAnhToiDa, uocTram45 } from '../../src/du_lieu/gia.ts'
-import { chamLoiBinh, chamTruyen, deXuatY, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
+import { chamLoiBinh, kiemLoiBinh, theTuLoiBinh, type LoiBinh, chamTruyen, deXuatY, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
 
 const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá OpenAI công bố)
 const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
@@ -33,7 +33,7 @@ export default async (req: Request) => {
     if (body.loai === 'tram3' && body.truyen) {
       // Trạm 3: phân cảnh; mã kiểm nguyên văn (PC-01) và cấu trúc (PC-02); sai thì làm lại kèm lỗi, tối đa 3 lần.
       // Lời bình trước (DNA: thẩm định truyện xong mới viết lời bình), rồi phân cảnh; thẻ cuối phim rút từ lời bình.
-      let lb: { van_ban: string; lien_he: string } | null = null, lbNhanXet = '', gopLb: string | undefined
+      let lb: LoiBinh | null = null, lbNhanXet = '', gopLb: string | undefined
       for (let lan = 1; lan <= 3; lan++) {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/3: đang viết…` })
         const phieuChu = body.phieu ? `nhu cầu: ${body.phieu.nhu_cau}; người xem: ${body.phieu.nguoi_xem ?? ''}; mục đích: ${body.phieu.muc_dich ?? ''}${body.phieu.ghi_chu ? `; ghi chú: ${body.phieu.ghi_chu}` : ''}` : ''
@@ -42,15 +42,17 @@ export default async (req: Request) => {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/3: giám khảo đang chấm…` })
         const c = await chamLoiBinh(body.truyen, v.lb, phieuChu)
         chiPhi += tien(c.usage)
-        lb = v.lb; lbNhanXet = c.nhan_xet
-        if (c.dat) break
-        gopLb = c.nhan_xet
+        const loiDai = kiemLoiBinh(v.lb)
+        lb = v.lb; lbNhanXet = [c.nhan_xet, ...loiDai].join(' ')
+        if (c.dat && loiDai.length === 0) break
+        gopLb = lbNhanXet
       }
       let gopY = body.gop_y
       for (let lan = 1; lan <= SO_LAN; lan++) {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: đang chia cảnh…` })
         const soCauUoc = body.truyen.ban_chu.split(/[.!?…]+\s/).length + 2
-        const { pc, usage, mo_hinh } = await phanCanh(body.truyen, moTaThuVien(), gopY, lb ? `${lb.van_ban}\n${lb.lien_he}` : undefined, soAnhToiDa(soCauUoc))
+        const { pc, usage, mo_hinh } = await phanCanh(body.truyen, moTaThuVien(), gopY, lb ? `${lb.van_ban}\n${lb.hoi}\n${lb.lien_he}` : undefined, soAnhToiDa(soCauUoc))
+        if (lb) pc.the = theTuLoiBinh(lb)
         chiPhi += tien(usage)
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: mã đang kiểm nguyên văn và cấu trúc…` })
         const loi = [kiemNguyenVan(body.truyen.ban_chu, pc), ...kiemCauTruc(pc)].filter(Boolean) as string[]

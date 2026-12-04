@@ -39,8 +39,15 @@ export default function App() {
   else man = <ManTongQuan />
 
   return (
-    <div className="flex min-h-screen">
-      <div className="w-52 shrink-0 border-r border-[var(--vien)] bg-[var(--nen)]"><aside className="sticky top-0 flex h-screen flex-col px-4 py-5">
+    <div className="flex min-h-screen flex-col md:flex-row">
+      {/* Điện thoại: thanh menu ngang trên cùng; máy tính: cột menu bên trái */}
+      <nav className="sticky top-0 z-10 flex gap-1 overflow-x-auto border-b border-[var(--vien)] bg-[var(--nen)] px-2 py-2 md:hidden">
+        {MENU.map(([d, ten]) => {
+          const dang = d === '/' ? duong === '/' || duong.startsWith('/tap/') : duong === d
+          return <a key={d} href={`#${d}`} className={`shrink-0 rounded-lg px-3 py-1.5 text-sm ${dang ? 'bg-white font-semibold text-[var(--nau)] shadow-sm' : 'text-stone-700'}`}>{ten}{d === '/duyet' && choDuyet > 0 ? ` (${choDuyet})` : ''}</a>
+        })}
+      </nav>
+      <div className="hidden w-52 shrink-0 border-r border-[var(--vien)] bg-[var(--nen)] md:block"><aside className="sticky top-0 flex h-screen flex-col px-4 py-5">
         <div className="mb-6 px-2">
           <div className="text-xs font-semibold tracking-widest text-[var(--nau)]">NMH · NGỤ NGÔN QUẢN TRỊ</div>
           <div className="mt-1 text-lg font-bold leading-tight">Dây chuyền làm phim</div>
@@ -60,7 +67,7 @@ export default function App() {
           <div className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-amber-800">Cả 6 trạm chạy thật. Dữ liệu lưu trên máy chủ.{dongBo.loi && <div className="mt-1 font-semibold text-red-700">{dongBo.loi}</div>}</div>
         </div>
       </aside></div>
-      <main className="min-w-0 flex-1 px-8 py-7">{man}</main>
+      <main className="min-w-0 flex-1 px-3 py-4 md:px-8 md:py-7">{man}</main>
     </div>
   )
 }
@@ -326,7 +333,7 @@ function ManThuVien() {
       {tab === 'nv' && (
         <div className="space-y-4">
           {NHAN_VAT.map((n) => (
-            <div key={n.id} className={the('grid grid-cols-[260px_1fr] gap-5 p-4')}>
+            <div key={n.id} className={the('grid grid-cols-1 gap-5 p-4 md:grid-cols-[260px_1fr]')}>
               <div className="text-sm">
                 <div className="text-lg font-bold">{n.ten} <span className="text-sm font-normal text-stone-500">· {n.vai}</span></div>
                 <dl className="mt-2 space-y-1 text-xs"><div><b>Hình:</b> {n.hinh}</div><div><b>Hướng mặt:</b> {n.huong}</div><div><b>DISC tham chiếu:</b> {n.disc}</div><div><b>Điểm mù:</b> {n.diem_mu}</div><div><b>Giọng:</b> {n.giong}</div></dl>

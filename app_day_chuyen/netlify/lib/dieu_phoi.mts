@@ -114,7 +114,7 @@ export async function dieuPhoi(): Promise<BaoCao> {
             t = { ...t, gh: undefined, tram: 5, trang_thai: 'cho_duyet', tai_san: { so_anh: k.so_anh ?? 0, so_giong: k.so_giong ?? 0, run: k.run, chi_phi_uoc: uoc }, chi_phi: { ...t.chi_phi, t45: (t.chi_phi?.t45 ?? 0) + uoc },
               lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 5, ghi_chu: `Trạm 4–5 xong (máy tự ghi): vẽ mới ${k.so_anh} ảnh, đọc ${k.so_giong} câu (ước ${uoc.toFixed(2)} USD). Chờ C2.` }] }
           } else {
-            t = { ...t, gh: undefined, tram: 6, trang_thai: 'cho_duyet', phim: { url: k.phim, thoi_luong: k.thoi_luong ?? 0, run: k.run },
+            t = { ...t, gh: undefined, tram: 6, trang_thai: 'cho_duyet', phim: { url: k.phim, thoi_luong: k.thoi_luong ?? 0, run: k.run, doc: k.phim_doc },
               lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 6, den: 6, ghi_chu: `Trạm 6 xong (máy tự ghi): phim ${Math.round(k.thoi_luong ?? 0)} giây. Chờ C3.` }] }
           }
           nhat(t.ma, `Ghi kết quả ${tenTram}`)

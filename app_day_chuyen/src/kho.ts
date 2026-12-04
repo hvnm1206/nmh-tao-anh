@@ -230,7 +230,7 @@ export type KetQuaPhanCanh = {
   kich_ban: { ten: string; nv: Record<string, Record<string, (string | null)[]>>; loi: Record<string, { ai: string; chu: string }>; canh: { kieu: string; anh?: string; nen?: string; loi: string[]; nv?: { id: string; bieu?: string }[]; hieu_ung?: string[] }[]; the: { nhom: string; tieu_de: string; y?: string[]; doan?: string; lien_he?: string; hoi: string } }
   spec: { anh: { ten: string; size: string; tu?: string; prompt: string }[]; chep_tu_tap_2d_ho: string[] }
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string }[]
-  loi_binh?: { van_ban: string; lien_he: string; nhan_xet: string } | null
+  loi_binh?: { van_ban: string; hoi?: string; ung_dung?: string; lien_he: string; nhan_xet: string } | null
   kiem: string[]; dat: boolean; lan: number; chi_phi_usd: number; luc?: string
 }
 // Sau khi anh duyệt C1: tự giao việc phân cảnh cho máy (dây chuyền kéo — trạm đủ đầu vào thì tự nhận việc).
@@ -301,7 +301,7 @@ export async function guiTram6(ma: string) {
   sua(ma, (t) => ({ ...t, gh: 'dung', lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 6, den: 6, ghi_chu: 'Đã giao trạm 6 (dựng phim) cho GitHub.' }] }))
 }
 
-type KetQuaGh = { buoc: string; trang_thai: 'dang_chay' | 'xong' | 'loi'; run: string; loi?: string; so_anh?: number; so_giong?: number; phim?: string; thoi_luong?: number }
+type KetQuaGh = { buoc: string; trang_thai: 'dang_chay' | 'xong' | 'loi'; run: string; loi?: string; so_anh?: number; so_giong?: number; phim?: string; phim_doc?: string; thoi_luong?: number }
 const dangTheoDoi = new Set<string>()
 // Hỏi GitHub mỗi 15 giây tới khi bước xong. Mở lại trang tập là hỏi tiếp (máy trên GitHub vẫn chạy khi đóng trang).
 export async function theoDoiGh(ma: string, baoTienDo: (s: string) => void) {
@@ -328,7 +328,7 @@ export async function theoDoiGh(ma: string, baoTienDo: (s: string) => void) {
           lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 5, ghi_chu: `Trạm 4–5 xong: vẽ mới ${k.so_anh} ảnh, đọc ${k.so_giong} câu (ước ${uoc.toFixed(2)} USD). Chờ C2.` }] }))
         return
       } else {
-        sua(ma, (t) => ({ ...t, gh: undefined, tram: 6, trang_thai: 'cho_duyet', phim: { url: k.phim!, thoi_luong: k.thoi_luong ?? 0, run: k.run },
+        sua(ma, (t) => ({ ...t, gh: undefined, tram: 6, trang_thai: 'cho_duyet', phim: { url: k.phim!, thoi_luong: k.thoi_luong ?? 0, run: k.run, doc: k.phim_doc },
           lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 6, den: 6, ghi_chu: `Trạm 6 xong: phim ${Math.round(k.thoi_luong ?? 0)} giây. Chờ C3.` }] }))
         return
       }

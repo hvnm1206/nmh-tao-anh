@@ -58,7 +58,8 @@ export async function dieuPhoi(): Promise<BaoCao> {
   const { blobs } = await s.list({ prefix: 'tap/' })
 
   for (const b of blobs) {
-    let t = (await s.get(b.key, { type: 'json' })) as Tap
+    const doc = await s.getWithMetadata(b.key, { type: 'json' })
+    let t = doc?.data as Tap
     if (!t || t.mau) continue
     const goc0 = JSON.stringify(t)
     try {
@@ -127,7 +128,11 @@ export async function dieuPhoi(): Promise<BaoCao> {
     } catch (e) {
       canh(t.ma, `Máy điều phối gặp lỗi khi xử lý tập: ${String((e as Error).message ?? e).slice(0, 200)}`)
     }
-    if (JSON.stringify(t) !== goc0) await s.setJSON(b.key, t)
+    // Ghi có điều kiện (04/12): trong lúc máy điều phối đang xử lý, trình duyệt có thể vừa ghi bản mới hơn → không ghi đè, lần chạy sau làm lại
+    if (JSON.stringify(t) !== goc0 && doc?.etag) {
+      const kq = await s.setJSON(b.key, { ...t, ban: ((t as Tap & { ban?: number }).ban ?? 0) + 1 }, { onlyIfMatch: doc.etag })
+      if (!kq.modified) canh(t.ma, 'Tập vừa được cập nhật từ trình duyệt trong lúc máy điều phối xử lý — bỏ lần ghi này, lần chạy sau làm lại.')
+    }
   }
   bc.nhat_ky = bc.nhat_ky.slice(0, 30)
   await s.setJSON('giam_sat', bc)

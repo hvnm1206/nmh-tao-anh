@@ -22,12 +22,22 @@ export default async (req: Request) => {
   if (req.method !== 'POST') return Response.json({ loi: 'GET, POST hoặc DELETE' }, { status: 405 })
   const body = await req.json().catch(() => null) as null | { tap?: { ma: string }[]; luat?: unknown[] }
   if (!body || JSON.stringify(body).length > 1_000_000) return Response.json({ loi: 'Dữ liệu không hợp lệ' }, { status: 400 })
-  for (const t of body.tap ?? []) {
+  // Chống ghi đè (04/12, P-007 mất phân cảnh): mỗi tập có số phiên bản "ban". Bản gửi lên phải dựa trên đúng phiên bản đang lưu;
+  // trình duyệt/tab đang giữ bản cũ hơn thì bị từ chối, phải tải lại rồi làm tiếp — không xóa mất kết quả mới hơn.
+  const ban: Record<string, number> = {}, xung_dot: string[] = []
+  for (const t of (body.tap ?? []) as { ma: string; ban?: number }[]) {
     if (!t || !/^[A-Za-z0-9-]{1,20}$/.test(t.ma)) return Response.json({ loi: 'Mã tập không hợp lệ' }, { status: 400 })
-    await s.setJSON(`tap/${t.ma}`, t)
+    const hien = await s.getWithMetadata(`tap/${t.ma}`, { type: 'json' })
+    const cu = hien?.data as { ban?: number } | undefined
+    if (cu && (t.ban ?? 0) < (cu.ban ?? 0)) { xung_dot.push(t.ma); continue }
+    const moi = { ...t, ban: (cu?.ban ?? 0) + 1 }
+    // Ghi có điều kiện: chỉ ghi nếu bản trên kho chưa bị ai (máy điều phối, tab khác) đổi kể từ lúc vừa đọc
+    const kq = hien?.etag ? await s.setJSON(`tap/${t.ma}`, moi, { onlyIfMatch: hien.etag }) : await s.setJSON(`tap/${t.ma}`, moi, { onlyIfNew: true })
+    if (!kq.modified) { xung_dot.push(t.ma); continue }
+    ban[t.ma] = moi.ban
   }
   if (Array.isArray(body.luat)) await s.setJSON('luat', body.luat)
-  return Response.json({ ok: true })
+  return Response.json({ ok: true, ban, xung_dot })
 }
 
 export const config: Config = { path: '/api/du-lieu', rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ['ip', 'domain'] } }

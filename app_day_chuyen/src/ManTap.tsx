@@ -429,6 +429,7 @@ function DauRaVo({ tram, tramHienTai, phanCanh }: { tram: number; tramHienTai: n
 
 export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
   if (tap.mau === 'ho') return <DauRaHo tram={tram} />
+  if (tram >= 4 && tap.tram >= 4 && !tap.phan_canh) return <Trong>Tập này thiếu bản phân cảnh (trạm 3) trên máy chủ nên chưa hiện được ảnh, tiếng, phim. Mở trang tập để chạy lại trạm 3.</Trong>
   if (tram >= 4 && tap.tram >= 4) return tram === 4 ? <Tram4Xem tap={tap} /> : tram === 5 ? <BanNhapXem tap={tap} /> : <PhimXem tap={tap} />
   if (tap.mau === 'vo') return <DauRaVo tram={tram} tramHienTai={tap.tram} phanCanh={tap.phan_canh} />
   if (tram === 1) return (

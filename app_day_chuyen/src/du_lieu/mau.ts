@@ -168,6 +168,7 @@ export type TruyenMay = {
   lan: number; chi_phi_usd: number; luc: string; mo_hinh: string
 }
 export type Tap = {
+  ban?: number // số phiên bản trên máy chủ (chống ghi đè bản mới bằng bản cũ)
   truyen?: TruyenMay
   viec?: string // mã việc đang chạy nền
   y_truyen?: { ds: YTruyen[]; chon?: number; ghi_chu?: string; chi_phi_usd?: number }

@@ -20,29 +20,49 @@ function doc(): TrangThaiApp {
 
 let trangThai: TrangThaiApp = doc()
 // Nhiều tab cùng mở app: mỗi lần sửa phải đọc lại bản mới nhất trong trình duyệt, nếu không tab cũ ghi đè làm mất phiếu tab khác vừa tạo.
-const lamMoi = () => { trangThai = doc() }
+let luuDuoc = true
+const lamMoi = () => { if (luuDuoc) trangThai = doc() }
 if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KHOA) { lamMoi(); nghe.forEach((f) => f()) } })
 const nghe = new Set<() => void>()
 export const dongBo = { loi: '', daTai: false }
 let dangGui = 0
-async function guiMayChu(body: object) {
+let hang: Promise<void> = Promise.resolve() // gửi lần lượt, tránh hai lần ghi cùng tập chạy chéo nhau
+function guiMayChu(body: { tap?: Tap[]; luat?: Luat[] }) {
   dangGui++
-  try { await guiMayChuThat(body) } finally { dangGui-- }
+  hang = hang.then(() => guiMayChuThat(body)).finally(() => { dangGui-- })
+  return hang
 }
-async function guiMayChuThat(body: object) {
+async function guiMayChuThat(body: { tap?: Tap[]; luat?: Luat[] }) {
+  // Lấy bản mới nhất của từng tập ngay lúc gửi (kèm số phiên bản vừa được máy chủ cấp)
+  const tap = body.tap?.map((t) => trangThai.tap.find((x) => x.ma === t.ma) ?? t)
   for (let thu = 0; thu < 3; thu++) {
     try {
-      const r = await fetch('/api/du-lieu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      if (r.ok) { if (dongBo.loi) { dongBo.loi = ''; nghe.forEach((f) => f()) } return }
+      const r = await fetch('/api/du-lieu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, tap }) })
+      if (r.ok) {
+        const kq = await r.json().catch(() => ({})) as { ban?: Record<string, number>; xung_dot?: string[] }
+        if (kq.ban && Object.keys(kq.ban).length) datBan(kq.ban)
+        if (kq.xung_dot?.length) {
+          dongBo.loi = `Tập ${kq.xung_dot.join(', ')} vừa được cập nhật ở tab/máy khác — đã tải bản mới nhất, thao tác vừa rồi ở đây chưa lưu, anh làm lại nếu cần.`
+          void taiMayChu(); return
+        }
+        if (dongBo.loi) { dongBo.loi = ''; nghe.forEach((f) => f()) }
+        return
+      }
     } catch { /* thử lại */ }
     await new Promise((ok) => setTimeout(ok, 2000 * (thu + 1)))
   }
   dongBo.loi = 'Chưa lưu được lên máy chủ — kiểm mạng rồi tải lại trang'; nghe.forEach((f) => f())
 }
+// Ghi số phiên bản máy chủ vừa cấp vào bản trong trình duyệt (không gửi lại)
+function datBan(ban: Record<string, number>) {
+  lamMoi()
+  trangThai = { ...trangThai, tap: trangThai.tap.map((t) => (ban[t.ma] ? { ...t, ban: ban[t.ma] } : t)) }
+  try { localStorage.setItem(KHOA, JSON.stringify(trangThai)) } catch { /* bỏ qua */ }
+}
 function ghi(moi: TrangThaiApp) {
   const cu = trangThai
   trangThai = moi
-  try { localStorage.setItem(KHOA, JSON.stringify(moi)) } catch { /* trình duyệt chặn lưu: vẫn chạy trong phiên */ }
+  try { localStorage.setItem(KHOA, JSON.stringify(moi)); luuDuoc = true } catch { luuDuoc = false /* trình duyệt đầy/chặn lưu: dùng bản trong bộ nhớ, không đọc lại bản cũ */ }
   nghe.forEach((f) => f())
   const doi = moi.tap.filter((t) => JSON.stringify(t) !== JSON.stringify(cu.tap.find((x) => x.ma === t.ma)))
   const luatDoi = JSON.stringify(moi.luat) !== JSON.stringify(cu.luat)

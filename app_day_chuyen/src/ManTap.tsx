@@ -268,8 +268,9 @@ export function ChonYTruyen({ tap, chon, datChon }: { tap: TapT; chon?: number; 
             <div className="text-base font-bold">{y.ten_tam}</div>
             <div className="mt-0.5 text-xs text-stone-500">{y.vai} · {y.nguon}</div>
             <p className="mt-2 font-serif leading-6">{y.cot_truyen}</p>
-            <div className="mt-2 text-xs"><b>Cú đảo:</b> {y.cu_dao}</div>
-            <div className="mt-1 font-serif text-xs italic">Khép truyện: {y.cau_chot}</div>
+            {y.cu_dao && <div className="mt-2 text-xs"><b>Cú đảo:</b> {y.cu_dao}</div>}
+            {y.cau_chot && <div className="mt-1 font-serif text-xs italic">Khép truyện: {y.cau_chot}</div>}
+            {y.kho_id && <a className="mt-2 inline-block text-xs text-[var(--nau)] underline" href={`/api/nguyen-van?id=${y.kho_id}&doc=1`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Đọc nguyên văn bản gốc ↗</a>}
             <div className="mt-2 rounded bg-[#f6efe0] p-2 text-xs text-[#4a2e14]"><b>Ý nghĩa vận vào quản trị:</b> {y.co_che}<br /><b>Vì sao đáng làm:</b> {y.vi_sao_hay}</div>
           </button>
         )

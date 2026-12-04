@@ -1,0 +1,56 @@
+[
+ {
+  "loai": "anh",
+  "ten": "ga",
+  "giay": 21.743,
+  "usage": {
+   "input_tokens": 189,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 189
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1638
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "ga_mo",
+  "giay": 19.461,
+  "usage": {
+   "input_tokens": 1201,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 177
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2650
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c01",
+  "giay": 27.585,
+  "usage": {
+   "input_tokens": 1249,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 225
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 2381
+  }
+ }
+]

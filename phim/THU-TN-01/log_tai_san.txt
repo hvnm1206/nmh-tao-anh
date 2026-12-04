@@ -1,0 +1,5 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/THU-TN-01/tai_san/ga.png 21.7s {"input_tokens":189,"input_tokens_details":{"image_tokens":0,"text_tokens":189},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1638}
+tạo phim/THU-TN-01/tai_san/ga_mo.png 19.5s {"input_tokens":1201,"input_tokens_details":{"image_tokens":1024,"text_tokens":177},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2650}
+tạo phim/THU-TN-01/tai_san/c01.png 27.6s {"input_tokens":1249,"input_tokens_details":{"image_tokens":1024,"text_tokens":225},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2381}

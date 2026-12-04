@@ -4,9 +4,9 @@ import { chayTram1, guiTram2, chonY, chayTram2, chayTram3, guiTram3, guiTram45, 
 import { DNA_IP, TRUYEN_MAU, BANG_LOAI } from './du_lieu/dna'
 import { ChonYTruyen, DauRa, TRUYEN_VO_CHAM } from './ManTap'
 import { KHAI_NIEM, NGUOI_XEM, capCuaNguoiXem, timKhaiNiem } from './du_lieu/khai_niem'
-import { KHO_TRUYEN } from './du_lieu/kho_truyen'
-const hangKho = (id: string) => /^(vn-|tcnn-|tcnn1-)/.test(id) ? 0 : /^(hanphi|chienquoc|manhtu|lathi|trangtu|hoainam|lietu|jataka|panchatantra|bdk)-/.test(id) ? 1 : 2
-const truyenCua = (id: string) => KHO_TRUYEN.filter((t) => t.khai_niem?.includes(id) && t.chat !== 'nhat' && !BO_TRUYEN.has(t.id)).sort((a, b) => (a.chat === 'hay' ? 0 : 1) - (b.chat === 'hay' ? 0 : 1) || hangKho(a.id) - hangKho(b.id))
+import { vangTheoKhaiNiem } from './du_lieu/danh_sach_vang'
+// Chuẩn 1.1: chỉ truyện trong danh sách vàng anh Hải đã duyệt
+const truyenCua = (id: string) => vangTheoKhaiNiem(id).filter((t) => !BO_TRUYEN.has(t.id))
 // Truyện anh bấm "nhạt" (máy chủ giữ) — tải một lần khi mở app
 export const BO_TRUYEN = new Set<string>()
 void fetch('/api/bo-truyen').then((r) => r.json()).then((ds: string[]) => ds.forEach((x) => BO_TRUYEN.add(x))).catch(() => {})

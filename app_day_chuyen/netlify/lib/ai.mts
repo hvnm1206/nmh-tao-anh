@@ -1,5 +1,6 @@
 // Lõi AI của trạm 1–2, dùng chung cho hàm chạy nền. Luật là dữ liệu gửi kèm; không có danh sách từ hay ngoại lệ viết cứng.
-import { KHO_TRUYEN, tomTatKho } from '../../src/du_lieu/kho_truyen.ts'
+import { KHO_TRUYEN } from '../../src/du_lieu/kho_truyen.ts'
+import { vangTheoKhaiNiem } from '../../src/du_lieu/danh_sach_vang.ts'
 import NGUYEN_VAN from './nguyen_van.json' with { type: 'json' }
 type NV = { ten_goc: string; van?: string; wikisource?: string }
 export const NV_MAP = NGUYEN_VAN as Record<string, NV>
@@ -105,7 +106,7 @@ export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banT
     phieu.ghi_chu ? `- Ghi chú: ${phieu.ghi_chu}` : '',
     dongKhaiNiem(phieu.khai_niem) ? `${dongKhaiNiem(phieu.khai_niem)}\n(Truyện phải chứa được khái niệm này qua diễn biến tự nhiên để lời bình gọi tên được; KHÔNG đưa thuật ngữ hay tên khái niệm vào truyện.)` : '',
     '', `BẢNG 20 LOÀI: ${BANG_20}`, '', 'BỘ LUẬT TRUYỆN:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`),
-    yChon ? `\nÝ TRUYỆN ANH HẢI ĐÃ CHỌN (viết đúng ý này, có thể làm hay hơn nhưng không đổi hướng):\n${JSON.stringify(yChon)}${yChon.kho_id ? `\nTRUYỆN GỐC TRONG KHO: ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === yChon.kho_id) ?? {})}${nguyenVan(yChon.kho_id)}\nĐÂY LÀ TRUYỆN SƯU TẦM: kể lại trung thành với bản gốc (giữ nhân vật, tình tiết chính, lời đối đáp then chốt và kết cục của bản gốc), bằng lời Việt mộc mạc, giọng kể dân gian. Không thêm tình tiết, không đổi kết, không cài ý quản trị vào truyện.` : ''}${ghiChuY ? `\nGHI CHÚ CỦA ANH HẢI KHI CHỌN Ý: ${ghiChuY}` : ''}` : '',
+    yChon ? `\nÝ TRUYỆN ANH HẢI ĐÃ CHỌN (viết đúng ý này, có thể làm hay hơn nhưng không đổi hướng):\n${JSON.stringify(yChon)}${yChon.kho_id ? `\nTRUYỆN GỐC TRONG KHO: ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === yChon.kho_id) ?? {})}${nguyenVan(yChon.kho_id)}\nĐÂY LÀ TRUYỆN SƯU TẦM: kể lại trung thành với bản gốc (giữ nhân vật, tình tiết chính, lời đối đáp then chốt và kết cục của bản gốc), bằng lời Việt mộc mạc, giọng kể dân gian. Không thêm tình tiết, không đổi kết, không cài ý quản trị vào truyện. Kể gọn khoảng 60–130 chữ để cả phim (kèm lời bình) không quá 60 giây: truyện gốc dài thì lược câu phụ, giữ đủ tình tiết chính, nhân vật, lời thoại then chốt và cách kết.` : ''}${ghiChuY ? `\nGHI CHÚ CỦA ANH HẢI KHI CHỌN Ý: ${ghiChuY}` : ''}` : '',
     banTruoc ? `\nBẢN TRƯỚC (bị trả lại):\n${banTruoc}` : '',
     gopY ? `\nGÓP Ý PHẢI SỬA (viết lại cho đạt, giữ những gì đã tốt):\n${gopY}` : '',
   ].filter((x) => x !== '').join('\n')
@@ -125,6 +126,7 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string, y
     `NGUỒN (khai báo): ${truyen.nguon}`, `VAI (khai báo): ${truyen.vai}`,
     khoId && KHO_TRUYEN.find((k) => k.id === khoId) ? `BẢN GỐC (tóm tắt trong kho): ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === khoId))}${nguyenVan(khoId)}` : '',
     `DỮ KIỆN ĐO BẰNG MÃ: bản chữ có ${soChu} chữ (tính theo khoảng trắng).`,
+    yLoai === 'suu_tam' ? 'TRUYỆN SƯU TẦM (Chuẩn 1.1): chấm BẢN KỂ LẠI — có trung thành với bản gốc không, kể có mộc mạc, rõ, kết rõ không. Những gì bản gốc vốn có (nhân vật là người, nhân vật không tên, ít đối đáp, nhân vật một chiều, cách mở truyện) KHÔNG làm trượt luật và KHÔNG trừ điểm diem_hay; điểm diem_hay chấm cách kể lại so với chính bản gốc.' : '',
     yLoai === 'sang_tac' ? 'DỮ KIỆN CỦA DÂY CHUYỀN: ở trạm 1 máy đã đối chiếu toàn bộ kho truyện gốc với khái niệm và nhu cầu của phiếu rồi đề xuất SÁNG TÁC; anh Hải đã duyệt chọn ý sáng tác ở cổng C0. Vế "chỉ sáng tác khi kho không có truyện hợp" của TR-01 coi như đã kiểm; với TR-01 chỉ chấm vế sáng tác có đúng DNA, nguyên bản, không bắt chước máy móc (kể cả không lặp lại nhân vật, bối cảnh, tình tiết của truyện mẫu).' : '',
     `BẢNG LOÀI (đặc tính nhận diện): ${bangLoaiChu()}`,
     '', 'BỘ LUẬT:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`), '', 'BẢN TRUYỆN:', truyen.ban_chu,
@@ -140,7 +142,8 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string, y
   // anh Hải đã quyết khi chọn truyện ở C0; nối truyện với khái niệm là việc của lời bình (trạm 3) — "ẩn ý do người đọc áp vào".
   // Nên với truyện sưu tầm, TR-02 / TR-10 (khớp khái niệm) và TR-11 (đối đáp, giữ như bản gốc) chỉ ghi lưu ý, không đánh trượt, không bắt viết lại.
   const suuTam = yLoai === 'suu_tam'
-  const chiLuuY = (c: { ma: string }) => suuTam && ['TR-02', 'TR-10', 'TR-11'].includes(c.ma)
+  // Chuẩn 1.1 mục 1: luật đòi thứ bản gốc không có (muôn loài TR-04, giọng mở TR-06, thiện–ác TR-08, đối đáp TR-11) không áp cho truyện sưu tầm
+  const chiLuuY = (c: { ma: string }) => suuTam && ['TR-02', 'TR-04', 'TR-06', 'TR-08', 'TR-10', 'TR-11'].includes(c.ma)
   k.ket_luan = k.cham.every((c) => c.dat || chiLuuY(c)) && k.diem_hay >= 7 ? 'dat' : 'truot'
   const luuY = k.cham.filter((c) => !c.dat && chiLuuY(c))
   if (luuY.length) k.nhan_xet = `${k.nhan_xet} Lưu ý cho anh khi duyệt C1 (truyện sưu tầm giữ nguyên bản gốc, không tính trượt): ${luuY.map((c) => `${c.ma} — ${c.ly_do}`).join('; ')}`
@@ -154,8 +157,8 @@ const HUONG_DAN_PHAN_CANH = `Bạn là người phân cảnh của dự án "NMH
 Chuyển bản chữ ĐÃ DUYỆT thành phân cảnh. Quy tắc:
 1. Lời (loi): chia bản chữ thành từng câu hoặc cụm câu ngắn để đọc, theo đúng thứ tự, GIỮ NGUYÊN VĂN từng chữ, không thêm, không bớt, không sửa. Lời thoại (mở bằng dấu gạch "–" hoặc "—", ở đầu dòng hay ngay sau dấu hai chấm) bỏ dấu gạch đó và gán ai = mã nhân vật nói; lời kể gán ai = "ke". Câu chốt cuối truyện là lời kể.
 2. Cảnh (canh): mỗi cảnh gồm 1–3 lời liền nhau. Cảnh có lời thoại hoặc khoảnh khắc cảm xúc của nhân vật → kieu "nv" (nhân vật đứng trên nền, mấp máy miệng, đổi nét mặt). Các cảnh còn lại → kieu "tranh" (một bức tranh kể chuyện, máy quay trượt chậm). Ưu tiên kể bằng tranh; chỉ dùng "nv" khi cần thần thái.
-3. Cảnh "nv": chọn nền trong danh sách bối cảnh, danh sách nhân vật có mặt (tối đa 4) kèm biểu cảm. Cảnh "tranh": viết mo_ta_anh bằng TIẾNG ANH, tả MỘT cảnh duy nhất trọn khung hình (không chia ô, không lưới, không khung viền, không phải trang truyện tranh — đừng dùng các từ panel/comic page/diptych/split), bố cục, hành động, ánh sáng, nhân vật nào có mặt (ghi mã nhân vật vào nv_trong_tranh); không có chữ trong tranh. Nhiều cá thể cùng một loài trong tranh: tất cả giữ đúng thiết kế của ảnh tham chiếu loài đó (cùng giới, cùng dáng, cùng nét mặt), chỉ khác nhau một chi tiết nhỏ như màu áo. Đàn/bầy làm nền vẽ thẳng trong tranh, không cần mã nhân vật.
-4. Nhân vật (nhan_vat): chỉ những vai có thoại hoặc cần thần thái. Mã ngắn không dấu (ví dụ "vet", "vet_dau_dan"). Mô tả hình bằng tiếng Anh theo phong cách: con vật đứng hai chân như người, trang phục công sở đơn giản, một món nhận diện; hướng mặt; cỡ (lon/vua/nho); danh sách biểu cảm cần dùng (luôn có "thuong"); giọng nói (giong_noi) theo mô tả: ` + MO_TA_GIONG_NOI + `
+3. Cảnh "nv": chọn nền trong danh sách bối cảnh, danh sách nhân vật có mặt (tối đa 4) kèm biểu cảm. Cảnh "tranh": viết mo_ta_anh bằng TIẾNG ANH, tả MỘT cảnh duy nhất trọn khung hình, bối cảnh tự nhiên đúng vùng miền của truyện gốc (không văn phòng, không thành phố hiện đại) (không chia ô, không lưới, không khung viền, không phải trang truyện tranh — đừng dùng các từ panel/comic page/diptych/split), bố cục, hành động, ánh sáng, nhân vật nào có mặt (ghi mã nhân vật vào nv_trong_tranh); không có chữ trong tranh. Nhiều cá thể cùng một loài trong tranh: tất cả giữ đúng thiết kế của ảnh tham chiếu loài đó (cùng giới, cùng dáng, cùng nét mặt), chỉ khác nhau một chi tiết tự nhiên nhỏ (cỡ, vết lông). Đàn/bầy làm nền vẽ thẳng trong tranh, không cần mã nhân vật.
+4. Nhân vật (nhan_vat): chỉ những vai có thoại hoặc cần thần thái. Mã ngắn không dấu (ví dụ "vet", "vet_dau_dan"). Mô tả hình bằng tiếng Anh theo Chuẩn 1.1: loài vật vẽ TỰ NHIÊN đúng loài (đúng hình dáng, tư thế, không quần áo, không đồ vật của người, không đứng hai chân như người trừ loài vốn thế), nêu một nét nhận diện tự nhiên (màu lông, vết đốm, cỡ); người mặc trang phục theo thời và nơi của truyện gốc; hướng mặt; cỡ (lon/vua/nho); danh sách biểu cảm cần dùng (luôn có "thuong"); giọng nói (giong_noi) theo mô tả: ` + MO_TA_GIONG_NOI + `
 5. Bối cảnh (boi_canh): nền cho cảnh "nv", tả bằng tiếng Anh, không có nhân vật, chừa khoảng đất trống giữa dưới.
 6. Hiệu ứng nhẹ cho mỗi cảnh, chọn từ: mua_nhe, mua, la, la_vang, bui, gio_bui, ruoi, nang, nong (0–2 cái, hợp cảnh).
 7. Phần lời bình cuối phim (the): máy tự chép nguyên văn từ LỜI BÌNH đã duyệt; trường the chỉ cần điền tạm (nhom = "LỜI BÌNH", các trường khác để chuỗi ngắn).
@@ -210,21 +213,17 @@ export function kiemCauTruc(pc: PhanCanh) {
     if (c.kieu === 'nv' && c.nv.length === 0) loi.push('Cảnh nhân vật không có nhân vật')
     if (c.kieu === 'nv' && c.nv.length > 4) loi.push('Cảnh nhân vật quá 4 vai')
   }
-  { const n = `${pc.the.tieu_de} ${pc.the.doan}`.trim().split(/\s+/).length; if (n < 60 || n > 125) loi.push(`Lời bình cuối phim ${n} chữ, cần khoảng 70–110`) }
+  { const n = `${pc.the.tieu_de} ${pc.the.doan}`.trim().split(/\s+/).length; if (n < 20 || n > 75) loi.push(`Lời bình cuối phim ${n} chữ, cần khoảng 25–60`) }
   return loi
 }
 
 // ---------------- Đổi phân cảnh → kich_ban.json (máy dựng may_2d) + spec.json (trạm 4 vẽ ảnh) ----------------
-const PHONG_CACH = 'Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.'
+// Chuẩn 1.1 mục 2 — câu phong cách đã chốt theo ảnh mẫu phim/THU-TN-01 (anh Hải 04/12 23:32): loài vật tự nhiên, người theo thời và nơi của truyện gốc
+const PHONG_CACH = "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale."
 // Nhân vật 2D đã có (tap_2d_ho/tai_san): biểu cảm → [miệng đóng, miệng mở, mắt nhắm]; chiều cao chuẩn (Visual Bible v2 mục 5)
-export const THU_VIEN_2D: Record<string, { loai: string; h: number; huong: 'trai' | 'phai'; bieu: Record<string, (string | null)[]> }> = {
-  ho: { loai: 'Hổ (vest đen, áo choàng đỏ, vương miện nhỏ)', h: 700, huong: 'phai', bieu: { thuong: ['ho', 'ho_mo', 'ho_nham'], gian: ['ho_gian_dong', 'ho_gian', null], vui: ['ho_vui', 'ho_mo', null] } },
-  trau: { loai: 'Trâu (áo gile, cầm sổ)', h: 620, huong: 'trai', bieu: { thuong: ['trau', 'trau_mo', 'trau_nham'], lo: ['trau_lo', 'trau_lo_mo', null] } },
-  khi: { loai: 'Khỉ (sơ mi, cà vạt đỏ, gùi mây; chưa có ảnh miệng mở)', h: 470, huong: 'trai', bieu: { thuong: ['khi', null, 'khi_nham'], cui: ['khi_cui', null, null] } },
-  cao: { loai: 'Cáo (áo khoác ô liu, khăn xanh; chưa có ảnh miệng mở)', h: 560, huong: 'trai', bieu: { thuong: ['cao', null, 'cao_nham'], cui: ['cao_cui', null, null] } },
-  cu: { loai: 'Cú (kính tròn, vest nâu)', h: 500, huong: 'trai', bieu: { thuong: ['cu', 'cu_mo', 'cu_nham'] } },
-}
-export const moTaThuVien = () => Object.entries(THU_VIEN_2D).map(([id, v]) => `${id} = ${v.loai}, biểu cảm có: ${Object.keys(v.bieu).join('/')}`).join('; ')
+// Chuẩn 1.1: thư viện nhân vật cũ (Hổ, Trâu, Khỉ, Cáo, Cú mặc đồ công sở — tap_2d_ho) hết hiệu lực; chưa có nhân vật nào theo phong cách mới.
+export const THU_VIEN_2D: Record<string, { loai: string; h: number; huong: 'trai' | 'phai'; bieu: Record<string, (string | null)[]> }> = {}
+export const moTaThuVien = () => Object.entries(THU_VIEN_2D).map(([id, v]) => `${id} = ${v.loai}, biểu cảm có: ${Object.keys(v.bieu).join('/')}`).join('; ') || 'chưa có (vẽ mới tất cả nhân vật)'
 
 const X_THEO_SO = [[], [960], [640, 1280], [560, 1000, 1440], [460, 1000, 1290, 1560]]
 const H_THEO_CO = { lon: 700, vua: 600, nho: 480 }
@@ -266,7 +265,7 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
       const nham = b === 'thuong' && bieuDung[n.id] ? `${n.id}_nham` : null // chớp mắt chỉ cần khi nhân vật đứng trong cảnh hoạt hình
       nv[n.id][b] = [goc, mo, nham]
       const huong = n.huong === 'phai' ? 'RIGHT' : 'LEFT'
-      if (b === 'thuong') anhNhanVatMoi.push({ ten: goc, size: '1024x1024', background: 'transparent', prompt: `Full body character: ${n.mo_ta_hinh}, standing upright on two legs like a person, three-quarter view facing ${huong}, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background.` })
+      if (b === 'thuong') anhNhanVatMoi.push({ ten: goc, size: '1024x1024', background: 'transparent', prompt: `Full body character: ${n.mo_ta_hinh}, in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing ${huong}, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background.` })
       else anhNhanVatMoi.push({ ten: goc, size: '1024x1024', background: 'transparent', tu: co ? co.bieu.thuong[0]! : n.id, prompt: `The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: ${b}. MOUTH CLOSED. Isolated, no background.` })
       if (mo) anhNhanVatMoi.push({ ten: mo, size: '1024x1024', background: 'transparent', tu: goc, prompt: 'The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background.' })
       if (nham) anhNhanVatMoi.push({ ten: nham, size: '1024x1024', background: 'transparent', tu: goc, prompt: 'The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background.' })
@@ -282,7 +281,7 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
     if (c.kieu === 'tranh') {
       const tenAnh = `c${String(i + 1).padStart(2, '0')}`
       const tu = c.nv_trong_tranh.filter((id) => nv[id]).slice(0, 4).map((id) => nv[id].thuong[0]!)
-      anhCanh.push({ ten: tenAnh, size: '1536x1024', background: 'opaque', ...(tu.length ? { tu } : {}), prompt: `Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). ${c.mo_ta_anh}${tu.length ? ' Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color.' : ''}` })
+      anhCanh.push({ ten: tenAnh, size: '1536x1024', background: 'opaque', ...(tu.length ? { tu } : {}), prompt: `Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). ${c.mo_ta_anh}${tu.length ? ' Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking.' : ''}` })
       return { kieu: 'tranh', anh: tenAnh, loi: maLoi, may: MAY_MAU[soTranh++ % MAY_MAU.length], hieu_ung: c.hieu_ung }
     }
     const xs = X_THEO_SO[Math.min(c.nv.length, 4)]
@@ -294,56 +293,21 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
   return { kich_ban: kichBan, spec, nhan_vat: pc.nhan_vat }
 }
 
-// ---------------- Trạm 1 · Đề xuất 3 ý truyện (cổng C0) ----------------
-const HUONG_DAN_Y = `Bạn là biên tập viên của IP "NMH Ngụ ngôn Quản trị". Từ nhu cầu của người đặt phim, đề xuất ĐÚNG 3 truyện để anh Hải chọn trước khi viết.
-${DNA_IP}
-
-ĐIỂM XUẤT PHÁT (anh Hải 04/12): nếu phiếu đã chọn khái niệm quản trị, khái niệm đó quyết định truyện; nhu cầu của phiếu cho biết bối cảnh người xem.
-CÁCH CHỌN (anh Hải 03/12): ưu tiên truyện ngụ ngôn NGUYÊN BẢN có sẵn trong kho truyện gốc — truyện mà Ý NGHĨA của nó vận được vào nhu cầu quản lý/quản trị của phiếu, chứ không phải truyện bị bẻ cho hợp. Không lái cốt truyện hay lời văn về phía quản trị. Chỉ đề xuất SÁNG TÁC khi kho thật sự không có truyện hợp; truyện sáng tác phải đúng DNA (bắt đầu từ quan sát bản tính con người, cuộc sống; vấn đề quản trị chỉ là cảm hứng).
-Ngụ ngôn để người đọc tự suy và áp vào việc của họ — nêu ý nghĩa mở, có thể nhiều hướng.
-
-Mỗi đề xuất: loai ("suu_tam" kèm kho_id đúng mã trong kho, hoặc "sang_tac" với kho_id ""); ten_tam (tên truyện); nguon (chép từ kho, hoặc "Sáng tác"); vai (loài); cot_truyen (3–5 câu kể đúng bản gốc, giọng mộc mạc, không thuật ngữ); cu_dao (khoảnh khắc chuyển của truyện); cau_chot (hình ảnh/hành động/lời thoại khép truyện — KHÔNG phải câu đạo lý); co_che (ý nghĩa vận vào quản lý, quản trị: các hướng áp dụng, được dùng thuật ngữ); vi_sao_hay (1–2 câu vì sao truyện này đáng làm cho nhu cầu này).
-Ba đề xuất phải khác nhau thật sự (truyện khác, góc ý nghĩa khác).
-Khi phiếu đã chọn khái niệm: ưu tiên truyện trong kho mà diễn biến chính thể hiện được khái niệm ấy (người nghe lời bình thấy khớp ngay); bỏ truyện chỉ chạm thoáng qua hoặc vốn nói về một điều khác. Kho không có truyện như thế thì sáng tác.
-Truyện mẫu của IP là "Con nhện và dòng suối" (nhện già cứ giăng lại lưới sát mặt suối dù nước dâng, gạt lời góp ý, cuối cùng lưới trôi). Không đề xuất truyện trùng nhân vật, bối cảnh hay tình tiết chính của truyện mẫu này.`
-
-// Anh Hải 04/12: khai thác truyện gốc của thế giới; không có thì không bịa. Đã chọn khái niệm thì lấy thẳng từ kho, không gọi GPT.
+// ---------------- Trạm 1 · Truyện cho cổng C0 (danh sách vàng, không gọi GPT) ----------------
+// Chuẩn 1.1 (anh Hải 04/12 23:40): máy CHỈ lấy truyện trong danh sách vàng anh đã duyệt; mỗi truyện một khái niệm, tóm tắt viết từ nguyên văn.
 export function yTuKho(khaiNiemId: string, boQua: string[] = []): YTruyen[] {
-  // Ưu tiên gần văn hóa Việt (anh Hải 04/12): Việt Nam → Trung Hoa, Ấn Độ → phương Tây
-  const hang = (id: string) => /^(vn-|tcnn-|tcnn1-)/.test(id) ? 0 : /^(hanphi|chienquoc|manhtu|lathi|trangtu|hoainam|lietu|jataka|panchatantra|bdk)-/.test(id) ? 1 : 2
-  // Truyện hay lên trước (trong đó truyện Việt trước); truyện "nhạt" (Claude chấm hoặc anh Hải bấm bỏ) không đưa ra
-  return KHO_TRUYEN.filter((k) => k.khai_niem?.includes(khaiNiemId) && k.chat !== 'nhat' && !boQua.includes(k.id)).sort((a, b) => (a.chat === 'hay' ? 0 : 1) - (b.chat === 'hay' ? 0 : 1) || hang(a.id) - hang(b.id)).map((k) => ({
-    loai: 'suu_tam' as const, kho_id: k.id, ten_tam: k.ten, nguon: k.nguon, vai: k.loai_vat, co_che: k.co_che.join(', '),
-    cot_truyen: k.tom_tat, cu_dao: '', cau_chot: '', vi_sao_hay: 'Truyện gốc có thật, giữ nguyên cốt truyện và kết.',
+  return vangTheoKhaiNiem(khaiNiemId).filter((v) => !boQua.includes(v.id)).map((v) => ({
+    loai: 'suu_tam' as const, kho_id: v.id, ten_tam: v.ten, nguon: KHO_TRUYEN.find((k) => k.id === v.id)?.nguon ?? v.nguon, vai: v.vai,
+    co_che: v.vi_sao, cot_truyen: v.tom_tat, cu_dao: '', cau_chot: '', vi_sao_hay: v.khop === 'ro' ? 'Khớp rõ với khái niệm (danh sách vàng).' : 'Khớp vừa: lời bình phải giải thích thêm một bước.',
   }))
 }
 
-export async function deXuatY(phieu: Phieu, luat: Luat[], gopY?: string, boQua: string[] = []) {
-  if (phieu.khai_niem) {
-    const y = yTuKho(phieu.khai_niem, boQua)
-    if (!y.length) throw new Error(`Chưa có truyện gốc nào trong kho cho khái niệm "${timKhaiNiem(phieu.khai_niem)?.ten ?? phieu.khai_niem}". Máy không sáng tác; cần bổ sung truyện gốc vào kho.`)
-    return { y, usage: { prompt_tokens: 0, completion_tokens: 0 }, mo_hinh: 'kho' }
-  }
-  const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
-  const dauVao = [
-    'PHIẾU ĐẶT PHIM:', `- Nhu cầu: ${phieu.nhu_cau}`, `- Người xem: ${phieu.nguoi_xem || 'Quản lý'}`, `- Nguồn truyện mong muốn: ${phieu.nguon || 'Máy chọn'}`,
-    phieu.ghi_chu ? `- Ghi chú: ${phieu.ghi_chu}` : '',
-    dongKhaiNiem(phieu.khai_niem) ? `\n${dongKhaiNiem(phieu.khai_niem)}\nCả 3 đề xuất phải là truyện mà ý nghĩa của nó MINH HỌA ĐÚNG khái niệm này (người xem nghe lời bình gọi tên khái niệm là thấy khớp ngay với truyện); trong co_che, câu đầu nói rõ truyện thể hiện khái niệm ấy ở chỗ nào. Ưu tiên truyện trong kho; kho không có truyện thật sự khớp thì sáng tác.` : '',
-    '', `BẢNG 20 LOÀI: ${BANG_20}`, '', 'BỘ LUẬT TRUYỆN (truyện viết ra sau này phải đạt):', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`),
-    '', 'KHO TRUYỆN GỐC (id | tên | nguồn | tóm tắt | cơ chế):', tomTatKho(),
-    gopY ? `\nANH HẢI TRẢ LẠI 3 Ý TRƯỚC, GHI CHÚ:\n${gopY}` : '',
-  ].filter((x) => x !== '').join('\n')
-  const str = { type: 'string' }
-  const y = { type: 'object', additionalProperties: false, required: ['loai', 'kho_id', 'ten_tam', 'nguon', 'vai', 'co_che', 'cot_truyen', 'cu_dao', 'cau_chot', 'vi_sao_hay'],
-    properties: { loai: { type: 'string', enum: ['suu_tam', 'sang_tac'] }, kho_id: str, ten_tam: str, nguon: str, vai: str, co_che: str, cot_truyen: str, cu_dao: str, cau_chot: str, vi_sao_hay: str } }
-  const s = { type: 'object', additionalProperties: false, required: ['y'], properties: { y: { type: 'array', items: y } } }
-  const { ket, usage, mo_hinh } = await goiGpt(moHinh, HUONG_DAN_Y, dauVao, 'y_truyen', s)
-  const ds = ((ket as { y: YTruyen[] }).y ?? []).slice(0, 3).map((x) => {
-    const goc = KHO_TRUYEN.find((k) => k.id === x.kho_id)
-    // kho_id không có trong kho thì không được gọi là sưu tầm từ kho (chặn bịa nguồn)
-    return x.loai === 'suu_tam' && !goc ? { ...x, loai: 'sang_tac' as const, kho_id: '', nguon: `Sáng tác (máy ghi nguồn "${x.nguon}" nhưng không có trong kho — chưa kiểm)` } : goc ? { ...x, nguon: goc.nguon } : x
-  })
-  return { y: ds, usage, mo_hinh }
+export async function deXuatY(phieu: Phieu, _luat: Luat[], _gopY?: string, boQua: string[] = []) {
+  // Chuẩn 1.1: không sáng tác, không gọi GPT ở trạm 1 — chỉ lấy truyện trong danh sách vàng theo khái niệm của phiếu
+  if (!phieu.khai_niem) throw new Error('Phiếu phải chọn khái niệm quản trị; máy chỉ lấy truyện trong danh sách vàng, không sáng tác (Chuẩn 1.1).')
+  const y = yTuKho(phieu.khai_niem, boQua)
+  if (!y.length) throw new Error(`Danh sách vàng chưa có truyện cho khái niệm "${timKhaiNiem(phieu.khai_niem)?.ten ?? phieu.khai_niem}". Máy không sáng tác; cần anh duyệt thêm truyện vào danh sách vàng.`)
+  return { y, usage: { prompt_tokens: 0, completion_tokens: 0 }, mo_hinh: 'danh_sach_vang' }
 }
 
 // ---------------- Lời bình (sau C1) ----------------
@@ -352,34 +316,30 @@ ${DNA_IP}
 
 ${TRUYEN_MAU}
 
-Lời bình phải CUỐN: người xem nghe một lần là thấy mình trong đó, rồi nghĩ tiếp. Nguyên tắc (anh Hải 04/12): CỤ THỂ Ở HÀNH VI, RỘNG Ở BỐI CẢNH.
-Nếu bó vào một vụ việc của một ngành, người xem khác thấy "không phải chuyện của mình"; nếu nói chung chung, người xem không nhận ra cốt lõi. Vì vậy gọi đúng tên MỘT kiểu hành vi của con người, rồi cho người xem thấy kiểu hành vi ấy ở nhiều chỗ khác nhau.
-
-Người xem phải HIỂU truyện đang vận dụng khái niệm quản trị nào (anh Hải 04/12) — gọi đúng tên khái niệm và nói nó là gì bằng lời thường.
-
-Đi qua 6 nhịp (không ghi tên nhịp, viết liền như một người cố vấn đang nói):
-1. LẬT — một câu đảo cách hiểu dễ dãi về truyện, bám vào chính hình ảnh/hành động trong truyện (gọi tên nhân vật hoặc hình ảnh đó). Không tóm tắt truyện.
-2. SOI — 1 câu gọi tên cơ chế ở con người: vì sao ai cũng dễ như vậy.
-3. GỌI TÊN — 1–2 câu nêu RÕ tên khái niệm/học thuyết/công cụ quản trị mà truyện đang soi (tên quen thuộc trong quản trị, có thể kèm tên gốc tiếng Anh hoặc tác giả khi giúp nhận ra, ví dụ "nguyên tắc SMART", "vòng PDCA", "lý thuyết cửa sổ vỡ", "tháp nhu cầu Maslow", "tối ưu cục bộ", "điểm nghẽn"), và giải thích ngắn bằng lời thường nó ứng vào truyện ra sao. Chọn đúng một khái niệm chính, dùng đúng bản chất (xem nền tảng tri thức trong DNA); nếu là phép liên hệ (như cửa sổ vỡ đến từ tội phạm học) thì đừng nói như quy luật tuyệt đối.
-4. GƯƠNG — 2 đến 3 "chớp" rất ngắn (mỗi chớp một câu, tối đa khoảng 12 chữ), mỗi chớp ở một bối cảnh KHÁC NHAU về vai trò, cấp bậc hoặc lĩnh vực (có thể một chớp ngoài công việc), đủ cụ thể để nhận ra ngay. Không kể thành câu chuyện, không chi tiết giờ giấc, con số, quy trình.
-5. BỪNG — một câu nhận thức làm người xem nghĩ khác đi; hàm súc, có dư âm; không khẩu hiệu, không "hãy…".
-6. (trường hoi) — một câu hỏi ngắn để người xem tự soi việc của mình; câu hỏi mở, không gợi sẵn đáp án.
-Độ dài van_ban (nhịp 1–5): 70–110 chữ, câu ngắn, nhịp nói tự nhiên, đọc lên khoảng 30 giây. Không gạch đầu dòng, không lên lớp.
-khai_niem: tên khái niệm chính, chép NGUYÊN VĂN cụm tên đã nói trong nhịp 3 (ví dụ nhịp 3 nói "vòng PDCA" thì khai_niem là "vòng PDCA") — để hiện trên phim.
-ung_dung: phần cách làm dành cho bài đăng và tài liệu đào tạo đi kèm (KHÔNG đọc trong phim): 60–120 chữ, nêu cách áp khái niệm ấy đúng bản chất và 1–2 việc làm được ngay, áp được cho nhiều kiểu tổ chức; nếu khái niệm có "hệ thống áp dụng trong doanh nghiệp" thì gợi tới hệ thống ấy như bước tiếp theo cho doanh nghiệp muốn làm bài bản.
-van_ban: nhịp 1–5 (các câu liền nhau, có thể xuống dòng giữa các nhịp). hoi: câu hỏi nhịp 5. lien_he: một dòng "Liên hệ quản trị: …" nêu tên khái niệm/học thuyết.`
+CHUẨN 1.1 (anh Hải 04/12) — LỜI BÌNH LINH HOẠT: không có công thức bắt buộc. Độ dài, số câu, có câu hỏi hay không là tùy truyện; mẫu tham chiếu là lời bình "Con nhện và dòng suối" ở trên. Mỗi truyện một cách nói riêng, đừng lặp một khuôn.
+BẮT BUỘC:
+(a) Không kể lại truyện.
+(b) Không nói sai điều truyện kể: mọi chi tiết nhắc tới phải có thật trong bản truyện đã duyệt; không suy thêm điều truyện không nói.
+(c) Gọi đúng tên MỘT khái niệm quản trị chính (đã chọn ở phiếu) và dùng đúng bản chất của nó; tên ấy xuất hiện nguyên văn trong van_ban hoặc trong dòng lien_he.
+(d) Không giáo điều, không "hãy…", không khẩu hiệu, không lên lớp.
+Lời bình đọc trên nền hình ở cuối phim, cả phim không quá 60 giây: van_ban khoảng 25–60 chữ, câu ngắn, nhịp nói tự nhiên.
+hoi: một câu hỏi ngắn để người xem tự soi việc của mình — chỉ viết khi thật sự đáng hỏi; không cần thì để chuỗi rỗng.
+lien_he: một dòng "Liên hệ quản trị: <tên khái niệm>" (có thể kèm tên gốc hoặc tác giả).
+khai_niem: tên khái niệm đúng như danh mục.
+ung_dung: phần cách làm cho bài đăng và tài liệu đào tạo (KHÔNG đọc trong phim), 60–120 chữ, đúng bản chất khái niệm, có 1–2 việc làm được ngay.`
 
 export type LoiBinh = { van_ban: string; hoi: string; khai_niem: string; ung_dung: string; lien_he: string }
 
-// Mã kiểm lời bình (LB-03): phần đọc trong phim 70–110 chữ (cho phép 65–120), câu hỏi ngắn, có tên khái niệm và tên ấy được đọc trong phim.
+// Mã kiểm lời bình (Chuẩn 1.1): phần đọc trong phim 20–70 chữ (phim ≤ 60 giây); tên khái niệm có trong phần đọc hoặc dòng liên hệ; câu hỏi (nếu có) ngắn.
 export function kiemLoiBinh(lb: LoiBinh): string[] {
   const dem = (x: string) => (x ?? '').trim().split(/\s+/).filter(Boolean).length
+  const nho = (x: string) => (x ?? '').normalize('NFC').toLowerCase()
   const loi: string[] = []; const n = dem(lb.van_ban), h = dem(lb.hoi)
-  if (n < 65 || n > 120) loi.push(`Phần đọc trong phim ${n} chữ, cần 70–110 chữ`)
+  if (n < 20 || n > 70) loi.push(`Phần đọc trong phim ${n} chữ, cần khoảng 25–60 chữ (phim không quá 60 giây)`)
   const kn = (lb.khai_niem ?? '').trim()
   if (!kn) loi.push('Thiếu tên khái niệm quản trị (khai_niem)')
-  else if (!lb.van_ban.normalize('NFC').toLowerCase().includes(kn.normalize('NFC').toLowerCase())) loi.push(`Tên khái niệm "${kn}" phải được nói nguyên văn trong phần đọc của phim`)
-  if (h === 0 || h > 25) loi.push(`Câu hỏi cuối ${h} chữ, cần một câu ngắn (≤ 25 chữ)`)
+  else if (!nho(lb.van_ban).includes(nho(kn)) && !nho(lb.lien_he).includes(nho(kn))) loi.push(`Tên khái niệm "${kn}" phải có nguyên văn trong phần đọc hoặc dòng liên hệ`)
+  if (h > 25) loi.push(`Câu hỏi cuối ${h} chữ, cần một câu ngắn (≤ 25 chữ) hoặc bỏ`)
   return loi
 }
 
@@ -393,7 +353,7 @@ export function theTuLoiBinh(lb: LoiBinh) {
 export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string, khaiNiemId?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const kn = timKhaiNiem(khaiNiemId)
-  const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nNhịp 3 phải nói NGUYÊN VĂN cụm "${kn.ten}" và giải thích bằng lời thường; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '', `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
+  const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nTên "${kn.ten}" phải có nguyên văn trong van_ban hoặc lien_he; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '', `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
     gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
   const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'khai_niem', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, khai_niem: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }
   const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
@@ -402,16 +362,15 @@ export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string,
   return { lb, usage }
 }
 
-const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Chấm nghiêm như biên tập viên, theo DNA và yêu cầu của anh Hải (04/12: lời bình phải CUỐN; "cụ thể ở hành vi, rộng ở bối cảnh").
+const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Chấm nghiêm như biên tập viên, theo DNA và Chuẩn 1.1 (anh Hải 04/12): lời bình LINH HOẠT, không có công thức; đừng trừ điểm vì thiếu câu hỏi, thiếu ví dụ bối cảnh hay vì cấu trúc khác lời bình mẫu.
 Tiêu chí (phần đọc trong phim = van_ban + hoi):
-1 CUỐN: câu đầu đảo được cách hiểu dễ dãi, bám hình ảnh của truyện; người nghe muốn nghe tiếp. Câu mở tóm tắt truyện hoặc nêu đạo lý là trượt.
-2 ĐÚNG HÀNH VI + GỌI TÊN: gọi trúng một kiểu hành vi/cơ chế của con người mà truyện chứa, và NÓI RÕ tên khái niệm quản trị tương ứng kèm một lời giải thích thường mà người chưa học quản trị vẫn hiểu; khái niệm phải dùng đúng bản chất, đúng với truyện, không gán ghép; thiếu tên khái niệm hoặc chỉ nêu tên mà không giải thích là trượt.
-3 RỘNG BỐI CẢNH: có 2–3 chớp ngắn ở các bối cảnh khác nhau (vai trò, cấp bậc, lĩnh vực), mỗi chớp nhận ra ngay; trượt nếu chỉ một bối cảnh, nếu một chớp bị kể thành câu chuyện có giờ giấc/con số/quy trình, hoặc nếu chỉ nói chung chung kiểu "nhiều nhà quản lý…".
-4 BỪNG: có một câu nhận thức mới, có dư âm; không khẩu hiệu, không lên lớp, không "hãy…".
-5 CÂU HỎI: mở, ngắn, khiến người xem tự soi việc của mình.
-6 ỨNG DỤNG (ung_dung, không đọc trong phim): nguyên lý dùng đúng bản chất, có việc làm được ngay.
+1 KHÔNG KỂ LẠI TRUYỆN.
+2 KHÔNG NÓI SAI TRUYỆN: đối chiếu từng chi tiết với bản truyện; nhắc điều truyện không có, hoặc suy thêm điều truyện không nói là trượt.
+3 GỌI ĐÚNG MỘT KHÁI NIỆM: tên khái niệm có trong phần đọc hoặc dòng liên hệ, dùng đúng bản chất, và khớp với diễn biến chính của truyện (không gán ghép).
+4 KHÔNG GIÁO ĐIỀU: không "hãy…", không khẩu hiệu, không lên lớp; điềm đạm, sắc, có chiều sâu.
+5 ỨNG DỤNG (ung_dung, không đọc trong phim): đúng bản chất, có việc làm được ngay.
 ${TRUYEN_MAU}
-Trả dat (true chỉ khi đạt cả 6 tiêu chí), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa và sửa thế nào).`
+Trả dat (true chỉ khi đạt cả 5 tiêu chí), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa và sửa thế nào).`
 
 export async function chamLoiBinh(truyen: Truyen, lb: LoiBinh, nhuCau?: string) {
   const moHinh = Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol'

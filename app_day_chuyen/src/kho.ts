@@ -1,6 +1,6 @@
 // Trạng thái dây chuyền: nguồn chính trên máy chủ (/api/du-lieu, Netlify Blobs); trình duyệt giữ bản sao để mở nhanh.
 import { useEffect, useState } from 'react'
-import { LUAT, TAP_MAU, TRAM, type KetCham, type Luat, type Phieu, type Tap, type TruyenMay } from './du_lieu/mau'
+import { LUAT, PHIEN_LUAT, TAP_MAU, TRAM, type KetCham, type Luat, type Phieu, type Tap, type TruyenMay } from './du_lieu/mau'
 
 const KHOA = 'nmh-day-chuyen-v2' // v2: luật TR-04/05/07 sửa theo anh Hải 03/12
 type TrangThaiApp = { tap: Tap[]; luat: Luat[] }
@@ -27,12 +27,12 @@ const nghe = new Set<() => void>()
 export const dongBo = { loi: '', daTai: false }
 let dangGui = 0
 let hang: Promise<void> = Promise.resolve() // gửi lần lượt, tránh hai lần ghi cùng tập chạy chéo nhau
-function guiMayChu(body: { tap?: Tap[]; luat?: Luat[] }) {
+function guiMayChu(body: { tap?: Tap[]; luat?: Luat[]; luat_phien?: string }) {
   dangGui++
   hang = hang.then(() => guiMayChuThat(body)).finally(() => { dangGui-- })
   return hang
 }
-async function guiMayChuThat(body: { tap?: Tap[]; luat?: Luat[] }) {
+async function guiMayChuThat(body: { tap?: Tap[]; luat?: Luat[]; luat_phien?: string }) {
   // Lấy bản mới nhất của từng tập ngay lúc gửi (kèm số phiên bản vừa được máy chủ cấp)
   const tap = body.tap?.map((t) => trangThai.tap.find((x) => x.ma === t.ma) ?? t)
   for (let thu = 0; thu < 3; thu++) {
@@ -73,7 +73,7 @@ function ghi(moi: TrangThaiApp) {
 export async function taiMayChu() {
   try {
     const r = await fetch('/api/du-lieu', { cache: 'no-store' })
-    const d = (await r.json()) as { tap: Tap[]; luat: Luat[] | null }
+    const d = (await r.json()) as { tap: Tap[]; luat: Luat[] | null; luat_phien?: string | null }
     if (!r.ok) throw new Error()
     // Tập chỉ có trong trình duyệt này (chưa lên máy chủ) thì đẩy lên; trùng mã thì bản trên máy chủ thắng.
     // Tập ở trình duyệt này trùng mã với tập KHÁC trên máy chủ (hai máy cùng đặt P-001): đổi sang mã mới, không bỏ mất.
@@ -88,7 +88,9 @@ export async function taiMayChu() {
     d.tap = [...d.tap, ...chiCoODay]
     {
       const thuTu = (t: Tap) => (TAP_MAU.findIndex((m) => m.ma === t.ma) + 1 || 99) * 1000 + (Number(t.ma.replace(/\D/g, '')) || 0)
-      const luatMay = d.luat ?? trangThai.luat
+      // Bộ luật trong mã đổi phiên bản (vd Chuẩn 1.1) → thay hẳn bản đang lưu trên máy chủ bằng bản trong mã
+      const doiPhien = d.luat_phien !== PHIEN_LUAT
+      const luatMay = doiPhien ? LUAT : d.luat ?? trangThai.luat
       // Bộ luật DNA (03/12 22:30): luật Truyện cũ trên máy chủ thay bằng bản DNA; luật khác giữ phần anh đã sửa
       // Nhóm luật (TR, LB…) mà bản mặc định có mã mới chưa có trên máy chủ → thay cả nhóm bằng bản mặc định; nhóm khác giữ phần anh đã sửa
       const nhom = (ma: string) => ma.split('-')[0]
@@ -97,7 +99,7 @@ export async function taiMayChu() {
       const nen = luatMay.filter((x) => !cu.has(nhom(x.ma)))
       const thieu = LUAT.filter((l) => !nen.some((x) => x.ma === l.ma))
       trangThai = { tap: d.tap.map(chuanHoa).sort((a, b) => thuTu(a) - thuTu(b)), luat: [...nen, ...thieu] }
-      if (thieu.length) void guiMayChu({ luat: trangThai.luat })
+      if (thieu.length || doiPhien) void guiMayChu({ luat: trangThai.luat, luat_phien: PHIEN_LUAT })
       try { localStorage.setItem(KHOA, JSON.stringify(trangThai)) } catch { /* bỏ qua */ }
     }
     dongBo.daTai = true

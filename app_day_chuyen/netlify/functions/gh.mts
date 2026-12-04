@@ -20,8 +20,9 @@ export function themGiong(kb: KichBan, nhanVat: NhanVat[]) {
   const cauHinh = phanGiong(noi.map((id) => nhanVat.find((n) => n.id === id) ?? { id }))
   const giong = Object.entries(kb.loi).map(([ten, l]) => ({ ten, ai: l.ai, text: l.chu.replace(/^[–—-]\s*/, ''), google: l.ai === 'ke' ? GIONG_KE : cauHinh[l.ai] }))
   giong.push({ ten: 't01', ai: 'loi_binh', text: kb.the.doan ? `${kb.the.tieu_de} ${kb.the.doan}` : `${kb.the.tieu_de}. ${(kb.the.y ?? []).join('. ')}.`, google: GIONG_LOI_BINH })
-  giong.push({ ten: 't02', ai: 'loi_binh', text: kb.the.hoi, google: GIONG_LOI_BINH })
-  return { kb: { ...kb, toc_do: 1, the: { ...kb.the, loi: ['t01', 't02'] } }, giong }
+  const coHoi = !!kb.the.hoi?.trim() // Chuẩn 1.1: lời bình có thể không có câu hỏi
+  if (coHoi) giong.push({ ten: 't02', ai: 'loi_binh', text: kb.the.hoi, google: GIONG_LOI_BINH })
+  return { kb: { ...kb, toc_do: 1, the: { ...kb.the, loi: coHoi ? ['t01', 't02'] : ['t01'] } }, giong }
 }
 
 export default async (req: Request) => {

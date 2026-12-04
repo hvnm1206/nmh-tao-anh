@@ -33,7 +33,7 @@ function apKetQuaViec(t: Tap, v: any): { tap: Tap; giaoTram45: boolean } {
     lich_su: ls({ tu: t.tram, den: 2, ghi_chu: dat ? `Trạm 1–2 xong (máy tự ghi): "${kq.ten}" đạt ở lần ${kq.lan}, chờ C1.` : `Trượt luật sau ${kq.lan} lần viết, không đưa lên C1.` }) } } }
   if (v.loai === 'tram3') {
     const tuDong = kq.dat && uocTram45(kq.spec.anh.length, Object.keys(kq.kich_ban.loi).length + 2) <= NGAN_SACH_TAP
-    return { giaoTram45: tuDong, tap: { ...t, viec: undefined, phan_canh: { ...kq, luc }, tram: kq.dat ? 4 : 3, thu_muc: undefined, gh: undefined, tai_san: undefined, phim: undefined,
+    return { giaoTram45: tuDong, tap: { ...t, viec: undefined, phan_canh: { ...kq, luc }, tram: kq.dat ? 4 : 3, trang_thai: 'dang_lam', thu_muc: undefined, gh: undefined, tai_san: undefined, phim: undefined,
       chi_phi: { ...t.chi_phi, t3: (t.chi_phi?.t3 ?? 0) + kq.chi_phi_usd },
       lich_su: ls({ tu: 3, den: kq.dat ? 4 : 3, ghi_chu: kq.dat ? `Trạm 3 xong (máy tự ghi): ${kq.kich_ban.canh.length} cảnh, cần vẽ ${kq.spec.anh.length} ảnh.` : `Trạm 3 chưa đạt sau ${kq.lan} lần: ${kq.kiem.join('; ')}` }) } }
   }

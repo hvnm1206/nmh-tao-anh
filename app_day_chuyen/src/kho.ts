@@ -277,7 +277,7 @@ export async function chayTram3(ma: string, truyen: { ten: string; chu_de: strin
     const kq = (await doiViec(id, baoTienDo)) as KetQuaPhanCanh
     const tuDong = kq.dat && uocTram45(kq.spec.anh.length, Object.keys(kq.kich_ban.loi).length + 2) <= NGAN_SACH_TAP
     sua(ma, (t) => ({
-      ...t, viec: undefined, phan_canh: { ...kq, luc: bayGio() }, tram: kq.dat ? 4 : 3, thu_muc: undefined, gh: undefined, tai_san: undefined, phim: undefined,
+      ...t, viec: undefined, phan_canh: { ...kq, luc: bayGio() }, tram: kq.dat ? 4 : 3, trang_thai: 'dang_lam', thu_muc: undefined, gh: undefined, tai_san: undefined, phim: undefined,
       chi_phi: { ...t.chi_phi, t3: (t.chi_phi?.t3 ?? 0) + kq.chi_phi_usd },
       lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 3, den: kq.dat ? 4 : 3,
         ghi_chu: kq.dat ? `Trạm 3 xong: ${kq.kich_ban.canh.length} cảnh, lời trùng nguyên văn bản đã duyệt; cần vẽ ${kq.spec.anh.length} ảnh ở trạm 4. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trạm 3 chưa đạt sau ${kq.lan} lần: ${kq.kiem.join('; ')}` }],

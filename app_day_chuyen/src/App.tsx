@@ -30,7 +30,7 @@ const MENU = [
 export default function App() {
   const duong = useDuong()
   const kho = useKho()
-  const choDuyet = kho.tap.filter((t) => t.trang_thai === 'cho_duyet').length
+  const choDuyet = kho.tap.filter((t) => t.trang_thai === 'cho_duyet' && congCuaTram(t.tram)).length
   let man
   if (duong.startsWith('/tap/')) {
     const [, , ma, so] = duong.split('/')
@@ -273,7 +273,7 @@ function ManDatPhim() {
 // ---------------- Duyệt ----------------
 function ManDuyet() {
   const kho = useKho()
-  const ds = kho.tap.filter((t) => t.trang_thai === 'cho_duyet')
+  const ds = kho.tap.filter((t) => t.trang_thai === 'cho_duyet' && congCuaTram(t.tram)) // trạm không có cổng thì không có gì để duyệt
   const [ghi, setGhi] = useState<Record<string, string>>({})
   const [chonYs, setChonYs] = useState<Record<string, number>>({})
   const daDuyet = kho.tap.flatMap((t) => t.lich_su.filter((l) => l.cong).map((l) => ({ ...l, tap: t }))).sort((a, b) => b.luc.localeCompare(a.luc))

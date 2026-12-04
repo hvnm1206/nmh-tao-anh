@@ -1,0 +1,274 @@
+{
+ "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "voi_dau",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An upright two-legged elephant in a flat 2D style, with gray skin, rounded ears, a curved trunk, and plain charcoal office trousers. The identifying item is a burgundy office waistcoat. Use the shared elephant face and body design at the largest scale., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "voi_dau_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "voi_dau",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "voi_tre",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An upright two-legged elephant with the same flat 2D gray skin, rounded ears, curved trunk, face, body proportions, and charcoal office trousers as the herd leader. The identifying item is an ochre office waistcoat. Use the shared design at medium scale., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "voi_tre_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "voi_tre",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "voi_tre_ngap_ngung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "voi_tre",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: ngap_ngung. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "voi_con",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: An upright two-legged elephant with the same flat 2D face, gray skin, rounded ears, curved trunk, body proportions, and charcoal office trousers as the other elephants. The identifying item is a pale blue office waistcoat. Use the shared design at the smallest scale so the ears read as tiny beside the wall., standing upright on two legs like a person, three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "voi_con_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "voi_con",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "voi_con_lo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "voi_con",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: lo. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "vach_muoi_chieu",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A character-free flat 2D late-afternoon backdrop. A pale rock wall rises on the right, with a narrow chalky salt patch at its foot. The bare-earth approach runs in from the left, with sparse grasses at the far edge. Warm light grazes the rock while the lower middle remains an open, unobstructed expanse of ground for character placement. No text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide flat 2D establishing view of a pale rock wall with a narrow strip of white salt at its foot. One upright elephant has turned outward and is stepping off the patch; the next waits just beyond it with both feet planted. A short queue curves back into the shade. All herd elephants share the same reference face, body shape, and office waistcoat design, with muted waistcoat colors as the only costume variation. Soft daylight picks out the tight space at the wall. No text."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "voi_dau",
+    "voi_tre",
+    "voi_con"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A medium side view of the salt wall in late-afternoon light. The small elephant in a pale blue waistcoat faces the salt on the right. The herd leader in a burgundy waistcoat stretches a trunk across the calf's shoulder. Immediately behind, the young elephant in an ochre waistcoat leans forward at the same angle, echoing the leader's reach. Keep the shared elephant reference anatomy and facial design, with the established scales and waistcoat colors. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "voi_dau",
+    "voi_tre",
+    "voi_con"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide three-quarter view along the base of the rock wall at dusk. The burgundy-waistcoated leader has just planted a foot well behind the young elephant, trunk folded back close to the chest. The young elephant in ochre stands between the leader and the calf in pale blue, still beside the wall. A broad print in the soft earth marks the leader's new position, and a clear gap now opens along the line. Keep the shared elephant reference design and the established scales and waistcoat colors. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "voi_con"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). At calf height in soft evening light, the small elephant in a pale blue waistcoat steps away from the rock wall through the open path. A tiny smudge of pale earth clings to the corner of the mouth. The empty salt patch catches the last warm light just behind the calf. Match the elephant reference face and waistcoat design. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "voi_tre",
+    "voi_dau"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One continuous wide landscape in clear morning light. In the foreground, the ochre-waistcoated young elephant arrives at the pale salt wall. Far across the valley, the burgundy-waistcoated herd leader is a small distant figure reaching into a leafy tree with the trunk. Open ground and low shrubs separate the two places. Keep both elephants faithful to the same reference design and their established waistcoat colors. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c08",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "voi_tre",
+    "voi_con"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A low three-quarter morning view with the ochre-waistcoated young elephant in the foreground, one foot settling inside a broad older footprint whose rim remains visible. Leave a clear stretch of ground between the young elephant and the small pale-blue-waistcoated calf at the salt wall. The calf's tiny ears sit at slightly different angles, suggesting a gentle flick while it licks the salt. The path behind the young elephant is empty. Match the shared elephant reference design and established scales. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Dưới chân vách đá có một khoảnh đất mặn, chỉ đủ chỗ cho một con voi đứng liếm.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Đàn voi quen đợi con trước quay ra, con sau mới bước vào.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Một chiều đi xa về, voi đầu đàn vừa tới nơi đã thò vòi qua vai voi con.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Con voi trẻ đứng sau thấy thế cũng rướn lên.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Vai nó ép voi con nép sát vào vách.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Voi đầu đàn rút vòi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Nó lùi hẳn ra sau con voi trẻ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Con voi trẻ ngoái lại, rồi nhích sang một bên.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Một lát sau, voi con mới quay ra, mép còn dính đất.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Hôm sau, voi đầu đàn đi kiếm lá ở xa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Voi trẻ tới vách muối.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Nó nhấc chân, đặt xuống đúng vết chân rộng của voi đầu đàn hôm trước.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Bên vách, đôi tai bé xíu vẫn phe phẩy.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Điều đáng nhìn ở voi đầu đàn không phải cú chen, mà là bước lùi trước mắt cả đàn. Ta thường nhìn cách người có quyền làm để biết lời họ nhắc có đáng nghe không. Chuyện nội quy và ý thức là chuyện biến quy định thành thói quen. Người đứng đầu tự sửa ngay trước mặt mọi người để họ thấy cách làm mà làm theo. Trưởng ca ngắt lời, rồi mời đồng nghiệp nói tiếp. Bố chen hàng, rồi tự về cuối hàng. Bước lùi đã thành ý thức khi voi trẻ tự đứng chờ, dù voi đầu đàn đã đi xa.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Khi bạn vắng mặt, đội của bạn còn giữ những nếp nào?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

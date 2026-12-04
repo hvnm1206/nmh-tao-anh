@@ -1,0 +1,258 @@
+{
+ "ten": "Vết chân bên vách muối",
+ "toc_do": 1,
+ "nv": {
+  "voi_dau": {
+   "thuong": [
+    "voi_dau",
+    null,
+    "voi_dau_nham"
+   ]
+  },
+  "voi_tre": {
+   "thuong": [
+    "voi_tre",
+    null,
+    "voi_tre_nham"
+   ],
+   "ngap_ngung": [
+    "voi_tre_ngap_ngung",
+    null,
+    null
+   ]
+  },
+  "voi_con": {
+   "thuong": [
+    "voi_con",
+    null,
+    "voi_con_nham"
+   ],
+   "lo": [
+    "voi_con_lo",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Dưới chân vách đá có một khoảnh đất mặn, chỉ đủ chỗ cho một con voi đứng liếm."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Đàn voi quen đợi con trước quay ra, con sau mới bước vào."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Một chiều đi xa về, voi đầu đàn vừa tới nơi đã thò vòi qua vai voi con."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Con voi trẻ đứng sau thấy thế cũng rướn lên."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Vai nó ép voi con nép sát vào vách."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Voi đầu đàn rút vòi."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Nó lùi hẳn ra sau con voi trẻ."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Con voi trẻ ngoái lại, rồi nhích sang một bên."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Một lát sau, voi con mới quay ra, mép còn dính đất."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Hôm sau, voi đầu đàn đi kiếm lá ở xa."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Voi trẻ tới vách muối."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Nó nhấc chân, đặt xuống đúng vết chân rộng của voi đầu đàn hôm trước."
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Bên vách, đôi tai bé xíu vẫn phe phẩy."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "vach_muoi_chieu",
+   "loi": [
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "voi_tre",
+     "x": 640,
+     "h": 600
+    },
+    {
+     "id": "voi_con",
+     "x": 1280,
+     "h": 480,
+     "bieu": "lo"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "vach_muoi_chieu",
+   "loi": [
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "voi_dau",
+     "x": 640,
+     "h": 700
+    },
+    {
+     "id": "voi_tre",
+     "x": 1280,
+     "h": 600,
+     "bieu": "ngap_ngung"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l10",
+    "l11"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c08",
+   "loi": [
+    "l12",
+    "l13"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Điều đáng nhìn ở voi đầu đàn không phải cú chen, mà là bước lùi trước mắt cả đàn.",
+  "doan": "Ta thường nhìn cách người có quyền làm để biết lời họ nhắc có đáng nghe không. Chuyện nội quy và ý thức là chuyện biến quy định thành thói quen. Người đứng đầu tự sửa ngay trước mặt mọi người để họ thấy cách làm mà làm theo. Trưởng ca ngắt lời, rồi mời đồng nghiệp nói tiếp. Bố chen hàng, rồi tự về cuối hàng. Bước lùi đã thành ý thức khi voi trẻ tự đứng chờ, dù voi đầu đàn đã đi xa.",
+  "lien_he": "Liên hệ quản trị: nội quy và ý thức",
+  "hoi": "Khi bạn vắng mặt, đội của bạn còn giữ những nếp nào?",
+  "khai_niem": "nội quy và ý thức",
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

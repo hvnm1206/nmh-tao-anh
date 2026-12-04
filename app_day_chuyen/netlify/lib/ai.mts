@@ -303,7 +303,7 @@ Truyện mẫu của IP là "Con nhện và dòng suối" (nhện già cứ giă
 // Anh Hải 04/12: khai thác truyện gốc của thế giới; không có thì không bịa. Đã chọn khái niệm thì lấy thẳng từ kho, không gọi GPT.
 export function yTuKho(khaiNiemId: string, boQua: string[] = []): YTruyen[] {
   // Ưu tiên gần văn hóa Việt (anh Hải 04/12): Việt Nam → Trung Hoa, Ấn Độ → phương Tây
-  const hang = (id: string) => /^(vn-|tcnn-)/.test(id) ? 0 : /^(hanphi|chienquoc|manhtu|lathi|trangtu|hoainam|lietu|jataka|panchatantra|bdk)-/.test(id) ? 1 : 2
+  const hang = (id: string) => /^(vn-|tcnn-|tcnn1-)/.test(id) ? 0 : /^(hanphi|chienquoc|manhtu|lathi|trangtu|hoainam|lietu|jataka|panchatantra|bdk)-/.test(id) ? 1 : 2
   return KHO_TRUYEN.filter((k) => k.khai_niem?.includes(khaiNiemId) && !boQua.includes(k.id)).sort((a, b) => hang(a.id) - hang(b.id)).map((k) => ({
     loai: 'suu_tam' as const, kho_id: k.id, ten_tam: k.ten, nguon: k.nguon, vai: k.loai_vat, co_che: k.co_che.join(', '),
     cot_truyen: k.tom_tat, cu_dao: '', cau_chot: '', vi_sao_hay: 'Truyện gốc có thật, giữ nguyên cốt truyện và kết.',

@@ -282,7 +282,7 @@ export async function chayTram3(ma: string, truyen: { ten: string; chu_de: strin
       lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 3, den: kq.dat ? 4 : 3,
         ghi_chu: kq.dat ? `Trạm 3 xong: ${kq.kich_ban.canh.length} cảnh, lời trùng nguyên văn bản đã duyệt; cần vẽ ${kq.spec.anh.length} ảnh ở trạm 4. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trạm 3 chưa đạt sau ${kq.lan} lần: ${kq.kiem.join('; ')}` }],
     }))
-    if (tuDong) await guiTram45(ma) // trong ngân sách: máy tự làm tiếp trạm 4–5; vượt thì chờ anh duyệt chi
+    void tuDong // 04/12 anh Hải: bước tốn tiền (vẽ ảnh, đọc tiếng) KHÔNG tự chạy — chờ anh bấm
   } catch (e) {
     const loi = String((e as Error).message ?? e)
     sua(ma, (t) => ({ ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 3, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: 3, den: 3 }] }))

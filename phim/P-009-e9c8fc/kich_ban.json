@@ -1,0 +1,167 @@
+{
+ "ten": "Chuột họp đeo chuông cho mèo",
+ "toc_do": 1,
+ "nv": {
+  "chuot_tung_trai": {
+   "thuong": [
+    "chuot_tung_trai",
+    "chuot_tung_trai_mo",
+    "chuot_tung_trai_nham"
+   ],
+   "tu_tin": [
+    "chuot_tung_trai_tu_tin",
+    "chuot_tung_trai_tu_tin_mo",
+    null
+   ]
+  },
+  "chuot_gia": {
+   "thuong": [
+    "chuot_gia",
+    "chuot_gia_mo",
+    "chuot_gia_nham"
+   ],
+   "diem_tinh": [
+    "chuot_gia_diem_tinh",
+    "chuot_gia_diem_tinh_mo",
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Ngày xưa, đàn Chuột họp nhau bàn cách đề phòng Mèo vồ."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Bàn qua mấy cách, một bác Chuột từng trải, vốn được cả đàn nể, đứng lên nói:"
+  },
+  "l03": {
+   "ai": "chuot_tung_trai",
+   "chu": "Tôi nghĩ ra một cách để từ nay cả đàn được yên, miễn là các bác bằng lòng và làm cho được."
+  },
+  "l04": {
+   "ai": "chuot_tung_trai",
+   "chu": "Ta buộc một cái chuông vào cổ Mèo."
+  },
+  "l05": {
+   "ai": "chuot_tung_trai",
+   "chu": "Hễ Mèo đến gần, chuông kêu leng keng, ta nghe thấy mà chạy."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Cả đàn reo lên tán thưởng."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Vừa nhất trí làm theo cách ấy thì Chuột già đứng dậy:"
+  },
+  "l08": {
+   "ai": "chuot_gia",
+   "chu": "Tôi cũng thấy cách ấy hay."
+  },
+  "l09": {
+   "ai": "chuot_gia",
+   "chu": "Nhưng xin hỏi: ai sẽ buộc chuông vào cổ Mèo?"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_hop_duoi_san",
+   "loi": [
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "chuot_tung_trai",
+     "x": 960,
+     "h": 480
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_hop_duoi_san",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "chuot_tung_trai",
+     "x": 960,
+     "h": 480,
+     "bieu": "tu_tin"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l06"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_hop_duoi_san",
+   "loi": [
+    "l07",
+    "l08",
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "chuot_gia",
+     "x": 960,
+     "h": 480,
+     "bieu": "diem_tinh"
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Chuột già không chê cái chuông; bác hỏi ai phải đến gần Mèo.",
+  "doan": "Ta dễ gật đầu với việc chung khi chưa hình dung phần mình phải làm. Nếu đến lúc làm vẫn không rõ ai góp phần nào, mỗi người dễ bỏ ít sức hơn so với khi làm một mình. Đó là hiện tượng ỷ lại trong nhóm. Soạn báo cáo chung, ai cũng để người khác rà số. Cả nhà cùng dọn, ai cũng quét qua loa. Tiếng tán thành nghe rõ hơn nhiều so với phần sức mỗi người thực sự bỏ ra.",
+  "lien_he": "Liên hệ quản trị: hiện tượng ỷ lại trong nhóm (Social loafing).",
+  "hoi": "Trong một việc đang làm chung, anh chị biết ai đã góp phần nào bằng cách nào?",
+  "khai_niem": "hiện tượng ỷ lại trong nhóm",
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

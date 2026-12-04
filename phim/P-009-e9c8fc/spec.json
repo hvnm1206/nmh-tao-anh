@@ -1,0 +1,209 @@
+{
+ "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "chuot_tung_trai",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: Full-body flat 2D anthropomorphic female mouse standing upright like a human, with warm gray fur and round ears. She wears a cream office shirt, a teal vest, and charcoal trousers. A single amber bar pin on her vest makes her easy to recognize. She faces three-quarters right with an assured posture and an attentive gaze., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chuot_tung_trai_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_tung_trai",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_tung_trai_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_tung_trai",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_tung_trai_tu_tin",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_tung_trai",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: tu_tin. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "chuot_tung_trai_tu_tin_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_tung_trai_tu_tin",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_gia",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: Full-body flat 2D anthropomorphic elderly male mouse standing upright like a human, with gray fur, round ears, and a pale muzzle. He wears a cream office shirt, a navy vest, and charcoal trousers. Small round reading glasses are his identifying accessory. He faces three-quarters left, with relaxed shoulders and a level, questioning gaze., standing upright on two legs like a person, three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chuot_gia_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_gia",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_gia_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_gia",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_gia_diem_tinh",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_gia",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: diem_tinh. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "chuot_gia_diem_tinh_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_gia_diem_tinh",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "phong_hop_duoi_san",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Flat 2D background of a small storeroom beneath a wooden floor. Low beams run across the upper frame, with a lantern on a side shelf and a round passage in cool shadow at the back. Warm lantern light pools on packed earth. Put a low crate and a few plain sacks off to the sides, leaving the lower center clear for standing characters. No characters or text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Wide full-frame view of a small storeroom beneath a wooden floor, rendered in flat 2D with clean outlines. Upright office-dressed mice gather around a low crate in the middle, leaning toward one another in quiet discussion. Every mouse follows the same mouse reference design, with identical gender presentation, silhouette, proportions, facial features, and attentive expression; only vest colors vary. A warm lantern lights the group from a shelf, while a distant round passage stays in cool shadow. The cat remains offscreen. No text."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Medium-wide full-frame view inside the same storeroom, in flat 2D with clean outlines. Under warm lantern light, the assembled upright mice clap and raise their paws around the low crate, looking toward the unseen speaker. The group forms a loose arc across the frame. Every mouse follows the same mouse reference design, with identical gender presentation, silhouette, proportions, facial features, and cheering expression; only vest colors vary. The cat remains offscreen. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Ngày xưa, đàn Chuột họp nhau bàn cách đề phòng Mèo vồ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Bàn qua mấy cách, một bác Chuột từng trải, vốn được cả đàn nể, đứng lên nói:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "chuot_tung_trai",
+   "text": "Tôi nghĩ ra một cách để từ nay cả đàn được yên, miễn là các bác bằng lòng và làm cho được.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.01,
+    "toc_do": 0.99,
+    "hz": 243
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "chuot_tung_trai",
+   "text": "Ta buộc một cái chuông vào cổ Mèo.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.01,
+    "toc_do": 0.99,
+    "hz": 243
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "chuot_tung_trai",
+   "text": "Hễ Mèo đến gần, chuông kêu leng keng, ta nghe thấy mà chạy.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.01,
+    "toc_do": 0.99,
+    "hz": 243
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Cả đàn reo lên tán thưởng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Vừa nhất trí làm theo cách ấy thì Chuột già đứng dậy:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "chuot_gia",
+   "text": "Tôi cũng thấy cách ấy hay.",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.02,
+    "toc_do": 0.99,
+    "hz": 135
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "chuot_gia",
+   "text": "Nhưng xin hỏi: ai sẽ buộc chuông vào cổ Mèo?",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.02,
+    "toc_do": 0.99,
+    "hz": 135
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Chuột già không chê cái chuông; bác hỏi ai phải đến gần Mèo. Ta dễ gật đầu với việc chung khi chưa hình dung phần mình phải làm. Nếu đến lúc làm vẫn không rõ ai góp phần nào, mỗi người dễ bỏ ít sức hơn so với khi làm một mình. Đó là hiện tượng ỷ lại trong nhóm. Soạn báo cáo chung, ai cũng để người khác rà số. Cả nhà cùng dọn, ai cũng quét qua loa. Tiếng tán thành nghe rõ hơn nhiều so với phần sức mỗi người thực sự bỏ ra.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Trong một việc đang làm chung, anh chị biết ai đã góp phần nào bằng cách nào?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

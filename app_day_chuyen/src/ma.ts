@@ -29,9 +29,24 @@ window.fetch = async (input: RequestInfo | URL, init: RequestInit = {}) => {
   const method = (init.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase()
   const can = method !== 'GET' && method !== 'HEAD' && /^(\/|https?:\/\/[^/]*nmh-day-chuyen-phim[^/]*\/)api\//.test(url) && !url.includes('/api/kiem-ma')
   if (!can) return goc(input, init)
+  await kiemBanMoi()
   if (!daKiem && !(await hoiMa())) throw new Error('Chưa có mã truy cập NMH — chưa gửi lệnh')
   const gui = () => { const h = new Headers(init.headers); h.set('x-ma-nmh', doc()); return goc(input, { ...init, headers: h }) }
   let r = await gui()
   if (r.status === 401) { daKiem = false; luu(''); if (await hoiMa()) r = await gui() }
   return r
 }
+
+// Tự nhận bản mới (sự cố 04/12 23:53: tab mở từ trước khi deploy vẫn chạy giao diện cũ, lệch với máy chủ mới).
+// So tệp mã đang chạy với tệp mã trên trang chủ; khác thì tải lại trang. Kiểm khi mở app, khi quay lại tab, và trước mỗi lệnh ghi.
+const banDangChay = [...document.scripts].map((s) => s.src).find((x) => /\/assets\/index-[^/]+\.js$/.test(x)) ?? ''
+export async function kiemBanMoi() {
+  if (!banDangChay) return
+  try {
+    const html = await (await goc('/', { cache: 'no-store' })).text()
+    const moi = html.match(/\/assets\/index-[^"']+\.js/)?.[0]
+    if (moi && !banDangChay.endsWith(moi)) { location.reload(); await new Promise(() => {}) } // dừng lệnh cũ, chờ trang tải lại
+  } catch { /* mất mạng thì bỏ qua */ }
+}
+void kiemBanMoi()
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void kiemBanMoi() })

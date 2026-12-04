@@ -3,7 +3,7 @@ import { BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_
 import { chayTram1, guiTram2, chonY, chayTram2, chayTram3, guiTram3, guiTram45, guiTram6, theoDoiGh, uocTram45, NGAN_SACH_TAP, dongBo, datPhim, duyet, suaLuat, traLai, useKho, congCuaTram, docGiamSat, type BaoCaoGiamSat } from './kho'
 import { DNA_IP, TRUYEN_MAU, BANG_LOAI } from './du_lieu/dna'
 import { ChonYTruyen, DauRa, TRUYEN_VO_CHAM } from './ManTap'
-import { KHAI_NIEM, timKhaiNiem } from './du_lieu/khai_niem'
+import { KHAI_NIEM, NGUOI_XEM, capCuaNguoiXem, timKhaiNiem } from './du_lieu/khai_niem'
 import { Nhan, NutChinh, NutPhu, TieuDe, Trong, di, the } from './chung'
 
 function useDuong() {
@@ -232,25 +232,29 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
 
 // ---------------- Đặt phim ----------------
 function ManDatPhim() {
-  const [p, setP] = useState({ khai_niem: '', nhu_cau: '', nguoi_xem: 'Quản lý', muc_dich: 'Đào tạo', nguon: 'Máy chọn', ghi_chu: '' })
+  const [p, setP] = useState({ khai_niem: '', nhu_cau: '', nguoi_xem: 'Quản lý trực tiếp', muc_dich: 'Đăng kênh', nguon: 'Máy chọn', ghi_chu: '' })
   const kn = timKhaiNiem(p.khai_niem)
+  const cap = capCuaNguoiXem(p.nguoi_xem)
+  const hop = KHAI_NIEM.filter((k) => !cap || k.cap.includes(cap)), khac = KHAI_NIEM.filter((k) => cap && !k.cap.includes(cap))
+  const nhomOpt = (ds: typeof KHAI_NIEM, them = '') => [...new Set(ds.map((k) => k.nhom))].map((nh) => <optgroup key={them + nh} label={them + nh}>{ds.filter((k) => k.nhom === nh).map((k) => <option key={k.id} value={k.id}>{k.ten.charAt(0).toUpperCase() + k.ten.slice(1)}</option>)}</optgroup>)
   const o = 'mt-1 w-full rounded-lg border border-[var(--vien)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--nau)]'
   return (
     <>
       <TieuDe chinh="Đặt phim" phu="Bắt đầu bằng khái niệm quản trị muốn nói: máy chọn hoặc sáng tác truyện theo khái niệm đó, lời bình gọi đúng tên khái niệm để người xem học được một điều mới." />
       <form className={the('max-w-3xl space-y-4 p-4 md:p-6')} onSubmit={(e) => { e.preventDefault(); if (!kn) return; const ma = datPhim({ ...p, nhu_cau: p.nhu_cau.trim() || `Giúp người xem hiểu và áp dụng ${kn.ten}` }); di(`/tap/${ma}/1`) }}>
-        <label className="block text-sm font-semibold">Khái niệm quản trị muốn nói <span className="text-[var(--do)]">*</span>
+        <label className="block text-sm font-semibold">Người xem (cấp) <select className={o} value={p.nguoi_xem} onChange={(e) => setP({ ...p, nguoi_xem: e.target.value, khai_niem: '' })}>{NGUOI_XEM.map((x) => <option key={x.nhan}>{x.nhan}</option>)}</select></label>
+        <label className="block text-sm font-semibold">Khái niệm quản trị muốn nói <span className="text-[var(--do)]">*</span> <span className="font-normal text-stone-500">(theo lộ trình đào tạo VTCC: nền tảng → quản lý trực tiếp → cấp trung → cấp cao → TQM, 5S, Kaizen)</span>
           <select required className={o} value={p.khai_niem} onChange={(e) => setP({ ...p, khai_niem: e.target.value })}>
             <option value="">— Chọn khái niệm —</option>
-            {[...new Set(KHAI_NIEM.map((k) => k.nhom))].map((nh) => <optgroup key={nh} label={nh}>{KHAI_NIEM.filter((k) => k.nhom === nh).map((k) => <option key={k.id} value={k.id}>{k.ten.charAt(0).toUpperCase() + k.ten.slice(1)}</option>)}</optgroup>)}
+            {nhomOpt(hop)}
+            {khac.length > 0 && nhomOpt(khac, 'Cấp khác · ')}
           </select>
         </label>
-        {kn && <div className="rounded-lg bg-[#f6efe0] p-3 text-sm leading-6 text-[#4a2e14]"><b>{kn.goc}.</b> {kn.mo_ta}{kn.luu_y && <span className="italic"> Lưu ý: {kn.luu_y}</span>}</div>}
+        {kn && <div className="rounded-lg bg-[#f6efe0] p-3 text-sm leading-6 text-[#4a2e14]"><b>{kn.goc}.</b> {kn.mo_ta}{kn.luu_y && <span className="italic"> Lưu ý: {kn.luu_y}</span>}{kn.he_thong && <div className="mt-1"><b>Hệ thống áp dụng:</b> {kn.he_thong}</div>}</div>}
         <label className="block text-sm font-semibold">Bối cảnh / vấn đề cụ thể (không bắt buộc)
           <textarea rows={3} className={o} value={p.nhu_cau} onChange={(e) => setP({ ...p, nhu_cau: e.target.value })} placeholder="Ví dụ: Tổ trưởng giao việc không nói mục đích, công nhân làm đúng lệnh mà sai việc." />
         </label>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <label className="block text-sm font-semibold">Người xem<select className={o} value={p.nguoi_xem} onChange={(e) => setP({ ...p, nguoi_xem: e.target.value })}>{['Quản lý', 'Chủ doanh nghiệp', 'Quản lý cấp trung', 'Quản lý sản xuất', 'Người học quản trị'].map((x) => <option key={x}>{x}</option>)}</select></label>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <label className="block text-sm font-semibold">Dùng để<select className={o} value={p.muc_dich} onChange={(e) => setP({ ...p, muc_dich: e.target.value })}>{['Đào tạo', 'Thảo luận nội bộ', 'Microlearning', 'Đăng kênh'].map((x) => <option key={x}>{x}</option>)}</select></label>
           <label className="block text-sm font-semibold">Nguồn truyện<select className={o} value={p.nguon} onChange={(e) => setP({ ...p, nguon: e.target.value })}>{['Máy chọn', 'Sưu tầm', 'Sáng tác', 'Chỉ định truyện'].map((x) => <option key={x}>{x}</option>)}</select></label>
         </div>

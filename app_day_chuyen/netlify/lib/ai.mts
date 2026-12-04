@@ -324,7 +324,7 @@ Người xem phải HIỂU truyện đang vận dụng khái niệm quản trị
 6. (trường hoi) — một câu hỏi ngắn để người xem tự soi việc của mình; câu hỏi mở, không gợi sẵn đáp án.
 Độ dài van_ban (nhịp 1–5): 70–110 chữ, câu ngắn, nhịp nói tự nhiên, đọc lên khoảng 30 giây. Không gạch đầu dòng, không lên lớp.
 khai_niem: tên khái niệm chính, chép NGUYÊN VĂN cụm tên đã nói trong nhịp 3 (ví dụ nhịp 3 nói "vòng PDCA" thì khai_niem là "vòng PDCA") — để hiện trên phim.
-ung_dung: phần cách làm dành cho bài đăng và tài liệu đào tạo đi kèm (KHÔNG đọc trong phim): 60–120 chữ, nêu cách áp khái niệm ấy đúng bản chất và 1–2 việc làm được ngay, áp được cho nhiều kiểu tổ chức.
+ung_dung: phần cách làm dành cho bài đăng và tài liệu đào tạo đi kèm (KHÔNG đọc trong phim): 60–120 chữ, nêu cách áp khái niệm ấy đúng bản chất và 1–2 việc làm được ngay, áp được cho nhiều kiểu tổ chức; nếu khái niệm có "hệ thống áp dụng trong doanh nghiệp" thì gợi tới hệ thống ấy như bước tiếp theo cho doanh nghiệp muốn làm bài bản.
 van_ban: nhịp 1–5 (các câu liền nhau, có thể xuống dòng giữa các nhịp). hoi: câu hỏi nhịp 5. lien_he: một dòng "Liên hệ quản trị: …" nêu tên khái niệm/học thuyết.`
 
 export type LoiBinh = { van_ban: string; hoi: string; khai_niem: string; ung_dung: string; lien_he: string }

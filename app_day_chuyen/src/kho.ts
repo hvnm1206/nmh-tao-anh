@@ -414,6 +414,12 @@ export function chonY(ma: string, chon: number, ghiChu: string) {
     lich_su: [...t.lich_su, { luc: bayGio(), cong: 'C0', hanh_dong: 'duyet', ghi_chu: `Chọn ý ${chon + 1}: "${t.y_truyen!.ds[chon].ten_tam}"${ghiChu ? ' — ' + ghiChu : ''}`, tu: 1, den: 2 }] }))
 }
 
+// Truyện đã chọn không đạt: quay lại C0 chọn truyện khác trong danh sách cũ (không tốn tiền chạy lại trạm 1)
+export function veC0(ma: string) {
+  sua(ma, (t) => ({ ...t, truyen: undefined, viec: undefined, tram: 1, trang_thai: 'cho_duyet',
+    lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tra_lai', ghi_chu: `Truyện "${t.truyen?.ten ?? ''}" không đạt — quay lại C0 chọn truyện khác.`, tu: t.tram, den: 1 }] }))
+}
+
 // Máy điều phối trên máy chủ có thể đổi tập lúc app đang mở: tải lại mỗi 20 giây và khi quay lại tab (không tải khi đang lưu dở).
 if (typeof window !== 'undefined') {
   const tai = () => { if (dangGui === 0 && document.visibilityState === 'visible') void taiMayChu() }

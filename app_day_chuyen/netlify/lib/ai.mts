@@ -32,18 +32,41 @@ Truyện sưu tầm: đối chiếu với bản gốc được cung cấp (nếu
 diem_hay (1–10): giá trị văn học theo phiếu kiểm định DNA (truyện vẫn hay khi bỏ hoàn toàn lời bình; đúng bản sắc ngụ ngôn; tự nhiên, không gượng ép; hành văn mộc mạc, sinh động, hàm súc; có chiều sâu vượt bề mặt; kết tạo dư âm). Truyện mẫu chuẩn ở trên ≈ 8–9. Đúng luật mà nhạt, khô, hay có câu "có vẻ triết lý" thì dưới 7. nhan_xet_hay: 2–3 câu nói thẳng chỗ hay/chỗ yếu so với truyện mẫu.
 ket_luan: "dat" nếu mọi điều luật đạt VÀ diem_hay ≥ 7, ngược lại "truot"; nhan_xet: 1–3 câu.`
 
+// Gọi GPT ở chế độ trả từng phần (stream): phản hồi đầu về ngay nên không bị Node cắt sau 300 giây chờ (lỗi "fetch failed"
+// ở các bước nghĩ lâu như phân cảnh); lỗi mạng và lỗi 5xx/429 thì thử lại tối đa 3 lần.
 async function goiGpt(moHinh: string, heThong: string, nguoiDung: string, ten: string, schema: object) {
   let loi = ''
   for (let thu = 0; thu < 3; thu++) {
-    const r = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${Netlify.env.get('OPENAI_API_KEY')}` },
-      body: JSON.stringify({ model: moHinh, messages: [{ role: 'system', content: heThong }, { role: 'user', content: nguoiDung }], response_format: { type: 'json_schema', json_schema: { name: ten, strict: true, schema } } }),
-    })
-    const d = await r.json().catch(() => ({}))
-    if (r.ok) return { ket: JSON.parse(d.choices[0].message.content), usage: d.usage as Usage, mo_hinh: d.model as string }
-    loi = `OpenAI ${r.status}: ${d?.error?.code ?? d?.error?.message ?? 'lỗi'}`
-    if (r.status < 500 && r.status !== 429) break // lỗi không thử lại được (ví dụ hết credit)
+    try {
+      const r = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${Netlify.env.get('OPENAI_API_KEY')}` },
+        body: JSON.stringify({ model: moHinh, stream: true, stream_options: { include_usage: true }, messages: [{ role: 'system', content: heThong }, { role: 'user', content: nguoiDung }], response_format: { type: 'json_schema', json_schema: { name: ten, strict: true, schema } } }),
+      })
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}))
+        loi = `OpenAI ${r.status}: ${d?.error?.code ?? d?.error?.message ?? 'lỗi'}`
+        if (r.status < 500 && r.status !== 429) break // lỗi không thử lại được (ví dụ hết credit)
+      } else {
+        let noiDung = '', usage: Usage | undefined, model = moHinh, du = ''
+        const dec = new TextDecoder(), doc = r.body!.getReader()
+        for (;;) {
+          const { value, done } = await doc.read(); if (done) break
+          du += dec.decode(value, { stream: true })
+          const dong = du.split('\n'); du = dong.pop() ?? ''
+          for (const x of dong) {
+            if (!x.startsWith('data: ') || x === 'data: [DONE]') continue
+            const c = JSON.parse(x.slice(6))
+            if (c.model) model = c.model
+            if (c.usage) usage = c.usage
+            noiDung += c.choices?.[0]?.delta?.content ?? ''
+          }
+        }
+        return { ket: JSON.parse(noiDung), usage: usage ?? { prompt_tokens: 0, completion_tokens: 0 }, mo_hinh: model }
+      }
+    } catch (e) {
+      loi = `Gọi OpenAI lỗi mạng: ${(e as Error).message}${(e as { cause?: Error }).cause ? ` (${(e as { cause?: Error }).cause!.message})` : ''}`
+    }
     await new Promise((ok) => setTimeout(ok, 5000 * (thu + 1)))
   }
   throw new Error(loi)
@@ -74,7 +97,7 @@ export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banT
   return { truyen: ket as Truyen, usage, mo_hinh }
 }
 
-export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string) {
+export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string, yLoai?: 'suu_tam' | 'sang_tac') {
   const moHinh = Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol'
   const soChu = truyen.ban_chu.trim().split(/\s+/).length
   const dauVao = [
@@ -83,6 +106,7 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string) {
     `NGUỒN (khai báo): ${truyen.nguon}`, `VAI (khai báo): ${truyen.vai}`,
     khoId && KHO_TRUYEN.find((k) => k.id === khoId) ? `BẢN GỐC (tóm tắt trong kho): ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === khoId))}` : '',
     `DỮ KIỆN ĐO BẰNG MÃ: bản chữ có ${soChu} chữ (tính theo khoảng trắng).`,
+    yLoai === 'sang_tac' ? 'DỮ KIỆN CỦA DÂY CHUYỀN: ở trạm 1 máy đã đối chiếu toàn bộ kho truyện gốc với khái niệm và nhu cầu của phiếu rồi đề xuất SÁNG TÁC; anh Hải đã duyệt chọn ý sáng tác ở cổng C0. Vế "chỉ sáng tác khi kho không có truyện hợp" của TR-01 coi như đã kiểm; với TR-01 chỉ chấm vế sáng tác có đúng DNA, nguyên bản, không bắt chước máy móc (kể cả không lặp lại nhân vật, bối cảnh, tình tiết của truyện mẫu).' : '',
     `BẢNG LOÀI (đặc tính nhận diện): ${bangLoaiChu()}`,
     '', 'BỘ LUẬT:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`), '', 'BẢN TRUYỆN:', truyen.ban_chu,
   ].filter((x) => x !== '').join('\n')
@@ -253,7 +277,9 @@ CÁCH CHỌN (anh Hải 03/12): ưu tiên truyện ngụ ngôn NGUYÊN BẢN có
 Ngụ ngôn để người đọc tự suy và áp vào việc của họ — nêu ý nghĩa mở, có thể nhiều hướng.
 
 Mỗi đề xuất: loai ("suu_tam" kèm kho_id đúng mã trong kho, hoặc "sang_tac" với kho_id ""); ten_tam (tên truyện); nguon (chép từ kho, hoặc "Sáng tác"); vai (loài); cot_truyen (3–5 câu kể đúng bản gốc, giọng mộc mạc, không thuật ngữ); cu_dao (khoảnh khắc chuyển của truyện); cau_chot (hình ảnh/hành động/lời thoại khép truyện — KHÔNG phải câu đạo lý); co_che (ý nghĩa vận vào quản lý, quản trị: các hướng áp dụng, được dùng thuật ngữ); vi_sao_hay (1–2 câu vì sao truyện này đáng làm cho nhu cầu này).
-Ba đề xuất phải khác nhau thật sự (truyện khác, góc ý nghĩa khác).`
+Ba đề xuất phải khác nhau thật sự (truyện khác, góc ý nghĩa khác).
+Khi phiếu đã chọn khái niệm: ưu tiên truyện trong kho mà diễn biến chính thể hiện được khái niệm ấy (người nghe lời bình thấy khớp ngay); bỏ truyện chỉ chạm thoáng qua hoặc vốn nói về một điều khác. Kho không có truyện như thế thì sáng tác.
+Truyện mẫu của IP là "Con nhện và dòng suối" (nhện già cứ giăng lại lưới sát mặt suối dù nước dâng, gạt lời góp ý, cuối cùng lưới trôi). Không đề xuất truyện trùng nhân vật, bối cảnh hay tình tiết chính của truyện mẫu này.`
 
 export async function deXuatY(phieu: Phieu, luat: Luat[], gopY?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'

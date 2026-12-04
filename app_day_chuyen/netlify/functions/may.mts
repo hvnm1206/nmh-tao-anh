@@ -78,7 +78,7 @@ export default async (req: Request) => {
       chiPhi += tien(v.usage)
       await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: giám khảo đang chấm "${v.truyen.ten}"…` })
       if (body.phieu.khai_niem) v.truyen.khai_niem = body.phieu.khai_niem
-      const c = await chamTruyen(v.truyen, body.luat, body.y_chon?.kho_id)
+      const c = await chamTruyen(v.truyen, body.luat, body.y_chon?.kho_id, body.y_chon?.loai)
       chiPhi += tien(c.usage)
       cuoi = { ...v.truyen, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }
       if (c.ket_luan === 'dat') break

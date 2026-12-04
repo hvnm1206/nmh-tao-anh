@@ -26,7 +26,8 @@ export default async (req: Request) => {
     }
     if (body.loai === 'y_truyen' && body.phieu?.nhu_cau) {
       await ghi({ trang_thai: 'dang_chay', tien_do: 'Đang đề xuất 3 ý truyện (đối chiếu kho truyện gốc)…' })
-      const { y, usage, mo_hinh } = await deXuatY(body.phieu, body.luat, body.gop_y)
+      const boQua = ((await getStore({ name: 'du_lieu', consistency: 'strong' }).get('bo_truyen', { type: 'json' })) as string[] | null) ?? []
+      const { y, usage, mo_hinh } = await deXuatY(body.phieu, body.luat, body.gop_y, boQua)
       await ghi({ trang_thai: 'xong', ket_qua: { y, chi_phi_usd: tien(usage), mo_hinh } })
       return
     }

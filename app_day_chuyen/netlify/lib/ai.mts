@@ -312,15 +312,16 @@ Truyện mẫu của IP là "Con nhện và dòng suối" (nhện già cứ giă
 export function yTuKho(khaiNiemId: string, boQua: string[] = []): YTruyen[] {
   // Ưu tiên gần văn hóa Việt (anh Hải 04/12): Việt Nam → Trung Hoa, Ấn Độ → phương Tây
   const hang = (id: string) => /^(vn-|tcnn-|tcnn1-)/.test(id) ? 0 : /^(hanphi|chienquoc|manhtu|lathi|trangtu|hoainam|lietu|jataka|panchatantra|bdk)-/.test(id) ? 1 : 2
-  return KHO_TRUYEN.filter((k) => k.khai_niem?.includes(khaiNiemId) && !boQua.includes(k.id)).sort((a, b) => hang(a.id) - hang(b.id)).map((k) => ({
+  // Truyện hay lên trước (trong đó truyện Việt trước); truyện "nhạt" (Claude chấm hoặc anh Hải bấm bỏ) không đưa ra
+  return KHO_TRUYEN.filter((k) => k.khai_niem?.includes(khaiNiemId) && k.chat !== 'nhat' && !boQua.includes(k.id)).sort((a, b) => (a.chat === 'hay' ? 0 : 1) - (b.chat === 'hay' ? 0 : 1) || hang(a.id) - hang(b.id)).map((k) => ({
     loai: 'suu_tam' as const, kho_id: k.id, ten_tam: k.ten, nguon: k.nguon, vai: k.loai_vat, co_che: k.co_che.join(', '),
     cot_truyen: k.tom_tat, cu_dao: '', cau_chot: '', vi_sao_hay: 'Truyện gốc có thật, giữ nguyên cốt truyện và kết.',
   }))
 }
 
-export async function deXuatY(phieu: Phieu, luat: Luat[], gopY?: string) {
+export async function deXuatY(phieu: Phieu, luat: Luat[], gopY?: string, boQua: string[] = []) {
   if (phieu.khai_niem) {
-    const y = yTuKho(phieu.khai_niem)
+    const y = yTuKho(phieu.khai_niem, boQua)
     if (!y.length) throw new Error(`Chưa có truyện gốc nào trong kho cho khái niệm "${timKhaiNiem(phieu.khai_niem)?.ten ?? phieu.khai_niem}". Máy không sáng tác; cần bổ sung truyện gốc vào kho.`)
     return { y, usage: { prompt_tokens: 0, completion_tokens: 0 }, mo_hinh: 'kho' }
   }

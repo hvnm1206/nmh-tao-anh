@@ -270,6 +270,7 @@ export function ChonYTruyen({ tap, chon, datChon }: { tap: TapT; chon?: number; 
             <p className="mt-2 font-serif leading-6">{y.cot_truyen}</p>
             {y.cu_dao && <div className="mt-2 text-xs"><b>Cú đảo:</b> {y.cu_dao}</div>}
             {y.cau_chot && <div className="mt-1 font-serif text-xs italic">Khép truyện: {y.cau_chot}</div>}
+            {y.kho_id && <button type="button" className="mr-3 mt-2 text-xs text-[var(--do)] underline" onClick={(e) => { e.stopPropagation(); if (!confirm(`Bỏ truyện "${y.ten_tam}" khỏi kho (nhạt)? Lần sau máy không đưa ra nữa.`)) return; void fetch('/api/bo-truyen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: y.kho_id }) }).then(() => { (e.target as HTMLButtonElement).textContent = 'Đã bỏ' }) }}>Truyện này nhạt — bỏ</button>}
             {y.kho_id && <a className="mt-2 inline-block text-xs text-[var(--nau)] underline" href={`/api/nguyen-van?id=${y.kho_id}&doc=1`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Đọc nguyên văn bản gốc ↗</a>}
             <div className="mt-2 rounded bg-[#f6efe0] p-2 text-xs text-[#4a2e14]"><b>Ý nghĩa vận vào quản trị:</b> {y.co_che}<br /><b>Vì sao đáng làm:</b> {y.vi_sao_hay}</div>
           </button>

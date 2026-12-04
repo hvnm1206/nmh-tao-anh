@@ -226,7 +226,7 @@ function luuKetQua(ma: string, kq: TruyenMay) {
     ...t, ten: kq.ten, chu_de: kq.chu_de, truyen: kq, tram: 2, viec: undefined, chi_phi: { ...t.chi_phi, t12: (t.chi_phi?.t12 ?? 0) + kq.chi_phi_usd },
     trang_thai: kq.ket_luan === 'dat' ? 'cho_duyet' : 'dang_lam',
     lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: 2,
-      ghi_chu: kq.ket_luan === 'dat' ? `Trạm 1–2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan}, chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${SO_LAN_VIET} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }],
+      ghi_chu: kq.ket_luan === 'dat' ? `Trạm 1–2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan}, chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${kq.lan ?? SO_LAN_VIET} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }],
   }))
 }
 

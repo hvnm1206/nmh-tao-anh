@@ -83,10 +83,6 @@ export default async (req: Request) => {
       chiPhi += tien(c.usage)
       cuoi = { ...v.truyen, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }
       if (c.ket_luan === 'dat') break
-      if (c.khong_khop) { // truyện gốc không khớp khái niệm: viết lại không sửa được → dừng, khỏi tốn tiền
-        cuoi = { ...cuoi, nhan_xet: `Truyện gốc này không khớp khái niệm đã chọn — viết lại không sửa được vì phải giữ nguyên truyện. Anh chọn truyện khác ở C0. (${c.nhan_xet})` }
-        break
-      }
       gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`), c.diem_hay < 7 ? `Độ hay ${c.diem_hay}/10 (cần ≥ 7): ${c.nhan_xet_hay}` : ''].filter(Boolean).join('\n')
       banTruoc = v.truyen.ban_chu
     }

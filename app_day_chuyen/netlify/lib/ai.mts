@@ -134,17 +134,16 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string, y
     cham: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ma', 'dat', 'bang_chung', 'ly_do'], properties: { ma: { type: 'string' }, dat: { type: 'boolean' }, bang_chung: { type: 'string' }, ly_do: { type: 'string' } } } },
     ket_luan: { type: 'string', enum: ['dat', 'truot'] }, nhan_xet: { type: 'string' } } }
   const { ket, usage, mo_hinh } = await goiGpt(moHinh, HUONG_DAN_CHAM, dauVao, 'cham_truyen', s)
-  const k = ket as { cham: { ma: string; dat: boolean; bang_chung: string; ly_do: string }[]; diem_hay: number; nhan_xet_hay: string; ket_luan: 'dat' | 'truot'; nhan_xet: string; khong_khop?: boolean }
+  const k = ket as { cham: { ma: string; dat: boolean; bang_chung: string; ly_do: string }[]; diem_hay: number; nhan_xet_hay: string; ket_luan: 'dat' | 'truot'; nhan_xet: string }
   // Kết luận do mã quyết theo đúng quy tắc (không phó mặc mô hình): đạt mọi luật và điểm hay ≥ 7
-  // Truyện sưu tầm (anh Hải 04/12): phải giữ nguyên truyện gốc, nên
-  //  - TR-11 (đối đáp): giữ thoại như bản gốc → không tính trượt, chỉ ghi lưu ý;
-  //  - TR-02/TR-10 (khớp khái niệm): viết lại KHÔNG sửa được → báo "không khớp" để dừng ngay, không viết lại tốn tiền.
+  // Truyện sưu tầm (anh Hải 04/12): trạm 2 chỉ lo KỂ LẠI cho trung thành và hay. Truyện có khớp khái niệm hay không là việc
+  // anh Hải đã quyết khi chọn truyện ở C0; nối truyện với khái niệm là việc của lời bình (trạm 3) — "ẩn ý do người đọc áp vào".
+  // Nên với truyện sưu tầm, TR-02 / TR-10 (khớp khái niệm) và TR-11 (đối đáp, giữ như bản gốc) chỉ ghi lưu ý, không đánh trượt, không bắt viết lại.
   const suuTam = yLoai === 'suu_tam'
-  const chiLuuY = (c: { ma: string }) => suuTam && c.ma === 'TR-11'
-  k.khong_khop = suuTam && k.cham.some((c) => !c.dat && (c.ma === 'TR-02' || c.ma === 'TR-10'))
+  const chiLuuY = (c: { ma: string }) => suuTam && ['TR-02', 'TR-10', 'TR-11'].includes(c.ma)
   k.ket_luan = k.cham.every((c) => c.dat || chiLuuY(c)) && k.diem_hay >= 7 ? 'dat' : 'truot'
   const luuY = k.cham.filter((c) => !c.dat && chiLuuY(c))
-  if (luuY.length) k.nhan_xet = `${k.nhan_xet} Lưu ý (truyện sưu tầm giữ thoại như bản gốc): ${luuY.map((c) => `${c.ma} — ${c.ly_do}`).join('; ')}`
+  if (luuY.length) k.nhan_xet = `${k.nhan_xet} Lưu ý cho anh khi duyệt C1 (truyện sưu tầm giữ nguyên bản gốc, không tính trượt): ${luuY.map((c) => `${c.ma} — ${c.ly_do}`).join('; ')}`
   return { ...k, so_chu: soChu, usage, mo_hinh }
 }
 

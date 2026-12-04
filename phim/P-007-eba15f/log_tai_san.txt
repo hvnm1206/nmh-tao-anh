@@ -1,0 +1,31 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-007-eba15f/tai_san/bep.png 25.4s {"input_tokens":191,"input_tokens_details":{"image_tokens":0,"text_tokens":191},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1640}
+tạo phim/P-007-eba15f/tai_san/bep_mo.png 18.0s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-007-eba15f/tai_san/bep_nham.png 18.5s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-007-eba15f/tai_san/bep_gian.png 18.8s {"input_tokens":1152,"input_tokens_details":{"image_tokens":1024,"text_tokens":128},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2601}
+tạo phim/P-007-eba15f/tai_san/bep_gian_mo.png 20.4s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-007-eba15f/tai_san/vaska.png 20.7s {"input_tokens":190,"input_tokens_details":{"image_tokens":0,"text_tokens":190},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1639}
+tạo phim/P-007-eba15f/tai_san/vaska_nham.png 17.5s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-007-eba15f/tai_san/bep_thung_giam.png 24.6s {"input_tokens":182,"input_tokens_details":{"image_tokens":0,"text_tokens":182},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1314}
+tạo phim/P-007-eba15f/tai_san/c01.png 32.2s {"input_tokens":2302,"input_tokens_details":{"image_tokens":2048,"text_tokens":254},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3434}
+tạo phim/P-007-eba15f/tai_san/c02.png 29.8s {"input_tokens":2302,"input_tokens_details":{"image_tokens":2048,"text_tokens":254},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3434}
+tạo phim/P-007-eba15f/tai_san/c05.png 28.8s {"input_tokens":2292,"input_tokens_details":{"image_tokens":2048,"text_tokens":244},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3424}
+tạo phim/P-007-eba15f/tai_san/c08.png 30.3s {"input_tokens":2288,"input_tokens_details":{"image_tokens":2048,"text_tokens":240},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3420}
+giọng phim/P-007-eba15f/tai_san/l01.wav Achird
+giọng phim/P-007-eba15f/tai_san/l02.wav Achird
+giọng phim/P-007-eba15f/tai_san/l03.wav Achird
+giọng phim/P-007-eba15f/tai_san/l04.wav Achird
+giọng phim/P-007-eba15f/tai_san/l05.wav Alnilam
+giọng phim/P-007-eba15f/tai_san/l06.wav Alnilam
+giọng phim/P-007-eba15f/tai_san/l07.wav Alnilam
+giọng phim/P-007-eba15f/tai_san/l08.wav Alnilam
+giọng phim/P-007-eba15f/tai_san/l09.wav Achird
+giọng phim/P-007-eba15f/tai_san/l10.wav Alnilam
+giọng phim/P-007-eba15f/tai_san/l11.wav Alnilam
+giọng phim/P-007-eba15f/tai_san/l12.wav Alnilam
+giọng phim/P-007-eba15f/tai_san/l13.wav Alnilam
+giọng phim/P-007-eba15f/tai_san/l14.wav Achird
+giọng phim/P-007-eba15f/tai_san/l15.wav Achird
+giọng phim/P-007-eba15f/tai_san/t01.wav Rasalgethi
+giọng phim/P-007-eba15f/tai_san/t02.wav Rasalgethi

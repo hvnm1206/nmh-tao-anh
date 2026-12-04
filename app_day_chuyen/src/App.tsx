@@ -4,6 +4,8 @@ import { chayTram1, guiTram2, chonY, chayTram2, chayTram3, guiTram3, guiTram45, 
 import { DNA_IP, TRUYEN_MAU, BANG_LOAI } from './du_lieu/dna'
 import { ChonYTruyen, DauRa, TRUYEN_VO_CHAM } from './ManTap'
 import { KHAI_NIEM, NGUOI_XEM, capCuaNguoiXem, timKhaiNiem } from './du_lieu/khai_niem'
+import { KHO_TRUYEN } from './du_lieu/kho_truyen'
+const truyenCua = (id: string) => KHO_TRUYEN.filter((t) => t.khai_niem?.includes(id))
 import { Nhan, NutChinh, NutPhu, TieuDe, Trong, di, the } from './chung'
 
 function useDuong() {
@@ -232,11 +234,11 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
 
 // ---------------- Đặt phim ----------------
 function ManDatPhim() {
-  const [p, setP] = useState({ khai_niem: '', nhu_cau: '', nguoi_xem: 'Quản lý trực tiếp', muc_dich: 'Đăng kênh', nguon: 'Máy chọn', ghi_chu: '' })
+  const [p, setP] = useState({ khai_niem: '', nhu_cau: '', nguoi_xem: 'Quản lý trực tiếp', muc_dich: 'Đăng kênh', nguon: 'Sưu tầm', ghi_chu: '' })
   const kn = timKhaiNiem(p.khai_niem)
   const cap = capCuaNguoiXem(p.nguoi_xem)
   const hop = KHAI_NIEM.filter((k) => !cap || k.cap.includes(cap)), khac = KHAI_NIEM.filter((k) => cap && !k.cap.includes(cap))
-  const nhomOpt = (ds: typeof KHAI_NIEM, them = '') => [...new Set(ds.map((k) => k.nhom))].map((nh) => <optgroup key={them + nh} label={them + nh}>{ds.filter((k) => k.nhom === nh).map((k) => <option key={k.id} value={k.id}>{k.ten.charAt(0).toUpperCase() + k.ten.slice(1)}</option>)}</optgroup>)
+  const nhomOpt = (ds: typeof KHAI_NIEM, them = '') => [...new Set(ds.map((k) => k.nhom))].map((nh) => <optgroup key={them + nh} label={them + nh}>{ds.filter((k) => k.nhom === nh).map((k) => <option key={k.id} value={k.id} disabled={!truyenCua(k.id).length}>{k.ten.charAt(0).toUpperCase() + k.ten.slice(1)}{truyenCua(k.id).length ? ` (${truyenCua(k.id).length} truyện gốc)` : ' (chưa có truyện gốc)'}</option>)}</optgroup>)
   const o = 'mt-1 w-full rounded-lg border border-[var(--vien)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--nau)]'
   return (
     <>
@@ -250,13 +252,13 @@ function ManDatPhim() {
             {khac.length > 0 && nhomOpt(khac, 'Cấp khác · ')}
           </select>
         </label>
-        {kn && <div className="rounded-lg bg-[#f6efe0] p-3 text-sm leading-6 text-[#4a2e14]"><b>{kn.goc}.</b> {kn.mo_ta}{kn.luu_y && <span className="italic"> Lưu ý: {kn.luu_y}</span>}{kn.he_thong && <div className="mt-1"><b>Hệ thống áp dụng:</b> {kn.he_thong}</div>}</div>}
+        {kn && <div className="rounded-lg bg-[#f6efe0] p-3 text-sm leading-6 text-[#4a2e14]"><b>{kn.goc}.</b> {kn.mo_ta}{kn.luu_y && <span className="italic"> Lưu ý: {kn.luu_y}</span>}{kn.he_thong && <div className="mt-1"><b>Hệ thống áp dụng:</b> {kn.he_thong}</div>}<div className="mt-2"><b>Truyện gốc máy sẽ đưa anh chọn:</b> {truyenCua(kn.id).map((t) => t.ten).join(' · ')}</div></div>}
         <label className="block text-sm font-semibold">Bối cảnh / vấn đề cụ thể (không bắt buộc)
           <textarea rows={3} className={o} value={p.nhu_cau} onChange={(e) => setP({ ...p, nhu_cau: e.target.value })} placeholder="Ví dụ: Tổ trưởng giao việc không nói mục đích, công nhân làm đúng lệnh mà sai việc." />
         </label>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <label className="block text-sm font-semibold">Dùng để<select className={o} value={p.muc_dich} onChange={(e) => setP({ ...p, muc_dich: e.target.value })}>{['Đào tạo', 'Thảo luận nội bộ', 'Microlearning', 'Đăng kênh'].map((x) => <option key={x}>{x}</option>)}</select></label>
-          <label className="block text-sm font-semibold">Nguồn truyện<select className={o} value={p.nguon} onChange={(e) => setP({ ...p, nguon: e.target.value })}>{['Máy chọn', 'Sưu tầm', 'Sáng tác', 'Chỉ định truyện'].map((x) => <option key={x}>{x}</option>)}</select></label>
+          <div className="text-sm text-stone-600"><b>Nguồn truyện:</b> chỉ truyện ngụ ngôn gốc có thật (Aesop, La Fontaine, Krylov, cổ Trung Hoa, Ấn Độ, dân gian Việt Nam). Máy không sáng tác.</div>
         </div>
         <label className="block text-sm font-semibold">Ghi chú (loài muốn dùng, điều cần tránh)
           <input className={o} value={p.ghi_chu} onChange={(e) => setP({ ...p, ghi_chu: e.target.value })} />

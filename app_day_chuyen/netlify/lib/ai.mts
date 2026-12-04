@@ -91,7 +91,7 @@ export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banT
     phieu.ghi_chu ? `- Ghi chú: ${phieu.ghi_chu}` : '',
     dongKhaiNiem(phieu.khai_niem) ? `${dongKhaiNiem(phieu.khai_niem)}\n(Truyện phải chứa được khái niệm này qua diễn biến tự nhiên để lời bình gọi tên được; KHÔNG đưa thuật ngữ hay tên khái niệm vào truyện.)` : '',
     '', `BẢNG 20 LOÀI: ${BANG_20}`, '', 'BỘ LUẬT TRUYỆN:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`),
-    yChon ? `\nÝ TRUYỆN ANH HẢI ĐÃ CHỌN (viết đúng ý này, có thể làm hay hơn nhưng không đổi hướng):\n${JSON.stringify(yChon)}${yChon.kho_id ? `\nTRUYỆN GỐC TRONG KHO: ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === yChon.kho_id) ?? {})}` : ''}${ghiChuY ? `\nGHI CHÚ CỦA ANH HẢI KHI CHỌN Ý: ${ghiChuY}` : ''}` : '',
+    yChon ? `\nÝ TRUYỆN ANH HẢI ĐÃ CHỌN (viết đúng ý này, có thể làm hay hơn nhưng không đổi hướng):\n${JSON.stringify(yChon)}${yChon.kho_id ? `\nTRUYỆN GỐC TRONG KHO: ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === yChon.kho_id) ?? {})}\nĐÂY LÀ TRUYỆN SƯU TẦM: kể lại trung thành với bản gốc (giữ nhân vật, tình tiết chính, lời đối đáp then chốt và kết cục của bản gốc), bằng lời Việt mộc mạc, giọng kể dân gian. Không thêm tình tiết, không đổi kết, không cài ý quản trị vào truyện.` : ''}${ghiChuY ? `\nGHI CHÚ CỦA ANH HẢI KHI CHỌN Ý: ${ghiChuY}` : ''}` : '',
     banTruoc ? `\nBẢN TRƯỚC (bị trả lại):\n${banTruoc}` : '',
     gopY ? `\nGÓP Ý PHẢI SỬA (viết lại cho đạt, giữ những gì đã tốt):\n${gopY}` : '',
   ].filter((x) => x !== '').join('\n')
@@ -285,7 +285,20 @@ Ba đề xuất phải khác nhau thật sự (truyện khác, góc ý nghĩa kh
 Khi phiếu đã chọn khái niệm: ưu tiên truyện trong kho mà diễn biến chính thể hiện được khái niệm ấy (người nghe lời bình thấy khớp ngay); bỏ truyện chỉ chạm thoáng qua hoặc vốn nói về một điều khác. Kho không có truyện như thế thì sáng tác.
 Truyện mẫu của IP là "Con nhện và dòng suối" (nhện già cứ giăng lại lưới sát mặt suối dù nước dâng, gạt lời góp ý, cuối cùng lưới trôi). Không đề xuất truyện trùng nhân vật, bối cảnh hay tình tiết chính của truyện mẫu này.`
 
+// Anh Hải 04/12: khai thác truyện gốc của thế giới; không có thì không bịa. Đã chọn khái niệm thì lấy thẳng từ kho, không gọi GPT.
+export function yTuKho(khaiNiemId: string, boQua: string[] = []): YTruyen[] {
+  return KHO_TRUYEN.filter((k) => k.khai_niem?.includes(khaiNiemId) && !boQua.includes(k.id)).map((k) => ({
+    loai: 'suu_tam' as const, kho_id: k.id, ten_tam: k.ten, nguon: k.nguon, vai: k.loai_vat, co_che: k.co_che.join(', '),
+    cot_truyen: k.tom_tat, cu_dao: '', cau_chot: '', vi_sao_hay: 'Truyện gốc có thật, giữ nguyên cốt truyện và kết.',
+  }))
+}
+
 export async function deXuatY(phieu: Phieu, luat: Luat[], gopY?: string) {
+  if (phieu.khai_niem) {
+    const y = yTuKho(phieu.khai_niem)
+    if (!y.length) throw new Error(`Chưa có truyện gốc nào trong kho cho khái niệm "${timKhaiNiem(phieu.khai_niem)?.ten ?? phieu.khai_niem}". Máy không sáng tác; cần bổ sung truyện gốc vào kho.`)
+    return { y, usage: { prompt_tokens: 0, completion_tokens: 0 }, mo_hinh: 'kho' }
+  }
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const dauVao = [
     'PHIẾU ĐẶT PHIM:', `- Nhu cầu: ${phieu.nhu_cau}`, `- Người xem: ${phieu.nguoi_xem || 'Quản lý'}`, `- Nguồn truyện mong muốn: ${phieu.nguon || 'Máy chọn'}`,

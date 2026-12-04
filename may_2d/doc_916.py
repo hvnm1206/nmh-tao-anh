@@ -32,9 +32,12 @@ def viet(d, chu, f, y, mau, rong=W - 120, gian=1.25, toi_da=None):
 
 def khung(dong_duoi):
     im = Image.new('RGB', (W, H), NEN); d = ImageDraw.Draw(im)
-    y = viet(d, 'NGỤ NGÔN QUẢN TRỊ' + (f" · {L['khai_niem'].upper()}" if L.get('khai_niem') else ''), font(True, 30), 150, NHAN)
-    y = viet(d, L['ten'], font(True, 62), y + 20, CHU)
-    if L.get('hoi'): viet(d, L['hoi'], font(False, 40), y + 30, PHU, gian=1.3)
+    y = viet(d, 'NGỤ NGÔN QUẢN TRỊ', font(True, 28), 110, NHAN)
+    y = viet(d, L['ten'], font(True, 58), y + 14, CHU)
+    if L.get('khai_niem'):  # khái niệm quản trị = điều người xem học được: dòng riêng, nổi bật
+        kn = L['khai_niem'][0].upper() + L['khai_niem'][1:]
+        y = viet(d, kn, font(True, 44), y + 22, PHU, gian=1.2)
+    if L.get('hoi'): viet(d, L['hoi'], font(False, 34), y + 22, NHAN, gian=1.3)
     if dong_duoi:
         for co in (54, 48, 42, 36):  # chữ to nhất còn vừa 5 dòng
             if viet(ImageDraw.Draw(Image.new('RGB', (W, H))), dong_duoi, font(True, co), 0, CHU, toi_da=5) is not None: break

@@ -37,7 +37,7 @@ export default async (req: Request) => {
       for (let lan = 1; lan <= 3; lan++) {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/3: đang viết…` })
         const phieuChu = body.phieu ? `nhu cầu: ${body.phieu.nhu_cau}; người xem: ${body.phieu.nguoi_xem ?? ''}; mục đích: ${body.phieu.muc_dich ?? ''}${body.phieu.ghi_chu ? `; ghi chú: ${body.phieu.ghi_chu}` : ''}` : ''
-        const v = await vietLoiBinh(body.truyen, phieuChu, gopLb)
+        const v = await vietLoiBinh(body.truyen, phieuChu, gopLb, body.phieu?.khai_niem ?? body.truyen.khai_niem)
         chiPhi += tien(v.usage)
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/3: giám khảo đang chấm…` })
         const c = await chamLoiBinh(body.truyen, v.lb, phieuChu)
@@ -77,6 +77,7 @@ export default async (req: Request) => {
       const v = await vietTruyen(body.phieu, body.luat, gopY, banTruoc, body.y_chon, body.ghi_chu_y)
       chiPhi += tien(v.usage)
       await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: giám khảo đang chấm "${v.truyen.ten}"…` })
+      if (body.phieu.khai_niem) v.truyen.khai_niem = body.phieu.khai_niem
       const c = await chamTruyen(v.truyen, body.luat, body.y_chon?.kho_id)
       chiPhi += tien(c.usage)
       cuoi = { ...v.truyen, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }

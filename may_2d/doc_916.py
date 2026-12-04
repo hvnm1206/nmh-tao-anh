@@ -32,7 +32,7 @@ def viet(d, chu, f, y, mau, rong=W - 120, gian=1.25, toi_da=None):
 
 def khung(dong_duoi):
     im = Image.new('RGB', (W, H), NEN); d = ImageDraw.Draw(im)
-    y = viet(d, 'NGỤ NGÔN QUẢN TRỊ', font(True, 30), 150, NHAN)
+    y = viet(d, 'NGỤ NGÔN QUẢN TRỊ' + (f" · {L['khai_niem'].upper()}" if L.get('khai_niem') else ''), font(True, 30), 150, NHAN)
     y = viet(d, L['ten'], font(True, 62), y + 20, CHU)
     if L.get('hoi'): viet(d, L['hoi'], font(False, 40), y + 30, PHU, gian=1.3)
     if dong_duoi:

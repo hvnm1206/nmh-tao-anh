@@ -230,7 +230,7 @@ export type KetQuaPhanCanh = {
   kich_ban: { ten: string; nv: Record<string, Record<string, (string | null)[]>>; loi: Record<string, { ai: string; chu: string }>; canh: { kieu: string; anh?: string; nen?: string; loi: string[]; nv?: { id: string; bieu?: string }[]; hieu_ung?: string[] }[]; the: { nhom: string; tieu_de: string; y?: string[]; doan?: string; lien_he?: string; hoi: string } }
   spec: { anh: { ten: string; size: string; tu?: string; prompt: string }[]; chep_tu_tap_2d_ho: string[] }
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string }[]
-  loi_binh?: { van_ban: string; hoi?: string; ung_dung?: string; lien_he: string; nhan_xet: string } | null
+  loi_binh?: { van_ban: string; hoi?: string; khai_niem?: string; ung_dung?: string; lien_he: string; nhan_xet: string } | null
   kiem: string[]; dat: boolean; lan: number; chi_phi_usd: number; luc?: string
 }
 // Sau khi anh duyệt C1: tự giao việc phân cảnh cho máy (dây chuyền kéo — trạm đủ đầu vào thì tự nhận việc).

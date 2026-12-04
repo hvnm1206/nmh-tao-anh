@@ -94,7 +94,7 @@ open(OUT + '/index.html', 'w', encoding='utf-8').write(html)
 print(f'tong {tong:.1f}s, {len(canh)} cảnh, {len(loi)} câu')
 # Lịch chữ cho bản dọc 9:16 (may_2d/doc_916.py): mỗi câu đọc + thời điểm.
 chu_the = [f"{K['the'].get('tieu_de', '')} {K['the'].get('doan', '')}".strip(), K['the'].get('hoi', '')]
-json.dump({'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'tong': tong,
+json.dump({'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'khai_niem': K['the'].get('khai_niem', ''), 'tong': tong,
            'cau': [{'bd': l['bd'], 'kt': l['kt'], 'chu': l['chu'], 'ai': l['ai']} for l in loi]
                   + [{'bd': round(b, 3), 'kt': round(b + d, 3), 'chu': c, 'ai': 'loi_binh'} for (_, b), d, c in zip(am_the, dai_the, chu_the)]},
           open(RA + '.thoi_gian.json', 'w', encoding='utf-8'), ensure_ascii=False)

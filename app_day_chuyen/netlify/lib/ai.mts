@@ -1,10 +1,11 @@
 // Lõi AI của trạm 1–2, dùng chung cho hàm chạy nền. Luật là dữ liệu gửi kèm; không có danh sách từ hay ngoại lệ viết cứng.
 import { KHO_TRUYEN, tomTatKho } from '../../src/du_lieu/kho_truyen.ts'
 import { DNA_IP, TRUYEN_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
+import { moTaKhaiNiem, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { MO_TA_GIONG_NOI, type GiongNoi } from '../../src/du_lieu/giong.ts'
 export type Luat = { ma: string; noi_dung: string }
-export type Phieu = { nhu_cau: string; nguoi_xem?: string; muc_dich?: string; nguon?: string; ghi_chu?: string }
-export type Truyen = { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string; ly_do_hop_chu_de?: string }
+export type Phieu = { nhu_cau: string; nguoi_xem?: string; muc_dich?: string; nguon?: string; ghi_chu?: string; khai_niem?: string }
+export type Truyen = { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string; ly_do_hop_chu_de?: string; khai_niem?: string }
 export type Usage = { prompt_tokens: number; completion_tokens: number }
 
 const HUONG_DAN_VIET = `Bạn là người viết của IP "NMH Ngụ ngôn Quản trị". Làm đúng Bộ DNA IP dưới đây.
@@ -49,6 +50,9 @@ async function goiGpt(moHinh: string, heThong: string, nguoiDung: string, ten: s
 }
 
 export type YTruyen = { loai: 'suu_tam' | 'sang_tac'; kho_id: string; ten_tam: string; nguon: string; vai: string; co_che: string; cot_truyen: string; cu_dao: string; cau_chot: string; vi_sao_hay: string }
+// Khái niệm quản trị chọn ở phiếu (anh Hải 04/12): điểm xuất phát của cả tập.
+const dongKhaiNiem = (id?: string) => { const k = timKhaiNiem(id); return k ? `KHÁI NIỆM QUẢN TRỊ TẬP NÀY MUỐN NÓI (đã chọn ở phiếu): ${moTaKhaiNiem(k)}` : '' }
+
 export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banTruoc?: string, yChon?: YTruyen, ghiChuY?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const dauVao = [
@@ -58,6 +62,7 @@ export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banT
     `- Dùng để: ${phieu.muc_dich || 'Đào tạo'}`,
     `- Nguồn truyện mong muốn: ${phieu.nguon || 'Máy chọn'}`,
     phieu.ghi_chu ? `- Ghi chú: ${phieu.ghi_chu}` : '',
+    dongKhaiNiem(phieu.khai_niem) ? `${dongKhaiNiem(phieu.khai_niem)}\n(Truyện phải chứa được khái niệm này qua diễn biến tự nhiên để lời bình gọi tên được; KHÔNG đưa thuật ngữ hay tên khái niệm vào truyện.)` : '',
     '', `BẢNG 20 LOÀI: ${BANG_20}`, '', 'BỘ LUẬT TRUYỆN:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`),
     yChon ? `\nÝ TRUYỆN ANH HẢI ĐÃ CHỌN (viết đúng ý này, có thể làm hay hơn nhưng không đổi hướng):\n${JSON.stringify(yChon)}${yChon.kho_id ? `\nTRUYỆN GỐC TRONG KHO: ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === yChon.kho_id) ?? {})}` : ''}${ghiChuY ? `\nGHI CHÚ CỦA ANH HẢI KHI CHỌN Ý: ${ghiChuY}` : ''}` : '',
     banTruoc ? `\nBẢN TRƯỚC (bị trả lại):\n${banTruoc}` : '',
@@ -74,6 +79,7 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string) {
   const soChu = truyen.ban_chu.trim().split(/\s+/).length
   const dauVao = [
     `TÊN TẬP: ${truyen.ten}`, `CHỦ ĐỀ TRỌNG TÂM: ${truyen.chu_de}`, truyen.co_che ? `CƠ CHẾ CỐT LÕI: ${truyen.co_che}` : '',
+    dongKhaiNiem(truyen.khai_niem) || 'KHÁI NIỆM QUẢN TRỊ: phiếu không chọn (luật về khái niệm coi như đạt).',
     `NGUỒN (khai báo): ${truyen.nguon}`, `VAI (khai báo): ${truyen.vai}`,
     khoId && KHO_TRUYEN.find((k) => k.id === khoId) ? `BẢN GỐC (tóm tắt trong kho): ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === khoId))}` : '',
     `DỮ KIỆN ĐO BẰNG MÃ: bản chữ có ${soChu} chữ (tính theo khoảng trắng).`,
@@ -110,7 +116,7 @@ export type PhanCanh = {
   canh: { kieu: 'tranh' | 'nv'; loi: string[]; nen: string; mo_ta_anh: string; nv_trong_tranh: string[]; nv: { id: string; bieu: string }[]; hieu_ung: string[] }[]
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string; huong: 'trai' | 'phai'; co: 'lon' | 'vua' | 'nho'; bieu_cam: string[]; giong_noi: GiongNoi }[]
   boi_canh: { ten: string; mo_ta: string }[]
-  the: { nhom: string; tieu_de: string; doan: string; lien_he: string; hoi: string }
+  the: { nhom: string; tieu_de: string; doan: string; lien_he: string; hoi: string; khai_niem?: string }
 }
 
 export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, loiBinh?: string, anhToiDa?: number) {
@@ -154,7 +160,7 @@ export function kiemCauTruc(pc: PhanCanh) {
     if (c.kieu === 'nv' && c.nv.length === 0) loi.push('Cảnh nhân vật không có nhân vật')
     if (c.kieu === 'nv' && c.nv.length > 4) loi.push('Cảnh nhân vật quá 4 vai')
   }
-  { const n = `${pc.the.tieu_de} ${pc.the.doan}`.trim().split(/\s+/).length; if (n < 45 || n > 105) loi.push(`Lời bình cuối phim ${n} chữ, cần khoảng 55–90`) }
+  { const n = `${pc.the.tieu_de} ${pc.the.doan}`.trim().split(/\s+/).length; if (n < 60 || n > 125) loi.push(`Lời bình cuối phim ${n} chữ, cần khoảng 70–110`) }
   return loi
 }
 
@@ -242,6 +248,7 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
 const HUONG_DAN_Y = `Bạn là biên tập viên của IP "NMH Ngụ ngôn Quản trị". Từ nhu cầu của người đặt phim, đề xuất ĐÚNG 3 truyện để anh Hải chọn trước khi viết.
 ${DNA_IP}
 
+ĐIỂM XUẤT PHÁT (anh Hải 04/12): nếu phiếu đã chọn khái niệm quản trị, khái niệm đó quyết định truyện; nhu cầu của phiếu cho biết bối cảnh người xem.
 CÁCH CHỌN (anh Hải 03/12): ưu tiên truyện ngụ ngôn NGUYÊN BẢN có sẵn trong kho truyện gốc — truyện mà Ý NGHĨA của nó vận được vào nhu cầu quản lý/quản trị của phiếu, chứ không phải truyện bị bẻ cho hợp. Không lái cốt truyện hay lời văn về phía quản trị. Chỉ đề xuất SÁNG TÁC khi kho thật sự không có truyện hợp; truyện sáng tác phải đúng DNA (bắt đầu từ quan sát bản tính con người, cuộc sống; vấn đề quản trị chỉ là cảm hứng).
 Ngụ ngôn để người đọc tự suy và áp vào việc của họ — nêu ý nghĩa mở, có thể nhiều hướng.
 
@@ -253,6 +260,7 @@ export async function deXuatY(phieu: Phieu, luat: Luat[], gopY?: string) {
   const dauVao = [
     'PHIẾU ĐẶT PHIM:', `- Nhu cầu: ${phieu.nhu_cau}`, `- Người xem: ${phieu.nguoi_xem || 'Quản lý'}`, `- Nguồn truyện mong muốn: ${phieu.nguon || 'Máy chọn'}`,
     phieu.ghi_chu ? `- Ghi chú: ${phieu.ghi_chu}` : '',
+    dongKhaiNiem(phieu.khai_niem) ? `\n${dongKhaiNiem(phieu.khai_niem)}\nCả 3 đề xuất phải là truyện mà ý nghĩa của nó MINH HỌA ĐÚNG khái niệm này (người xem nghe lời bình gọi tên khái niệm là thấy khớp ngay với truyện); trong co_che, câu đầu nói rõ truyện thể hiện khái niệm ấy ở chỗ nào. Ưu tiên truyện trong kho; kho không có truyện thật sự khớp thì sáng tác.` : '',
     '', `BẢNG 20 LOÀI: ${BANG_20}`, '', 'BỘ LUẬT TRUYỆN (truyện viết ra sau này phải đạt):', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`),
     '', 'KHO TRUYỆN GỐC (id | tên | nguồn | tóm tắt | cơ chế):', tomTatKho(),
     gopY ? `\nANH HẢI TRẢ LẠI 3 Ý TRƯỚC, GHI CHÚ:\n${gopY}` : '',
@@ -279,23 +287,30 @@ ${TRUYEN_MAU}
 Lời bình phải CUỐN: người xem nghe một lần là thấy mình trong đó, rồi nghĩ tiếp. Nguyên tắc (anh Hải 04/12): CỤ THỂ Ở HÀNH VI, RỘNG Ở BỐI CẢNH.
 Nếu bó vào một vụ việc của một ngành, người xem khác thấy "không phải chuyện của mình"; nếu nói chung chung, người xem không nhận ra cốt lõi. Vì vậy gọi đúng tên MỘT kiểu hành vi của con người, rồi cho người xem thấy kiểu hành vi ấy ở nhiều chỗ khác nhau.
 
-Đi qua 5 nhịp (không ghi tên nhịp, viết liền như một người cố vấn đang nói):
+Người xem phải HIỂU truyện đang vận dụng khái niệm quản trị nào (anh Hải 04/12) — gọi đúng tên khái niệm và nói nó là gì bằng lời thường.
+
+Đi qua 6 nhịp (không ghi tên nhịp, viết liền như một người cố vấn đang nói):
 1. LẬT — một câu đảo cách hiểu dễ dãi về truyện, bám vào chính hình ảnh/hành động trong truyện (gọi tên nhân vật hoặc hình ảnh đó). Không tóm tắt truyện.
-2. SOI — 1–2 câu gọi tên cơ chế ở con người: vì sao ai cũng dễ như vậy (động cơ, góc nhìn, lợi ích, giới hạn, nghịch lý).
-3. GƯƠNG — 2 đến 3 "chớp" rất ngắn (mỗi chớp một câu, tối đa khoảng 12 chữ), mỗi chớp ở một bối cảnh KHÁC NHAU về vai trò, cấp bậc hoặc lĩnh vực (có thể một chớp ngoài công việc), đủ cụ thể để nhận ra ngay. Tuyệt đối không kể thành một câu chuyện, không chi tiết giờ giấc, con số, quy trình.
-4. BỪNG — một câu nhận thức làm người xem nghĩ khác đi; hàm súc, có dư âm; không phải khẩu hiệu, không phải lời khuyên "hãy…".
-5. (trường hoi) — một câu hỏi ngắn để người xem tự soi việc của mình; câu hỏi mở, không gợi sẵn đáp án.
-Độ dài van_ban (nhịp 1–4): 55–90 chữ, câu ngắn, nhịp nói tự nhiên, đọc lên khoảng 25 giây. Không gạch đầu dòng, không thuật ngữ khi không cần, không lên lớp.
-ung_dung: phần cách làm dành cho bài đăng và tài liệu đào tạo đi kèm (KHÔNG đọc trong phim): 60–120 chữ, nêu nguyên lý/phương pháp quản trị dùng đúng bản chất và 1–2 việc làm được ngay, áp được cho nhiều kiểu tổ chức.
-van_ban: nhịp 1–4 (các câu liền nhau, có thể xuống dòng giữa các nhịp). hoi: câu hỏi nhịp 5. lien_he: một dòng "Liên hệ quản trị: …" nêu tên khái niệm/học thuyết.`
+2. SOI — 1 câu gọi tên cơ chế ở con người: vì sao ai cũng dễ như vậy.
+3. GỌI TÊN — 1–2 câu nêu RÕ tên khái niệm/học thuyết/công cụ quản trị mà truyện đang soi (tên quen thuộc trong quản trị, có thể kèm tên gốc tiếng Anh hoặc tác giả khi giúp nhận ra, ví dụ "nguyên tắc SMART", "vòng PDCA", "lý thuyết cửa sổ vỡ", "tháp nhu cầu Maslow", "tối ưu cục bộ", "điểm nghẽn"), và giải thích ngắn bằng lời thường nó ứng vào truyện ra sao. Chọn đúng một khái niệm chính, dùng đúng bản chất (xem nền tảng tri thức trong DNA); nếu là phép liên hệ (như cửa sổ vỡ đến từ tội phạm học) thì đừng nói như quy luật tuyệt đối.
+4. GƯƠNG — 2 đến 3 "chớp" rất ngắn (mỗi chớp một câu, tối đa khoảng 12 chữ), mỗi chớp ở một bối cảnh KHÁC NHAU về vai trò, cấp bậc hoặc lĩnh vực (có thể một chớp ngoài công việc), đủ cụ thể để nhận ra ngay. Không kể thành câu chuyện, không chi tiết giờ giấc, con số, quy trình.
+5. BỪNG — một câu nhận thức làm người xem nghĩ khác đi; hàm súc, có dư âm; không khẩu hiệu, không "hãy…".
+6. (trường hoi) — một câu hỏi ngắn để người xem tự soi việc của mình; câu hỏi mở, không gợi sẵn đáp án.
+Độ dài van_ban (nhịp 1–5): 70–110 chữ, câu ngắn, nhịp nói tự nhiên, đọc lên khoảng 30 giây. Không gạch đầu dòng, không lên lớp.
+khai_niem: tên khái niệm chính, chép NGUYÊN VĂN cụm tên đã nói trong nhịp 3 (ví dụ nhịp 3 nói "vòng PDCA" thì khai_niem là "vòng PDCA") — để hiện trên phim.
+ung_dung: phần cách làm dành cho bài đăng và tài liệu đào tạo đi kèm (KHÔNG đọc trong phim): 60–120 chữ, nêu cách áp khái niệm ấy đúng bản chất và 1–2 việc làm được ngay, áp được cho nhiều kiểu tổ chức.
+van_ban: nhịp 1–5 (các câu liền nhau, có thể xuống dòng giữa các nhịp). hoi: câu hỏi nhịp 5. lien_he: một dòng "Liên hệ quản trị: …" nêu tên khái niệm/học thuyết.`
 
-export type LoiBinh = { van_ban: string; hoi: string; ung_dung: string; lien_he: string }
+export type LoiBinh = { van_ban: string; hoi: string; khai_niem: string; ung_dung: string; lien_he: string }
 
-// Mã kiểm độ dài lời bình (LB-03): phần đọc trong phim 55–90 chữ (cho phép 50–100), câu hỏi ngắn.
+// Mã kiểm lời bình (LB-03): phần đọc trong phim 70–110 chữ (cho phép 65–120), câu hỏi ngắn, có tên khái niệm và tên ấy được đọc trong phim.
 export function kiemLoiBinh(lb: LoiBinh): string[] {
   const dem = (x: string) => (x ?? '').trim().split(/\s+/).filter(Boolean).length
   const loi: string[] = []; const n = dem(lb.van_ban), h = dem(lb.hoi)
-  if (n < 50 || n > 100) loi.push(`Phần đọc trong phim ${n} chữ, cần 55–90 chữ`)
+  if (n < 65 || n > 120) loi.push(`Phần đọc trong phim ${n} chữ, cần 70–110 chữ`)
+  const kn = (lb.khai_niem ?? '').trim()
+  if (!kn) loi.push('Thiếu tên khái niệm quản trị (khai_niem)')
+  else if (!lb.van_ban.normalize('NFC').toLowerCase().includes(kn.normalize('NFC').toLowerCase())) loi.push(`Tên khái niệm "${kn}" phải được nói nguyên văn trong phần đọc của phim`)
   if (h === 0 || h > 25) loi.push(`Câu hỏi cuối ${h} chữ, cần một câu ngắn (≤ 25 chữ)`)
   return loi
 }
@@ -304,22 +319,25 @@ export function kiemLoiBinh(lb: LoiBinh): string[] {
 export function theTuLoiBinh(lb: LoiBinh) {
   const vb = lb.van_ban.replace(/\s*\n+\s*/g, ' ').trim()
   const m = vb.match(/^(.+?[.!?…])\s+(.+)$/s)
-  return { nhom: 'LỜI BÌNH', tieu_de: m ? m[1] : vb, doan: m ? m[2] : '', lien_he: lb.lien_he, hoi: lb.hoi }
+  return { nhom: 'LỜI BÌNH', tieu_de: m ? m[1] : vb, doan: m ? m[2] : '', lien_he: lb.lien_he, hoi: lb.hoi, khai_niem: lb.khai_niem }
 }
 
-export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string) {
+export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string, khaiNiemId?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
-  const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
+  const kn = timKhaiNiem(khaiNiemId)
+  const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nNhịp 3 phải nói NGUYÊN VĂN cụm "${kn.ten}" và giải thích bằng lời thường; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '', `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
     gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
-  const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }
+  const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'khai_niem', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, khai_niem: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }
   const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
-  return { lb: ket as LoiBinh, usage }
+  const lb = ket as LoiBinh
+  if (kn) lb.khai_niem = kn.ten // tên khái niệm lấy từ danh mục, không để máy tự đặt
+  return { lb, usage }
 }
 
 const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Chấm nghiêm như biên tập viên, theo DNA và yêu cầu của anh Hải (04/12: lời bình phải CUỐN; "cụ thể ở hành vi, rộng ở bối cảnh").
 Tiêu chí (phần đọc trong phim = van_ban + hoi):
 1 CUỐN: câu đầu đảo được cách hiểu dễ dãi, bám hình ảnh của truyện; người nghe muốn nghe tiếp. Câu mở tóm tắt truyện hoặc nêu đạo lý là trượt.
-2 ĐÚNG HÀNH VI: gọi trúng một kiểu hành vi/cơ chế của con người mà truyện chứa, không gán ghép.
+2 ĐÚNG HÀNH VI + GỌI TÊN: gọi trúng một kiểu hành vi/cơ chế của con người mà truyện chứa, và NÓI RÕ tên khái niệm quản trị tương ứng kèm một lời giải thích thường mà người chưa học quản trị vẫn hiểu; khái niệm phải dùng đúng bản chất, đúng với truyện, không gán ghép; thiếu tên khái niệm hoặc chỉ nêu tên mà không giải thích là trượt.
 3 RỘNG BỐI CẢNH: có 2–3 chớp ngắn ở các bối cảnh khác nhau (vai trò, cấp bậc, lĩnh vực), mỗi chớp nhận ra ngay; trượt nếu chỉ một bối cảnh, nếu một chớp bị kể thành câu chuyện có giờ giấc/con số/quy trình, hoặc nếu chỉ nói chung chung kiểu "nhiều nhà quản lý…".
 4 BỪNG: có một câu nhận thức mới, có dư âm; không khẩu hiệu, không lên lớp, không "hãy…".
 5 CÂU HỎI: mở, ngắn, khiến người xem tự soi việc của mình.

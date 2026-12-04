@@ -6,6 +6,7 @@ import type { Tap as TapT } from './du_lieu/mau'
 
 // Phim trong bản phát hành GitHub phát qua /xem-phim/<tên> của app (đúng nhãn video/mp4, tua được) — Safari iPhone mới phát được.
 const phatPhim = (url: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.mp4)$/); return m ? `/xem-phim/${m[1]}` : url }
+import { timKhaiNiem } from './du_lieu/khai_niem'
 import type { KetCham, TruyenMay } from './du_lieu/mau'
 
 export const PHIM_HO = '/phim/vua_ho_2d.mp4' // bản 720p, dựng lại từ tap_2d_ho bằng may_2d
@@ -110,11 +111,11 @@ function taiVe(ten: string, du_lieu: unknown) {
   const a = document.createElement('a'); a.href = url; a.download = ten; a.click(); URL.revokeObjectURL(url)
 }
 
-export function LoiBinhXem({ lb }: { lb: { van_ban: string; hoi?: string; ung_dung?: string; lien_he: string; nhan_xet?: string } | null | undefined }) {
+export function LoiBinhXem({ lb }: { lb: { van_ban: string; hoi?: string; khai_niem?: string; ung_dung?: string; lien_he: string; nhan_xet?: string } | null | undefined }) {
   if (!lb) return null
   return (
     <div className="rounded-xl border border-[var(--vien)] bg-[#f6efe0] p-5 text-[#4a2e14]">
-      <div className="text-xs font-bold tracking-wide">LỜI BÌNH</div>
+      <div className="text-xs font-bold tracking-wide">LỜI BÌNH{lb.khai_niem && <span className="ml-2 rounded bg-[#4a2e14] px-2 py-0.5 font-semibold normal-case tracking-normal text-white">{lb.khai_niem}</span>}</div>
       <div className="mt-2 space-y-2 whitespace-pre-line font-serif text-[15px] leading-7">{lb.van_ban}</div>
       {lb.hoi && <div className="mt-2 font-serif text-[15px] font-semibold leading-7">{lb.hoi}</div>}
       <div className="mt-2 text-sm italic">{lb.lien_he}</div>
@@ -434,6 +435,7 @@ export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
     <div className={the('p-5 text-sm')}>
       <div className="mb-2 font-semibold">Phiếu đặt phim</div>
       <dl className="grid grid-cols-[140px_1fr] gap-y-1">
+        {timKhaiNiem(tap.phieu.khai_niem) && <><dt className="text-stone-500">Khái niệm</dt><dd className="font-semibold">{timKhaiNiem(tap.phieu.khai_niem)!.ten}</dd></>}
         <dt className="text-stone-500">Nhu cầu</dt><dd>{tap.phieu.nhu_cau}</dd>
         <dt className="text-stone-500">Người xem</dt><dd>{tap.phieu.nguoi_xem}</dd>
         <dt className="text-stone-500">Mục đích</dt><dd>{tap.phieu.muc_dich}</dd>

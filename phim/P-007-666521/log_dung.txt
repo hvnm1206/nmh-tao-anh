@@ -1,0 +1,80 @@
+givemotion: 1920x1080 24fps 79.63s (1911 frames) → /tmp/goc.mp4.dung/hinh.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    1%  26/1911 frames  26.0 fps  eta 73s
+    3%  53/1911 frames  26.1 fps  eta 71s
+    4%  76/1911 frames  25.0 fps  eta 73s
+    5%  93/1911 frames  23.0 fps  eta 79s
+    6%  116/1911 frames  22.7 fps  eta 79s
+    7%  139/1911 frames  22.8 fps  eta 78s
+    9%  164/1911 frames  22.9 fps  eta 76s
+   10%  192/1911 frames  23.6 fps  eta 73s
+   11%  216/1911 frames  23.5 fps  eta 72s
+   13%  241/1911 frames  23.6 fps  eta 71s
+   14%  272/1911 frames  24.2 fps  eta 68s
+   16%  299/1911 frames  24.4 fps  eta 66s
+   17%  328/1911 frames  24.7 fps  eta 64s
+   19%  359/1911 frames  25.1 fps  eta 62s
+   20%  382/1911 frames  24.9 fps  eta 61s
+   21%  410/1911 frames  25.0 fps  eta 60s
+   23%  430/1911 frames  24.7 fps  eta 60s
+   24%  455/1911 frames  24.7 fps  eta 59s
+   25%  486/1911 frames  25.0 fps  eta 57s
+   27%  515/1911 frames  25.1 fps  eta 56s
+   28%  537/1911 frames  24.9 fps  eta 55s
+   30%  565/1911 frames  25.0 fps  eta 54s
+   31%  590/1911 frames  25.0 fps  eta 53s
+   32%  619/1911 frames  25.1 fps  eta 51s
+   34%  643/1911 frames  25.0 fps  eta 51s
+   35%  667/1911 frames  24.9 fps  eta 50s
+   36%  693/1911 frames  24.9 fps  eta 49s
+   38%  721/1911 frames  25.0 fps  eta 48s
+   39%  747/1911 frames  25.0 fps  eta 47s
+   41%  778/1911 frames  25.1 fps  eta 45s
+   42%  807/1911 frames  25.2 fps  eta 44s
+   43%  830/1911 frames  25.1 fps  eta 43s
+   45%  853/1911 frames  25.1 fps  eta 42s
+   46%  880/1911 frames  25.1 fps  eta 41s
+   48%  915/1911 frames  25.4 fps  eta 39s
+   50%  949/1911 frames  25.6 fps  eta 38s
+   51%  975/1911 frames  25.6 fps  eta 37s
+   52%  995/1911 frames  25.5 fps  eta 36s
+   54%  1025/1911 frames  25.6 fps  eta 35s
+   55%  1055/1911 frames  25.7 fps  eta 33s
+   57%  1088/1911 frames  25.8 fps  eta 32s
+   59%  1122/1911 frames  26.0 fps  eta 30s
+   60%  1153/1911 frames  26.1 fps  eta 29s
+   62%  1184/1911 frames  26.2 fps  eta 28s
+   63%  1210/1911 frames  26.2 fps  eta 27s
+   65%  1246/1911 frames  26.4 fps  eta 25s
+   67%  1276/1911 frames  26.4 fps  eta 24s
+   68%  1308/1911 frames  26.6 fps  eta 23s
+   70%  1340/1911 frames  26.6 fps  eta 21s
+   71%  1360/1911 frames  26.5 fps  eta 21s
+   73%  1395/1911 frames  26.6 fps  eta 19s
+   75%  1431/1911 frames  26.8 fps  eta 18s
+   76%  1459/1911 frames  26.8 fps  eta 17s
+   78%  1494/1911 frames  26.9 fps  eta 15s
+   79%  1514/1911 frames  26.8 fps  eta 15s
+   81%  1539/1911 frames  26.8 fps  eta 14s
+   82%  1571/1911 frames  26.8 fps  eta 13s
+   83%  1595/1911 frames  26.8 fps  eta 12s
+   85%  1622/1911 frames  26.7 fps  eta 11s
+   86%  1649/1911 frames  26.7 fps  eta 10s
+   88%  1675/1911 frames  26.7 fps  eta 9s
+   89%  1703/1911 frames  26.7 fps  eta 8s
+   90%  1729/1911 frames  26.7 fps  eta 7s
+   92%  1753/1911 frames  26.7 fps  eta 6s
+   93%  1778/1911 frames  26.6 fps  eta 5s
+   94%  1803/1911 frames  26.6 fps  eta 4s
+   96%  1829/1911 frames  26.6 fps  eta 3s
+   97%  1852/1911 frames  26.5 fps  eta 2s
+   98%  1877/1911 frames  26.5 fps  eta 1s
+   99%  1897/1911 frames  26.4 fps  eta 1s
+  100%  1911/1911 frames  26.2 fps  eta 0s
+done in 77.4s (24.7 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh.mp4
+giọng ke: Achird gốc 157 Hz → 157 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 136 Hz → 136 Hz (mục tiêu -), cao độ ×1.00
+giọng bep: Alnilam gốc 144 Hz → 133 Hz (mục tiêu 133), cao độ ×0.93
+KIỂM PHÂN BIỆT GIỌNG: đạt
+tong 79.6s, 8 cảnh, 15 câu
+xong /tmp/goc.mp4
+xong bản dọc /tmp/P-007-666521-doc.mp4 23 khung chữ

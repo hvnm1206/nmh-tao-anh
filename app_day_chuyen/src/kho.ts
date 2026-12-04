@@ -118,8 +118,22 @@ export function useKho() {
 const bayGio = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16) } // giờ máy người dùng
 export const congCuaTram = (so: number) => TRAM[so - 1]?.cong
 
+// Anh Hải 04/12: phim nào dứt phim đó — còn tập dở (chưa xong) thì không đặt phim mới
+export const tapDo = (ds: Tap[]) => ds.filter((t) => !t.mau && t.trang_thai !== 'xong')
+
+export async function xoaTap(ma: string) {
+  const r = await fetch(`/api/du-lieu?ma=${encodeURIComponent(ma)}`, { method: 'DELETE' })
+  if (!r.ok) throw new Error('Máy chủ chưa xóa được, thử lại')
+  lamMoi()
+  trangThai = { ...trangThai, tap: trangThai.tap.filter((t) => t.ma !== ma) }
+  try { localStorage.setItem(KHOA, JSON.stringify(trangThai)) } catch { /* bỏ qua */ }
+  nghe.forEach((f) => f())
+}
+
 export function datPhim(p: Phieu): string {
   lamMoi()
+  const dang = tapDo(trangThai.tap)
+  if (dang.length) throw new Error(`Đang có tập chưa xong: ${dang.map((t) => t.ma).join(', ')}. Làm tiếp hoặc xóa tập đó trước.`)
   const so = Math.max(0, ...trangThai.tap.filter((t) => /^P-\d+$/.test(t.ma)).map((t) => Number(t.ma.slice(2)))) + 1
   const ma = `P-${String(so).padStart(3, '0')}`
   const tap: Tap = {

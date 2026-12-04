@@ -28,6 +28,11 @@ export default async (req: Request) => {
   for (const t of (body.tap ?? []) as { ma: string; ban?: number }[]) {
     if (!t || !/^[A-Za-z0-9-]{1,20}$/.test(t.ma)) return Response.json({ loi: 'Mã tập không hợp lệ' }, { status: 400 })
     const hien = await s.getWithMetadata(`tap/${t.ma}`, { type: 'json' })
+    if (!hien && !(t as { mau?: string }).mau) { // tập mới: phim nào dứt phim đó
+      const ds = await s.list({ prefix: 'tap/' })
+      const ton = (await Promise.all(ds.blobs.map((b) => s.get(b.key, { type: 'json' }) as Promise<{ ma: string; trang_thai?: string; mau?: string } | null>))).filter((x) => x && !x.mau && x.trang_thai !== 'xong')
+      if (ton.length) return Response.json({ loi: `Đang có tập chưa xong (${ton.map((x) => x!.ma).join(', ')}). Làm tiếp hoặc xóa trước khi đặt phim mới.` }, { status: 409 })
+    }
     const cu = hien?.data as { ban?: number } | undefined
     if (cu && (t.ban ?? 0) < (cu.ban ?? 0)) { xung_dot.push(t.ma); continue }
     const moi = { ...t, ban: (cu?.ban ?? 0) + 1 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_VO, KICH_BAN_HO, anh, type Tap } from './du_lieu/mau'
-import { chayTram1, guiTram2, chonY, chayTram2, chayTram3, guiTram3, guiTram45, guiTram6, theoDoiGh, uocTram45, NGAN_SACH_TAP, dongBo, datPhim, duyet, suaLuat, traLai, useKho, congCuaTram, docGiamSat, type BaoCaoGiamSat } from './kho'
+import { chayTram1, guiTram2, chonY, chayTram2, chayTram3, guiTram3, guiTram45, guiTram6, theoDoiGh, uocTram45, NGAN_SACH_TAP, dongBo, datPhim, duyet, suaLuat, traLai, useKho, congCuaTram, docGiamSat, tapDo, xoaTap, type BaoCaoGiamSat } from './kho'
 import { DNA_IP, TRUYEN_MAU, BANG_LOAI } from './du_lieu/dna'
 import { ChonYTruyen, DauRa, TRUYEN_VO_CHAM } from './ManTap'
 import { KHAI_NIEM, NGUOI_XEM, capCuaNguoiXem, timKhaiNiem } from './du_lieu/khai_niem'
@@ -190,6 +190,7 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
           {tap.trang_thai === 'dang_lam' && tap.tram === 4 && tap.phan_canh && !tap.gh && <NutChinh disabled={!!tienDo} onClick={chay(() => guiTram45(tap.ma), 4)}>{tap.thu_muc ? 'Chạy lại trạm 4–5' : uoc > NGAN_SACH_TAP ? `Duyệt chi ${uoc.toFixed(2)} USD: vẽ ảnh + đọc tiếng` : 'Chạy trạm 4–5: vẽ ảnh + đọc tiếng'}</NutChinh>}
           {tap.trang_thai === 'dang_lam' && tap.tram === 6 && tap.thu_muc && !tap.gh && !tap.phim && <NutChinh disabled={!!tienDo} onClick={chay(() => guiTram6(tap.ma), 6)}>Chạy trạm 6: dựng phim</NutChinh>}
           {tap.trang_thai === 'cho_duyet' && <NutChinh onClick={() => di('/duyet')}>Đi tới duyệt {cong?.ma}</NutChinh>}
+          {tap.trang_thai !== 'xong' && !tap.mau && <NutPhu disabled={!!tienDo} onClick={async () => { if (!confirm(`Xóa hẳn tập ${tap.ma} "${tap.ten}"? Không khôi phục được.${tap.gh ? ' Việc đang chạy trên GitHub vẫn chạy nốt.' : ''}`)) return; try { await xoaTap(tap.ma); di('/') } catch (e) { setLoi(String((e as Error).message)) } }}>Xóa tập</NutPhu>}
         </div>} />
       <div className="mb-6 flex items-center">
         {TRAM.map((t) => {
@@ -241,10 +242,20 @@ function ManDatPhim() {
   const hop = KHAI_NIEM.filter((k) => !cap || k.cap.includes(cap)), khac = KHAI_NIEM.filter((k) => cap && !k.cap.includes(cap))
   const nhomOpt = (ds: typeof KHAI_NIEM, them = '') => [...new Set(ds.map((k) => k.nhom))].map((nh) => <optgroup key={them + nh} label={them + nh}>{ds.filter((k) => k.nhom === nh).map((k) => <option key={k.id} value={k.id} disabled={!truyenCua(k.id).length}>{k.ten.charAt(0).toUpperCase() + k.ten.slice(1)}{truyenCua(k.id).length ? ` (${truyenCua(k.id).length} truyện gốc)` : ' (chưa có truyện gốc)'}</option>)}</optgroup>)
   const o = 'mt-1 w-full rounded-lg border border-[var(--vien)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--nau)]'
+  const dang = tapDo(useKho().tap)
+  if (dang.length) return (
+    <>
+      <TieuDe chinh="Đặt phim" phu="Phim nào dứt phim đó: làm xong (hoặc xóa) tập đang dở rồi mới đặt phim mới." />
+      <div className={the('max-w-3xl space-y-3 p-5')}>
+        <div className="font-semibold">Đang có {dang.length} tập chưa xong — chưa nhận phim mới.</div>
+        {dang.map((t) => <div key={t.ma} className="flex items-center gap-3 text-sm"><span className="font-mono text-stone-500">{t.ma}</span><span className="flex-1">{t.ten}</span><a className="rounded-lg bg-[var(--nau)] px-3 py-1.5 text-white" href={`#/tap/${t.ma}/${t.tram}`}>Mở: làm tiếp hoặc xóa</a></div>)}
+      </div>
+    </>
+  )
   return (
     <>
       <TieuDe chinh="Đặt phim" phu="Bắt đầu bằng khái niệm quản trị muốn nói: máy chọn hoặc sáng tác truyện theo khái niệm đó, lời bình gọi đúng tên khái niệm để người xem học được một điều mới." />
-      <form className={the('max-w-3xl space-y-4 p-4 md:p-6')} onSubmit={(e) => { e.preventDefault(); if (!kn) return; const ma = datPhim({ ...p, nhu_cau: p.nhu_cau.trim() || `Giúp người xem hiểu và áp dụng ${kn.ten}` }); di(`/tap/${ma}/1`) }}>
+      <form className={the('max-w-3xl space-y-4 p-4 md:p-6')} onSubmit={(e) => { e.preventDefault(); if (!kn) return; try { const ma = datPhim({ ...p, nhu_cau: p.nhu_cau.trim() || `Giúp người xem hiểu và áp dụng ${kn.ten}` }); di(`/tap/${ma}/1`) } catch (er) { alert(String((er as Error).message)) } }}>
         <label className="block text-sm font-semibold">Người xem (cấp) <select className={o} value={p.nguoi_xem} onChange={(e) => setP({ ...p, nguoi_xem: e.target.value, khai_niem: '' })}>{NGUOI_XEM.map((x) => <option key={x.nhan}>{x.nhan}</option>)}</select></label>
         <label className="block text-sm font-semibold">Khái niệm quản trị muốn nói <span className="text-[var(--do)]">*</span> <span className="font-normal text-stone-500">(theo lộ trình đào tạo VTCC: nền tảng → quản lý trực tiếp → cấp trung → cấp cao → TQM, 5S, Kaizen)</span>
           <select required className={o} value={p.khai_niem} onChange={(e) => setP({ ...p, khai_niem: e.target.value })}>

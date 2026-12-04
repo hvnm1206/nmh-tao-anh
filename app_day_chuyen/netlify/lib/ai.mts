@@ -1,5 +1,7 @@
 // Lõi AI của trạm 1–2, dùng chung cho hàm chạy nền. Luật là dữ liệu gửi kèm; không có danh sách từ hay ngoại lệ viết cứng.
 import { KHO_TRUYEN, tomTatKho } from '../../src/du_lieu/kho_truyen.ts'
+import NGUYEN_VAN from './nguyen_van.json' with { type: 'json' }
+const nguyenVan = (id?: string) => { const v = id ? (NGUYEN_VAN as Record<string, { ten_goc: string; van: string }>)[id] : undefined; return v ? `\nNGUYÊN VĂN BẢN GỐC ("${v.ten_goc}"), kể lại bám sát bản này:\n${v.van}` : '' }
 import { DNA_IP, GIONG_NGU_NGON, TRUYEN_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
 import { moTaKhaiNiem, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { MO_TA_GIONG_NOI, type GiongNoi } from '../../src/du_lieu/giong.ts'
@@ -91,7 +93,7 @@ export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banT
     phieu.ghi_chu ? `- Ghi chú: ${phieu.ghi_chu}` : '',
     dongKhaiNiem(phieu.khai_niem) ? `${dongKhaiNiem(phieu.khai_niem)}\n(Truyện phải chứa được khái niệm này qua diễn biến tự nhiên để lời bình gọi tên được; KHÔNG đưa thuật ngữ hay tên khái niệm vào truyện.)` : '',
     '', `BẢNG 20 LOÀI: ${BANG_20}`, '', 'BỘ LUẬT TRUYỆN:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`),
-    yChon ? `\nÝ TRUYỆN ANH HẢI ĐÃ CHỌN (viết đúng ý này, có thể làm hay hơn nhưng không đổi hướng):\n${JSON.stringify(yChon)}${yChon.kho_id ? `\nTRUYỆN GỐC TRONG KHO: ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === yChon.kho_id) ?? {})}\nĐÂY LÀ TRUYỆN SƯU TẦM: kể lại trung thành với bản gốc (giữ nhân vật, tình tiết chính, lời đối đáp then chốt và kết cục của bản gốc), bằng lời Việt mộc mạc, giọng kể dân gian. Không thêm tình tiết, không đổi kết, không cài ý quản trị vào truyện.` : ''}${ghiChuY ? `\nGHI CHÚ CỦA ANH HẢI KHI CHỌN Ý: ${ghiChuY}` : ''}` : '',
+    yChon ? `\nÝ TRUYỆN ANH HẢI ĐÃ CHỌN (viết đúng ý này, có thể làm hay hơn nhưng không đổi hướng):\n${JSON.stringify(yChon)}${yChon.kho_id ? `\nTRUYỆN GỐC TRONG KHO: ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === yChon.kho_id) ?? {})}${nguyenVan(yChon.kho_id)}\nĐÂY LÀ TRUYỆN SƯU TẦM: kể lại trung thành với bản gốc (giữ nhân vật, tình tiết chính, lời đối đáp then chốt và kết cục của bản gốc), bằng lời Việt mộc mạc, giọng kể dân gian. Không thêm tình tiết, không đổi kết, không cài ý quản trị vào truyện.` : ''}${ghiChuY ? `\nGHI CHÚ CỦA ANH HẢI KHI CHỌN Ý: ${ghiChuY}` : ''}` : '',
     banTruoc ? `\nBẢN TRƯỚC (bị trả lại):\n${banTruoc}` : '',
     gopY ? `\nGÓP Ý PHẢI SỬA (viết lại cho đạt, giữ những gì đã tốt):\n${gopY}` : '',
   ].filter((x) => x !== '').join('\n')
@@ -108,7 +110,7 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string, y
     `TÊN TẬP: ${truyen.ten}`, `CHỦ ĐỀ TRỌNG TÂM: ${truyen.chu_de}`, truyen.co_che ? `CƠ CHẾ CỐT LÕI: ${truyen.co_che}` : '',
     dongKhaiNiem(truyen.khai_niem) || 'KHÁI NIỆM QUẢN TRỊ: phiếu không chọn (luật về khái niệm coi như đạt).',
     `NGUỒN (khai báo): ${truyen.nguon}`, `VAI (khai báo): ${truyen.vai}`,
-    khoId && KHO_TRUYEN.find((k) => k.id === khoId) ? `BẢN GỐC (tóm tắt trong kho): ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === khoId))}` : '',
+    khoId && KHO_TRUYEN.find((k) => k.id === khoId) ? `BẢN GỐC (tóm tắt trong kho): ${JSON.stringify(KHO_TRUYEN.find((k) => k.id === khoId))}${nguyenVan(khoId)}` : '',
     `DỮ KIỆN ĐO BẰNG MÃ: bản chữ có ${soChu} chữ (tính theo khoảng trắng).`,
     yLoai === 'sang_tac' ? 'DỮ KIỆN CỦA DÂY CHUYỀN: ở trạm 1 máy đã đối chiếu toàn bộ kho truyện gốc với khái niệm và nhu cầu của phiếu rồi đề xuất SÁNG TÁC; anh Hải đã duyệt chọn ý sáng tác ở cổng C0. Vế "chỉ sáng tác khi kho không có truyện hợp" của TR-01 coi như đã kiểm; với TR-01 chỉ chấm vế sáng tác có đúng DNA, nguyên bản, không bắt chước máy móc (kể cả không lặp lại nhân vật, bối cảnh, tình tiết của truyện mẫu).' : '',
     `BẢNG LOÀI (đặc tính nhận diện): ${bangLoaiChu()}`,

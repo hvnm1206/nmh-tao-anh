@@ -1,7 +1,18 @@
 // Lõi AI của trạm 1–2, dùng chung cho hàm chạy nền. Luật là dữ liệu gửi kèm; không có danh sách từ hay ngoại lệ viết cứng.
 import { KHO_TRUYEN, tomTatKho } from '../../src/du_lieu/kho_truyen.ts'
 import NGUYEN_VAN from './nguyen_van.json' with { type: 'json' }
-const nguyenVan = (id?: string) => { const v = id ? (NGUYEN_VAN as Record<string, { ten_goc: string; van: string }>)[id] : undefined; return v ? `\nNGUYÊN VĂN BẢN GỐC ("${v.ten_goc}"), kể lại bám sát bản này:\n${v.van}` : '' }
+type NV = { ten_goc: string; van?: string; wikisource?: string }
+export const NV_MAP = NGUYEN_VAN as Record<string, NV>
+// Nguồn Wikisource (Bách dụ kinh…): lấy nguyên văn lúc chạy, bỏ khung tiêu đề wiki
+export async function napNguyenVan(id?: string) {
+  const v = id ? NV_MAP[id] : undefined
+  if (!v || v.van || !v.wikisource) return
+  try {
+    const r = await fetch(`https://zh.wikisource.org/w/index.php?title=${encodeURIComponent(v.wikisource)}&action=raw`, { headers: { 'User-Agent': 'NMH-day-chuyen/1.0' } })
+    if (r.ok) v.van = (await r.text()).replace(/\{\{header[\s\S]*?\}\}/, '').replace(/\n{2,}/g, '\n').trim()
+  } catch { /* không lấy được thì dùng tóm tắt trong kho */ }
+}
+const nguyenVan = (id?: string) => { const v = id ? NV_MAP[id] : undefined; return v?.van ? `\nNGUYÊN VĂN BẢN GỐC ("${v.ten_goc}"), kể lại bám sát bản này${v.wikisource ? ' (chữ Hán; phần cuối "世間之人亦復如是…/凡夫…" là lời giảng đạo của kinh, KHÔNG kể lại)' : ''}:\n${v.van}` : '' }
 import { DNA_IP, GIONG_NGU_NGON, TRUYEN_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
 import { moTaKhaiNiem, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { MO_TA_GIONG_NOI, type GiongNoi } from '../../src/du_lieu/giong.ts'
@@ -83,6 +94,7 @@ export type YTruyen = { loai: 'suu_tam' | 'sang_tac'; kho_id: string; ten_tam: s
 const dongKhaiNiem = (id?: string) => { const k = timKhaiNiem(id); return k ? `KHÁI NIỆM QUẢN TRỊ TẬP NÀY MUỐN NÓI (đã chọn ở phiếu): ${moTaKhaiNiem(k)}` : '' }
 
 export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banTruoc?: string, yChon?: YTruyen, ghiChuY?: string) {
+  await napNguyenVan(yChon?.kho_id)
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const dauVao = [
     'PHIẾU ĐẶT PHIM:',
@@ -104,6 +116,7 @@ export async function vietTruyen(phieu: Phieu, luat: Luat[], gopY?: string, banT
 }
 
 export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string, yLoai?: 'suu_tam' | 'sang_tac') {
+  await napNguyenVan(khoId)
   const moHinh = Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol'
   const soChu = truyen.ban_chu.trim().split(/\s+/).length
   const dauVao = [
@@ -290,7 +303,7 @@ Truyện mẫu của IP là "Con nhện và dòng suối" (nhện già cứ giă
 // Anh Hải 04/12: khai thác truyện gốc của thế giới; không có thì không bịa. Đã chọn khái niệm thì lấy thẳng từ kho, không gọi GPT.
 export function yTuKho(khaiNiemId: string, boQua: string[] = []): YTruyen[] {
   // Ưu tiên gần văn hóa Việt (anh Hải 04/12): Việt Nam → Trung Hoa, Ấn Độ → phương Tây
-  const hang = (id: string) => /^(vn-|tcnn-)/.test(id) ? 0 : /^(hanphi|chienquoc|manhtu|lathi|trangtu|hoainam|lietu|jataka|panchatantra)-/.test(id) ? 1 : 2
+  const hang = (id: string) => /^(vn-|tcnn-)/.test(id) ? 0 : /^(hanphi|chienquoc|manhtu|lathi|trangtu|hoainam|lietu|jataka|panchatantra|bdk)-/.test(id) ? 1 : 2
   return KHO_TRUYEN.filter((k) => k.khai_niem?.includes(khaiNiemId) && !boQua.includes(k.id)).sort((a, b) => hang(a.id) - hang(b.id)).map((k) => ({
     loai: 'suu_tam' as const, kho_id: k.id, ten_tam: k.ten, nguon: k.nguon, vai: k.loai_vat, co_che: k.co_che.join(', '),
     cot_truyen: k.tom_tat, cu_dao: '', cau_chot: '', vi_sao_hay: 'Truyện gốc có thật, giữ nguyên cốt truyện và kết.',

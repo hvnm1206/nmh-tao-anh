@@ -1,0 +1,16 @@
+[
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "t01",
+  "ky_tu": 383,
+  "giay": 3.352
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "t02",
+  "ky_tu": 58,
+  "giay": 0.628
+ }
+]

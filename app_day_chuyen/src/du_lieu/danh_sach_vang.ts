@@ -1,5 +1,5 @@
 // Danh sách vàng v1 (anh Hải duyệt 04/12/2026 23:40; Project: claude/DANH_SACH_VANG_v1.md) — truyện 1–28.
-// v2 (05/12/2026): thêm truyện 31–94; v3 (05/12): thêm 95–117 ngụ ngôn Trung Hoa (Project: claude/DANH_SACH_VANG_v2.md), CHỜ ANH DUYỆT.
+// v2 (05/12/2026): thêm truyện 31–94; v3 (05/12): thêm 95–117 ngụ ngôn Trung Hoa; 118–132 Krylov, 133 Trang Tử (Project: claude/DANH_SACH_VANG_v2.md), CHỜ ANH DUYỆT.
 // Máy CHỈ lấy truyện trong danh sách này. Mỗi truyện đúng 1 khái niệm (Chuẩn 1.1 mục 6). Tóm tắt viết từ nguyên văn.
 // khop: 'ro' = nghe lời bình gọi tên là khớp ngay; 'vua' = lời bình phải giải thích thêm một bước.
 export type TruyenVang = { so: number; id: string; ten: string; nguon: string; vai: string; kn: string; khop: 'ro' | 'vua'; tom_tat: string; vi_sao: string; dai?: boolean }
@@ -8,6 +8,7 @@ const NVN = 'Ôn Như Nguyễn Văn Ngọc, Truyện cổ nước Nam, quyển M
 const NVN1 = 'Ôn Như Nguyễn Văn Ngọc, Truyện cổ nước Nam, quyển thượng Người ta (1932)'
 const BDK = (goc: string) => `Bách dụ kinh (百喻經), truyện ${goc}`
 const ZH = (goc: string) => `${goc} (nguyên văn chữ Hán, Wikisource)`
+const KRY = (goc: string) => `Ivan Krylov, «${goc}» (nguyên văn tiếng Nga, Wikisource)`
 const AE = (goc: string) => `Aesop, bản V. S. Vernon Jones (1912), "${goc}"`
 
 export const DANH_SACH_VANG: TruyenVang[] = [
@@ -260,6 +261,38 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     tom_tat: 'Thương Ưởng soạn xong luật mới, sợ dân không tin. Ông dựng cây gỗ ba trượng ở cửa nam chợ, hứa ai vác sang cửa bắc thưởng mười lạng vàng. Dân lạ, không ai làm. Ông nâng lên năm mươi lạng. Một người vác thử, được thưởng ngay năm mươi lạng. Sau đó luật mới ban ra.', vi_sao: 'Luật chỉ có sức khi người ta tin nó được giữ đúng.' },
   { so: 117, id: 'zh-ran-chan', ten: 'Vẽ rắn thêm chân', nguon: ZH('戰國策·齊策二'), vai: 'mấy người hầu, bình rượu', kn: '3m', khop: 'vua',
     tom_tat: 'Mấy người hầu được thưởng một bình rượu, thi vẽ rắn, ai xong trước được uống. Một người vẽ xong trước, cầm bình định uống, lại vẽ thêm chân cho rắn. Chưa xong thì người khác vẽ xong, giật bình: rắn làm gì có chân. Người vẽ chân mất rượu.', vi_sao: 'Làm thừa phần không ai cần thì mất cả phần đã làm xong (Muda).' },
+  { so: 118, id: 'kry-coi-xay', ten: 'Người thợ cối xay', nguon: KRY('Мельник'), vai: 'người thợ cối xay, đàn gà', kn: 'pareto', khop: 'ro',
+    tom_tat: 'Đập nước của cối xay bị rò. Lúc đầu chỉ cần bỏ chút công là bịt được, nhưng người thợ bảo nước còn nhiều, chẳng lo. Chỗ rò to dần đến khi cối ngừng quay. Ông ra đập xem, thấy mấy con gà đến uống nước, liền chửi chúng uống phí nước của ông, vớ khúc củi ném chết. Cuối cùng ông mất cả nước lẫn gà.', vi_sao: 'Lo giữ từng giọt nhỏ, bỏ mặc chỗ rò lớn.' },
+  { so: 119, id: 'kry-to-mo', ten: 'Người xem bảo tàng', nguon: KRY('Любопытный'), vai: 'hai người bạn', kn: 'pareto', khop: 'ro',
+    tom_tat: 'Một người khoe vừa ở bảo tàng ba tiếng, xem đủ bướm, bọ, sâu, con nào cũng đẹp, nhỏ hơn cả đầu ghim. Bạn hỏi: thế con voi trông thế nào? Anh ngớ ra: ở đó có voi à? Con voi thì tôi không để ý.', vi_sao: 'Mải cái nhỏ, không thấy cái lớn nhất.' },
+  { so: 120, id: 'kry-lam-vuon', ten: 'Người làm vườn và nhà thông thái', nguon: KRY('Огородник и Философ'), vai: 'người làm vườn, nhà thông thái hàng xóm', kn: 'pdca', khop: 'vua',
+    tom_tat: 'Người làm vườn đã gieo trồng xong. Nhà thông thái hàng xóm cười anh không học, còn mình thì vẫn đang đọc sách xem nên xới đất bằng xẻng, cày hay bừa. Rồi cứ đọc thấy cách mới trong báo là ông nhổ lên trồng lại. Cuối mùa người làm vườn thu hoạch có lãi, nhà thông thái không có quả dưa nào.', vi_sao: 'Đổi kế hoạch liên tục, không vòng nào làm đến kết quả.' },
+  { so: 121, id: 'kry-gap-nan', ten: 'Người nông dân gặp nạn', nguon: KRY('Крестьянин в беде'), vai: 'người nông dân, họ hàng, hàng xóm', kn: 'nguoi_ngoai_cuoc', khop: 'vua',
+    tom_tat: 'Kẻ trộm vét sạch kho của người nông dân. Anh gọi họ hàng, bạn bè, hàng xóm đến nhờ giúp. Người bảo lẽ ra đừng khoe giàu, người bảo nên dựng kho gần nhà, người bảo phải nuôi chó dữ. Hàng nghìn lời khuyên, không ai giúp một tay.', vi_sao: 'Ai cũng thấy, ai cũng nói, không ai ra tay.' },
+  { so: 122, id: 'kry-cho-ba-viec', ten: 'Con chó nhận ba việc', nguon: KRY('Крестьянин и Собака'), vai: 'người chủ nhà, con chó', kn: 'raci', khop: 'vua',
+    tom_tat: 'Con chó xin làm ba việc: canh sân, nướng bánh, tưới rau, và đòi lương ba người. Chủ đi chợ về: bánh không có, rau chết, kho bị trộm. Chó có sẵn lý do: đang canh sân nên không nướng bánh được, đang lo nướng bánh nên không canh được trộm.', vi_sao: 'Một người ôm nhiều vai thì việc nào cũng có cớ không ai chịu trách nhiệm.' },
+  { so: 123, id: 'kry-tu-tau', ten: 'Ban nhạc tứ tấu', nguon: KRY('Квартет'), vai: 'khỉ, lừa, dê, gấu, chim họa mi', kn: 'bon_buoc_cai_tien', khop: 'vua',
+    tom_tat: 'Khỉ, lừa, dê, gấu lập ban nhạc, chơi không ra gì. Khỉ bảo do ngồi sai chỗ, đổi chỗ, vẫn dở. Lừa bảo ngồi thành hàng, vẫn dở. Chúng cãi nhau mãi chuyện chỗ ngồi, rồi nhờ họa mi. Họa mi bảo: muốn chơi nhạc thì phải biết chơi; các anh ngồi kiểu gì cũng không thành nhạc công.', vi_sao: 'Đổi cách sắp xếp mà không phân tích cái thật sự thiếu.' },
+  { so: 124, id: 'kry-cao-duoi', ten: 'Con cáo kẹt đuôi', nguon: KRY('Лиса'), vai: 'con cáo, con sói', kn: 'chi_phi_chim', khop: 'vua',
+    tom_tat: 'Cáo uống nước ở lỗ băng, chóp đuôi bị đóng băng dính. Giật mạnh thì chỉ mất vài sợi lông, nhưng cáo tiếc bộ đuôi đẹp, chờ băng tan. Đuôi càng dính chặt. Trời sáng, người sắp ra, cáo kêu sói cứu. Sói cắn đứt luôn cả cái đuôi.', vi_sao: 'Không chịu mất một ít lúc đầu, cuối cùng mất nhiều hơn.' },
+  { so: 125, id: 'kry-khi-khuc-go', ten: 'Con khỉ và khúc gỗ', nguon: KRY('Обезьяна'), vai: 'người nông dân, con khỉ', kn: '3m', khop: 'ro',
+    tom_tat: 'Người nông dân cày ruộng mồ hôi đầm đìa, ai đi qua cũng cảm ơn, khen ngợi. Khỉ ghen, cũng tìm một khúc gỗ, khi khiêng, khi kéo, khi lăn, mồ hôi như tắm, thở không ra hơi. Chẳng ai khen một câu.', vi_sao: 'Bận rộn, vất vả mà không tạo ra giá trị nào (Muda).' },
+  { so: 126, id: 'kry-ngua-cuong-vang', ten: 'Con ngựa đeo cương vàng', nguon: KRY('Конь'), vai: 'con ngựa chiến, người chủ cũ, người chủ mới', kn: 'herzberg', khop: 'vua',
+    tom_tat: 'Con ngựa chiến tuyệt đẹp, theo chủ cũ xông pha trận mạc. Chủ mất, ngựa về tay chủ mới không biết cưỡi. Ông cho buộc ngựa trong chuồng, cho ăn uống đủ, thưởng cái cương vàng, nhưng không bao giờ cưỡi. Năm này qua năm khác, mắt ngựa tắt lửa, người gầy rạc.', vi_sao: 'Ăn ngon, cương vàng không giữ được lửa; con ngựa cần được làm việc của nó.' },
+  { so: 127, id: 'kry-chu-kho', ten: 'Ông chủ kho và lũ chuột', nguon: KRY('Хозяин и Мыши'), vai: 'ông chủ kho, đội mèo canh, lũ chuột', kn: 'thuyet_xy', khop: 'vua',
+    tom_tat: 'Ông chủ kho lập đội mèo canh chuột, kho yên ổn. Rồi trong đội có một con mèo ăn vụng. Không tìm kẻ trộm, ông ra lệnh đánh hết cả đội. Mèo ngay lẫn mèo gian bỏ đi sạch. Hai ba tuần sau chuột ăn hết hàng trong kho.', vi_sao: 'Nghi tất cả là gian thì người ngay bỏ đi trước.' },
+  { so: 128, id: 'kry-cu-dan-duong', ten: 'Cú dẫn đường', nguon: KRY('Филин и Осёл'), vai: 'con lừa mù, con cú', kn: 'phong_cach_lanh_dao', khop: 'vua',
+    tom_tat: 'Lừa mù lạc trong rừng đêm. Cú tinh mắt ban đêm, dẫn lừa ra đường lớn. Lừa mời cú ngồi trên lưng dẫn đường đi khắp thế gian. Trời sáng, mắt cú tối sầm, nhưng cú vẫn chỉ đường, bảo lừa rẽ trái, trái nữa. Cả hai lăn xuống vực.', vi_sao: 'Cách dẫn dắt hợp lúc này có thể hỏng lúc khác.' },
+  { so: 129, id: 'kry-thao-cuong', ten: 'Người cưỡi ngựa tháo cương', nguon: KRY('Конь и Всадник'), vai: 'người cưỡi ngựa, con ngựa', kn: 'phong_cach_lanh_dao', khop: 'ro',
+    tom_tat: 'Ngựa đã được dạy giỏi, chủ chỉ nói là nghe. Chủ nghĩ cương là thừa, tháo ra. Lúc đầu ngựa đi ngoan, rồi thấy không ai giữ, phi bạt mạng, hất chủ ngã, lao xuống vực chết. Chủ than: tại ta tháo cương sớm.', vi_sao: 'Trao tự do khi người nhận chưa đủ sẵn sàng.' },
+  { so: 130, id: 'kry-khi-kinh', ten: 'Con khỉ và cặp kính', nguon: KRY('Мартышка и очки'), vai: 'con khỉ', kn: 'chi_dan_cong_viec', khop: 'ro',
+    tom_tat: 'Khỉ già mắt kém, nghe người ta nói đeo kính là thấy rõ, kiếm nửa tá kính về. Nó áp lên đầu, xâu vào đuôi, ngửi, liếm, kính chẳng có tác dụng gì. Khỉ bảo người ta nói láo, đập kính vào đá vỡ tan.', vi_sao: 'Có công cụ mà không ai chỉ cách dùng, rồi đổ lỗi cho công cụ.' },
+  { so: 131, id: 'kry-canh-ca', ten: 'Bát canh cá của Demyan', nguon: KRY('Демьянова уха'), vai: 'Demyan, người hàng xóm Foka', kn: 'khach_hang', khop: 'ro',
+    tom_tat: 'Demyan mời hàng xóm ăn canh cá. Foka đã ăn ba bát, no đến cổ, Demyan vẫn ép thêm bát nữa, rồi bát nữa, khen canh béo. Foka mồ hôi như tắm, cố ăn hết. Demyan lại múc tiếp. Foka vớ mũ chạy thẳng, từ đó không bước chân đến nhà Demyan nữa.', vi_sao: 'Làm theo ý mình cho là tốt, không hỏi người nhận cần gì.' },
+  { so: 132, id: 'kry-lon-goc-soi', ten: 'Con lợn dưới gốc sồi', nguon: KRY('Свинья под Дубом'), vai: 'con lợn, con quạ, cây sồi', kn: 'vai_tro_xa_hoi', khop: 'vua',
+    tom_tat: 'Lợn ăn no quả sồi, ngủ dưới gốc cây, dậy lại lấy mõm đào rễ. Quạ bảo: làm thế cây chết khô. Lợn bảo: kệ nó, ta chỉ cần quả sồi. Cây sồi nói: mày ngẩng mõm lên thì thấy quả sồi mọc trên ta.', vi_sao: 'Phá chỗ dựa đang nuôi sống mình.' },
+  { so: 133, id: 'zh-bao-dinh', ten: 'Bào Đinh mổ trâu', nguon: ZH('莊子·養生主'), vai: 'người đầu bếp Bào Đinh, Văn Huệ quân', kn: 'y_thuc_hoan_thanh', khop: 'vua',
+    tom_tat: 'Bào Đinh mổ trâu cho Văn Huệ quân, đường dao nhịp nhàng như múa. Vua khen. Bào Đinh kể: mới làm thì chỉ thấy cả con trâu, ba năm sau thấy từng khe thớ; người thường mỗi tháng thay dao, dao ông dùng mười chín năm vẫn sắc. Mỗi khi xong việc, ông cầm dao đứng nhìn quanh, mãn nguyện, rồi lau dao cất đi.', vi_sao: 'Niềm vui của người tự tay làm trọn và làm giỏi một việc.' },
 ]
 
 export const vangTheoKhaiNiem = (kn: string) => DANH_SACH_VANG.filter((v) => v.kn === kn).sort((a, b) => (a.khop === 'ro' ? 0 : 1) - (b.khop === 'ro' ? 0 : 1) || a.so - b.so)

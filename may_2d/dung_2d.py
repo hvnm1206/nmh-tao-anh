@@ -78,6 +78,22 @@ the = dict(K['the'], bd=round(t, 3)); t += 1.0; am_the = []; dai_the = []
 for ma in the['loi']:
     d, _ = giong(ma); am_the.append((ma, t)); dai_the.append(d); t += d + 0.7
 tong = round(t + 2.0, 3); the['tong'] = tong; the['t1'] = am_the[0][1]; the['t2'] = am_the[-1][1]
+# Chuẩn 1.1 (f): lời bình đọc trên nền cảnh cuối, chữ hiện từng câu theo lúc đọc (không còn màn chữ đứng yên).
+# Mỗi tệp đọc được tách câu, chia thời gian theo số chữ; câu hỏi (tệp cuối) hiện kiểu riêng.
+import re as _re
+_chu = [f"{K['the'].get('tieu_de', '')} {K['the'].get('doan', '')}".strip() or '. '.join(K['the'].get('y', [])), K['the'].get('hoi', '')]
+the['cau'] = []
+for k, ((ma, b), d) in enumerate(zip(am_the, dai_the)):
+    cs = [x for x in _re.split(r'(?<=[.!?…])\s+', _chu[k] if k < len(_chu) else '') if x.strip()] or ['']
+    def _chia(x):  # câu dài (>80 ký tự) tách ở dấu phẩy gần giữa để mỗi dòng chữ không đứng quá lâu
+        if len(x) <= 80: return [x]
+        p = [m.end() for m in _re.finditer(r',\s', x) if 25 <= m.end() <= len(x) - 25]  # hai nửa đều đủ dài để đọc kịp
+        if not p: return [x]
+        g = min(p, key=lambda i: abs(i - len(x) / 2)); return _chia(x[:g].strip()) + _chia(x[g:].strip())
+    cs = [y for x in cs for y in _chia(x)]
+    n = sum(len(x) for x in cs) or 1
+    for x in cs:
+        dd = d * len(x) / n; the['cau'].append({'bd': round(b, 3), 'kt': round(b + dd, 3), 'chu': x, 'hoi': k == len(am_the) - 1 and len(am_the) > 1}); b += dd
 
 rng = np.random.default_rng(7); chop = {}
 for ma in K['nv']:  # lịch chớp mắt riêng cho từng nhân vật

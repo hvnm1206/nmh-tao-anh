@@ -8,6 +8,11 @@
 #td b{display:inline-block;font:900 118px/1.1 Inter,sans-serif;color:#fff;-webkit-text-stroke:7px #1d1d1f;paint-order:stroke fill;padding:0 30px}
 #td i{display:block;font:800 30px Inter,sans-serif;letter-spacing:.3em;margin-top:22px;font-style:normal;color:#fff;text-shadow:0 2px 8px #000}
 #the{position:absolute;inset:0;background:#f6efe1;opacity:0;color:#2a2118;font-family:Inter,sans-serif}
+#lb{position:absolute;inset:0;opacity:0;font-family:Inter,sans-serif;color:#fffdf5}
+#lb .n{position:absolute;left:70px;top:56px;font:800 30px Inter,sans-serif;letter-spacing:.2em;color:#f0c27a;text-shadow:0 2px 8px #000}
+#lb .k{position:absolute;left:70px;top:100px;font:800 46px Inter,sans-serif;color:#fff;text-shadow:0 2px 10px #000}
+#lb .c{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);width:1560px;text-align:center;font:700 54px/1.32 Inter,sans-serif;text-shadow:0 0 8px #000,0 3px 14px #000,0 0 28px rgba(0,0,0,.85)}
+#lb .c.hoi{font-size:64px;color:#ffe2a8}
 #the .n{position:absolute;left:140px;top:120px;font-size:26px;font-weight:800;letter-spacing:.25em;color:#b5542b}
 #the h1{position:absolute;left:136px;top:170px;margin:0;font:900 74px/1.15 Inter,sans-serif;max-width:1650px}
 #the .y{position:absolute;left:140px;top:440px;display:flex;gap:26px}
@@ -23,7 +28,8 @@
 <div id="nh">NMH · NGỤ NGÔN QUẢN TRỊ</div>
 <div id="td"><b></b><i>NMH · NGỤ NGÔN QUẢN TRỊ</i></div>
 <div id="bb"><span></span><i id="du"></i></div><div id="pd"></div>
-<div id="the"><div class="n"></div><h1></h1><div class="y"></div><div class="d"></div><div class="lh"></div><div class="h"></div><div class="l">NMH · NGỤ NGÔN QUẢN TRỊ</div></div>
+<div id="lb"><div class="n">LỜI BÌNH</div><div class="k"></div><div class="c"></div></div>
+<div id="the" style="display:none"><div class="n"></div><h1></h1><div class="y"></div><div class="d"></div><div class="lh"></div><div class="h"></div><div class="l">NMH · NGỤ NGÔN QUẢN TRỊ</div></div>
 <script>{
 const D = __D__, I = {}, B = {}, CY = 1035;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), $ = id => document.getElementById(id);
@@ -37,6 +43,7 @@ gm.wait(Promise.all(D.anh.map(n => new Promise((ok, er) => { const i = new Image
   .then(() => { for (const nv of Object.values(D.nv)) for (const b of Object.values(nv)) B[b[0]] = hop(I[b[0]]); }));
 // thẻ quản trị
 $('td').querySelector('b').textContent = D.ten;
+const LB = $('lb'), LBc = LB.querySelector('.c'); LB.querySelector('.k').textContent = D.the.khai_niem ? D.the.khai_niem[0].toUpperCase() + D.the.khai_niem.slice(1) : '';
 const T = $('the'); T.querySelector('.n').textContent = D.the.nhom; T.querySelector('h1').textContent = D.the.tieu_de; T.querySelector('.h').textContent = D.the.hoi;
 if (D.the.doan) { T.classList.add('co_doan'); T.querySelector('.d').textContent = D.the.doan; T.querySelector('.lh').textContent = D.the.lien_he || ''; }
 T.querySelector('.y').innerHTML = (D.the.doan ? [] : D.the.y || []).map(s => '<span>' + s + '</span>').join(''); const SP = [...T.querySelectorAll('.y span')];
@@ -100,10 +107,10 @@ function veCanh(c, t, a) {
 const bb = $('bb'), du = $('du'), bs = bb.firstChild;
 gm.onFrame(t => {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, 1080);
-  const i = D.canh.findIndex(c => t >= c.bd && t < c.kt), c = D.canh[i];
+  const cuoi = D.canh[D.canh.length - 1], i0 = D.canh.findIndex(c => t >= c.bd && t < c.kt), i = i0 < 0 && t >= cuoi.kt ? D.canh.length - 1 : i0, c = D.canh[i];
   if (c) { veCanh(c, t, 1); const n = D.canh[i + 1], X = .4; if (n && t > c.kt - X) veCanh(n, t, sm(t, c.kt - X, c.kt)); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = 'rgba(0,0,0,' + cl((1 - sm(t, 0, 1)) + sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillStyle = 'rgba(0,0,0,' + cl((1 - sm(t, 0, 1)) + 0.58 * sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, 1080);
   $('td').style.opacity = sm(t, .5, 1.1) * (1 - sm(t, 3.2, 3.9));
   // lời kể: phụ đề dưới; lời nhân vật: bong bóng trên đầu người nói
   const l = D.loi.find(l => t >= l.bd - .1 && t < l.kt + .35);
@@ -117,7 +124,9 @@ gm.onFrame(t => {
     bb.style.left = x + 'px'; bb.style.top = y + 'px'; du.style.left = cl(hx - x - 17, 40, w - 74) + 'px';
     bb.style.opacity = p * q; bb.style.transform = 'scale(' + (.6 + .4 * p + (p < 1 ? .06 * Math.sin(p * 3.14) : 0)) + ')';
   } else bb.style.opacity = 0;
-  const th = sm(t, D.the.bd, D.the.bd + .7) * (1 - sm(t, D.tong - 1, D.tong)); T.style.opacity = th; $('nh').style.opacity = .8 * (1 - th);
+  const th = sm(t, D.the.bd, D.the.bd + .7) * (1 - sm(t, D.tong - 1, D.tong)); LB.style.opacity = th; $('nh').style.opacity = .8 * (1 - th);
+  const cl_ = (D.the.cau || []).filter(x => t >= x.bd - .15), cu = cl_[cl_.length - 1];
+  LBc.textContent = cu ? cu.chu : ''; LBc.classList.toggle('hoi', !!(cu && cu.hoi)); LBc.style.opacity = cu ? sm(t, cu.bd - .15, cu.bd + .2) : 0;
   SP.forEach((s, k) => s.style.opacity = sm(t, D.the.t1 + 2.5 + k * 1.1, D.the.t1 + 3 + k * 1.1)); T.querySelector('.h').style.opacity = sm(t, D.the.t2 - .3, D.the.t2 + .3);
   if (D.the.doan) { T.querySelector('.d').style.opacity = sm(t, D.the.t1 - .2, D.the.t1 + .5) * (1 - sm(t, D.the.t2 - .7, D.the.t2 - .1)); T.querySelector('.lh').style.opacity = sm(t, D.the.t2 - .3, D.the.t2 + .3); }
 });

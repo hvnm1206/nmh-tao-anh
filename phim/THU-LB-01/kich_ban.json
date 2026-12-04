@@ -1,0 +1,110 @@
+{
+ "ten": "Con gà và viên ngọc",
+ "toc_do": 1,
+ "nv": {
+  "ga_trong": {
+   "thuong": [
+    "ga_trong",
+    "ga_trong_mo",
+    "ga_trong_nham"
+   ],
+   "qua_quyet": [
+    "ga_trong_qua_quyet",
+    "ga_trong_qua_quyet_mo",
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Có một con Gà Trống đang bới đất tìm cái ăn thì bới được một viên ngọc ai đó đánh rơi."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Gà Trống nói:"
+  },
+  "l03": {
+   "ai": "ga_trong",
+   "chu": "Ồ, ngươi quý thật đấy."
+  },
+  "l04": {
+   "ai": "ga_trong",
+   "chu": "Chủ ngươi mà tìm lại được ngươi thì mừng lắm."
+  },
+  "l05": {
+   "ai": "ga_trong",
+   "chu": "Còn ta, có đem hết ngọc trên đời ra đây, ta vẫn thích một hạt thóc hơn!"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui",
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_dat",
+   "loi": [
+    "l02",
+    "l03",
+    "l04"
+   ],
+   "nv": [
+    {
+     "id": "ga_trong",
+     "x": 960,
+     "h": 600
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_dat",
+   "loi": [
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "ga_trong",
+     "x": 960,
+     "h": 600,
+     "bieu": "qua_quyet"
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Gà Trống không định giá sai viên ngọc.",
+  "doan": "Nó chỉ đang đói. Ta thì dễ lấy công mình bỏ ra làm thước đo giá trị người khác nhận được. Theo quan điểm khách hàng, kết quả tốt đến đâu là do nó đáp ứng nhu cầu người dùng đến đó, kể cả người ở khâu sau. Chủ quán khoe thực đơn dài, khách cần món lên nhanh. Kế toán gửi bảng đẹp, kho vẫn phải dò lại mã. Đôi khi, cái ta gọi là làm xong chỉ là chuyển phần việc còn lại sang tay người nhận.",
+  "lien_he": "Liên hệ quản trị: quan điểm khách hàng.",
+  "hoi": "Người nhận làm gì với kết quả anh chị vừa giao?",
+  "khai_niem": "quan điểm khách hàng",
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

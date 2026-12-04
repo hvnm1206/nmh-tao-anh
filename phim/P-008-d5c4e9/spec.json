@@ -1,0 +1,130 @@
+{
+ "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "ga_trong",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A medium-sized anthropomorphic rooster standing upright on two legs in a flat 2D storybook style. He has rust-red feathers, a red comb, a short golden beak and a dark curved tail. He wears an ivory office shirt and charcoal trousers, with a small green tie as his signature accessory. Three-quarter view facing right, his gaze angled slightly downward. The usual expression is calm and attentive; the emphatic expression lifts one brow and gives him a small, matter-of-fact smile., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "ga_trong_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ga_trong",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "ga_trong_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ga_trong",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "ga_trong_qua_quyet",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ga_trong",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: qua_quyet. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "ga_trong_qua_quyet_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ga_trong_qua_quyet",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "san_dat",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A flat 2D farmyard background in warm morning light, with dry ochre soil, a low wooden fence, and sparse grass near the edges. Leave a wide patch of clear ground at the lower center for the standing character. A small faceted blue jewel lies in a shallow scrape just to the right of that clear area. No characters or lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga_trong"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single wide flat 2D illustration of a farmyard in warm morning light. On the left, an upright rust-red rooster in an ivory office shirt and charcoal trousers, with a small green tie, scrapes the dry soil with one foot and tilts his head toward a newly uncovered blue jewel in the lower right foreground. A few crumbs of earth roll away from the jewel, and one sunlit facet catches the eye. A low wooden fence and sparse tufts of grass frame the clearing. No text or lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Có một con Gà Trống đang bới đất tìm cái ăn thì bới được một viên ngọc ai đó đánh rơi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Gà Trống nói:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ga_trong",
+   "text": "Ồ, ngươi quý thật đấy.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.07,
+    "toc_do": 0.94,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ga_trong",
+   "text": "Chủ ngươi mà tìm lại được ngươi thì mừng lắm.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.07,
+    "toc_do": 0.94,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ga_trong",
+   "text": "Còn ta, có đem hết ngọc trên đời ra đây, ta vẫn thích một hạt thóc hơn!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.07,
+    "toc_do": 0.94,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Gà Trống không định giá sai viên ngọc. Nó chỉ đang đói. Ta thì dễ lấy công mình bỏ ra làm thước đo giá trị người khác nhận được. Theo quan điểm khách hàng, kết quả tốt đến đâu là do nó đáp ứng nhu cầu người dùng đến đó, kể cả người ở khâu sau. Chủ quán khoe thực đơn dài, khách cần món lên nhanh. Kế toán gửi bảng đẹp, kho vẫn phải dò lại mã. Đôi khi, cái ta gọi là làm xong chỉ là chuyển phần việc còn lại sang tay người nhận.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Người nhận làm gì với kết quả anh chị vừa giao?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

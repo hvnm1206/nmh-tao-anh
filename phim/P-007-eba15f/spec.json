@@ -1,0 +1,279 @@
+{
+ "phong_cach": "Flat 2D cartoon animation style for an adult workplace-comedy web series: clean bold dark outlines, flat colors with one soft shade, simple shapes, very expressive face, anthropomorphic animal characters behaving like office people. Grown-up proportions, not babyish, not chibi, not 3D, no text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "bep",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A human cook standing upright, with a sturdy build, rolled sleeves, a simple white kitchen work jacket and charcoal trousers. A slate-blue apron tied at the front is his signature item. Approachable middle-aged face with strong eyebrows that read clearly when he scolds. Three-quarter view facing right, full-body flat 2D design with clean outlines and solid colors., standing upright on two legs like a person, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bep_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "bep",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "bep_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "bep",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "bep_gian",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "bep",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: gian. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "bep_gian_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "bep_gian",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "vaska",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A compact ginger tabby cat standing on two legs like a person, wearing a plain plum office vest over a cream shirt. A small brass fish pin is his signature item. Half-lidded eyes and a relaxed muzzle make him look unbothered. Three-quarter view facing left, full-body flat 2D design with clean outlines and solid colors., standing upright on two legs like a person, three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "vaska_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "vaska",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "bep_thung_giam",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A rustic kitchen in flat 2D style, seen at eye level, with a plaster wall, a doorway at far left, a low table upstage, and a squat oak vinegar barrel at far right. Soft daylight enters from a high window. Keep the lower center clear, with a broad stretch of empty ochre tile for two standing figures. No characters and no text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bep",
+    "vaska"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide view from inside a rustic kitchen in a flat 2D storybook style. On the left, the cook in a white jacket and blue apron steps through the open door toward a sunlit lane, looking back over his shoulder. On the right, Vaska stands on two legs beside a low table, wearing a plum vest and a brass fish pin, with a baked pie and a whole roast chicken within reach. Morning light crosses the ochre floor tiles toward a squat oak vinegar barrel against the right wall. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bep",
+    "vaska"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A low, wide view across the same ochre kitchen tiles puts several broken pieces of pie crust in the foreground. At left, the returning cook has stopped just inside the doorway and looks down at the crumbs. At right, the squat oak vinegar barrel almost conceals Vaska, who crouches behind it in a plum vest and calmly gnaws a roast chicken held in both paws above a shallow plate. Warm side light outlines the crumbs and catches Vaska's brass fish pin. Flat 2D storybook illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "vaska",
+    "bep"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A close, floor-level view beside the oak vinegar barrel. Vaska fills the foreground, one ear angled toward the cook while his half-lidded eyes stay on the partly eaten roast chicken between his paws. The cook, recognizable by his white jacket and blue apron, is softly out of focus behind him with one hand raised. Warm window light lands on the shallow plate beneath the chicken and on Vaska's brass fish pin. Flat 2D storybook illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  },
+  {
+   "ten": "c08",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bep",
+    "vaska"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A medium-wide view of the kitchen holds the shallow plate in clear view at the center of the ochre tile floor. Only picked-clean chicken bones remain. The cook stands at left with his mouth closed and his scolding hand lowered, staring at the plate. At right, Vaska sits against the oak vinegar barrel, calmly licking a paw, his plum vest and brass fish pin catching the warm window light. Flat 2D storybook illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in clothing color."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Một hôm, bác đầu bếp sang quán rượu làm giỗ cho bà bạn,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "để mèo Vaska ở nhà canh thức ăn cho khỏi bị chuột gặm.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Lúc về, bác thấy mấy mẩu bánh nướng vương trên sàn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Sau thùng giấm, Vaska đang rừ rừ gặm con gà.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "bep",
+   "text": "A, Vaska!",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "bep",
+   "text": "Mày làm gì đấy?",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "bep",
+   "text": "Đồ tham ăn!",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "bep",
+   "text": "Không biết xấu hổ với người ta thì cũng phải biết xấu hổ với bốn bức tường chứ!",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Vaska cứ nghe, cứ ăn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "bep",
+   "text": "Bấy lâu nay ai cũng khen mày là mèo ngoan.",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "bep",
+   "text": "Giờ thì hàng xóm sẽ bảo: «Vaska là đồ ăn trộm!",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "bep",
+   "text": "Đừng nói đến cửa bếp, đến ngoài sân cũng chớ cho nó bén mảng.",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "bep",
+   "text": "Cho nó vào khác gì thả sói vào chuồng cừu!»",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Bác đầu bếp còn mắng mãi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "ke",
+   "text": "Đến lúc bác dứt lời, Vaska đã ăn hết con gà.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Với Vaska, bài mắng chỉ là tiếng nền của bữa gà. Người quản lý dễ tưởng mình đã xử lý vì đã lên tiếng. Chuyện nội quy và ý thức bắt đầu từ đó: thấy sai thì chặn ngay, nhưng thành nếp là khi ai cũng hiểu vì sao cần giữ và vẫn giữ lúc không ai nhìn. Trong họp, sếp nhắc, người chen lời vẫn chen. Ở nhà, bố cấm điện thoại, tay vẫn lướt. Mỗi lần phá lệ được bỏ qua, người ta lại học thêm một điều không viết trong nội quy.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Cách bạn xử lý một lần phá lệ đang dạy mọi người điều gì?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 // Danh sách vàng v1 (anh Hải duyệt 04/12/2026 23:40; Project: claude/DANH_SACH_VANG_v1.md) — truyện 1–28.
-// v2 (05/12/2026): thêm truyện 31–93 (Project: claude/DANH_SACH_VANG_v2.md), CHỜ ANH DUYỆT.
+// v2 (05/12/2026): thêm truyện 31–94; v3 (05/12): thêm 95–117 ngụ ngôn Trung Hoa (Project: claude/DANH_SACH_VANG_v2.md), CHỜ ANH DUYỆT.
 // Máy CHỈ lấy truyện trong danh sách này. Mỗi truyện đúng 1 khái niệm (Chuẩn 1.1 mục 6). Tóm tắt viết từ nguyên văn.
 // khop: 'ro' = nghe lời bình gọi tên là khớp ngay; 'vua' = lời bình phải giải thích thêm một bước.
 export type TruyenVang = { so: number; id: string; ten: string; nguon: string; vai: string; kn: string; khop: 'ro' | 'vua'; tom_tat: string; vi_sao: string; dai?: boolean }
@@ -7,6 +7,7 @@ export type TruyenVang = { so: number; id: string; ten: string; nguon: string; v
 const NVN = 'Ôn Như Nguyễn Văn Ngọc, Truyện cổ nước Nam, quyển Muông chim (1934)'
 const NVN1 = 'Ôn Như Nguyễn Văn Ngọc, Truyện cổ nước Nam, quyển thượng Người ta (1932)'
 const BDK = (goc: string) => `Bách dụ kinh (百喻經), truyện ${goc}`
+const ZH = (goc: string) => `${goc} (nguyên văn chữ Hán, Wikisource)`
 const AE = (goc: string) => `Aesop, bản V. S. Vernon Jones (1912), "${goc}"`
 
 export const DANH_SACH_VANG: TruyenVang[] = [
@@ -213,6 +214,52 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     tom_tat: 'Bố vợ mất, hai rể giàu đem lợn gà đến viếng. Rể thứ ba nghèo, chê lợn gà, hứa đi mua mười con voi về cúng. Đám xong mới về, kêu người bán chỉ có tám con, đòi đủ mười nên không mua được.', vi_sao: 'Hứa mục tiêu lớn không khả thi rồi chẳng làm được gì.' },
   { so: 94, id: 'aesop-vj-76', ten: 'Đàn ếch xin vua', nguon: AE('The Frogs Asking for a King'), vai: 'đàn ếch, thần Jupiter, khúc gỗ, con cò', kn: 'phong_cach_lanh_dao', khop: 'vua',
     tom_tat: 'Đàn ếch xin thần ban vua. Thần ném xuống khúc gỗ; ếch sợ rồi quen, ngồi cả lên vua, lại xin vua khác. Thần gửi con cò xuống làm vua; cò bắt ếch ăn liền tay.', vi_sao: 'Một kiểu dẫn dắt cho mọi lúc: bỏ mặc hay độc đoán đều hỏng.' },
+  { so: 95, id: 'zh-thu-chu', ten: 'Ôm cây đợi thỏ', nguon: ZH('韓非子·五蠹'), vai: 'người nông dân nước Tống, con thỏ', kn: 'thien_kien_hien_trang', khop: 'ro',
+    tom_tat: 'Người nước Tống đang cày, thấy con thỏ chạy đâm vào gốc cây gãy cổ chết. Anh bỏ cày, ngồi canh gốc cây chờ thỏ khác. Thỏ không đến nữa, ruộng bỏ hoang, cả nước Tống cười anh.', vi_sao: 'Giữ cách đã từng thành công một lần, chờ nó lặp lại.' },
+  { so: 96, id: 'zh-tang-tu', ten: 'Tăng Tử giết lợn', nguon: ZH('韓非子·外儲說左上'), vai: 'Tăng Tử, vợ Tăng Tử, đứa con, con lợn', kn: 'lanh_dao_quan_ly', khop: 'vua',
+    tom_tat: 'Vợ Tăng Tử đi chợ, con khóc đòi theo. Bà dỗ: về mẹ giết lợn cho con ăn. Bà về, Tăng Tử bắt lợn định giết. Vợ can: tôi nói đùa với trẻ thôi. Tăng Tử bảo: lừa con là dạy con lừa dối, con sẽ không tin mẹ nữa. Rồi giết lợn thật.', vi_sao: 'Người dẫn dắt nói thì phải làm, vì người dưới học theo việc làm.' },
+  { so: 97, id: 'zh-mua-hop', ten: 'Mua hộp trả ngọc', nguon: ZH('韓非子·外儲說左上'), vai: 'người nước Sở bán ngọc, người nước Trịnh', kn: 'khach_hang', khop: 'vua',
+    tom_tat: 'Người nước Sở bán ngọc, làm cái hộp gỗ mộc lan, xông hương, nạm châu, đính ngọc. Người nước Trịnh mua cái hộp, trả lại viên ngọc.', vi_sao: 'Làm đẹp phần phụ đến mức khách không thấy giá trị chính.' },
+  { so: 98, id: 'zh-ao-tim', ten: 'Tề Hoàn công thích áo tím', nguon: ZH('韓非子·外儲說左上'), vai: 'Tề Hoàn công, Quản Trọng, người hầu, dân nước Tề', kn: 'lanh_dao_quan_ly', khop: 'ro',
+    tom_tat: 'Vua Tề thích mặc áo tím, cả nước mặc theo, vải tím đắt gấp năm. Vua lo, hỏi Quản Trọng. Quản Trọng bảo: vua cứ thôi mặc tím, nói với người hầu rằng ghét mùi vải tím. Vua làm theo; hôm sau trong triều không ai mặc tím, ba ngày sau cả nước không ai mặc.', vi_sao: 'Người trên làm gì, người dưới làm theo; muốn đổi thì người trên đổi trước.' },
+  { so: 99, id: 'zh-thoi-vu', ten: 'Nam Quách thổi sáo', nguon: ZH('韓非子·內儲說上'), vai: 'vua Tề Tuyên Vương, vua Tề Mẫn Vương, Nam Quách tiên sinh, ban nhạc ba trăm người', kn: 'y_lai_nhom', khop: 'ro',
+    tom_tat: 'Vua Tề thích nghe ba trăm người cùng thổi sáo. Nam Quách không biết thổi, xin vào ban nhạc, ăn lương như mọi người. Vua mất, vua mới thích nghe từng người thổi một. Nam Quách bỏ trốn.', vi_sao: 'Làm chung mà không ai thấy phần của từng người thì có người chỉ đứng cho đủ số.' },
+  { so: 100, id: 'zh-ba-nguoi', ten: 'Ba người nói thành hổ', nguon: ZH('韓非子·內儲說上'), vai: 'Bàng Cung, vua nước Ngụy', kn: 'tu_duy_nhom', khop: 'vua',
+    tom_tat: 'Bàng Cung sắp đi làm con tin, hỏi vua: một người nói chợ có hổ, vua có tin không? Không. Hai người? Không. Ba người? Vua bảo: thì tin. Bàng Cung nói: chợ rõ ràng không có hổ, ba người nói thì thành có hổ. Sau này Bàng Cung về, quả nhiên không được vua gặp nữa.', vi_sao: 'Nhiều người cùng nói thì điều sai cũng thành tin.' },
+  { so: 101, id: 'zh-bien-thuoc', ten: 'Biển Thước gặp Thái Hoàn hầu', nguon: ZH('韓非子·喻老'), vai: 'thầy thuốc Biển Thước, Thái Hoàn hầu', kn: 'eisenhower', khop: 'ro',
+    tom_tat: 'Biển Thước bảo Hoàn hầu: ngài có bệnh ở da, không chữa sẽ sâu thêm. Hoàn hầu bảo không bệnh. Mười ngày sau bệnh vào thịt, rồi vào ruột, Hoàn hầu vẫn không nghe. Lần sau Biển Thước nhìn thấy liền bỏ chạy: bệnh đã vào tủy, hết cách. Năm ngày sau Hoàn hầu đau, cho tìm thì Biển Thước đã sang Tần. Hoàn hầu chết.', vi_sao: 'Việc quan trọng chưa gấp bị gác lại cho đến khi không cứu được.' },
+  { so: 102, id: 'zh-ngua-gia', ten: 'Ngựa già biết đường', nguon: ZH('韓非子·說林上'), vai: 'Quản Trọng, Thấp Bằng, ngựa già, đàn kiến', kn: 'diem_manh', khop: 'vua',
+    tom_tat: 'Đi đánh nước Cô Trúc về thì lạc đường. Quản Trọng thả ngựa già đi trước, theo nó tìm được lối. Vào núi không có nước, Thấp Bằng bảo: kiến mùa đông ở sườn nắng, mùa hè ở sườn râm, tổ kiến cao một tấc thì dưới tám thước có nước. Đào xuống, có nước.', vi_sao: 'Biết dùng cái giỏi của từng người, từng con, kể cả kẻ dưới mình.' },
+  { so: 103, id: 'zh-nghi-lang', ten: 'Khen con, nghi hàng xóm', nguon: ZH('韓非子·說難'), vai: 'nhà giàu nước Tống, người con, ông hàng xóm', kn: 'xac_nhan', khop: 'ro',
+    tom_tat: 'Mưa làm đổ tường nhà giàu. Con trai bảo: không xây lại sẽ có trộm. Ông hàng xóm cũng nói thế. Tối ấy mất trộm thật. Nhà ấy khen con mình sáng suốt, còn nghi ông hàng xóm là trộm.', vi_sao: 'Cùng một lời nói, người mình thì tin, người ngoài thì nghi.' },
+  { so: 104, id: 'zh-cho-du', ten: 'Chó dữ, rượu chua', nguon: ZH('韓非子·外儲說右上'), vai: 'người bán rượu nước Tống, ông già Dương Thiến, con chó, đứa trẻ đi mua rượu', kn: '5why', khop: 'ro',
+    tom_tat: 'Người nước Tống bán rượu: đong đủ, tiếp khách chu đáo, rượu ngon, cờ hiệu treo cao, mà không bán được, rượu để lâu chua hết. Anh hỏi ông già Dương Thiến. Ông hỏi: chó nhà anh dữ à? Người ta sai trẻ cầm tiền đi mua rượu, chó xông ra cắn, nên rượu không bán được.', vi_sao: 'Mọi thứ nhìn thấy đều tốt, nguyên nhân gốc nằm ở chỗ không ai để ý.' },
+  { so: 105, id: 'zh-ham-dan', ten: 'Học đi ở Hàm Đan', nguon: ZH('莊子·秋水'), vai: 'chàng trai đất Thọ Lăng, người Hàm Đan', kn: 'diem_manh', khop: 'vua',
+    tom_tat: 'Chàng trai đất Thọ Lăng đến Hàm Đan học dáng đi của người Hàm Đan. Chưa học được dáng đi mới, lại quên cả cách đi cũ, phải bò về nhà.', vi_sao: 'Bỏ cái giỏi của mình để bắt chước người khác thì mất cả hai.' },
+  { so: 106, id: 'zh-ong-khoi', ten: 'Uốn ống khói, dời đống củi', nguon: ZH('漢書·霍光傳'), vai: 'người khách, chủ nhà, hàng xóm', kn: 'kyt', khop: 'ro',
+    tom_tat: 'Khách đến chơi thấy bếp nhà chủ ống khói thẳng, củi chất ngay cạnh, khuyên uốn ống khói, dời củi ra xa kẻo cháy. Chủ không đáp. Ít lâu sau nhà cháy, hàng xóm đến chữa. Chủ mổ bò mời rượu, người bỏng nặng ngồi chiếu trên, không mời người khách. Có người bảo: nghe lời khách thì đâu tốn bò rượu. Chủ mới tỉnh, đi mời khách.', vi_sao: 'Nhìn hiện trường, chỉ ra mối nguy trước khi nó xảy ra.' },
+  { so: 107, id: 'zh-lua-kiem', ten: 'Con lừa đất Kiềm', nguon: ZH('柳宗元·黔之驢'), vai: 'con hổ, con lừa', kn: 'pdca', khop: 'vua',
+    tom_tat: 'Đất Kiềm không có lừa, có người chở một con về rồi thả ở chân núi. Hổ thấy con vật to, tưởng thần, nấp rình. Lừa kêu một tiếng, hổ sợ chạy xa. Hổ quay lại xem mãi, đến gần dần, chạm thử. Lừa tức, đá hổ. Hổ mừng: tài nó chỉ có thế. Hổ nhảy lên cắn chết lừa.', vi_sao: 'Thử từng bước, xem kết quả, điều chỉnh rồi thử tiếp.' },
+  { so: 108, id: 'zh-mat-tu', ten: 'Mật Tử Tiện kéo khuỷu tay', nguon: ZH('呂氏春秋·具備'), vai: 'Mật Tử Tiện, vua nước Lỗ, hai viên thư lại', kn: 'uy_quyen', khop: 'ro',
+    tom_tat: 'Mật Tử Tiện được cử đi cai trị đất Đan Phụ, xin vua cho hai thư lại theo. Lúc họ viết, ông cứ giật khuỷu tay họ, chữ xấu lại mắng. Họ bỏ về tâu vua. Vua thở dài: ông ấy nhắc ta, ta cứ can thiệp nên ông không làm được việc. Vua giao hẳn Đan Phụ cho ông, năm năm mới báo việc lớn.', vi_sao: 'Giao việc mà cứ giật tay người làm thì họ không làm nổi.' },
+  { so: 109, id: 'zh-ky-hoang', ten: 'Kỳ Hoàng Dương tiến cử', nguon: ZH('呂氏春秋·去私'), vai: 'Tấn Bình công, Kỳ Hoàng Dương, Giải Hồ, Kỳ Ngọ', kn: 'quan_he_cv_tc', khop: 'ro',
+    tom_tat: 'Vua Tấn hỏi ai làm quan huyện Nam Dương được. Kỳ Hoàng Dương cử Giải Hồ, kẻ thù của ông. Vua hỏi sao cử kẻ thù; ông đáp: vua hỏi ai làm được, không hỏi ai là kẻ thù. Lần sau cần tướng, ông cử Ngọ, con mình, cũng đáp như vậy. Cả hai đều làm tốt.', vi_sao: 'Chọn người theo việc, không theo thù hay thân.' },
+  { so: 110, id: 'zh-cao-ho', ten: 'Cáo mượn oai hùm', nguon: ZH('戰國策·楚策一'), vai: 'con hổ, con cáo, muông thú', kn: 'lanh_dao_quan_ly', khop: 'vua',
+    tom_tat: 'Hổ bắt được cáo. Cáo bảo: trời cho ta làm vua muông thú, không tin thì đi sau ta xem. Hổ đi sau cáo, muông thú thấy đều chạy. Hổ không biết chúng sợ mình, tưởng chúng sợ cáo.', vi_sao: 'Người ta nghe theo vì quyền của ghế hay vì chính mình.' },
+  { so: 111, id: 'zh-nam-bac', ten: 'Muốn sang nam, đánh xe về bắc', nguon: ZH('戰國策·魏策四'), vai: 'người đánh xe, Quý Lương', kn: 'chinh_sach', khop: 'vua',
+    tom_tat: 'Một người muốn sang nước Sở ở phía nam mà đánh xe về phía bắc. Hỏi thì bảo: ngựa tôi tốt, tiền tôi nhiều, người đánh xe giỏi. Quý Lương bảo: những thứ ấy càng tốt thì càng xa nước Sở.', vi_sao: 'Hướng sai thì nguồn lực càng mạnh càng đi xa đích.' },
+  { so: 112, id: 'zh-tru-ky', ten: 'Trâu Kỵ soi gương', nguon: ZH('戰國策·齊策一'), vai: 'Trâu Kỵ, vợ, thiếp, khách, Từ công, vua Tề', kn: 'lang_nghe', khop: 'ro',
+    tom_tat: 'Trâu Kỵ hỏi vợ, thiếp, khách: ta với Từ công ai đẹp hơn. Ai cũng nói ông đẹp hơn. Gặp Từ công, ông thấy mình kém xa. Ông nghĩ: vợ khen vì thương, thiếp khen vì sợ, khách khen vì cần ta. Ông tâu vua. Vua ra lệnh thưởng ai chỉ ra lỗi của vua. Lúc đầu người can vua đông như chợ, một năm sau không còn gì để can.', vi_sao: 'Nghe ra lý do đằng sau lời khen, và mở đường cho lời nói thật.' },
+  { so: 113, id: 'zh-lo-troi', ten: 'Người nước Kỷ lo trời sập', nguon: ZH('列子·天瑞'), vai: 'người nước Kỷ, người khuyên', kn: 'vong_anh_huong', khop: 'ro',
+    tom_tat: 'Người nước Kỷ lo trời sập, đất lở, mất ăn mất ngủ. Một người đến giải thích: trời là khí, đất là đất đá, ngày nào ta cũng đi lại trong đó. Người kia hiểu ra, mừng rỡ, người giải thích cũng mừng.', vi_sao: 'Lo việc ngoài tầm tay đến mất ăn mất ngủ.' },
+  { so: 114, id: 'zh-ngu-cong', ten: 'Ngu Công dời núi', nguon: ZH('列子·湯問'), vai: 'Ngu Công, vợ, con cháu, cậu bé hàng xóm, ông Trí Tẩu, thần núi', kn: 'kaizen', khop: 'ro',
+    tom_tat: 'Ông già Ngu Công gần chín mươi tuổi, nhà bị hai ngọn núi chắn lối, rủ con cháu đào núi, gánh đất ra biển, mỗi năm một chuyến. Ông Trí Tẩu cười. Ngu Công bảo: ta chết có con, con có cháu, cháu lại có con, mà núi không cao thêm, lo gì không bằng. Thần núi sợ, tâu Trời; Trời cảm động sai thần cõng hai ngọn núi đi.', vi_sao: 'Việc lớn làm bằng nhiều bước nhỏ, đều đặn, không dừng.' },
+  { so: 115, id: 'zh-mat-riu', ten: 'Mất rìu nghi hàng xóm', nguon: ZH('列子·說符'), vai: 'người mất rìu, con nhà hàng xóm', kn: 'xac_nhan', khop: 'ro',
+    tom_tat: 'Một người mất rìu, nghi con nhà hàng xóm. Nhìn dáng đi, nét mặt, lời nói của nó, thấy cái gì cũng giống kẻ trộm rìu. Rồi anh đào hố tìm thấy cái rìu. Hôm sau gặp lại, thấy đứa trẻ chẳng có gì giống kẻ trộm.', vi_sao: 'Đã nghĩ sẵn thì thấy gì cũng thành bằng chứng.' },
+  { so: 116, id: 'zh-doi-cay', ten: 'Dời cây lập tín', nguon: ZH('史記·商君列傳'), vai: 'Thương Ưởng, dân nước Tần', kn: 'noi_quy_y_thuc', khop: 'vua',
+    tom_tat: 'Thương Ưởng soạn xong luật mới, sợ dân không tin. Ông dựng cây gỗ ba trượng ở cửa nam chợ, hứa ai vác sang cửa bắc thưởng mười lạng vàng. Dân lạ, không ai làm. Ông nâng lên năm mươi lạng. Một người vác thử, được thưởng ngay năm mươi lạng. Sau đó luật mới ban ra.', vi_sao: 'Luật chỉ có sức khi người ta tin nó được giữ đúng.' },
+  { so: 117, id: 'zh-ran-chan', ten: 'Vẽ rắn thêm chân', nguon: ZH('戰國策·齊策二'), vai: 'mấy người hầu, bình rượu', kn: '3m', khop: 'vua',
+    tom_tat: 'Mấy người hầu được thưởng một bình rượu, thi vẽ rắn, ai xong trước được uống. Một người vẽ xong trước, cầm bình định uống, lại vẽ thêm chân cho rắn. Chưa xong thì người khác vẽ xong, giật bình: rắn làm gì có chân. Người vẽ chân mất rượu.', vi_sao: 'Làm thừa phần không ai cần thì mất cả phần đã làm xong (Muda).' },
 ]
 
 export const vangTheoKhaiNiem = (kn: string) => DANH_SACH_VANG.filter((v) => v.kn === kn).sort((a, b) => (a.khop === 'ro' ? 0 : 1) - (b.khop === 'ro' ? 0 : 1) || a.so - b.so)

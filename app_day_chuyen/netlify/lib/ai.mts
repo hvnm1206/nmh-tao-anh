@@ -13,7 +13,7 @@ export async function napNguyenVan(id?: string) {
     if (r.ok) v.van = (await r.text()).replace(/\{\{header[\s\S]*?\}\}/, '').replace(/\n{2,}/g, '\n').trim()
   } catch { /* không lấy được thì dùng tóm tắt trong kho */ }
 }
-const nguyenVan = (id?: string) => { const v = id ? NV_MAP[id] : undefined; return v?.van ? `\nNGUYÊN VĂN BẢN GỐC ("${v.ten_goc}"), kể lại bám sát bản này${v.wikisource ? ' (chữ Hán; phần cuối "世間之人亦復如是…/凡夫…" là lời giảng đạo của kinh, KHÔNG kể lại)' : ''}:\n${v.van}` : '' }
+const nguyenVan = (id?: string) => { const v = id ? NV_MAP[id] : undefined; return v?.van ? `\nNGUYÊN VĂN BẢN GỐC ("${v.ten_goc}"), kể lại bám sát bản này${v.wikisource ? ' (chữ Hán; phần cuối "世間之人亦復如是…/凡夫…" là lời giảng đạo của kinh, KHÔNG kể lại)' : /[\u4e00-\u9fff]/.test(v.van) ? ' (chữ Hán cổ; kể lại bằng tiếng Việt dễ hiểu, giữ đúng tình tiết và cách kết)' : ''}:\n${v.van}` : '' }
 import { DNA_IP, GIONG_NGU_NGON, TRUYEN_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
 import { moTaKhaiNiem, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { MO_TA_GIONG_NOI, type GiongNoi } from '../../src/du_lieu/giong.ts'

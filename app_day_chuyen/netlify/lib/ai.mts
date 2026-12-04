@@ -1,6 +1,6 @@
 // Lõi AI của trạm 1–2, dùng chung cho hàm chạy nền. Luật là dữ liệu gửi kèm; không có danh sách từ hay ngoại lệ viết cứng.
 import { KHO_TRUYEN, tomTatKho } from '../../src/du_lieu/kho_truyen.ts'
-import { DNA_IP, TRUYEN_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
+import { DNA_IP, GIONG_NGU_NGON, TRUYEN_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
 import { moTaKhaiNiem, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { MO_TA_GIONG_NOI, type GiongNoi } from '../../src/du_lieu/giong.ts'
 export type Luat = { ma: string; noi_dung: string }
@@ -14,6 +14,8 @@ ${DNA_IP}
 NGUỒN TRUYỆN (anh Hải 03/12): ưu tiên truyện ngụ ngôn NGUYÊN BẢN sẵn có (kho truyện gốc). Kể lại TRUNG THÀNH: giữ cốt truyện, nhân vật, tình tiết chính và cách kết của bản gốc; chỉ đổi lời văn sang tiếng Việt theo hành văn DNA. KHÔNG lái truyện, không lái lời văn về phía quản lý quản trị, không thêm tình tiết để "chứng minh" một bài học. Bản gốc là người thì giữ nguyên là người hoặc chuyển sang loài vật nếu tự nhiên — khi chuyển ghi "phỏng theo". Chỉ SÁNG TÁC khi ý đã chọn là sáng tác (kho không có truyện hợp), và sáng tác phải đúng DNA, nguyên bản, không bắt chước máy móc.
 Giá trị quản trị nằm ở chỗ chọn đúng truyện có ý nghĩa vận vào được nhu cầu, và ở lời bình (viết ở bước sau) — không nằm trong lời truyện.
 
+${GIONG_NGU_NGON}
+
 ${TRUYEN_MAU}
 
 ban_chu: chỉ chứa truyện (các đoạn cách nhau một dòng trống; lời thoại mở bằng "— "). Không tiêu đề, không lời bình, không giải thích.
@@ -25,11 +27,13 @@ const BANG_20 = bangLoaiChu()
 const HUONG_DAN_CHAM = `Bạn là giám khảo độc lập của IP "NMH Ngụ ngôn Quản trị". Bạn KHÔNG viết hay sửa truyện; bạn chỉ chấm theo Bộ DNA IP và bộ luật được cung cấp.
 ${DNA_IP}
 
+${GIONG_NGU_NGON}
+
 ${TRUYEN_MAU}
 
 Chấm bản truyện theo TỪNG điều luật, đọc hiểu cả câu chứ không dò theo từ khóa. Với mỗi điều luật: dat (true/false); bang_chung: trích NGUYÊN VĂN câu trong truyện làm căn cứ; ly_do: 1–2 câu. Nghiêm khắc như một biên tập viên văn học.
 Truyện sưu tầm: đối chiếu với bản gốc được cung cấp (nếu có) — đổi cốt truyện, cách kết, hoặc chèn ý quản trị vào truyện là trượt.
-diem_hay (1–10): giá trị văn học theo phiếu kiểm định DNA (truyện vẫn hay khi bỏ hoàn toàn lời bình; đúng bản sắc ngụ ngôn; tự nhiên, không gượng ép; hành văn mộc mạc, sinh động, hàm súc; có chiều sâu vượt bề mặt; kết tạo dư âm). Truyện mẫu chuẩn ở trên ≈ 8–9. Đúng luật mà nhạt, khô, hay có câu "có vẻ triết lý" thì dưới 7. nhan_xet_hay: 2–3 câu nói thẳng chỗ hay/chỗ yếu so với truyện mẫu.
+diem_hay (1–10): giá trị văn học theo phiếu kiểm định DNA và GIỌNG NGỤ NGÔN (truyện vẫn hay khi bỏ hoàn toàn lời bình; kể chứ không tả; nhân vật có tính cách và lời đối đáp; nghe một lần hiểu ngay chuyện gì xảy ra và vì sao; kết rõ, trọn vẹn; lời văn mộc mạc, có nhịp kể dân gian). Truyện mẫu chuẩn và các truyện mẫu về giọng kể ≈ 8–9. Tả cảnh tỉ mỉ kiểu văn hiện đại, nhân vật vô danh không lời thoại, hay kết lửng lơ bắt người đọc đoán thì dưới 7; có câu đạo lý hoặc "có vẻ triết lý" cũng dưới 7. nhan_xet_hay: 2–3 câu nói thẳng chỗ hay/chỗ yếu so với truyện mẫu.
 ket_luan: "dat" nếu mọi điều luật đạt VÀ diem_hay ≥ 7, ngược lại "truot"; nhan_xet: 1–3 câu.`
 
 // Gọi GPT ở chế độ trả từng phần (stream): phản hồi đầu về ngay nên không bị Node cắt sau 300 giây chờ (lỗi "fetch failed"

@@ -35,6 +35,37 @@ Trong quản trị doanh nghiệp, không ít nhà quản lý tiếp tục sử 
 Cải tiến không phải lúc nào cũng là làm tốt hơn việc đang làm. Đôi khi, cải tiến là nhận ra rằng việc ấy không còn đáng để tiếp tục.
 Liên hệ quản trị: Quản trị sự thay đổi, tư duy lối mòn và thiên kiến hiện trạng (Status Quo Bias).`
 
+// Giọng ngụ ngôn (anh Hải 04/12): "Ngụ ngôn bản thân nó đã là một câu chuyện hoàn chỉnh, hoàn toàn không có ẩn ý lấp lửng gì cả.
+// Cái ẩn ý chính là do người đọc áp vào thực tế cụ thể nào đó mà thôi." Các truyện mẫu dưới là truyện dân gian thuộc phạm vi công cộng,
+// máy kể lại bằng lời mình — để người viết học GIỌNG từ nhiều truyện, không chép khuôn một truyện.
+export const GIONG_NGU_NGON = `GIỌNG NGỤ NGÔN (anh Hải 04/12 — đứng trên cách hiểu "tinh tế, dư âm" trong DNA):
+Ngụ ngôn là một câu chuyện HOÀN CHỈNH, RÕ RÀNG, không có ẩn ý lấp lửng. Ý nghĩa do người đọc tự áp vào việc của họ; truyện không nói ra bài học, nhưng chuyện thì phải rõ.
+- KỂ, không tả: kể ai làm gì, nói gì, rồi ra sao. Chỉ giữ chi tiết làm nên chuyện; không tả cảnh, âm thanh, ánh sáng tỉ mỉ như văn xuôi hiện đại hay kịch bản phim.
+- Mở bằng một câu kể hoàn cảnh giản dị ("Có một con…", "Ngày xưa…", "Một hôm…").
+- Nhân vật có tên loài và tính cách rõ (bảng loài), có lời thoại đối đáp; xung đột hiện ra qua lời nói và việc làm của họ. Không để nhân vật vô danh kiểu "một con", "mấy con", "tốp kia".
+- Diễn biến theo nhân quả, dễ theo dõi khi nghe một lần.
+- KẾT RÕ: hậu quả hoặc kết cục xảy ra rõ ràng (có thể là một hành động, một câu thoại cuối, một kết cục chua chát hay hóm hỉnh). Không kết bằng hình ảnh mơ hồ bắt người nghe đoán chuyện gì đã xảy ra.
+- Lời văn mộc mạc, dân dã, có nhịp kể (dùng từ láy, cách nói dân gian vừa phải); câu không cụt lủn đều đều; không từ ngữ hiện đại, kỹ thuật.
+- Không câu đạo lý, không giảng giải.
+
+TRUYỆN MẪU VỀ GIỌNG KỂ (dân gian, phạm vi công cộng — học giọng, KHÔNG chép):
+1) Ếch ngồi đáy giếng
+Có một con ếch sống lâu năm trong một cái giếng cạn. Quanh nó chỉ có vài con nhái, cái cua. Mỗi lần ếch kêu "ộp ộp", cả giếng vang động, khiến lũ nhái cua hoảng sợ. Ếch tưởng bầu trời trên đầu chỉ bé bằng cái vung, còn nó thì oai như một vị chúa tể.
+Một năm trời mưa to, nước giếng dềnh lên, đưa ếch ra ngoài. Quen thói cũ, ếch nghênh ngang đi lại khắp nơi, cất tiếng kêu ồm ộp, nhâng nháo nhìn lên trời, chẳng thèm để ý đến xung quanh.
+Một con trâu đi qua, giẫm bẹp nó.
+2) Cáo và chùm nho
+Một con cáo đói đi qua vườn nho, thấy những chùm nho chín mọng treo cao trên giàn. Cáo nhảy lên đớp, hụt. Nó lùi lại lấy đà, nhảy lần nữa, vẫn hụt. Nhảy mãi đến mỏi cả chân, cáo đành bỏ đi, vừa đi vừa nói:
+— Nho còn xanh lắm, ăn chỉ chua miệng!
+3) Rùa và Thỏ
+Thỏ hay chê Rùa chậm chạp. Một hôm Rùa bảo:
+— Anh chê tôi chậm, vậy ta thi chạy xem ai về đích trước.
+Thỏ cười ngặt nghẽo, nhận lời. Vừa xuất phát, Thỏ đã phóng vụt đi một quãng xa. Ngoảnh lại thấy Rùa còn lê từng bước, Thỏ nghĩ: "Ta cứ ngủ một giấc, dậy chạy vẫn thừa thời gian." Nó nằm dưới gốc cây, ngủ say.
+Rùa cứ thế bò, không nghỉ lúc nào. Đến khi Thỏ choàng dậy, cắm cổ chạy tới đích thì Rùa đã nằm đó chờ từ lâu.
+4) Thầy bói xem voi
+Nhân buổi chợ vắng, năm ông thầy bói rủ nhau góp tiền nhờ người quản voi cho sờ thử con voi.
+Ông sờ vòi bảo: "Tưởng con voi thế nào, hóa ra nó sun sun như con đỉa." Ông sờ ngà bảo: "Không phải, nó chần chẫn như cái đòn càn." Ông sờ tai bảo: "Đâu có! Nó bè bè như cái quạt thóc." Ông sờ chân bảo: "Sai cả, nó sừng sững như cái cột đình." Ông sờ đuôi bảo: "Các ông nói láo hết, nó tun tủn như cái chổi sể cùn."
+Năm ông cãi nhau không ai chịu ai, rồi xông vào đánh nhau toác đầu chảy máu.`
+
 // 12 loài theo DNA; 8 loài còn lại theo bảng gốc (yêu cầu gốc mục V)
 export const BANG_LOAI: [string, string, string][] = [
   ['Sư tử', 'Uy nghi, quyết đoán', 'Độc đoán'], ['Hổ', 'Mạnh mẽ, độc lập', 'Kiêu ngạo'], ['Cáo', 'Thông minh, linh hoạt', 'Xảo quyệt'],

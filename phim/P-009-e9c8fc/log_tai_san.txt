@@ -1,0 +1,26 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-009-e9c8fc/tai_san/chuot_tung_trai.png 20.7s {"input_tokens":186,"input_tokens_details":{"image_tokens":0,"text_tokens":186},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1635}
+tạo phim/P-009-e9c8fc/tai_san/chuot_tung_trai_mo.png 19.5s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-009-e9c8fc/tai_san/chuot_tung_trai_nham.png 20.4s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-009-e9c8fc/tai_san/chuot_tung_trai_tu_tin.png 20.2s {"input_tokens":1154,"input_tokens_details":{"image_tokens":1024,"text_tokens":130},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2603}
+tạo phim/P-009-e9c8fc/tai_san/chuot_tung_trai_tu_tin_mo.png 18.9s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-009-e9c8fc/tai_san/chuot_gia.png 21.3s {"input_tokens":188,"input_tokens_details":{"image_tokens":0,"text_tokens":188},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1637}
+tạo phim/P-009-e9c8fc/tai_san/chuot_gia_mo.png 19.1s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-009-e9c8fc/tai_san/chuot_gia_nham.png 21.6s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-009-e9c8fc/tai_san/chuot_gia_diem_tinh.png 17.0s {"input_tokens":1154,"input_tokens_details":{"image_tokens":1024,"text_tokens":130},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2603}
+tạo phim/P-009-e9c8fc/tai_san/chuot_gia_diem_tinh_mo.png 19.4s {"input_tokens":1156,"input_tokens_details":{"image_tokens":1024,"text_tokens":132},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2605}
+tạo phim/P-009-e9c8fc/tai_san/phong_hop_duoi_san.png 26.4s {"input_tokens":184,"input_tokens_details":{"image_tokens":0,"text_tokens":184},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1316}
+tạo phim/P-009-e9c8fc/tai_san/c01.png 30.8s {"input_tokens":209,"input_tokens_details":{"image_tokens":0,"text_tokens":209},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1341}
+tạo phim/P-009-e9c8fc/tai_san/c04.png 28.6s {"input_tokens":197,"input_tokens_details":{"image_tokens":0,"text_tokens":197},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1329}
+giọng phim/P-009-e9c8fc/tai_san/l01.wav Achird
+giọng phim/P-009-e9c8fc/tai_san/l02.wav Achird
+giọng phim/P-009-e9c8fc/tai_san/l03.wav Despina
+giọng phim/P-009-e9c8fc/tai_san/l04.wav Despina
+giọng phim/P-009-e9c8fc/tai_san/l05.wav Despina
+giọng phim/P-009-e9c8fc/tai_san/l06.wav Achird
+giọng phim/P-009-e9c8fc/tai_san/l07.wav Achird
+giọng phim/P-009-e9c8fc/tai_san/l08.wav Schedar
+giọng phim/P-009-e9c8fc/tai_san/l09.wav Schedar
+giọng phim/P-009-e9c8fc/tai_san/t01.wav Rasalgethi
+giọng phim/P-009-e9c8fc/tai_san/t02.wav Rasalgethi

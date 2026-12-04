@@ -1,6 +1,7 @@
 import { Component, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './ma' // gắn mã truy cập vào mọi lệnh ghi/tốn tiền — phải nạp trước kho
 import App from './App.tsx'
 import { taiMayChu } from './kho'
 void taiMayChu()

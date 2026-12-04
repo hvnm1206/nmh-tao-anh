@@ -2,6 +2,7 @@
 // Tiến độ và kết quả ghi vào kho Blobs "viec" theo mã việc; app hỏi qua /api/viec/:id. Đóng trang thì máy vẫn chạy.
 import type { Config } from '@netlify/functions'
 import { getStore } from '@netlify/blobs'
+import { coMa } from '../lib/khoa.mts'
 import { GIA_ANH, NGAN_SACH_TAP, soAnhToiDa, uocTram45 } from '../../src/du_lieu/gia.ts'
 import { chamLoiBinh, kiemLoiBinh, theTuLoiBinh, type LoiBinh, chamTruyen, deXuatY, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
 
@@ -10,6 +11,7 @@ const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GI
 const SO_LAN = 3
 
 export default async (req: Request) => {
+  if (!coMa(req)) return // thiếu mã truy cập: không chạy GPT, không ghi gì
   const body = await req.json().catch(() => null) as null | { id: string; loai: 'tram2' | 'cham' | 'tram3' | 'y_truyen'; phieu?: Phieu; y_chon?: YTruyen; ghi_chu_y?: string; luat: Luat[]; gop_y?: string; ban_truoc?: string; truyen?: Truyen }
   if (!body || !/^[\w-]{8,64}$/.test(body.id ?? '') || !Array.isArray(body.luat) || JSON.stringify(body).length > 30000) return
   const kho = getStore({ name: 'viec', consistency: 'strong' })
@@ -34,7 +36,7 @@ export default async (req: Request) => {
     if (body.loai === 'tram3' && body.truyen) {
       // Trạm 3: phân cảnh; mã kiểm nguyên văn (PC-01) và cấu trúc (PC-02); sai thì làm lại kèm lỗi, tối đa 3 lần.
       // Lời bình trước (DNA: thẩm định truyện xong mới viết lời bình), rồi phân cảnh; thẻ cuối phim rút từ lời bình.
-      let lb: LoiBinh | null = null, lbNhanXet = '', gopLb: string | undefined
+      let lb: LoiBinh | null = null, lbNhanXet = '', gopLb: string | undefined, lbDat = false
       for (let lan = 1; lan <= 3; lan++) {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/3: đang viết…` })
         const phieuChu = body.phieu ? `nhu cầu: ${body.phieu.nhu_cau}; người xem: ${body.phieu.nguoi_xem ?? ''}; mục đích: ${body.phieu.muc_dich ?? ''}${body.phieu.ghi_chu ? `; ghi chú: ${body.phieu.ghi_chu}` : ''}` : ''
@@ -45,8 +47,14 @@ export default async (req: Request) => {
         chiPhi += tien(c.usage)
         const loiDai = kiemLoiBinh(v.lb)
         lb = v.lb; lbNhanXet = [c.nhan_xet, ...loiDai].join(' ')
-        if (c.dat && loiDai.length === 0) break
+        if (c.dat && loiDai.length === 0) { lbDat = true; break }
         gopLb = lbNhanXet
+      }
+      // Audit 04/12: lời bình chưa đạt sau 3 lần thì DỪNG chờ anh Hải, không phân cảnh, không dựng tiếp (trước đây giữ bản trượt và đi tiếp).
+      if (!lbDat) {
+        await ghi({ trang_thai: 'xong', ket_qua: { kich_ban: null, spec: null, nhan_vat: [], loi_binh: lb ? { ...lb, dat: false, nhan_xet: lbNhanXet } : null,
+          kiem: [`Lời bình chưa đạt sau 3 lần, máy dừng chờ anh: ${lbNhanXet}`], dat: false, lan: 3, chi_phi_usd: chiPhi } })
+        return
       }
       let gopY = body.gop_y
       for (let lan = 1; lan <= SO_LAN; lan++) {
@@ -64,7 +72,7 @@ export default async (req: Request) => {
           loi.push(`Vượt ngân sách: ${spec.anh.length} ảnh mới ≈ ${uoc.toFixed(2)} USD > ${NGAN_SACH_TAP} USD (tối đa ${soAnhToiDa(soCau)} ảnh, mỗi ảnh ≈ ${GIA_ANH} USD). Ảnh theo nhân vật — ${nvAnh}. Giảm biểu cảm, bớt nhân vật riêng, dùng lại bối cảnh hoặc gộp cảnh.`)
         }
         if (loi.length === 0 || lan === SO_LAN) {
-          await ghi({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, loi_binh: lb ? { ...lb, nhan_xet: lbNhanXet } : null, kiem: loi, dat: loi.length === 0, lan, chi_phi_usd: chiPhi, mo_hinh } })
+          await ghi({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, loi_binh: lb ? { ...lb, dat: true, nhan_xet: lbNhanXet } : null, kiem: loi, dat: loi.length === 0, lan, chi_phi_usd: chiPhi, mo_hinh } })
           return
         }
         gopY = loi.join('\n')

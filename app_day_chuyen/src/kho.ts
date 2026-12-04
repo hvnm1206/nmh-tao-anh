@@ -264,7 +264,7 @@ export type KetQuaPhanCanh = {
   kich_ban: { ten: string; nv: Record<string, Record<string, (string | null)[]>>; loi: Record<string, { ai: string; chu: string }>; canh: { kieu: string; anh?: string; nen?: string; loi: string[]; nv?: { id: string; bieu?: string }[]; hieu_ung?: string[] }[]; the: { nhom: string; tieu_de: string; y?: string[]; doan?: string; lien_he?: string; hoi: string } }
   spec: { anh: { ten: string; size: string; tu?: string; prompt: string }[]; chep_tu_tap_2d_ho: string[] }
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string }[]
-  loi_binh?: { van_ban: string; hoi?: string; khai_niem?: string; ung_dung?: string; lien_he: string; nhan_xet: string } | null
+  loi_binh?: { van_ban: string; hoi?: string; khai_niem?: string; ung_dung?: string; lien_he: string; nhan_xet: string; dat?: boolean } | null
   kiem: string[]; dat: boolean; lan: number; chi_phi_usd: number; luc?: string
 }
 // Sau khi anh duyệt C1: tự giao việc phân cảnh cho máy (dây chuyền kéo — trạm đủ đầu vào thì tự nhận việc).
@@ -324,7 +324,15 @@ export async function guiTram45(ma: string) {
     sua(ma, (t) => ({ ...t, gh: 'tai_san', lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 4, ghi_chu: 'Chạy lại trạm 4–5 (ảnh/tiếng đã có giữ nguyên).' }] }))
     return
   }
-  const { thu_muc } = await gh<{ thu_muc: string }>({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hanh_dong: 'tai_san', ma, kich_ban: pc.kich_ban, spec: pc.spec, nhan_vat: pc.nhan_vat }) })
+  const gui = (ve_lai?: boolean) => gh<{ thu_muc: string }>({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hanh_dong: 'tai_san', ma, kich_ban: pc.kich_ban, spec: pc.spec, nhan_vat: pc.nhan_vat, ve_lai }) })
+  let kq: { thu_muc: string }
+  try { kq = await gui() } catch (e) {
+    // Máy chủ chặn vẽ lặp: tập đã từng vẽ thì chỉ gửi khi anh xác nhận rõ số tiền
+    const loi = String((e as Error).message ?? e)
+    if (!loi.includes('cần anh xác nhận') || !confirm(`${loi}\n\nVẼ LẠI TOÀN BỘ?`)) throw e
+    kq = await gui(true)
+  }
+  const { thu_muc } = kq
   sua(ma, (t) => ({ ...t, thu_muc, gh: 'tai_san', lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 4, ghi_chu: `Đã giao trạm 4–5 cho GitHub (phim/${thu_muc}): vẽ ${pc.spec.anh.length} ảnh, đọc ${Object.keys(pc.kich_ban.loi).length + 2} câu.` }] }))
 }
 

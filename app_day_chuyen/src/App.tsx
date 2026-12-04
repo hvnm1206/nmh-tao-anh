@@ -178,7 +178,7 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
     theoDoiGh(tap.ma, setTienDo).catch((e) => setLoi(String((e as Error).message))).finally(() => setTienDo(''))
   }, [tap.ma, tap.gh]) // eslint-disable-line
   const chay = (f: () => Promise<unknown>, den?: number) => async () => { setLoi(''); setTienDo('Đang gửi việc…'); try { await f(); if (den) di(`/tap/${tap.ma}/${den}`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }
-  const uoc = tap.phan_canh ? uocTram45(tap.phan_canh.spec.anh.length, Object.keys(tap.phan_canh.kich_ban.loi).length + 2) : 0
+  const uoc = tap.phan_canh?.spec && tap.phan_canh.kich_ban ? uocTram45(tap.phan_canh.spec.anh.length, Object.keys(tap.phan_canh.kich_ban.loi).length + 2) : 0
   const tongChiPhi = Object.values(tap.chi_phi ?? {}).reduce((x, y) => x + y, 0)
   return (
     <>

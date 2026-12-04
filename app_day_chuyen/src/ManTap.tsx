@@ -111,7 +111,7 @@ function taiVe(ten: string, du_lieu: unknown) {
   const a = document.createElement('a'); a.href = url; a.download = ten; a.click(); URL.revokeObjectURL(url)
 }
 
-export function LoiBinhXem({ lb }: { lb: { van_ban: string; hoi?: string; khai_niem?: string; ung_dung?: string; lien_he: string; nhan_xet?: string } | null | undefined }) {
+export function LoiBinhXem({ lb }: { lb: { van_ban: string; hoi?: string; khai_niem?: string; ung_dung?: string; lien_he: string; nhan_xet?: string; dat?: boolean } | null | undefined }) {
   if (!lb) return null
   return (
     <div className="rounded-xl border border-[var(--vien)] bg-[#f6efe0] p-5 text-[#4a2e14]">
@@ -120,13 +120,20 @@ export function LoiBinhXem({ lb }: { lb: { van_ban: string; hoi?: string; khai_n
       {lb.hoi && <div className="mt-2 font-serif text-[15px] font-semibold leading-7">{lb.hoi}</div>}
       <div className="mt-2 text-sm italic">{lb.lien_he}</div>
       {lb.ung_dung && <div className="mt-3 border-t border-[#e6d6b8] pt-2 text-sm leading-6"><b>Ứng dụng (cho bài đăng, tài liệu — không đọc trong phim):</b> {lb.ung_dung}</div>}
-      {lb.nhan_xet && <div className="mt-3 border-t border-[#e6d6b8] pt-2 text-xs text-stone-600"><b>Giám khảo lời bình:</b> {lb.nhan_xet}</div>}
+      {lb.nhan_xet && <div className="mt-3 border-t border-[#e6d6b8] pt-2 text-xs text-stone-600"><b>Giám khảo lời bình{lb.dat === false ? ' (TRƯỢT)' : lb.dat ? ' (đạt)' : ''}:</b> {lb.nhan_xet}</div>}
     </div>
   )
 }
 
 export function PhanCanhXem({ pc }: { pc: KetQuaPhanCanh }) {
   const kb = pc.kich_ban
+  // Lời bình trượt giám khảo: máy dừng trước khi phân cảnh (audit 04/12) — chỉ có lời bình và lý do trượt
+  if (!kb || !pc.spec) return (
+    <div className="space-y-4">
+      <div className="rounded-lg bg-red-50 p-3 text-sm text-red-800"><b>Máy dừng chờ anh.</b> {pc.kiem.join(' · ')}</div>
+      <LoiBinhXem lb={pc.loi_binh} />
+    </div>
+  )
   const anhSan = new Set(pc.spec.chep_tu_tap_2d_ho)
   const theoTen = new Map(pc.spec.anh.map((a) => [a.ten, a]))
   const tenAi = (ai: string) => (ai === 'ke' ? 'Người kể' : pc.nhan_vat.find((n) => n.id === ai)?.loai ?? ai)

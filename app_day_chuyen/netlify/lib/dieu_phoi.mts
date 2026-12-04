@@ -1,6 +1,7 @@
 // Máy điều phối: chạy trên máy chủ theo lịch (5 phút/lần), không cần anh Hải mở app.
 // - Việc xong mà chưa ai mở trang tập → tự ghi kết quả vào tập và đẩy tập sang cổng/trạm kế (đúng như app làm khi đang mở).
-// - Việc lỗi hoặc treo → tự gửi lại MỘT lần; lần hai vẫn lỗi → dừng, ghi cảnh báo lên trang Tổng quan.
+// - Việc trạm 1–3 lỗi hoặc treo → KHÔNG tự gửi lại (gửi lại là tốn tiền GPT khi chưa hỏi — audit 04/12); ghi cảnh báo, chờ anh bấm.
+// - Trạm 4–5 (vẽ ảnh, tốn tiền) lỗi → không tự chạy lại; trạm 6 (dựng, không tốn tiền) lỗi → tự chạy lại một lần.
 // - Tập vượt ngân sách → cảnh báo.
 // Chỉ nhận kết quả đã xong quá 90 giây: nếu app đang mở, app đã tự nhận trước (tránh hai bên cùng ghi).
 import { getStore } from '@netlify/blobs'
@@ -14,39 +15,21 @@ type BaoCao = { luc: string; canh_bao: { ma: string; noi_dung: string; luc: stri
 const CHO_APP = 90_000, TREO_VIEC = 17 * 60_000, TREO_GH = 45 * 60_000, MAT_VIEC = 6 * 60_000
 const bayGio = () => new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 16) // giờ Việt Nam, cùng dạng với app
 const tuoi = (iso?: string) => (iso ? Date.now() - Date.parse(iso) : 0)
-const goc = () => Netlify.env.get('URL') || 'https://nmh-day-chuyen-phim.netlify.app'
 
-async function guiLaiViec(yeuCau: any) {
-  const id = crypto.randomUUID()
-  const r = await fetch(`${goc()}/api/may`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...yeuCau, id }) })
-  if (r.status >= 400) throw new Error(`gửi lại việc: ${r.status}`)
-  return id
-}
-
-function apKetQuaViec(t: Tap, v: any): { tap: Tap; giaoTram45: boolean } {
+function apKetQuaViec(t: Tap, v: any): { tap: Tap } {
   const kq = v.ket_qua, luc = bayGio(), ls = (x: object) => [...t.lich_su, { luc, hanh_dong: 'tram_xong', ...x }]
-  if (v.loai === 'y_truyen') return { giaoTram45: false, tap: { ...t, viec: undefined, y_truyen: { ds: kq.y, chi_phi_usd: kq.chi_phi_usd }, tram: 1, trang_thai: 'cho_duyet',
+  if (v.loai === 'y_truyen') return { tap: { ...t, viec: undefined, y_truyen: { ds: kq.y, chi_phi_usd: kq.chi_phi_usd }, tram: 1, trang_thai: 'cho_duyet',
     chi_phi: { ...t.chi_phi, t1: (t.chi_phi?.t1 ?? 0) + kq.chi_phi_usd },
     lich_su: ls({ tu: 1, den: 1, ghi_chu: `Trạm 1 xong (máy tự ghi): 3 ý truyện (${kq.y.map((x: any) => x.ten_tam).join(' · ')}). Chờ C0.` }) } }
-  if (v.loai === 'tram2') { const dat = kq.ket_luan === 'dat'; return { giaoTram45: false, tap: { ...t, ten: kq.ten, chu_de: kq.chu_de, truyen: { ...kq, luc }, tram: 2, viec: undefined,
+  if (v.loai === 'tram2') { const dat = kq.ket_luan === 'dat'; return { tap: { ...t, ten: kq.ten, chu_de: kq.chu_de, truyen: { ...kq, luc }, tram: 2, viec: undefined,
     chi_phi: { ...t.chi_phi, t12: (t.chi_phi?.t12 ?? 0) + kq.chi_phi_usd }, trang_thai: dat ? 'cho_duyet' : 'dang_lam',
     lich_su: ls({ tu: t.tram, den: 2, ghi_chu: dat ? `Trạm 1–2 xong (máy tự ghi): "${kq.ten}" đạt ở lần ${kq.lan}, chờ C1.` : `Trượt luật sau ${kq.lan} lần viết, không đưa lên C1.` }) } } }
   if (v.loai === 'tram3') {
-    const tuDong = kq.dat && uocTram45(kq.spec.anh.length, Object.keys(kq.kich_ban.loi).length + 2) <= NGAN_SACH_TAP
-    void tuDong // 04/12: máy điều phối không tự giao trạm 4–5 (tốn tiền); chờ anh Hải bấm
-    return { giaoTram45: false, tap: { ...t, viec: undefined, phan_canh: { ...kq, luc }, tram: kq.dat ? 4 : 3, trang_thai: 'dang_lam', thu_muc: undefined, gh: undefined, tai_san: undefined, phim: undefined,
+    return { tap: { ...t, viec: undefined, phan_canh: { ...kq, luc }, tram: kq.dat ? 4 : 3, trang_thai: 'dang_lam', thu_muc: undefined, gh: undefined, tai_san: undefined, phim: undefined,
       chi_phi: { ...t.chi_phi, t3: (t.chi_phi?.t3 ?? 0) + kq.chi_phi_usd },
       lich_su: ls({ tu: 3, den: kq.dat ? 4 : 3, ghi_chu: kq.dat ? `Trạm 3 xong (máy tự ghi): ${kq.kich_ban.canh.length} cảnh, cần vẽ ${kq.spec.anh.length} ảnh.` : `Trạm 3 chưa đạt sau ${kq.lan} lần: ${kq.kiem.join('; ')}` }) } }
   }
-  return { giaoTram45: false, tap: { ...t, viec: undefined } }
-}
-
-async function giaoTram45(t: Tap): Promise<Tap> {
-  const pc = t.phan_canh
-  const r = await fetch(`${goc()}/api/gh`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hanh_dong: 'tai_san', ma: t.ma, kich_ban: pc.kich_ban, spec: pc.spec, nhan_vat: pc.nhan_vat }) })
-  const d = await r.json() as { thu_muc?: string; loi?: string }
-  if (!d.thu_muc) throw new Error(d.loi ?? `giao trạm 4–5: ${r.status}`)
-  return { ...t, thu_muc: d.thu_muc, gh: 'tai_san', lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 4, ghi_chu: `Máy tự giao trạm 4–5 cho GitHub (phim/${d.thu_muc}): vẽ ${pc.spec.anh.length} ảnh.` }] }
+  return { tap: { ...t, viec: undefined } }
 }
 
 export async function dieuPhoi(): Promise<BaoCao> {
@@ -70,24 +53,14 @@ export async function dieuPhoi(): Promise<BaoCao> {
         const khoa = `viec:${t.viec}`
         const loiHoacTreo = v && (v.trang_thai === 'loi' || (v.trang_thai === 'dang_chay' && tuoi(v.cap_nhat) > TREO_VIEC))
         if (v?.trang_thai === 'xong' && tuoi(v.cap_nhat) > CHO_APP) {
-          const { tap, giaoTram45: giao } = apKetQuaViec(t, v)
-          t = tap; nhat(t.ma, `Ghi kết quả ${v.loai} vào tập`)
-          if (giao) { t = await giaoTram45(t); nhat(t.ma, 'Tự giao trạm 4–5 (trong ngân sách)') }
+          t = apKetQuaViec(t, v).tap; nhat(t.ma, `Ghi kết quả ${v.loai} vào tập`)
         } else if (!v && thay(khoa) > MAT_VIEC) {
           t = { ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: t.tram, ghi_chu: 'Việc gửi đi không tới máy (mất kết nối lúc gửi). Bấm chạy lại.' }] }
           canh(t.ma, `Trạm ${t.tram}: việc gửi đi bị mất, cần bấm chạy lại.`)
         } else if (loiHoacTreo) {
           const lyDo = v.trang_thai === 'loi' ? `lỗi: ${v.loi}` : 'treo quá 17 phút'
-          const k = `${t.ma}:${v.loai}`
-          if ((bc.thu_lai[k] ?? 0) < 1 && v.yeu_cau) {
-            bc.thu_lai[k] = (bc.thu_lai[k] ?? 0) + 1
-            const id = await guiLaiViec(v.yeu_cau)
-            t = { ...t, viec: id, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: t.tram, ghi_chu: `Máy tự gửi lại việc trạm ${t.tram} (lần trước ${lyDo}).` }] }
-            nhat(t.ma, `Gửi lại việc ${v.loai} (${lyDo})`)
-          } else {
-            t = { ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: t.tram, ghi_chu: `Trạm ${t.tram} ${lyDo} (đã tự chạy lại một lần). Cần xem.` }] }
-            canh(t.ma, `Trạm ${t.tram} ${lyDo}, đã tự chạy lại một lần vẫn không được.`)
-          }
+          t = { ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: t.tram, ghi_chu: `Trạm ${t.tram} ${lyDo}. Máy không tự chạy lại (tốn tiền); anh bấm chạy lại nếu muốn.` }] }
+          canh(t.ma, `Trạm ${t.tram} ${lyDo}. Chờ anh quyết, máy không tự chạy lại.`)
         }
       }
       // B. Trạm 4–6 trên GitHub
@@ -99,15 +72,16 @@ export async function dieuPhoi(): Promise<BaoCao> {
         const tenTram = buoc === 'tai_san' ? 'trạm 4–5' : 'trạm 6'
         const thuLai = async (lyDo: string) => {
           const kk = `${t.thu_muc}:${buoc}`
-          if ((bc.thu_lai[kk] ?? 0) < 1) {
+          if (buoc === 'dung' && (bc.thu_lai[kk] ?? 0) < 1) { // chỉ tự chạy lại bước dựng (không tốn tiền)
             bc.thu_lai[kk] = (bc.thu_lai[kk] ?? 0) + 1
             await ghiTep({ [`phim/${t.thu_muc}/ket_qua_${buoc}.json`]: JSON.stringify({ buoc, trang_thai: 'cho_chay_lai' }) }, `điều phối: ${t.thu_muc} chạy lại ${buoc}`)
             await chayWorkflow(t.thu_muc, buoc)
             t = { ...t, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: t.tram, ghi_chu: `Máy tự chạy lại ${tenTram} (lần trước ${lyDo}); ảnh/tiếng đã có giữ nguyên.` }] }
             nhat(t.ma, `Chạy lại ${tenTram} (${lyDo})`)
           } else {
-            t = { ...t, gh: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: t.tram, ghi_chu: `${tenTram} ${lyDo} (đã tự chạy lại một lần). Cần xem.` }] }
-            canh(t.ma, `${tenTram} ${lyDo}, đã tự chạy lại một lần vẫn không được.`)
+            const ghiChu = buoc === 'dung' ? `${tenTram} ${lyDo} (đã tự chạy lại một lần). Cần xem.` : `${tenTram} ${lyDo}. Máy không tự vẽ lại (tốn tiền); anh bấm "Chạy lại trạm 4–5" nếu muốn.`
+            t = { ...t, gh: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: t.tram, ghi_chu: ghiChu }] }
+            canh(t.ma, ghiChu)
           }
         }
         if (k?.trang_thai === 'xong' && tuoi(k.luc) > CHO_APP) {

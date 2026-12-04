@@ -3,7 +3,11 @@
 //   POST {hanh_dong:'dung', thu_muc}                         → chạy trạm 6
 //   GET  ?thu_muc=…                                           → {tai_san: ket_qua|null, dung: ket_qua|null}
 import type { Config } from '@netlify/functions'
-import { chayWorkflow, docTep, ghiTep } from '../lib/gh.mts'
+import { createHash } from 'node:crypto'
+import { getStore } from '@netlify/blobs'
+import { chayWorkflow, docTep, dsThuMucPhim, ghiTep } from '../lib/gh.mts'
+import { coMa, tuChoi } from '../lib/khoa.mts'
+import { uocTram45 } from '../../src/du_lieu/gia.ts'
 import { GIONG_KE, GIONG_LOI_BINH, phanGiong, type GiongNoi } from '../../src/du_lieu/giong.ts'
 
 type Loi = { ai: string; chu: string }
@@ -34,6 +38,20 @@ export default async (req: Request) => {
     if (body.hanh_dong === 'tai_san') {
       const { ma, kich_ban, spec, nhan_vat } = body as { ma: string; kich_ban: KichBan; spec: { anh: unknown[]; phong_cach: string; chep_tu_tap_2d_ho?: string[] }; nhan_vat: NhanVat[] }
       if (!/^[A-Za-z0-9-]{1,20}$/.test(ma) || !kich_ban?.loi || !Array.isArray(spec?.anh)) return Response.json({ loi: 'Thiếu dữ liệu' }, { status: 400 })
+      // Chặn vẽ lặp (audit 04/12, P-007 bị vẽ 3 lần): mỗi bộ ảnh của một tập chỉ được gửi vẽ một lần;
+      // tập đã từng vẽ thì phải có xác nhận "ve_lai" của anh Hải (trình duyệt hỏi kèm số tiền).
+      const s = getStore({ name: 'du_lieu', consistency: 'strong' })
+      const bamAnh = createHash('sha256').update(JSON.stringify(spec.anh)).digest('hex').slice(0, 16)
+      const daGui = (await s.list({ prefix: `ve/${ma}/` })).blobs.map((b) => b.key.split('/').pop())
+      if (daGui.includes(bamAnh)) return Response.json({ loi: 'Bộ ảnh này của tập đã gửi vẽ rồi. Muốn vẽ nốt ảnh còn thiếu thì dùng "Chạy lại trạm 4–5".', ma_loi: 'da_gui' }, { status: 409 })
+      const thuMucCu = (await dsThuMucPhim()).filter((x) => x.startsWith(`${ma}-`))
+      const uoc = uocTram45(spec.anh.length, Object.keys(kich_ban.loi).length + 2)
+      if ((thuMucCu.length || daGui.length) && body.ve_lai !== true)
+        return Response.json({ loi: `Tập ${ma} đã từng vẽ ảnh (${thuMucCu.map((x) => 'phim/' + x).join(', ') || daGui.length + ' lần'}). Vẽ lại toàn bộ ${spec.anh.length} ảnh, ước ${uoc.toFixed(2)} USD — cần anh xác nhận.`, ma_loi: 'can_xac_nhan', uoc, thu_muc_cu: thuMucCu }, { status: 409 })
+      if (!coMa(req)) return tuChoi()
+      // Khóa một lần: hai lần bấm liền nhau thì lần sau bị từ chối
+      const khoa = await s.setJSON(`ve/${ma}/${bamAnh}`, { luc: new Date().toISOString(), so_anh: spec.anh.length, uoc }, { onlyIfNew: true })
+      if (!khoa.modified) return Response.json({ loi: 'Bộ ảnh này vừa được gửi vẽ.', ma_loi: 'da_gui' }, { status: 409 })
       const thuMuc = `${ma}-${crypto.randomUUID().slice(0, 6)}`
       const { kb, giong } = themGiong(kich_ban, nhan_vat ?? [])
       const tep: Record<string, string> = {
@@ -41,10 +59,13 @@ export default async (req: Request) => {
         [`phim/${thuMuc}/spec.json`]: JSON.stringify({ ...spec, giong }, null, 1),
       }
       // Ảnh nhân vật đã có trong thư viện 2D (spec.chep_tu_tap_2d_ho): workflow tự chép sang trước khi vẽ → không vẽ lại.
-      await ghiTep(tep, `app: ${thuMuc} gửi trạm 4–5`)
-      await chayWorkflow(thuMuc, 'tai_san')
+      try {
+        await ghiTep(tep, `app: ${thuMuc} gửi trạm 4–5`)
+        await chayWorkflow(thuMuc, 'tai_san')
+      } catch (e) { await s.delete(`ve/${ma}/${bamAnh}`); throw e } // gửi không thành thì mở khóa để bấm lại được
       return Response.json({ thu_muc: thuMuc })
     }
+    if (!coMa(req)) return tuChoi()
     if (body.hanh_dong === 'chay_lai') { // chạy lại trên cùng thư mục: tệp đã có không làm lại (không tốn tiền hai lần)
       const tm = String(body.thu_muc ?? ''), buoc = body.buoc === 'dung' ? 'dung' : 'tai_san'
       if (!/^[A-Za-z0-9_-]{4,64}$/.test(tm)) return Response.json({ loi: 'thu_muc không hợp lệ' }, { status: 400 })

@@ -2,6 +2,7 @@
 // Thay cho lưu trong trình duyệt: đổi máy, đổi trình duyệt, mở nhiều tab vẫn thấy cùng dữ liệu.
 import type { Config } from '@netlify/functions'
 import { getStore } from '@netlify/blobs'
+import { coMa, tuChoi } from '../lib/khoa.mts'
 
 const kho = () => getStore({ name: 'du_lieu', consistency: 'strong' })
 
@@ -13,6 +14,7 @@ export default async (req: Request) => {
     const luat = await s.get('luat', { type: 'json' })
     return Response.json({ tap, luat }, { headers: { 'Cache-Control': 'no-store' } })
   }
+  if (!coMa(req)) return tuChoi() // ghi hoặc xóa: phải có mã truy cập
   if (req.method === 'DELETE') { // xóa một tập (dọn tập thử)
     const ma = new URL(req.url).searchParams.get('ma') ?? ''
     if (!/^[A-Za-z0-9-]{1,20}$/.test(ma)) return Response.json({ loi: 'Mã tập không hợp lệ' }, { status: 400 })

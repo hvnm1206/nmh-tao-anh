@@ -36,3 +36,10 @@ export async function chayWorkflow(thuMuc: string, buoc: 'tai_san' | 'dung') {
   const r = await gh('/actions/workflows/day_chuyen.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { thu_muc: thuMuc, buoc } }) })
   if (r.status !== 204) throw new Error(`GitHub chạy workflow: ${r.status} ${(await r.text()).slice(0, 200)}`)
 }
+
+// Danh sách thư mục trong phim/ (để biết một tập đã từng gửi vẽ hay chưa)
+export async function dsThuMucPhim(): Promise<string[]> {
+  const r = await gh('/contents/phim?ref=main')
+  if (!r.ok) throw new Error(`GitHub đọc phim/: ${r.status}`)
+  return ((await r.json()) as { name: string; type: string }[]).filter((x) => x.type === 'dir').map((x) => x.name)
+}

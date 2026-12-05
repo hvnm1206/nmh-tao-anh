@@ -40,7 +40,7 @@
    "ten": "bai_co_ven_bien",
    "size": "1536x1024",
    "background": "opaque",
-   "prompt": "Background scene only, no characters: A flat 2D Aegean coastal meadow in warm daylight, with low Mediterranean scrub inland, a pale limestone shelf, and a strip of calm blue sea beyond. Leave a broad, unobstructed patch of short grass in the lower center for a deer lying down. No animals, people, boats, or lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+   "prompt": "Background scene only, no characters: A flat 2D Aegean coast seen from the sea, warm daylight. FOREGROUND (bottom edge, nearest the viewer): calm blue shallow sea water and a few low pale limestone rocks. MIDDLE: a broad flat shelf of short coastal grass, left empty in the lower center for a deer. BACKGROUND (far from the sea): low Mediterranean scrub, an inland dirt path and gentle hills. No sea on the horizon behind the grass. No animals, people, boats, or lettering. Flat cartoon background art."
   },
   {
    "ten": "c01",
@@ -49,7 +49,7 @@
    "tu": [
     "huou"
    ],
-   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration of an Aegean shore in warm morning light. A tawny, white-spotted fallow doe, huou, grazes on a narrow shelf of coastal grass. Her body runs parallel to the shore, her healthy right eye turned toward a gap in the inland scrub and her cloudy left eye facing the calm blue sea. A slightly elevated view shows the empty inland path, pale limestone, and quiet water in one continuous landscape. No dogs, boats, lettering, or symbols. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration of an Aegean coast seen from the sea, warm morning light. FOREGROUND, nearest the viewer: calm blue sea water and low pale rocks along the bottom of the frame. MIDDLE: a narrow shelf of coastal grass where the tawny, white-spotted fallow doe, huou, grazes in profile facing screen LEFT, body parallel to the shore. The viewer sees her LEFT side, so her cloudy pale left eye faces the viewer and the sea. Her clear right eye is on the hidden side, facing the BACKGROUND: the empty inland path and Mediterranean scrub behind her. No sea behind her. No dogs, boats, lettering, or symbols. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
   },
   {
    "ten": "c02",
@@ -64,7 +64,7 @@
    "tu": [
     "huou"
    ],
-   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D view at the edge of an Aegean coastal meadow. In the foreground, the tawny, white-spotted fallow doe, huou, buckles into the grass after being struck, with no visible wound or blood. Her cloudy left eye is visible in profile. Beyond a narrow strip of pale rock, the nearby wooden boat carries sailors in plain linen tunics looking toward the shore. Warm daylight and an unbroken blue sea keep the geography clear. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D view of an Aegean shore seen from the sea. FOREGROUND, nearest the viewer: a small wooden boat on calm blue water, its sailors in plain linen tunics seen partly from behind, looking toward the shore. BEYOND the boat, on the grassy shore: the tawny, white-spotted fallow doe, huou, buckles into the grass after being struck, no visible wound or blood, her head facing screen LEFT so the viewer sees her LEFT side and her cloudy pale left eye, which faces the sea and the boat. BACKGROUND behind her: inland scrub and gentle hills, no sea behind her. Warm daylight. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
   }
  ],
  "giong": [

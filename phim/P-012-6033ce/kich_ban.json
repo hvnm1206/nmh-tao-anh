@@ -1,0 +1,229 @@
+{
+ "ten": "Cáo mượn oai hùm",
+ "toc_do": 1,
+ "nv": {
+  "ho": {
+   "thuong": [
+    "ho",
+    null,
+    "ho_nham"
+   ]
+  },
+  "cao": {
+   "thuong": [
+    "cao",
+    "cao_mo",
+    "cao_nham"
+   ],
+   "tu_tin": [
+    "cao_tu_tin",
+    "cao_tu_tin_mo",
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Một hôm, Hổ đi kiếm mồi, bắt được Cáo."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Cáo bảo:"
+  },
+  "l03": {
+   "ai": "cao",
+   "chu": "Ông chớ ăn tôi."
+  },
+  "l04": {
+   "ai": "cao",
+   "chu": "Trời sai tôi đứng đầu muông thú."
+  },
+  "l05": {
+   "ai": "cao",
+   "chu": "Ông ăn tôi là trái lệnh Trời đấy."
+  },
+  "l06": {
+   "ai": "cao",
+   "chu": "Không tin thì để tôi đi trước, ông theo sau,"
+  },
+  "l07": {
+   "ai": "cao",
+   "chu": "xem muông thú gặp tôi có con nào dám đứng lại không!"
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Hổ nghe có lý, bèn đi theo Cáo."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Muông thú trông thấy cả hai thì bỏ chạy hết."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Hổ chẳng hay chúng chạy vì sợ mình, cứ tưởng chúng sợ Cáo."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_mon_khe_rung",
+   "loi": [
+    "l02",
+    "l03",
+    "l04"
+   ],
+   "nv": [
+    {
+     "id": "cao",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "lac_dau",
+       "tre": 0.1
+      }
+     ],
+     "bieu": "tu_tin"
+    },
+    {
+     "id": "ho",
+     "x": 1280,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "giat_minh",
+       "tre": 0.8
+      }
+     ]
+    }
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_mon_khe_rung",
+   "loi": [
+    "l05",
+    "l06",
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "cao",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "tu_tin"
+    },
+    {
+     "id": "ho",
+     "x": 1280,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "gat_dau",
+       "tre": 3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l05"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Trong lãnh đạo và quản lý, thấy người khác làm theo chưa có nghĩa là biết vì sao.",
+  "doan": "Tưởng họ tin vào hướng đi trong khi họ chỉ ngại trái ý cấp trên là một sai lệch quy kết. Quyền hạn có thể giữ nề nếp, nhưng làm đúng phần việc chưa hẳn là muốn đi cùng.",
+  "lien_he": "Liên hệ quản trị: lãnh đạo và quản lý — Leadership và Management; VTCC MC3",
+  "hoi": "",
+  "khai_niem": "lãnh đạo và quản lý",
+  "loi": [
+   "t01"
+  ]
+ }
+}

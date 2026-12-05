@@ -1,0 +1,216 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "ho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A single adult tiger in natural quadrupedal anatomy, standing on all four paws in right-facing profile with its right flank visible. A broad head, rounded ears, powerful shoulders, orange fur with black stripes, and a white cheek ruff. One forked black stripe marks the visible shoulder. Flat 2D illustration, no clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "ho_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ho",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "cao",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A single adult red fox in natural quadrupedal anatomy, standing on all four paws in right-facing profile with its right flank visible. A slender muzzle, pointed ears, russet fur, dark lower legs, and a bushy tail with a bright white tip. Flat 2D illustration, no clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cao_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cao",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "cao_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cao",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "cao_tu_tin",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cao",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: tu_tin. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "cao_tu_tin_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cao_tu_tin",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "loi_mon_khe_rung",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A flat 2D woodland ravine in ancient central China. Leave an uninterrupted stretch of ochre dirt trail open across the lower center for the characters. Low ferns and exposed oak roots sit at the foreground edges. Bamboo, mature oaks, and weathered gray limestone recede into the background. Soft morning light filters through the canopy. No characters, no text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ho",
+    "cao"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame flat 2D illustration in a wooded ravine in ancient central China. On the left side of the foreground, a large tiger faces screen right with its right flank visible and one forepaw planted lightly across a fox's back. On the right side of the foreground, the smaller fox crouches low on the ochre trail, also facing screen right with its right flank visible. Ferns and exposed oak roots frame the encounter, while bamboo and gray limestone rise in the background. A narrow shaft of morning light draws the eye to the two animals. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "cao",
+    "ho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One wide, full-frame flat 2D illustration of a dirt track threading through oak and bamboo woodland in ancient central China. In the foreground, the fox walks toward screen right, with its right flank visible and its tail trailing low. The tiger follows several paces behind on the left side of the frame, also facing screen right with its right flank visible. Leave a clear stretch of bare track between them so the order of travel reads instantly. Moss-covered rocks and a shallow ravine fill the background under dappled morning light. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "cao",
+    "ho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame flat 2D illustration of a sunlit oak-and-bamboo clearing in ancient central China. Along the foreground trail, the tiger is on the left and the fox leads on the right, both facing screen right with their right flanks visible. A muntjac in the right foreground bounds toward the edge of the clearing, twisting its head back to look directly at the tiger rather than at the nearer fox. A hare darts toward the lower right edge and a pheasant bursts upward beside the ferns. Keep the tiger large and unobstructed so the cause of the animals' flight is easy to read. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ho",
+    "cao"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame flat 2D illustration on a winding trail through oak and bamboo woodland in ancient central China. The tiger fills the left foreground, facing screen right with its right cheek and flank visible, its gaze fixed on the fox directly ahead in the right foreground. The fox keeps walking toward screen right with its right flank visible, head held high and white tail tip catching the light. Behind them, the clearing is empty except for disturbed fern fronds and settling dust. Soft morning light picks out the fox while the tiger regards it with quiet admiration. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Một hôm, Hổ đi kiếm mồi, bắt được Cáo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Cáo bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "cao",
+   "text": "Ông chớ ăn tôi.",
+   "google": {
+    "giong": "Laomedeia",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 245
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "cao",
+   "text": "Trời sai tôi đứng đầu muông thú.",
+   "google": {
+    "giong": "Laomedeia",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 245
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "cao",
+   "text": "Ông ăn tôi là trái lệnh Trời đấy.",
+   "google": {
+    "giong": "Laomedeia",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 245
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "cao",
+   "text": "Không tin thì để tôi đi trước, ông theo sau,",
+   "google": {
+    "giong": "Laomedeia",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 245
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "cao",
+   "text": "xem muông thú gặp tôi có con nào dám đứng lại không!",
+   "google": {
+    "giong": "Laomedeia",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 245
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Hổ nghe có lý, bèn đi theo Cáo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Muông thú trông thấy cả hai thì bỏ chạy hết.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Hổ chẳng hay chúng chạy vì sợ mình, cứ tưởng chúng sợ Cáo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Trong lãnh đạo và quản lý, thấy người khác làm theo chưa có nghĩa là biết vì sao. Tưởng họ tin vào hướng đi trong khi họ chỉ ngại trái ý cấp trên là một sai lệch quy kết. Quyền hạn có thể giữ nề nếp, nhưng làm đúng phần việc chưa hẳn là muốn đi cùng.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

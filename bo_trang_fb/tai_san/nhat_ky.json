@@ -34,5 +34,23 @@
    },
    "total_tokens": 1686
   }
+ },
+ {
+  "loai": "anh",
+  "ten": "bia2",
+  "giay": 22.86,
+  "usage": {
+   "input_tokens": 408,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 408
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1540
+  }
  }
 ]

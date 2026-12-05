@@ -112,8 +112,9 @@ gm.onFrame(t => {
   const cuoi = D.canh[D.canh.length - 1], i0 = D.canh.findIndex(c => t >= c.bd && t < c.kt), i = i0 < 0 && t >= cuoi.kt ? D.canh.length - 1 : i0, c = D.canh[i];
   if (c) { veCanh(c, t, 1); const n = D.canh[i + 1], X = .4; if (n && t > c.kt - X) veCanh(n, t, sm(t, c.kt - X, c.kt)); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = 'rgba(0,0,0,' + cl((1 - sm(t, 0, 1)) + 0.58 * sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, 1080);
-  $('td').style.opacity = sm(t, .5, 1.1) * (1 - sm(t, 3.2, 3.9));
+  // Reels: khung đầu phải có hình và tên truyện ngay, không mở bằng màn đen (người xem quyết định lướt trong 1–3 giây)
+  ctx.fillStyle = 'rgba(0,0,0,' + cl(0.58 * sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, 1080);
+  $('td').style.opacity = 1 - sm(t, 3.2, 3.9);
   // lời kể: phụ đề dưới; lời nhân vật: bong bóng trên đầu người nói
   const l = D.loi.find(l => t >= l.bd - .1 && t < l.kt + .35);
   $('pd').textContent = l && l.ai === 'ke' ? l.chu : '';

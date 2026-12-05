@@ -95,7 +95,7 @@ function mayNV(c, t) { // máy quay cảnh nhân vật: đẩy nhẹ, nghiêng v
   let cx = c.tam || 960, z = 1.0 + .035 * sm(t, c.bd, c.kt), w = 0, sx = cx;
   for (const l of D.loi) { const n = c.nv.find(n => n.id === l.ai); if (!n) continue; const q = sm(t, l.bd - .45, l.bd + .15) * (1 - sm(t, l.kt + .1, l.kt + .7)); if (q > w) { w = q; sx = n.x + dongTac(c, n, t).dx; } }
   z += .08 * w + (c.gan ? .5 : 0); const W = 1920 * 1.2 / 2, H = 1080 * 1.2 / 2;   // nền phóng 1,2 lần; giữ khung hình luôn nằm trong nền
-  return { cx: cl(lp(cx, lp(cx, sx, c.gan ? .9 : .45), c.gan ? 1 : w), 960 - W + 960 / z, 960 + W - 960 / z), cy: cl(c.gan ? CY - .62 * Math.max(...c.nv.map(n => n.h)) : 560, 540 - H + 540 / z, 540 + H - 540 / z), z }; }
+  return { cx: cl(lp(cx, lp(cx, sx, c.gan ? .9 : .45), c.gan ? 1 : w), 960 - W + 960 / z, 960 + W - 960 / z), cy: cl(c.gan ? CY - 60 - .5 * Math.max(...c.nv.map(n => { const b = B[D.nv[n.id][n.bieu || 'thuong'][0]]; return b ? Math.min(n.h, b.h * 1000 / b.w) : n.h; })) : 560, 540 - H + 540 / z, 540 + H - 540 / z), z }; }
 
 // Lớp chuyển động nhẹ cho cảnh (vẽ bằng mã, không tốn tiền): mỗi hạt là hàm của thời gian nên dựng khung nào cũng ra đúng một hình
 const R = (() => { let x = 12345; return () => (x = (x * 16807) % 2147483647) / 2147483647; })(), HAT = Array.from({ length: 220 }, () => [R(), R(), R(), R()]);
@@ -132,7 +132,7 @@ function veCanh(c, t, a) {
     const M = mayNV(c, t); ctx.translate(960, 540); ctx.scale(M.z, M.z); ctx.translate(-M.cx, -M.cy); c._M = M;
     phu(I[c.nen], 1.2, 0, 0);
     for (const n of [...c.nv].sort((a, b) => a.h - b.h)) {
-      const [ten, goc] = anhNV(c, n, t), b = B[goc], k = n.h / b.h, img = I[ten];
+      const [ten, goc] = anhNV(c, n, t), b = B[goc], k = Math.min(n.h / b.h, 1000 / b.w), img = I[ten]; // dáng nằm/ngang: giới hạn bề ngang
       const noi = D.loi.some(l => l.ai === n.id && t >= l.bd && t < l.kt), nhun = noi ? Math.abs(Math.sin(t * 9)) * 5 : 0;
       const tho = 1 + .008 * Math.sin(t * 2.2 + n.x * .01); let rung = 0;
       const lr = D.loi.find(l => l.rung && l.ai === n.id && t > l.bd && t < l.bd + .5); if (lr) rung = Math.sin(t * 70) * 8 * (1 - (t - lr.bd) / .5);
@@ -156,7 +156,7 @@ gm.onFrame(t => {
   $('pd').textContent = l && l.ai === 'ke' ? l.chu : '';
   const cc = l && D.canh[l.canh], n = cc && cc.nv && cc.nv.find(n => n.id === l.ai);
   if (n && cc._M && t < cc.kt) {
-    const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + ((n._x ?? n.x) - M.cx) * M.z, hy = 540 + (CY - n.h - 50 - M.cy) * M.z;
+    const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + ((n._x ?? n.x) - M.cx) * M.z, hy = 540 + (CY - Math.min(n.h, b.h * 1000 / b.w) - 50 - M.cy) * M.z;
     bs.textContent = l.chu; const w = bb.offsetWidth, h = bb.offsetHeight;
     const x = cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, 24, 1080 - h - 40);
     const p = sm(t, l.bd - .1, l.bd + .12), q = 1 - sm(t, l.kt + .15, l.kt + .35);

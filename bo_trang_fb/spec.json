@@ -12,6 +12,12 @@
    "size": "1024x1024",
    "background": "opaque",
    "prompt": "Portrait for a round profile picture: a real wise-looking brown owl (natural owl, no glasses, no clothes), head and upper body, facing the viewer, large warm amber eyes, slightly tilted head with a hint of a friendly smile in the eyes, perched on a branch. Plain soft cream background with a thin circle of green leaves around the edge. The owl's face is exactly in the center of the image and fills about half of it."
+  },
+  {
+   "ten": "bia2",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "VERY WIDE panoramic banner composition. All the action sits ONLY inside a horizontal band from 30% to 72% of the image height; the top 30% is plain open sky with soft clouds, the bottom 28% is plain green grass with nothing in it. In the exact CENTER of that band: a wide blank rectangular cream-colored wooden signboard with a thin brown frame, facing the viewer straight-on (not tilted), completely EMPTY surface (no writing, no marks), about 55% of the image width. Many different animals hold it up together, each in its natural way, all of them small and close around the board, inside the band: an elephant lifts one end with its trunk, a water buffalo pushes it up with its horns, a monkey hangs from a top corner grinning, a small mouse sits on top, a tortoise props a lower corner on its shell, a rooster flaps on the other end, a fox and a rabbit push from below, an owl perched on a top corner, two crows tugging small ropes just above the board. Playful, funny expressions, teamwork. Background: Vietnamese countryside, rice fields and a bamboo grove far on both sides, soft morning light. Wide empty landscape continues to the far left and far right edges."
   }
  ],
  "giong": []

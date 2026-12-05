@@ -223,5 +223,59 @@
   "ten": "t01",
   "ky_tu": 199,
   "giay": 1.677
+ },
+ {
+  "loai": "anh",
+  "ten": "bai_co_ven_bien",
+  "giay": 18.955,
+  "usage": {
+   "input_tokens": 257,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 257
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1389
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c01",
+  "giay": 20.35,
+  "usage": {
+   "input_tokens": 1373,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 349
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 2505
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c03",
+  "giay": 27.646,
+  "usage": {
+   "input_tokens": 1371,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 347
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 2503
+  }
  }
 ]

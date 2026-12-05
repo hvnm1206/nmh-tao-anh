@@ -1,20 +1,11 @@
 mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
 dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
-tạo phim/P-011-f10cef/tai_san/huou.png 17.0s {"input_tokens":314,"input_tokens_details":{"image_tokens":0,"text_tokens":314},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1763}
-tạo phim/P-011-f10cef/tai_san/huou_mo.png 17.6s {"input_tokens":1220,"input_tokens_details":{"image_tokens":1024,"text_tokens":196},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2669}
-tạo phim/P-011-f10cef/tai_san/huou_nham.png 15.5s {"input_tokens":1220,"input_tokens_details":{"image_tokens":1024,"text_tokens":196},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2669}
-tạo phim/P-011-f10cef/tai_san/huou_dau_xot.png 16.6s {"input_tokens":1218,"input_tokens_details":{"image_tokens":1024,"text_tokens":194},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2667}
-tạo phim/P-011-f10cef/tai_san/huou_dau_xot_mo.png 14.7s {"input_tokens":1220,"input_tokens_details":{"image_tokens":1024,"text_tokens":196},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2669}
-tạo phim/P-011-f10cef/tai_san/bai_co_ven_bien.png 17.2s {"input_tokens":235,"input_tokens_details":{"image_tokens":0,"text_tokens":235},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1367}
-tạo phim/P-011-f10cef/tai_san/c01.png 19.2s {"input_tokens":1335,"input_tokens_details":{"image_tokens":1024,"text_tokens":311},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2467}
-tạo phim/P-011-f10cef/tai_san/c02.png 24.8s {"input_tokens":245,"input_tokens_details":{"image_tokens":0,"text_tokens":245},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1377}
-tạo phim/P-011-f10cef/tai_san/c03.png 23.8s {"input_tokens":1332,"input_tokens_details":{"image_tokens":1024,"text_tokens":308},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2464}
-giọng phim/P-011-f10cef/tai_san/l01.wav Achird
-giọng phim/P-011-f10cef/tai_san/l02.wav Achird
-giọng phim/P-011-f10cef/tai_san/l03.wav Achird
-giọng phim/P-011-f10cef/tai_san/l04.wav Achird
-giọng phim/P-011-f10cef/tai_san/l05.wav Achird
-giọng phim/P-011-f10cef/tai_san/l06.wav Achird
-giọng phim/P-011-f10cef/tai_san/l07.wav Achernar
-giọng phim/P-011-f10cef/tai_san/l08.wav Achernar
-giọng phim/P-011-f10cef/tai_san/t01.wav Rasalgethi
+có rồi phim/P-011-f10cef/tai_san/huou.png
+có rồi phim/P-011-f10cef/tai_san/huou_mo.png
+có rồi phim/P-011-f10cef/tai_san/huou_nham.png
+có rồi phim/P-011-f10cef/tai_san/huou_dau_xot.png
+có rồi phim/P-011-f10cef/tai_san/huou_dau_xot_mo.png
+tạo phim/P-011-f10cef/tai_san/bai_co_ven_bien.png 19.0s {"input_tokens":257,"input_tokens_details":{"image_tokens":0,"text_tokens":257},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1389}
+tạo phim/P-011-f10cef/tai_san/c01.png 20.4s {"input_tokens":1373,"input_tokens_details":{"image_tokens":1024,"text_tokens":349},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2505}
+có rồi phim/P-011-f10cef/tai_san/c02.png
+tạo phim/P-011-f10cef/tai_san/c03.png 27.6s {"input_tokens":1371,"input_tokens_details":{"image_tokens":1024,"text_tokens":347},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2503}

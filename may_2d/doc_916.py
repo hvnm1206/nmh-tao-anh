@@ -38,8 +38,8 @@ def khung(dong_duoi):
         kn = L['khai_niem'][0].upper() + L['khai_niem'][1:]
         y = viet(d, kn, font(True, 44), y + 22, PHU, gian=1.2)
     bd = L.get('ban_do')
-    if bd:  # bản đồ quản trị: phim này là mảnh nào trong vòng 7 tầng
-        y = viet(d, f"Bản đồ quản trị · {bd['so']}/7 {bd['ten']}" + (f" · {bd['he']}" if bd.get('he') else ''), font(True, 28), y + 6, NHAN)
+    if bd:  # ngôi nhà quản trị: phim này là viên gạch nào
+        y = viet(d, f"Ngôi nhà quản trị · {bd['nhan']}" + (f" · {bd['he']}" if bd.get('he') else ''), font(True, 28), y + 6, NHAN)
     if L.get('hoi'): viet(d, L['hoi'], font(False, 34), y + 22, NHAN, gian=1.3)
     if L.get('bq'):  # dòng bản quyền, luôn hiện ở đáy khung dọc
         f = font(False, 26); w = d.textlength(L['bq'], font=f); d.text(((W - w) / 2, H - 78), L['bq'], font=f, fill=NHAN)

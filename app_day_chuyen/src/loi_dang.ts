@@ -28,8 +28,8 @@ export function soanLoiDang(tap: Tap): string {
   const dong: string[] = [ten]
   if (vang) dong.push(cauDau(vang.tom_tat))
   if (kn) dong.push('', `Khái niệm: ${kn.ten[0].toUpperCase() + kn.ten.slice(1)}.${vang ? ' ' + vang.vi_sao : ''}`)
-  const tg = tangCua(kn?.id), hm = heMe(kn?.id) // bản đồ quản trị: người đọc thấy phim này là mảnh nào trong vòng quản trị
-  if (kn && tg) dong.push(`Bản đồ quản trị: ${tg.so}/7 ${tg.ten}${hm && hm.vai !== 'hệ thống' ? ` › ${hm.he}` : ''} › ${kn.ten}.`)
+  const tg = tangCua(kn?.id), hm = heMe(kn?.id) // ngôi nhà quản trị: người đọc thấy phim này là viên gạch nào
+  if (kn && tg) dong.push(`Ngôi nhà quản trị: ${tg.nhan}${hm && hm.vai !== 'hệ thống' ? ` › ${hm.he}` : ''} › ${kn.ten}.`)
   if (hoi) dong.push('', hoi)
   if (vang) dong.push('', `Truyện gốc: ${nguonNgan(vang.id, vang.nguon)}`)
   dong.push(['#NgụNgônQuảnTrị', kn ? hashtag(kn.ten) : '', hm && hm.vai !== 'hệ thống' ? hashtag(hm.he) : '', '#QuảnTrị'].filter(Boolean).join(' '))

@@ -160,13 +160,16 @@ Chuyển bản chữ ĐÃ DUYỆT thành phân cảnh. Quy tắc:
 3. Cảnh "nv": chọn nền trong danh sách bối cảnh, danh sách nhân vật có mặt (tối đa 4) kèm biểu cảm. Cảnh "tranh": viết mo_ta_anh bằng TIẾNG ANH, tả MỘT cảnh duy nhất trọn khung hình, bối cảnh tự nhiên đúng vùng miền của truyện gốc (không văn phòng, không thành phố hiện đại) (không chia ô, không lưới, không khung viền, không phải trang truyện tranh — đừng dùng các từ panel/comic page/diptych/split), bố cục, hành động, ánh sáng, nhân vật nào có mặt (ghi mã nhân vật vào nv_trong_tranh); không có chữ trong tranh. Nhiều cá thể cùng một loài trong tranh: tất cả giữ đúng thiết kế của ảnh tham chiếu loài đó (cùng giới, cùng dáng, cùng nét mặt), chỉ khác nhau một chi tiết tự nhiên nhỏ (cỡ, vết lông). Đàn/bầy làm nền vẽ thẳng trong tranh, không cần mã nhân vật. PHƯƠNG HƯỚNG THEO KHUNG HÌNH: khi chi tiết truyện phụ thuộc phía (mắt/bên nào, quay về đâu, cái gì ở bên nào), tả theo con mắt NGƯỜI XEM, không theo trái/phải của nhân vật: nói rõ cái gì ở TIỀN CẢNH (sát người xem), cái gì ở HẬU CẢNH, bên trái hay phải khung, và mắt/bên thân nào người xem nhìn thấy. Phải khớp hướng mặt của ảnh nhân vật: nhân vật quay mặt sang TRÁI khung thì người xem thấy nửa thân TRÁI của nó (nửa phải bị che, hướng về hậu cảnh); quay sang PHẢI thì thấy nửa thân PHẢI. Vì vậy thứ mà nửa thân nhìn thấy được hướng tới phải đặt ở TIỀN CẢNH, thứ mà nửa bị che hướng tới đặt ở HẬU CẢNH.
 4. Nhân vật (nhan_vat): chỉ những vai có thoại hoặc cần thần thái. Mã ngắn không dấu (ví dụ "vet", "vet_dau_dan"). Mô tả hình bằng tiếng Anh theo Chuẩn 1.1: loài vật vẽ TỰ NHIÊN đúng loài (đúng hình dáng, tư thế, không quần áo, không đồ vật của người, không đứng hai chân như người trừ loài vốn thế), nêu một nét nhận diện tự nhiên (màu lông, vết đốm, cỡ); người mặc trang phục theo thời và nơi của truyện gốc; hướng mặt; cỡ (lon/vua/nho); danh sách biểu cảm cần dùng (luôn có "thuong"); giọng nói (giong_noi) theo mô tả: ` + MO_TA_GIONG_NOI + `
 5. Bối cảnh (boi_canh): nền cho cảnh "nv", tả bằng tiếng Anh, không có nhân vật, chừa khoảng đất trống giữa dưới; nếu truyện phụ thuộc phương hướng thì bố trí tiền cảnh/hậu cảnh theo đúng quy tắc phương hướng ở mục 3.
-6. Hiệu ứng nhẹ cho mỗi cảnh, chọn từ: mua_nhe, mua, la, la_vang, bui, gio_bui, ruoi, nang, nong (0–2 cái, hợp cảnh).
+6. Hiệu ứng nhẹ cho mỗi cảnh, chọn từ: mua_nhe, mua, la, la_vang, bui, gio_bui, ruoi, nang, nong, reo (0–2 cái, hợp cảnh; reo = cả cảnh nảy theo nhịp khi đám đông hò reo, nhảy múa).
+6b. ĐỘNG TÁC (phim phải động, máy vẽ động tác bằng mã nên KHÔNG tốn thêm ảnh): cảnh "nv" nên có 2 nhân vật trở lên khi truyện có người nghe (người nghe tự quay mặt về người nói). Với mỗi nhân vật trong cảnh "nv", ghi dong = danh sách động tác đúng với hành động trong lời kể và cảm xúc của câu: dung_len (đứng dậy), buoc_toi (bước lên), vao_trai/vao_phai (đi vào từ mép trái/phải khung), ra_trai/ra_phai (đi ra), gat_dau, lac_dau, giat_minh, nhay (vui, hăng hái), cui (cúi, buồn, khúm núm), run (sợ). Mỗi động tác gắn với một lời (luc = mã lời trong cảnh đó) và tre = số giây so với lúc câu đó bắt đầu (âm: trước câu; ví dụ lời kể "X đứng dậy nói" thì X dung_len ở câu đó, tre khoảng 1–2). Mỗi cảnh "nv" có ít nhất 1 động tác; không nhồi quá 3 động tác cho một nhân vật trong một cảnh. Không bịa hành động trái với truyện.
+6c. MỞ ĐẦU (mo_dau): chọn mã của MỘT lời thoại ngắn (dưới khoảng 15 chữ) gây tò mò nhất, thường là câu hỏi hoặc câu then chốt, nằm trong cảnh "nv" có chính nhân vật nói đứng ở đó. Máy phát câu đó ở cận cảnh ngay giây đầu phim để giữ người xem. Không có câu nào hợp thì để chuỗi rỗng.
 7. Phần lời bình cuối phim (the): máy tự chép nguyên văn từ LỜI BÌNH đã duyệt; trường the chỉ cần điền tạm (nhom = "LỜI BÌNH", các trường khác để chuỗi ngắn).
 8. NGÂN SÁCH ẢNH (mỗi tập tối đa 1 USD; số ảnh mới tối đa được ghi trong đầu vào). Cách máy đếm ảnh mới: nhân vật có sẵn trong thư viện không tốn ảnh; mỗi nhân vật MỚI tốn 1 ảnh gốc, +1 ảnh chớp mắt nếu đứng trong cảnh "nv", +1 ảnh cho mỗi biểu cảm khác "thuong"; nhân vật có thoại tốn thêm 1 ảnh miệng mở cho MỖI biểu cảm; mỗi bối cảnh 1 ảnh; mỗi cảnh tranh 1 ảnh. Để vừa ngân sách: giữ ít biểu cảm (thường 1–2 cho vai chính, chỉ "thuong" cho vai phụ), dùng lại bối cảnh, nhân vật chỉ thoáng qua thì vẽ thẳng trong tranh thay vì làm nhân vật riêng, gộp các lời liền mạch vào cùng một cảnh.`
 
 export type PhanCanh = {
   loi: { ma: string; ai: string; chu: string }[]
-  canh: { kieu: 'tranh' | 'nv'; loi: string[]; nen: string; mo_ta_anh: string; nv_trong_tranh: string[]; nv: { id: string; bieu: string }[]; hieu_ung: string[] }[]
+  canh: { kieu: 'tranh' | 'nv'; loi: string[]; nen: string; mo_ta_anh: string; nv_trong_tranh: string[]; nv: { id: string; bieu: string; dong: { luc: string; kieu: string; tre: number }[] }[]; hieu_ung: string[] }[]
+  mo_dau: string
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string; huong: 'trai' | 'phai'; co: 'lon' | 'vua' | 'nho'; bieu_cam: string[]; giong_noi: GiongNoi }[]
   boi_canh: { ten: string; mo_ta: string }[]
   the: { nhom: string; tieu_de: string; doan: string; lien_he: string; hoi: string; khai_niem?: string }
@@ -181,9 +184,10 @@ export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, l
   const o = (p: Record<string, object>) => ({ type: 'object', additionalProperties: false, required: Object.keys(p), properties: p })
   const s = o({
     loi: arr(o({ ma: str, ai: str, chu: str })),
-    canh: arr(o({ kieu: { type: 'string', enum: ['tranh', 'nv'] }, loi: arr(str), nen: str, mo_ta_anh: str, nv_trong_tranh: arr(str), nv: arr(o({ id: str, bieu: str })), hieu_ung: arr({ type: 'string', enum: ['mua_nhe', 'mua', 'la', 'la_vang', 'bui', 'gio_bui', 'ruoi', 'nang', 'nong'] }) })),
+    canh: arr(o({ kieu: { type: 'string', enum: ['tranh', 'nv'] }, loi: arr(str), nen: str, mo_ta_anh: str, nv_trong_tranh: arr(str), nv: arr(o({ id: str, bieu: str, dong: arr(o({ luc: str, kieu: { type: 'string', enum: ['dung_len','buoc_toi','vao_trai','vao_phai','ra_trai','ra_phai','gat_dau','lac_dau','giat_minh','nhay','cui','run'] }, tre: { type: 'number' } })) })), hieu_ung: arr({ type: 'string', enum: ['mua_nhe', 'mua', 'la', 'la_vang', 'bui', 'gio_bui', 'ruoi', 'nang', 'nong', 'reo'] }) })),
     nhan_vat: arr(o({ id: str, loai: str, mo_ta_hinh: str, huong: { type: 'string', enum: ['trai', 'phai'] }, co: { type: 'string', enum: ['lon', 'vua', 'nho'] }, bieu_cam: arr(str), giong_noi: o({ gioi: { type: 'string', enum: ['nam', 'nu'] }, tuoi: { type: 'string', enum: ['tre_con', 'thanh_nien', 'trung_nien', 'gia'] }, chat: { type: 'string', enum: ['tram_am', 'tuoi_sang', 'manh_me', 'diu_dang', 'soi_noi', 'tu_tin'] } }) })),
     boi_canh: arr(o({ ten: str, mo_ta: str })),
+    mo_dau: str,
     the: o({ nhom: str, tieu_de: str, doan: str, lien_he: str, hoi: str }),
   })
   const { ket, usage, mo_hinh } = await goiGpt(moHinh, HUONG_DAN_PHAN_CANH, dauVao, 'phan_canh', s)
@@ -227,6 +231,7 @@ export const moTaThuVien = () => Object.entries(THU_VIEN_2D).map(([id, v]) => `$
 
 const X_THEO_SO = [[], [960], [640, 1280], [560, 1000, 1440], [460, 1000, 1290, 1560]]
 const H_THEO_CO = { lon: 700, vua: 600, nho: 480 }
+const DONG_TAC = ['dung_len','buoc_toi','vao_trai','vao_phai','ra_trai','ra_phai','gat_dau','lac_dau','giat_minh','nhay','cui','run']
 const MAY_MAU = [[1.0, 1.1, -0.4, 0.4, 0, 0], [1.0, 1.12, 0.3, -0.3, 0, 0], [1.12, 1.0, 0, 0, 0.3, -0.2], [1.0, 1.14, -0.3, 0.2, 0, 0], [1.0, 1.15, 0, 0, 0, 0.3]]
 
 const slug = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'x'
@@ -234,7 +239,7 @@ function chuanMa(pc: PhanCanh): PhanCanh { // mã dùng làm tên tệp ảnh: c
   return {
     ...pc,
     loi: pc.loi.map((l) => ({ ...l, ai: l.ai === 'ke' ? 'ke' : slug(l.ai) })),
-    canh: pc.canh.map((c) => ({ ...c, nen: c.nen ? slug(c.nen) : c.nen, nv_trong_tranh: c.nv_trong_tranh.map(slug), nv: c.nv.map((n) => ({ id: slug(n.id), bieu: slug(n.bieu || 'thuong') })) })),
+    canh: pc.canh.map((c) => ({ ...c, nen: c.nen ? slug(c.nen) : c.nen, nv_trong_tranh: c.nv_trong_tranh.map(slug), nv: c.nv.map((n) => ({ id: slug(n.id), bieu: slug(n.bieu || 'thuong'), dong: n.dong || [] })) })),
     nhan_vat: pc.nhan_vat.map((n) => ({ ...n, id: slug(n.id) })),
     boi_canh: pc.boi_canh.map((b) => ({ ...b, ten: slug(b.ten) })),
   }
@@ -252,11 +257,13 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
   const anhNhanVatMoi: { ten: string; size: string; background: string; tu?: string | string[]; prompt: string }[] = []
   const chep: string[] = []
   const hNv: Record<string, number> = {}
+  const huongNv: Record<string, 'trai' | 'phai'> = {}
   for (const n of pc.nhan_vat) {
     const co = THU_VIEN_2D[n.id]
     const bieuCan = Array.from(bieuDung[n.id] ?? new Set(['thuong']))
     nv[n.id] = {}
     hNv[n.id] = co ? co.h : H_THEO_CO[n.co]
+    huongNv[n.id] = co ? co.huong : n.huong
     for (const b of bieuCan) {
       const sanCo = co?.bieu[b]
       if (sanCo) { nv[n.id][b] = sanCo; sanCo.filter(Boolean).forEach((x) => chep.push(x!)); continue }
@@ -285,9 +292,11 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
       return { kieu: 'tranh', anh: tenAnh, loi: maLoi, may: MAY_MAU[soTranh++ % MAY_MAU.length], hieu_ung: c.hieu_ung }
     }
     const xs = X_THEO_SO[Math.min(c.nv.length, 4)]
-    return { kieu: 'nv', nen: c.nen, loi: maLoi, nv: c.nv.slice(0, 4).map((n, k) => ({ id: n.id, x: xs[k], h: hNv[n.id] ?? 600, ...(n.bieu && n.bieu !== 'thuong' && nv[n.id]?.[n.bieu] ? { bieu: n.bieu } : {}) })), hieu_ung: c.hieu_ung }
+    return { kieu: 'nv', nen: c.nen, loi: maLoi, nv: c.nv.slice(0, 4).map((n, k) => ({ id: n.id, x: xs[k], h: hNv[n.id] ?? 600, huong: huongNv[n.id] ?? 'trai', dong: (n.dong || []).filter((d) => c.loi.includes(d.luc) && DONG_TAC.includes(d.kieu)).slice(0, 3).map((d) => ({ luc: doiMa[d.luc], kieu: d.kieu, tre: Math.max(-1.5, Math.min(4, Number(d.tre) || 0)) })), ...(n.bieu && n.bieu !== 'thuong' && nv[n.id]?.[n.bieu] ? { bieu: n.bieu } : {}) })), hieu_ung: c.hieu_ung }
   })
-  const kichBan = { ten, toc_do: 1, nv, loi, canh, the: { ...pc.the, loi: [] as string[] } }
+  // Mở đầu: chỉ nhận lời thoại ngắn nằm trong cảnh "nv" có chính người nói đứng đó (máy dựng cận cảnh người nói)
+  const moDau = pc.loi.find((l) => l.ma === pc.mo_dau && l.ai !== 'ke' && l.chu.split(/\s+/).length <= 18 && pc.canh.some((c) => c.kieu === 'nv' && c.loi.includes(l.ma) && c.nv.some((n) => n.id === l.ai)))
+  const kichBan = { ten, toc_do: 1, nv, loi, canh, ...(moDau ? { mo_dau: { loi: doiMa[moDau.ma] } } : {}), the: { ...pc.the, loi: [] as string[] } }
   const boiCanh = pc.boi_canh.map((b) => ({ ten: b.ten, size: '1536x1024', background: 'opaque', prompt: `Background scene only, no characters: ${b.mo_ta} Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand.` }))
   const spec = { phong_cach: PHONG_CACH, chep_tu_tap_2d_ho: Array.from(new Set(chep)), anh: [...anhNhanVatMoi, ...boiCanh, ...anhCanh] }
   return { kich_ban: kichBan, spec, nhan_vat: pc.nhan_vat }

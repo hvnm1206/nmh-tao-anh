@@ -17,3 +17,7 @@ python3 may_2d/dung_2d.py tap_2d_ho ra.mp4 --chi-trang   # chỉ sinh trang HTML
 - Người nghe tự quay mặt về người đang nói (lật ảnh mượt 0,2 giây).
 - `mo_dau: {loi: mã}` ở gốc kịch bản: phát trước câu đó ở cận cảnh ngay giây đầu; tên truyện thành dải chữ dưới.
 - Hiệu ứng `reo`: cả cảnh nảy theo nhịp. Tranh: máy quay vào–ra êm, đẩy nhẹ đầu cảnh, trôi nhẹ như cầm tay.
+
+## Bản dọc toàn màn hình (05/12/2026, không tốn thêm)
+- `dung_2d.py` dựng thêm một lượt trang không chữ (`index_doc.html`), cắt khung 896×1080 bám theo người đang nói (gần đúng theo máy quay của trang), phóng 1080×1300 → `<ra>.canh_doc.mp4`; lúc lời bình thì giữa khung, hiện hình ngôi nhà quản trị.
+- `doc_916.py` thấy `canh_doc` trong lịch chữ thì dùng bố cục toàn màn hình: đầu khung gọn (tên truyện, khái niệm · hệ thống), cảnh ở giữa, chữ đang đọc lớn ở dưới. Bỏ qua bằng `--khong-doc` ở `dung_2d.py`.

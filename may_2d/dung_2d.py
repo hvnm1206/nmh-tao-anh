@@ -116,12 +116,41 @@ for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
 import datetime
 BAN_QUYEN = f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
 D = {'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten']}
-html = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__D__', json.dumps(D, ensure_ascii=False)).replace('__TONG__', f'{tong:.3f}')
-open(OUT + '/index.html', 'w', encoding='utf-8').write(html)
+MAU = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__TONG__', f'{tong:.3f}')
+open(OUT + '/index.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(D, ensure_ascii=False)))
+open(OUT + '/index_doc.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(dict(D, doc=True), ensure_ascii=False)))  # bản dọc: cùng cảnh, không chữ
+
+# Bản dọc toàn màn hình: cắt một khung dọc từ cảnh ngang, khung bám theo người đang nói (cảnh nhân vật), giữa khung với cảnh tranh.
+# Tính gần đúng theo máy quay của trang (mayNV): tâm máy quay dịch 45% về người nói, phóng nhẹ.
+CW = 896  # khung cắt 896×1080 → phóng 1080×1300 trong bản dọc
+def _sm(x, a, b):
+    x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x)
+def tam_doc(t):
+    if t >= the['bd'] - .3: return 960  # lời bình: giữa khung, hình ngôi nhà quản trị nằm giữa
+    c = next((c for c in canh if c['bd'] <= t < c['kt']), canh[-1])
+    if c['kieu'] != 'nv' or not c.get('nv'): return 960
+    tam = c.get('tam', 960); xs = [n['x'] for n in c['nv']]
+    w, sx = 0.0, sum(xs) / len(xs)
+    for l in loi:
+        if l['canh'] != canh.index(c): continue
+        n = next((n for n in c['nv'] if n['id'] == l['ai']), None)
+        if not n: continue
+        q = _sm(t, l['bd'] - .45, l['bd'] + .15) * (1 - _sm(t, l['kt'] + .1, l['kt'] + .7))
+        if q > w: w, sx = q, n['x']
+    if c.get('gan'): return 960
+    if w < 0.05: sx = sum(xs) / len(xs)  # chưa ai nói: giữa các nhân vật
+    cx = tam + (sx - tam) * .45 * w; z = 1.0 + .035 * _sm(t, c['bd'], c['kt']) + .08 * w
+    return 960 + (sx - cx) * z
+with open(OUT + '/cat_doc.txt', 'w') as f:
+    x0 = None
+    for i in range(int(tong * 10) + 1):
+        t = i / 10; x = tam_doc(t)
+        x0 = x if x0 is None else x0 + (x - x0) * 0.25  # làm mượt để khung không giật
+        f.write(f"{t:.2f} crop x {int(min(1920 - CW, max(0, x0 - CW / 2)))};\n")
 print(f'tong {tong:.1f}s, {len(canh)} cảnh, {len(loi)} câu')
 # Lịch chữ cho bản dọc 9:16 (may_2d/doc_916.py): mỗi câu đọc + thời điểm.
 chu_the = [f"{K['the'].get('tieu_de', '')} {K['the'].get('doan', '')}".strip(), K['the'].get('hoi', '')]
-json.dump({'bq': BAN_QUYEN, 'ban_do': K['the'].get('ban_do'), 'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'khai_niem': K['the'].get('khai_niem', ''), 'tong': tong,
+json.dump({'bq': BAN_QUYEN, 'canh_doc': None if '--khong-doc' in sys.argv else RA + '.canh_doc.mp4', 'ban_do': K['the'].get('ban_do'), 'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'khai_niem': K['the'].get('khai_niem', ''), 'tong': tong,
            'cau': [{'bd': l['bd'], 'kt': l['kt'], 'chu': l['chu'], 'ai': l['ai']} for l in loi]
                   + [{'bd': round(b, 3), 'kt': round(b + d, 3), 'chu': c, 'ai': 'loi_binh'} for (_, b), d, c in zip(am_the, dai_the, chu_the)]},
           open(RA + '.thoi_gian.json', 'w', encoding='utf-8'), ensure_ascii=False)
@@ -129,6 +158,10 @@ if '--chi-trang' in sys.argv: sys.exit()
 
 # Hình: GiveMotion dựng trang thành video (không tiếng)
 chay('node', GM, 'render', OUT + '/index.html', '--no-cache', '-o', OUT + '/hinh.mp4')
+if '--khong-doc' not in sys.argv:
+    chay('node', GM, 'render', OUT + '/index_doc.html', '--no-cache', '-o', OUT + '/hinh_doc.mp4')
+    chay('ffmpeg', '-loglevel', 'error', '-y', '-i', OUT + '/hinh_doc.mp4', '-vf', f"sendcmd=f={OUT}/cat_doc.txt,crop={CW}:1080:{(1920 - CW) // 2}:0,scale=1080:1300", '-an',
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', RA + '.canh_doc.mp4')
 
 # Tiếng: các câu đặt đúng giây, nhạc nền tổng hợp -32 LUFS tự hạ khi có lời, tổng -14 LUFS
 chay('ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i',

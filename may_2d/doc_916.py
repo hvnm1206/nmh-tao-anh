@@ -7,6 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 VAO, LICH, RA = sys.argv[1], sys.argv[2], sys.argv[3]
 L = json.load(open(LICH, encoding='utf-8'))
 W, H, PW, PH, PY = 1080, 1920, 1080, 608, 640           # khung dọc; phim ngang 1080×608 đặt ở y=640
+CANH = L.get('canh_doc') if L.get('canh_doc') and os.path.exists(L['canh_doc']) else None
+if CANH: PH, PY = 1300, 250  # toàn màn hình: cảnh dọc (cắt bám người nói) 1080×1300 chiếm giữa khung, chữ trên và dưới
 NEN, CHU, PHU, NHAN = (26, 21, 16), (250, 245, 235), (232, 196, 120), (190, 175, 150)
 def font(dam, co):
     for f in ([
@@ -32,6 +34,7 @@ def viet(d, chu, f, y, mau, rong=W - 120, gian=1.25, toi_da=None):
 
 def khung(dong_duoi):
     im = Image.new('RGB', (W, H), NEN); d = ImageDraw.Draw(im)
+    if CANH: return khung_day(im, d, dong_duoi)
     y = viet(d, 'NGỤ NGÔN QUẢN TRỊ', font(True, 28), 110, NHAN)
     y = viet(d, L['ten'], font(True, 58), y + 14, CHU)
     if L.get('khai_niem'):  # khái niệm quản trị = điều người xem học được: dòng riêng, nổi bật
@@ -47,6 +50,21 @@ def khung(dong_duoi):
         for co in (54, 48, 42, 36):  # chữ to nhất còn vừa 5 dòng
             if viet(ImageDraw.Draw(Image.new('RGB', (W, H))), dong_duoi, font(True, co), 0, CHU, toi_da=5) is not None: break
         viet(d, dong_duoi, font(True, co), PY + PH + 90, CHU, toi_da=None)
+    return im
+
+def khung_day(im, d, dong_duoi):  # đầu khung gọn (tên truyện, khái niệm, vị trí ngôi nhà), chữ đang đọc ở đáy
+    y = viet(d, 'NGỤ NGÔN QUẢN TRỊ', font(True, 24), 34, NHAN)
+    y = viet(d, L['ten'], font(True, 48), y + 6, CHU, toi_da=None)
+    kn = (L.get('khai_niem') or '')
+    if kn:
+        bd = L.get('ban_do'); dong = kn[0].upper() + kn[1:] + (f" · {bd['he']}" if bd and bd.get('he') else '')
+        viet(d, dong, font(True, 32), y + 8, PHU)
+    if dong_duoi:
+        for co in (52, 46, 40, 36):
+            if viet(ImageDraw.Draw(Image.new('RGB', (W, H))), dong_duoi, font(True, co), 0, CHU, toi_da=4) is not None: break
+        viet(d, dong_duoi, font(True, co), PY + PH + 40, CHU)
+    if L.get('bq'):
+        f = font(False, 22); w = d.textlength(L['bq'], font=f); d.text(((W - w) / 2, H - 44), L['bq'], font=f, fill=NHAN)
     return im
 
 # Đoạn chữ dưới theo thời gian: câu truyện giữ nguyên; lời bình tách câu, chia theo số chữ
@@ -67,8 +85,8 @@ ds = open(RA + '.k/ds.txt', 'w')
 for i, (a, b, chu) in enumerate(moc):
     f = f'{RA}.k/{i:03d}.png'; khung(chu).save(f); ds.write(f"file '{f}'\nduration {max(0.04, b - a):.3f}\n")
 ds.write(f"file '{f}'\n"); ds.close()
-subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', RA + '.k/ds.txt', '-i', VAO,
-                '-filter_complex', f'[0:v]fps=24,format=yuv420p[n];[1:v]scale={PW}:{PH}[p];[n][p]overlay=0:{PY}:shortest=1[v]',
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', RA + '.k/ds.txt', '-i', VAO] + (['-i', CANH] if CANH else []) + [
+                '-filter_complex', f'[0:v]fps=24,format=yuv420p[n];[{2 if CANH else 1}:v]scale={PW}:{PH}[p];[n][p]overlay=0:{PY}:shortest=1[v]',
                 '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-c:a', 'aac', '-b:a', '128k',
                 '-movflags', '+faststart', RA], check=True)
 print('xong bản dọc', RA, len(moc), 'khung chữ')

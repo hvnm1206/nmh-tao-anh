@@ -25,6 +25,8 @@
 #the.co_doan .h{top:520px}
 #the .l{position:absolute;left:140px;bottom:90px;font-size:26px;font-weight:800;letter-spacing:.2em;color:#8a7a63}
 #nh{position:absolute;left:44px;top:34px;font:800 24px Inter,sans-serif;color:#fff;text-shadow:0 2px 6px #000;opacity:.8;letter-spacing:.12em}
+body.doc #pd,body.doc #td,body.doc #nh,body.doc #bq,body.doc #lb .n,body.doc #lb .k,body.doc #lb .c{display:none!important}
+body.doc #lb .bd{left:660px;top:250px;transform:scale(1.12);transform-origin:50% 0}
 #bq{position:absolute;right:40px;top:32px;font:600 20px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.38);padding:4px 12px;border-radius:6px;opacity:.85}</style></head>
 <body><main><section data-duration="__TONG__"></section></main><canvas id="cv" width="1920" height="1080"></canvas>
 <div id="nh">NMH · NGỤ NGÔN QUẢN TRỊ</div><div id="bq"></div>
@@ -45,7 +47,7 @@ gm.wait(Promise.all(D.anh.map(n => new Promise((ok, er) => { const i = new Image
   .then(() => { for (const nv of Object.values(D.nv)) for (const b of Object.values(nv)) B[b[0]] = hop(I[b[0]]); }));
 // thẻ quản trị
 $('td').querySelector('b').textContent = D.ten; if (D.td_kt > 3.9) { $('td').style.top = 'auto'; $('td').style.bottom = '60px'; } // có đoạn mở đầu: bong bóng thoại ở trên nên tên truyện xuống dưới
-$('bq').textContent = D.bq || '';
+$('bq').textContent = D.bq || ''; if (D.doc) document.body.classList.add('doc'); // bản dọc: chữ do doc_916 vẽ lớn bên ngoài khung cảnh
 const LB = $('lb'), LBc = LB.querySelector('.c'); LB.querySelector('.k').textContent = D.the.khai_niem ? D.the.khai_niem[0].toUpperCase() + D.the.khai_niem.slice(1) : '';
 // Ngôi nhà quản trị: mái (khách hàng, kết quả) – vòng vận hành 5 bước – móng 3 khối; viên gạch của phim này sáng lên
 if (D.the.ban_do) { const bd = D.the.ban_do, W = 600, X = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');

@@ -104,13 +104,16 @@ for ma in K['nv']:  # lịch chớp mắt riêng cho từng nhân vật
 anh = sorted({x for c in canh for x in ([c.get('anh')] if c['kieu'] == 'tranh' else [c['nen']]) } |
              {x for nv in K['nv'].values() for b in nv.values() for x in b if x})
 for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
-D = {'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten']}
+# Dòng bản quyền: chủ sở hữu là anh Phạm Hải (NMH chưa đăng ký pháp nhân; anh Hải chốt 05/12/2026)
+import datetime
+BAN_QUYEN = f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
+D = {'bq': BAN_QUYEN, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten']}
 html = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__D__', json.dumps(D, ensure_ascii=False)).replace('__TONG__', f'{tong:.3f}')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(html)
 print(f'tong {tong:.1f}s, {len(canh)} cảnh, {len(loi)} câu')
 # Lịch chữ cho bản dọc 9:16 (may_2d/doc_916.py): mỗi câu đọc + thời điểm.
 chu_the = [f"{K['the'].get('tieu_de', '')} {K['the'].get('doan', '')}".strip(), K['the'].get('hoi', '')]
-json.dump({'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'khai_niem': K['the'].get('khai_niem', ''), 'tong': tong,
+json.dump({'bq': BAN_QUYEN, 'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'khai_niem': K['the'].get('khai_niem', ''), 'tong': tong,
            'cau': [{'bd': l['bd'], 'kt': l['kt'], 'chu': l['chu'], 'ai': l['ai']} for l in loi]
                   + [{'bd': round(b, 3), 'kt': round(b + d, 3), 'chu': c, 'ai': 'loi_binh'} for (_, b), d, c in zip(am_the, dai_the, chu_the)]},
           open(RA + '.thoi_gian.json', 'w', encoding='utf-8'), ensure_ascii=False)

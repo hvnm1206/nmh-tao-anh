@@ -38,6 +38,8 @@ def khung(dong_duoi):
         kn = L['khai_niem'][0].upper() + L['khai_niem'][1:]
         y = viet(d, kn, font(True, 44), y + 22, PHU, gian=1.2)
     if L.get('hoi'): viet(d, L['hoi'], font(False, 34), y + 22, NHAN, gian=1.3)
+    if L.get('bq'):  # dòng bản quyền, luôn hiện ở đáy khung dọc
+        f = font(False, 26); w = d.textlength(L['bq'], font=f); d.text(((W - w) / 2, H - 78), L['bq'], font=f, fill=NHAN)
     if dong_duoi:
         for co in (54, 48, 42, 36):  # chữ to nhất còn vừa 5 dòng
             if viet(ImageDraw.Draw(Image.new('RGB', (W, H))), dong_duoi, font(True, co), 0, CHU, toi_da=5) is not None: break

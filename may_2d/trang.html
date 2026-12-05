@@ -23,9 +23,10 @@
 #the .lh{position:absolute;left:140px;top:390px;max-width:1640px;font:italic 600 36px/1.4 Inter,sans-serif;color:#8a5a2b;opacity:0}
 #the.co_doan .h{top:520px}
 #the .l{position:absolute;left:140px;bottom:90px;font-size:26px;font-weight:800;letter-spacing:.2em;color:#8a7a63}
-#nh{position:absolute;left:44px;top:34px;font:800 24px Inter,sans-serif;color:#fff;text-shadow:0 2px 6px #000;opacity:.8;letter-spacing:.12em}</style></head>
+#nh{position:absolute;left:44px;top:34px;font:800 24px Inter,sans-serif;color:#fff;text-shadow:0 2px 6px #000;opacity:.8;letter-spacing:.12em}
+#bq{position:absolute;right:40px;top:32px;font:600 20px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.38);padding:4px 12px;border-radius:6px;opacity:.85}</style></head>
 <body><main><section data-duration="__TONG__"></section></main><canvas id="cv" width="1920" height="1080"></canvas>
-<div id="nh">NMH · NGỤ NGÔN QUẢN TRỊ</div>
+<div id="nh">NMH · NGỤ NGÔN QUẢN TRỊ</div><div id="bq"></div>
 <div id="td"><b></b><i>NMH · NGỤ NGÔN QUẢN TRỊ</i></div>
 <div id="bb"><span></span><i id="du"></i></div><div id="pd"></div>
 <div id="lb"><div class="n">LỜI BÌNH</div><div class="k"></div><div class="c"></div></div>
@@ -43,6 +44,7 @@ gm.wait(Promise.all(D.anh.map(n => new Promise((ok, er) => { const i = new Image
   .then(() => { for (const nv of Object.values(D.nv)) for (const b of Object.values(nv)) B[b[0]] = hop(I[b[0]]); }));
 // thẻ quản trị
 $('td').querySelector('b').textContent = D.ten;
+$('bq').textContent = D.bq || '';
 const LB = $('lb'), LBc = LB.querySelector('.c'); LB.querySelector('.k').textContent = D.the.khai_niem ? D.the.khai_niem[0].toUpperCase() + D.the.khai_niem.slice(1) : '';
 const T = $('the'); T.querySelector('.n').textContent = D.the.nhom; T.querySelector('h1').textContent = D.the.tieu_de; T.querySelector('.h').textContent = D.the.hoi;
 if (D.the.doan) { T.classList.add('co_doan'); T.querySelector('.d').textContent = D.the.doan; T.querySelector('.lh').textContent = D.the.lien_he || ''; }

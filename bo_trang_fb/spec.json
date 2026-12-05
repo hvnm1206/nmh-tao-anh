@@ -1,0 +1,18 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. EXCEPTION for this image only: the one man-made object allowed is a large blank wooden signboard.",
+ "anh": [
+  {
+   "ten": "bia",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Wide, cheerful, funny group scene for a Facebook cover. In the CENTER of the image, a large blank rectangular cream-colored wooden signboard with a thin brown frame, completely EMPTY surface (no writing, no marks), held up high by many different animals working together, each in its own natural way: an elephant lifts one end with its trunk, a water buffalo pushes the board up with its horns, a monkey hangs from the top edge with one arm grinning, two crows pull ropes with their beaks from above, a small mouse sits proudly on top of the board, a tortoise props up one corner on its shell, a rooster flaps on the other end, a fox and a rabbit push from below, an owl perched on a corner looking wise. Playful expressions, a sense of teamwork and gentle humor. Background: Vietnamese countryside, green rice field, a bamboo grove, soft morning light. Keep the signboard and animals inside the middle horizontal band of the image; the top quarter is open sky and the bottom quarter is grass with nothing important. Leave the bottom-left corner plain grass."
+  },
+  {
+   "ten": "dai_dien",
+   "size": "1024x1024",
+   "background": "opaque",
+   "prompt": "Portrait for a round profile picture: a real wise-looking brown owl (natural owl, no glasses, no clothes), head and upper body, facing the viewer, large warm amber eyes, slightly tilted head with a hint of a friendly smile in the eyes, perched on a branch. Plain soft cream background with a thin circle of green leaves around the edge. The owl's face is exactly in the center of the image and fills about half of it."
+  }
+ ],
+ "giong": []
+}

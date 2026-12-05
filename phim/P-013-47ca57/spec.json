@@ -1,0 +1,303 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "lam_vuon",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One lean Vietnamese adult man dressed as an early twentieth-century northern Vietnamese gardener, standing naturally with his arms relaxed. He wears a plain indigo cotton jacket with sleeves rolled to the elbows, loose dark trousers, and a pale brown cloth headwrap tied low over his brow. His sun-browned face is clean-shaven. He faces screen right in a slight three-quarter profile, with the right side of his face and body visible. Flat 2D illustration., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "lam_vuon_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "lam_vuon",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "lam_vuon_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "lam_vuon",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "lam_vuon_thac_mac",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "lam_vuon",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: thac_mac. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "lam_vuon_thac_mac_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "lam_vuon_thac_mac",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "thong_thai",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One slender Vietnamese adult man dressed as an early twentieth-century northern Vietnamese village scholar, standing upright with his arms relaxed. He wears a long charcoal cotton tunic, loose ivory trousers and a neatly wrapped black headcloth. A narrow straight black mustache is his identifying feature. He faces screen left in a slight three-quarter profile, with the left side of his face and body visible. Flat 2D illustration., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "thong_thai_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "thong_thai",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "thong_thai_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "thong_thai",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "thong_thai_tu_dac",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "thong_thai",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: tu_dac. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "thong_thai_tu_dac_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "thong_thai_tu_dac",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "loi_giua_hai_vuon",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Eye-level flat 2D background in early twentieth-century rural northern Vietnam. Leave a broad open strip of packed earth at the lower center for two standing figures. The gardener's neat raised beds border the left foreground and recede behind the left standing position. The scholar's unworked earth borders the right foreground and stretches back behind the right standing position. The central strip stays clear between the two positions. A narrow footpath leads into the center background toward a bamboo hedge and distant thatched eaves. Soft spring daylight, no characters, no text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "lam_vuon"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single wide establishing view of two adjoining kitchen gardens in early twentieth-century rural northern Vietnam, in flat 2D illustration. In the left foreground the gardener sinks a wooden-handled hoe into the final strip of soil, his rolled indigo sleeves and pale brown headwrap visible. Many straight raised beds run back across his plot toward a bamboo hedge; the scholar's plot across the footpath on the right is still flat. A low thatched house in the far background catches the soft spring sunlight. No visible text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "lam_vuon",
+    "thong_thai"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One spring morning in a rural northern Vietnamese garden, seen from the path at a slight diagonal in flat 2D illustration. At the left foreground the gardener walks toward the left edge, his visible left side showing a rolled indigo sleeve as he carries a long-handled digging spade low at his side. Across the path in the right middle distance, the scholar bends over a freshly raised bed and drops a melon seed into a shallow hole. The rows recede toward a bamboo hedge in clear morning light. No visible text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "thong_thai"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single ground-level view of the scholar's melon patch in a flat 2D rural northern Vietnamese setting. The scholar bends over a strip he has just dug up and presses a fresh seed into the loose soil. Two tiny uprooted melon sprouts lie on the broken edge of the bed in the foreground, their roots exposed. A folded newspaper lies face down just beyond his hand, held by a smooth stone, with no printing visible. Soft daylight picks out the clods and a bamboo hedge recedes behind him. No visible text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "thong_thai"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single elevated view across the adjoining gardens later in the season, in flat 2D illustration. At the right, the scholar drives a digging spade into another row, lifting a clod with a young melon vine attached. A folded newspaper with no visible printing rests on the path by his feet. At the left, the gardener's established vines spread across intact beds, with small round melons beginning to show beneath the leaves. Late-afternoon light casts long shadows across both plots. No visible text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c08",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "lam_vuon"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single harvest-time view at the bamboo gate of a rural northern Vietnamese garden, in flat 2D illustration. The gardener stands beside a full woven basket of ripe yellow-green melons and accepts coins in his open palm from a village buyer in a plain dark cotton jacket. The buyer cradles a melon against one hip. Behind the gardener, broad vines still cover the long raised beds, and a few ripe melons catch the warm end-of-season light. No visible text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c09",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "thong_thai"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single quiet end-of-season view of the scholar's garden in rural northern Vietnam, in flat 2D illustration. An empty woven harvest basket fills the lower foreground. Beyond it, several uneven raised beds hold only sparse young melon leaves and bare earth, with no fruit anywhere. The scholar stands at the far edge of the plot in his charcoal tunic beside a bamboo hedge, small in the composition. Low evening light falls across the empty rows. No visible text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Mùa xuân, người làm vườn cuốc năm chục luống trồng dưa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Nhà thông thái hàng xóm cười:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "thong_thai",
+   "text": "Anh chẳng học hành gì mà vườn vẫn làm ăn được.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.12,
+    "toc_do": 0.89,
+    "hz": 145
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "thong_thai",
+   "text": "Cứ đợi xem dưa tôi!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.12,
+    "toc_do": 0.89,
+    "hz": 145
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "lam_vuon",
+   "text": "Ông có cách hay, tôi sẵn lòng học.",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.32,
+    "toc_do": 0.76,
+    "hz": 234
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "lam_vuon",
+   "text": "Nhưng tôi đã gieo rồi, sao ông chưa lên luống?",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.32,
+    "toc_do": 0.76,
+    "hz": 234
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "thong_thai",
+   "text": "Tôi còn đọc sách xem nên dùng mai hay dùng cày.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.12,
+    "toc_do": 0.89,
+    "hz": 145
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "thong_thai",
+   "text": "Vẫn kịp chán!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.12,
+    "toc_do": 0.89,
+    "hz": 145
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Người làm vườn xách mai đi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Nhà thông thái cũng xuống giống.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Dưa vừa nhú, ông đọc báo thấy cách mới, liền xới tung các luống, trồng lại.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Cứ thấy cách mới, ông lại làm thế.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Cuối vụ, người làm vườn thu dưa, bán có lãi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Nhà thông thái chẳng được quả nào.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Ít người, sếp còn nhắc từng việc. Đông lên, mỗi người làm một kiểu, kết quả khó so. Trong quản lý hằng ngày, vòng PDCA nối bốn bước: lập kế hoạch, làm, kiểm tra kết quả, rồi điều chỉnh. Đổi cách khi chưa kiểm tra, kỳ sau vẫn chưa biết cách nào đáng giữ.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Lần gần nhất đổi cách làm, anh chị dựa vào kết quả nào?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

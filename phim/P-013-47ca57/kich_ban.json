@@ -1,0 +1,370 @@
+{
+ "ten": "Người làm vườn và nhà thông thái",
+ "toc_do": 1,
+ "nv": {
+  "lam_vuon": {
+   "thuong": [
+    "lam_vuon",
+    "lam_vuon_mo",
+    "lam_vuon_nham"
+   ],
+   "thac_mac": [
+    "lam_vuon_thac_mac",
+    "lam_vuon_thac_mac_mo",
+    null
+   ]
+  },
+  "thong_thai": {
+   "thuong": [
+    "thong_thai",
+    "thong_thai_mo",
+    "thong_thai_nham"
+   ],
+   "tu_dac": [
+    "thong_thai_tu_dac",
+    "thong_thai_tu_dac_mo",
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Mùa xuân, người làm vườn cuốc năm chục luống trồng dưa."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Nhà thông thái hàng xóm cười:"
+  },
+  "l03": {
+   "ai": "thong_thai",
+   "chu": "Anh chẳng học hành gì mà vườn vẫn làm ăn được."
+  },
+  "l04": {
+   "ai": "thong_thai",
+   "chu": "Cứ đợi xem dưa tôi!"
+  },
+  "l05": {
+   "ai": "lam_vuon",
+   "chu": "Ông có cách hay, tôi sẵn lòng học."
+  },
+  "l06": {
+   "ai": "lam_vuon",
+   "chu": "Nhưng tôi đã gieo rồi, sao ông chưa lên luống?"
+  },
+  "l07": {
+   "ai": "thong_thai",
+   "chu": "Tôi còn đọc sách xem nên dùng mai hay dùng cày."
+  },
+  "l08": {
+   "ai": "thong_thai",
+   "chu": "Vẫn kịp chán!"
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Người làm vườn xách mai đi."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Nhà thông thái cũng xuống giống."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Dưa vừa nhú, ông đọc báo thấy cách mới, liền xới tung các luống, trồng lại."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Cứ thấy cách mới, ông lại làm thế."
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Cuối vụ, người làm vườn thu dưa, bán có lãi."
+  },
+  "l14": {
+   "ai": "ke",
+   "chu": "Nhà thông thái chẳng được quả nào."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_giua_hai_vuon",
+   "loi": [
+    "l02",
+    "l03",
+    "l04"
+   ],
+   "nv": [
+    {
+     "id": "lam_vuon",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "thong_thai",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "gat_dau",
+       "tre": 0.4
+      },
+      {
+       "luc": "l04",
+       "kieu": "buoc_toi",
+       "tre": 0.2
+      }
+     ],
+     "bieu": "tu_dac"
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_giua_hai_vuon",
+   "loi": [
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "lam_vuon",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "gat_dau",
+       "tre": 0.3
+      }
+     ],
+     "bieu": "thac_mac"
+    },
+    {
+     "id": "thong_thai",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_giua_hai_vuon",
+   "loi": [
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "lam_vuon",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "thong_thai",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "gat_dau",
+       "tre": 0.2
+      }
+     ],
+     "bieu": "tu_dac"
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09",
+    "l10"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l11"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l12"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c08",
+   "loi": [
+    "l13"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c09",
+   "loi": [
+    "l14"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "mo_dau": {
+  "loi": "l06"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Ít người, sếp còn nhắc từng việc.",
+  "doan": "Đông lên, mỗi người làm một kiểu, kết quả khó so. Trong quản lý hằng ngày, vòng PDCA nối bốn bước: lập kế hoạch, làm, kiểm tra kết quả, rồi điều chỉnh. Đổi cách khi chưa kiểm tra, kỳ sau vẫn chưa biết cách nào đáng giữ.",
+  "lien_he": "Liên hệ quản trị: vòng PDCA · vòng quay của quản lý hằng ngày (tiêu chuẩn, quản lý bằng mắt, 5S và vòng PDCA mỗi ngày) — Plan – Do – Check – Act (Shewhart, Deming); VTCC BC1 – Cách xúc tiến công việc",
+  "hoi": "Lần gần nhất đổi cách làm, anh chị dựa vào kết quả nào?",
+  "khai_niem": "vòng PDCA",
+  "ban_do": {
+   "vi": "V3",
+   "nhan": "Vòng vận hành 3/5 · Thực thi theo chuẩn",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "quản lý hằng ngày"
+  },
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

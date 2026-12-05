@@ -139,7 +139,15 @@ function hieuUng(ds, s, a) {
     ctx.restore(); } }
 function veCanh(c, t, a) {
   ctx.save(); ctx.globalAlpha = a; const s = t - c.bd, p = cl((t - c.bd) / (c.kt - c.bd));
-  if (c.kieu === 'tranh') { const m = c.may, e = ez(p), reo = (c.hieu_ung || []).includes('reo') ? Math.abs(Math.sin(s * 7)) : 0;
+  if (c.kieu === 'tranh' && D.doc) { // bản dọc: tranh vẽ cho khung ngang, cắt dọc sẽ mất chủ thể → giữ trọn bề ngang tranh trong khung dọc, nền mờ phủ trên dưới
+    const img = I[c.anh], m = c.may, e = ez(p), reo = (c.hieu_ung || []).includes('reo') ? Math.abs(Math.sin(s * 7)) : 0;
+    ctx.save(); ctx.filter = 'blur(26px) brightness(.5)'; phu(img, 1.25, 0, 0); ctx.restore();
+    const BW = 896, BH = BW * img.height / img.width, x0 = 960 - BW / 2, y0 = 540 - BH / 2;
+    const z = (1 + .07 * e) * (1 + .03 * (1 - ez(s / .7))) * (1 + .02 * reo), w = BW * z, h = BH * z;
+    const ox = cl(lp(m[2], m[3], e), -1, 1) * (w - BW) / 2, oy = cl(lp(m[4], m[5], e), -1, 1) * (h - BH) / 2 - 8 * reo;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, BW, BH); ctx.clip(); ctx.drawImage(img, 960 - w / 2 + ox, 540 - h / 2 + oy, w, h); ctx.restore();
+  }
+  else if (c.kieu === 'tranh') { const m = c.may, e = ez(p), reo = (c.hieu_ung || []).includes('reo') ? Math.abs(Math.sin(s * 7)) : 0;
     const z = lp(m[0], m[1], e) * (1 + .045 * (1 - ez(s / .7))) * (1 + .025 * reo) + .02;
     phu(I[c.anh], z, cl(lp(m[2], m[3], e) + .05 * Math.sin(s * .6), -1, 1), cl(lp(m[4], m[5], e) + .06 * Math.sin(s * .45 + 1) - .12 * reo, -1, 1)); }
   else {

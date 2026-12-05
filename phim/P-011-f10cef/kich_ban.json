@@ -117,7 +117,20 @@
      "id": "huou",
      "x": 960,
      "h": 600,
-     "bieu": "dau_xot"
+     "bieu": "dau_xot",
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "run",
+       "tre": 0
+      },
+      {
+       "luc": "l08",
+       "kieu": "cui",
+       "tre": 0.3
+      }
+     ]
     }
    ],
    "hieu_ung": []
@@ -133,5 +146,8 @@
   "loi": [
    "t01"
   ]
+ },
+ "mo_dau": {
+  "loi": "l08"
  }
 }

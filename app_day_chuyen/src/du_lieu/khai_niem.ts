@@ -59,6 +59,15 @@ export const KHAI_NIEM: KhaiNiem[] = [
   { id: '5s', nhom: 'Hệ thống 5S và KAIZEN', ten: '5S', goc: 'Seiri, Seiton, Seiso, Seiketsu, Shitsuke (Nhật Bản); VTCC 5S', cap: TAT_CA, mo_ta: 'Sàng lọc, sắp xếp, sạch sẽ, săn sóc, sẵn sàng: 5S là một phương pháp quản lý chứ không chỉ là dọn vệ sinh; nơi làm việc gọn thì cái bất thường lộ ra ngay.', he_thong: 'Dự án 5S toàn doanh nghiệp: xác định vấn đề → cải tiến → tiêu chuẩn hóa và duy trì.' },
   { id: 'kaizen', nhom: 'Hệ thống 5S và KAIZEN', ten: 'Kaizen', goc: 'Kaizen – cải tiến liên tục (Masaaki Imai); VTCC KAIZEN', cap: TAT_CA, mo_ta: 'Cải tiến là việc hằng ngày của mọi người chứ không phải dự án lớn của kỹ sư hay quản lý; nhiều bước nhỏ, đều đặn, có kỹ thuật và hệ thống quản lý thì cộng lại thành thay đổi lớn.', luu_y: 'Kaizen không giải quyết được mọi loại vấn đề, nhất là khi cần thay đổi lớn.', he_thong: 'Đội Kaizen theo teamwork: hiện trạng → nguyên nhân → mục tiêu → đối sách → xác nhận → tiêu chuẩn hóa.' },
   // ---------- Mở rộng (học thuyết phổ biến khác) ----------
+  // Bổ sung 05/12 (anh Hải duyệt sưu tầm cho ô Định hướng, Kiểm soát kết quả, Mái của Ngôi nhà quản trị)
+  { id: 'dinh_huong', nhom: 'Định hướng chiến lược', ten: 'định hướng chiến lược', goc: 'Làm đúng việc trước khi làm việc cho đúng (Peter Drucker: effectiveness và efficiency)', cap: QL, mo_ta: 'Chọn đúng hướng đi là việc đầu tiên của người đứng đầu. Đi sai hướng thì nguồn lực càng mạnh càng xa đích.' },
+  { id: 'tam_nhin', nhom: 'Định hướng chiến lược', ten: 'tầm nhìn dài hạn', goc: 'Vision, tư duy dài hạn (James Collins, Jerry Porras, "Built to Last", 1994)', cap: QL, mo_ta: 'Một đích đến xa, rõ, đủ lớn để nhiều người qua nhiều năm cùng dồn sức. Việc hôm nay được đo bằng việc nó có đưa tới đích đó không, chứ không bằng kết quả trước mắt.' },
+  { id: 'swot', nhom: 'Định hướng chiến lược', ten: 'phân tích SWOT', goc: 'SWOT: Strengths, Weaknesses, Opportunities, Threats', cap: QL, mo_ta: 'Nhìn cả bên trong (điểm mạnh, điểm yếu) lẫn bên ngoài (cơ hội, đe dọa) trước khi chọn hướng. Chỉ nhìn trong phạm vi quen thuộc của mình thì tưởng thế là đủ.' },
+  { id: 'nang_luc_cot_loi', nhom: 'Định hướng chiến lược', ten: 'năng lực cốt lõi', goc: 'Core competence (C. K. Prahalad, Gary Hamel, 1990)', cap: QL, mo_ta: 'Thứ tổ chức làm giỏi hơn người khác và khó bắt chước. Chiến lược tốt dựa vào đó; đâm sang việc ngoài sở trường chỉ vì thấy người khác làm được thì dễ thua.' },
+  { id: 'dai_duong_xanh', nhom: 'Định hướng chiến lược', ten: 'chiến lược đại dương xanh', goc: 'Blue Ocean Strategy (W. Chan Kim, Renée Mauborgne, 2005)', cap: QL, mo_ta: 'Lao vào đối đầu tiêu hao trên cùng một thị trường (đại dương đỏ) thì hai bên cùng kiệt sức, kẻ thứ ba hưởng lợi. Chiến lược là tìm khoảng giá trị mới không ai tranh.' },
+  { id: 'chi_phi_chat_luong', nhom: 'Kiểm soát kết quả', ten: 'chi phí chất lượng', goc: 'Cost of quality (Joseph Juran, Philip Crosby); quy tắc 1-10-100', cap: TAT_CA, mo_ta: 'Một đồng phòng ngừa đỡ mười đồng sửa sai trong nhà và trăm đồng khi lỗi đến tay khách. Chi phí do làm sai thường chìm, không ai thấy; người phòng ngừa thì ít được ghi công hơn người chữa cháy.' },
+  { id: 'tang_truong_ben_vung', nhom: 'Khách hàng và kết quả', ten: 'tăng trưởng bền vững', goc: 'Sustainable growth: quy mô lớn lên cùng năng lực tổ chức', cap: QL, mo_ta: 'Tăng trưởng nhanh hơn sức chịu của nền tảng, quy trình và con người thì vỡ. Muốn lớn nhanh mà bỏ qua nhịp lớn tự nhiên thì cái đang có cũng hỏng.' },
+  { id: 'gia_tri_vong_doi', nhom: 'Khách hàng và kết quả', ten: 'giá trị vòng đời khách hàng', goc: 'Customer lifetime value', cap: QL, mo_ta: 'Một khách hàng đáng giá bằng tổng những gì họ mang lại suốt thời gian gắn bó, không phải món lời của một lần bán. Vắt kiệt khách hôm nay là giết nguồn lợi ngày mai.' },
   { id: 'goodhart', nhom: 'Mở rộng', ten: 'định luật Goodhart', goc: "Goodhart's law (Charles Goodhart, 1975)", cap: QL, mo_ta: 'Khi một con số đo lường bị biến thành mục tiêu để thưởng phạt, người ta sẽ chạy theo con số và nó thôi phản ánh đúng điều mình muốn đo.' },
   { id: 'okr', nhom: 'Mở rộng', ten: 'OKR', goc: 'Objectives and Key Results (Andy Grove, John Doerr)', cap: QL, mo_ta: 'Một mục tiêu định hướng kèm vài kết quả then chốt đo được; kết quả cho biết mục tiêu đã thật sự tiến đến đâu, không phải danh sách việc đã làm.', luu_y: 'OKR không thay cho đánh giá hiệu suất cá nhân.' },
   { id: 'pareto', nhom: 'Mở rộng', ten: 'nguyên lý Pareto', goc: 'Pareto principle 80/20 (Vilfredo Pareto, Joseph Juran)', cap: TAT_CA, mo_ta: 'Một phần nhỏ nguyên nhân thường tạo ra phần lớn kết quả; dồn sức vào vài điều quan trọng nhất thay vì dàn đều.', luu_y: 'Tỉ lệ 80/20 là quan sát kinh nghiệm, không phải con số cố định.' },
@@ -109,12 +118,17 @@ const MT = { he: 'quản lý theo mục tiêu', day_du: 'từ mục tiêu công 
 const HN = { he: 'quản lý hằng ngày', day_du: 'tiêu chuẩn, quản lý bằng mắt, 5S và vòng PDCA mỗi ngày' }
 const DOI = { he: 'làm việc nhóm', day_du: 'mục tiêu chung, vai trò riêng, hợp lực' }
 const LEAN = { he: 'Lean', day_du: 'sản xuất tinh gọn theo cách của Toyota' }
+const CL = { he: 'quản trị chiến lược', day_du: 'chọn hướng đi dài hạn và cách thắng' }
 const NL = { he: 'quản trị nguồn nhân lực', day_du: 'tuyển, dùng, phát triển và giữ người' }
 const v = (h: { he: string; day_du: string }, vai: string): HeMe => ({ ...h, vai })
 export const VI_TRI: Record<string, { vi: string; he?: HeMe }> = {
   // MÁI
   khach_hang: { vi: 'M', he: v(TQM, 'nguyên tắc nền tảng') }, vai_tro_xa_hoi: { vi: 'M' },
-  // V2 Triển khai (V1 Định hướng: danh mục hiện chưa có khái niệm lập chiến lược, xem tài liệu NGOI_NHA_QUAN_TRI)
+  tang_truong_ben_vung: { vi: 'M' }, gia_tri_vong_doi: { vi: 'M' },
+  // V1 Định hướng
+  dinh_huong: { vi: 'V1', he: v(CL, 'việc đầu tiên') }, tam_nhin: { vi: 'V1', he: v(CL, 'điểm xuất phát') }, swot: { vi: 'V1', he: v(CL, 'công cụ phân tích') },
+  nang_luc_cot_loi: { vi: 'V1', he: v(CL, 'nền tảng') }, dai_duong_xanh: { vi: 'V1', he: v(CL, 'một trường phái') },
+  // V2 Triển khai
   chinh_sach: { vi: 'V2', he: v(TQM, 'cách triển khai chiến lược') }, smart: { vi: 'V2', he: v(MT, 'chuẩn đặt mục tiêu') }, breakdown: { vi: 'V2', he: v(MT, 'bước chia mục tiêu') },
   okr: { vi: 'V2', he: v(MT, 'một cách làm') }, qcdmse: { vi: 'V2', he: v(MT, 'khung hạng mục quản lý') }, '5w2h': { vi: 'V2', he: v(MT, 'công cụ lập kế hoạch') }, eisenhower: { vi: 'V2' },
   // V3 Thực thi theo chuẩn
@@ -123,7 +137,7 @@ export const VI_TRI: Record<string, { vi: string; he?: HeMe }> = {
   tam_hien: { vi: 'V3', he: v(TQM, 'nguyên tắc') }, horenso: { vi: 'V3', he: v(TQM, 'nếp phối hợp') },
   chi_dan_cong_viec: { vi: 'V3', he: { he: 'TWI', day_du: 'huấn luyện trong công việc cho quản lý tuyến đầu', vai: 'phần' } }, kyt: { vi: 'V3', he: { he: 'quản lý an toàn', day_du: 'an toàn tại hiện trường', vai: 'công cụ' } },
   // V4 Kiểm soát kết quả
-  dst_pdca: { vi: 'V4', he: v(TQM, 'vòng kiểm soát hằng ngày') }, goodhart: { vi: 'V4', he: v(MT, 'bẫy') }, quan_tri_rui_ro: { vi: 'V4' },
+  dst_pdca: { vi: 'V4', he: v(TQM, 'vòng kiểm soát hằng ngày') }, chi_phi_chat_luong: { vi: 'V4', he: v(TQM, 'thước đo lãng phí chìm') }, goodhart: { vi: 'V4', he: v(MT, 'bẫy') }, quan_tri_rui_ro: { vi: 'V4' },
   // V5 Cải tiến
   kaizen: { vi: 'V5', he: { he: 'Kaizen', day_du: 'cải tiến liên tục, việc hằng ngày của mọi người', vai: 'hệ thống' } }, bon_buoc_cai_tien: { vi: 'V5', he: v(KZ, 'quy trình') },
   '5why': { vi: 'V5', he: v(KZ, 'công cụ tìm nguyên nhân gốc') }, brainstorm: { vi: 'V5', he: v(KZ, 'công cụ tìm ý tưởng') }, phat_hien_van_de: { vi: 'V5', he: v(KZ, 'kỹ năng nền') },

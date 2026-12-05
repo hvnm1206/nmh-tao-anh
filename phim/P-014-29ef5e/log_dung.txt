@@ -1,0 +1,89 @@
+givemotion: 1920x1080 24fps 46.04s (1105 frames) → /tmp/goc.mp4.dung/hinh.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    2%  25/1105 frames  24.8 fps  eta 44s
+    5%  52/1105 frames  25.9 fps  eta 41s
+    7%  76/1105 frames  25.1 fps  eta 41s
+    9%  102/1105 frames  25.0 fps  eta 40s
+   12%  132/1105 frames  26.0 fps  eta 37s
+   15%  161/1105 frames  26.4 fps  eta 36s
+   17%  186/1105 frames  26.1 fps  eta 35s
+   19%  213/1105 frames  26.2 fps  eta 34s
+   22%  244/1105 frames  26.7 fps  eta 32s
+   25%  274/1105 frames  27.0 fps  eta 31s
+   28%  304/1105 frames  27.2 fps  eta 29s
+   30%  333/1105 frames  27.3 fps  eta 28s
+   33%  360/1105 frames  27.3 fps  eta 27s
+   35%  390/1105 frames  27.4 fps  eta 26s
+   38%  418/1105 frames  27.5 fps  eta 25s
+   40%  446/1105 frames  27.5 fps  eta 24s
+   43%  477/1105 frames  27.7 fps  eta 23s
+   46%  508/1105 frames  27.8 fps  eta 21s
+   49%  538/1105 frames  27.9 fps  eta 20s
+   51%  569/1105 frames  28.0 fps  eta 19s
+   54%  596/1105 frames  27.9 fps  eta 18s
+   57%  627/1105 frames  28.0 fps  eta 17s
+   59%  657/1105 frames  28.1 fps  eta 16s
+   62%  687/1105 frames  28.2 fps  eta 15s
+   65%  718/1105 frames  28.3 fps  eta 14s
+   68%  748/1105 frames  28.3 fps  eta 13s
+   70%  778/1105 frames  28.4 fps  eta 12s
+   73%  807/1105 frames  28.4 fps  eta 11s
+   76%  837/1105 frames  28.4 fps  eta 9s
+   78%  863/1105 frames  28.3 fps  eta 9s
+   81%  890/1105 frames  28.2 fps  eta 8s
+   83%  916/1105 frames  28.2 fps  eta 7s
+   86%  947/1105 frames  28.2 fps  eta 6s
+   88%  976/1105 frames  28.2 fps  eta 5s
+   91%  1003/1105 frames  28.2 fps  eta 4s
+   93%  1033/1105 frames  28.2 fps  eta 3s
+   96%  1062/1105 frames  28.2 fps  eta 2s
+   98%  1083/1105 frames  28.0 fps  eta 1s
+  100%  1100/1105 frames  27.7 fps  eta 0s
+  100%  1105/1105 frames  27.5 fps  eta 0s
+done in 49.7s (22.3 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh.mp4
+givemotion: 1920x1080 24fps 46.04s (1105 frames) → /tmp/goc.mp4.dung/hinh_doc.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    2%  27/1105 frames  26.9 fps  eta 40s
+    5%  55/1105 frames  26.8 fps  eta 39s
+    7%  80/1105 frames  26.1 fps  eta 39s
+   10%  107/1105 frames  25.9 fps  eta 38s
+   12%  137/1105 frames  26.4 fps  eta 37s
+   15%  168/1105 frames  27.1 fps  eta 35s
+   17%  193/1105 frames  26.8 fps  eta 34s
+   20%  224/1105 frames  27.1 fps  eta 32s
+   23%  256/1105 frames  27.6 fps  eta 31s
+   26%  287/1105 frames  27.9 fps  eta 29s
+   29%  317/1105 frames  28.0 fps  eta 28s
+   31%  347/1105 frames  28.2 fps  eta 27s
+   34%  374/1105 frames  28.0 fps  eta 26s
+   37%  405/1105 frames  28.2 fps  eta 25s
+   39%  434/1105 frames  28.1 fps  eta 24s
+   42%  468/1105 frames  28.5 fps  eta 22s
+   45%  498/1105 frames  28.6 fps  eta 21s
+   48%  530/1105 frames  28.7 fps  eta 20s
+   51%  560/1105 frames  28.8 fps  eta 19s
+   54%  592/1105 frames  28.9 fps  eta 18s
+   56%  621/1105 frames  28.9 fps  eta 17s
+   59%  655/1105 frames  29.1 fps  eta 15s
+   62%  688/1105 frames  29.2 fps  eta 14s
+   65%  718/1105 frames  29.2 fps  eta 13s
+   68%  752/1105 frames  29.3 fps  eta 12s
+   71%  784/1105 frames  29.4 fps  eta 11s
+   73%  811/1105 frames  29.3 fps  eta 10s
+   76%  839/1105 frames  29.2 fps  eta 9s
+   79%  869/1105 frames  29.2 fps  eta 8s
+   82%  901/1105 frames  29.2 fps  eta 7s
+   84%  931/1105 frames  29.2 fps  eta 6s
+   87%  960/1105 frames  29.2 fps  eta 5s
+   90%  989/1105 frames  29.2 fps  eta 4s
+   92%  1015/1105 frames  29.1 fps  eta 3s
+   94%  1044/1105 frames  29.0 fps  eta 2s
+   97%  1072/1105 frames  29.0 fps  eta 1s
+   99%  1089/1105 frames  28.6 fps  eta 1s
+  100%  1102/1105 frames  28.2 fps  eta 0s
+  100%  1105/1105 frames  28.1 fps  eta 0s
+done in 41.8s (26.4 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh_doc.mp4
+giọng ke: Achird gốc 164 Hz → 164 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 148 Hz → 148 Hz (mục tiêu -), cao độ ×1.00
+KIỂM PHÂN BIỆT GIỌNG: đạt
+tong 46.0s, 5 cảnh, 7 câu
+xong /tmp/goc.mp4
+xong bản dọc /tmp/P-014-29ef5e-doc.mp4 11 khung chữ

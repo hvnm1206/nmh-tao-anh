@@ -1,7 +1,7 @@
 // Lời đăng Facebook/Reels soạn sẵn cho mỗi phim, lấy từ dữ liệu đã có (danh sách vàng, khái niệm, lời bình).
 // Không gọi GPT, không tốn tiền. Khung: tên truyện · câu móc · khái niệm · câu hỏi mời bình luận · nguồn · hashtag.
 import { DANH_SACH_VANG } from './du_lieu/danh_sach_vang'
-import { timKhaiNiem } from './du_lieu/khai_niem'
+import { heMe, tangCua, timKhaiNiem } from './du_lieu/khai_niem'
 import type { Tap } from './du_lieu/mau'
 
 const SACH: Record<string, string> = { 韓非子: 'Hàn Phi Tử', 呂氏春秋: 'Lã thị Xuân Thu', 戰國策: 'Chiến quốc sách', 列子: 'Liệt Tử', 莊子: 'Trang Tử', 漢書: 'Hán thư', 史記: 'Sử ký', 柳宗元: 'Liễu Tông Nguyên' }
@@ -28,8 +28,10 @@ export function soanLoiDang(tap: Tap): string {
   const dong: string[] = [ten]
   if (vang) dong.push(cauDau(vang.tom_tat))
   if (kn) dong.push('', `Khái niệm: ${kn.ten[0].toUpperCase() + kn.ten.slice(1)}.${vang ? ' ' + vang.vi_sao : ''}`)
+  const tg = tangCua(kn?.id), hm = heMe(kn?.id) // bản đồ quản trị: người đọc thấy phim này là mảnh nào trong vòng quản trị
+  if (kn && tg) dong.push(`Bản đồ quản trị: ${tg.so}/7 ${tg.ten}${hm && hm.vai !== 'hệ thống' ? ` › ${hm.he}` : ''} › ${kn.ten}.`)
   if (hoi) dong.push('', hoi)
   if (vang) dong.push('', `Truyện gốc: ${nguonNgan(vang.id, vang.nguon)}`)
-  dong.push(['#NgụNgônQuảnTrị', kn ? hashtag(kn.ten) : '', '#QuảnTrị', '#LãnhĐạo'].filter(Boolean).join(' '))
+  dong.push(['#NgụNgônQuảnTrị', kn ? hashtag(kn.ten) : '', hm && hm.vai !== 'hệ thống' ? hashtag(hm.he) : '', '#QuảnTrị'].filter(Boolean).join(' '))
   return dong.join('\n')
 }

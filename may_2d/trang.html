@@ -13,6 +13,11 @@
 #lb .k{position:absolute;left:70px;top:100px;font:800 46px Inter,sans-serif;color:#fff;text-shadow:0 2px 10px #000}
 #lb .c{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);width:1560px;text-align:center;font:700 54px/1.32 Inter,sans-serif;text-shadow:0 0 8px #000,0 3px 14px #000,0 0 28px rgba(0,0,0,.85)}
 #lb .c.hoi{font-size:64px;color:#ffe2a8}
+#lb .bd{position:absolute;left:70px;top:206px;display:flex;align-items:center;gap:8px;font:700 18px Inter,sans-serif}
+#lb .bd b{position:absolute;left:0;top:-34px;font:800 17px Inter,sans-serif;letter-spacing:.18em;color:#f0c27a;text-shadow:0 2px 6px #000;white-space:nowrap}
+#lb .bd span{padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.45);color:rgba(255,253,245,.55);border:2px solid rgba(255,255,255,.18);white-space:nowrap}
+#lb .bd span.dang{background:#f0c27a;color:#1d1d1f;border-color:#f0c27a;transform:scale(1.12)}
+#lb .bd i{color:rgba(255,255,255,.4);font-style:normal}
 #the .n{position:absolute;left:140px;top:120px;font-size:26px;font-weight:800;letter-spacing:.25em;color:#b5542b}
 #the h1{position:absolute;left:136px;top:170px;margin:0;font:900 74px/1.15 Inter,sans-serif;max-width:1650px}
 #the .y{position:absolute;left:140px;top:440px;display:flex;gap:26px}
@@ -29,7 +34,7 @@
 <div id="nh">NMH · NGỤ NGÔN QUẢN TRỊ</div><div id="bq"></div>
 <div id="td"><b></b><i>NMH · NGỤ NGÔN QUẢN TRỊ</i></div>
 <div id="bb"><span></span><i id="du"></i></div><div id="pd"></div>
-<div id="lb"><div class="n">LỜI BÌNH</div><div class="k"></div><div class="c"></div></div>
+<div id="lb"><div class="n">LỜI BÌNH</div><div class="k"></div><div class="bd"></div><div class="c"></div></div>
 <div id="the" style="display:none"><div class="n"></div><h1></h1><div class="y"></div><div class="d"></div><div class="lh"></div><div class="h"></div><div class="l">NMH · NGỤ NGÔN QUẢN TRỊ</div></div>
 <script>{
 const D = __D__, I = {}, B = {}, CY = 1035;
@@ -46,6 +51,9 @@ gm.wait(Promise.all(D.anh.map(n => new Promise((ok, er) => { const i = new Image
 $('td').querySelector('b').textContent = D.ten; if (D.td_kt > 3.9) { $('td').style.top = 'auto'; $('td').style.bottom = '60px'; } // có đoạn mở đầu: bong bóng thoại ở trên nên tên truyện xuống dưới
 $('bq').textContent = D.bq || '';
 const LB = $('lb'), LBc = LB.querySelector('.c'); LB.querySelector('.k').textContent = D.the.khai_niem ? D.the.khai_niem[0].toUpperCase() + D.the.khai_niem.slice(1) : '';
+// Bản đồ quản trị: 7 tầng, tầng của phim này sáng lên (xem nhiều phim, người xem thấy trọn vòng quản trị)
+if (D.the.ban_do) { const bd = D.the.ban_do; LB.querySelector('.bd').innerHTML = '<b>BẢN ĐỒ QUẢN TRỊ</b>' + bd.tang.map((x, k) => '<span' + (k + 1 === bd.so ? ' class="dang"' : '') + '>' + (k + 1) + '. ' + x + '</span>').join('<i>›</i>');
+  if (bd.he) LB.querySelector('.k').textContent += ' · ' + bd.he; }
 const T = $('the'); T.querySelector('.n').textContent = D.the.nhom; T.querySelector('h1').textContent = D.the.tieu_de; T.querySelector('.h').textContent = D.the.hoi;
 if (D.the.doan) { T.classList.add('co_doan'); T.querySelector('.d').textContent = D.the.doan; T.querySelector('.lh').textContent = D.the.lien_he || ''; }
 T.querySelector('.y').innerHTML = (D.the.doan ? [] : D.the.y || []).map(s => '<span>' + s + '</span>').join(''); const SP = [...T.querySelectorAll('.y span')];

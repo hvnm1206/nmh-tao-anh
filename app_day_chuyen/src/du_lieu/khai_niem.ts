@@ -84,26 +84,58 @@ export const KHAI_NIEM: KhaiNiem[] = [
   { id: 'xac_nhan', nhom: 'Mở rộng', ten: 'thiên kiến xác nhận', goc: 'Confirmation bias', cap: TAT_CA, mo_ta: 'Người ta dễ tìm và tin những dấu hiệu khớp với điều mình đã nghĩ sẵn, và bỏ qua dấu hiệu trái chiều.' },
 ]
 
-// Hệ thống mẹ của khái niệm (anh Hải 05/12): lời bình phải cho người xem thấy khái niệm là MỘT PHẦN của hệ thống nào,
-// để họ tò mò về cả hệ thống và hiểu phải áp dụng đầy đủ (cửa vào đào tạo, tư vấn). he = tên đọc trong phim; day_du = tên tiếng Việt; vai = vị trí của khái niệm trong hệ thống.
+// ===== BẢN ĐỒ QUẢN TRỊ (anh Hải 05/12) =====
+// Cả bộ phim là một bản đồ: mỗi phim là một mảnh. Xem càng nhiều, người xem càng thấy doanh nghiệp cần trọn một vòng quản trị:
+// chiến lược → mục tiêu, kế hoạch → tổ chức thực thi → mạnh hóa tổ chức → động lực con người → quản trị kết quả → cải tiến (rồi quay lại chiến lược).
+// Mỗi khái niệm: tầng (buoc) trên bản đồ + hệ thống mẹ (he) nếu có + vị trí trong hệ thống (vai).
+export type Tang = { so: number; ten: string; hoi: string; yeu: string }
+export const BAN_DO: Tang[] = [
+  { so: 1, ten: 'Chiến lược', hoi: 'Đi đâu, vì ai, thắng bằng gì?', yeu: 'chạy theo việc trước mắt, mỗi bộ phận hiểu hướng đi một kiểu, quyết định theo cảm tính' },
+  { so: 2, ten: 'Mục tiêu và kế hoạch', hoi: 'Hướng đi biến thành con số và việc cụ thể của từng người ra sao?', yeu: 'mục tiêu chung chung, giao việc mỗi người hiểu một kiểu, cuối kỳ mới biết trượt' },
+  { so: 3, ten: 'Tổ chức thực thi', hoi: 'Ai làm gì, theo chuẩn nào, báo cáo và phối hợp ra sao?', yeu: 'việc chung không ai nhận, sếp phải nhắc từng việc, cùng việc mỗi người làm một kiểu' },
+  { so: 4, ten: 'Mạnh hóa tổ chức', hoi: 'Đội ngũ, kỷ luật và người quản lý có đủ mạnh để giữ được nhịp không?', yeu: 'đông người mà không thành đội, nội quy để đó, người giỏi chuyên môn lên quản lý thì đuối' },
+  { so: 5, ten: 'Động lực con người', hoi: 'Vì sao người ta muốn làm, và làm hết sức?', yeu: 'tăng lương rồi vẫn uể oải, làm đủ phần mình rồi thôi, người giỏi lặng lẽ ra đi' },
+  { so: 6, ten: 'Quản trị kết quả', hoi: 'Thế nào là kết quả tốt, đo ra sao, rủi ro ở đâu?', yeu: 'báo cáo đẹp mà khách vẫn chê, đạt chỉ số mà hỏng việc, rủi ro ập đến mới biết' },
+  { so: 7, ten: 'Cải tiến', hoi: 'Lần sau làm tốt hơn bằng cách nào, và tốt hơn mãi?', yeu: 'lỗi cũ lặp lại, chữa phần ngọn, cải tiến làm theo phong trào rồi thôi' },
+]
 export type HeMe = { he: string; day_du: string; vai: string }
-const TQM: HeMe = { he: 'TQM', day_du: 'quản lý chất lượng toàn diện', vai: '' }
-const KAIZEN: HeMe = { he: 'Kaizen', day_du: 'cải tiến liên tục', vai: '' }
-const MUC_TIEU: HeMe = { he: 'quản lý theo mục tiêu', day_du: 'từ mục tiêu công ty xuống mục tiêu, kế hoạch và báo cáo của từng người', vai: '' }
-const TOYOTA: HeMe = { he: 'Lean', day_du: 'sản xuất tinh gọn theo cách của Toyota', vai: '' }
-const DOI: HeMe = { he: 'làm việc nhóm', day_du: 'ba nguyên tắc thành lập đội: mục tiêu chung, vai trò riêng, hợp lực', vai: '' }
-const v = (h: HeMe, vai: string): HeMe => ({ ...h, vai })
-export const HE_ME: Record<string, HeMe> = {
-  khach_hang: v(TQM, 'nguyên tắc nền tảng'), dst_pdca: v(TQM, 'vòng quay quản lý hằng ngày'), qc_story: v(TQM, 'cách giải quyết vấn đề'), horenso: v(TQM, 'nếp phối hợp'),
-  tam_hien: v(TQM, 'nguyên tắc'), chinh_sach: v(TQM, 'cách triển khai chính sách'), '7qc': v(TQM, 'bộ công cụ'), pareto: v(TQM, 'một trong bảy công cụ QC'), pdca: v(TQM, 'vòng quay cốt lõi'),
-  bon_buoc_cai_tien: v(KAIZEN, 'quy trình'), '5w2h': v(KAIZEN, 'công cụ'), '5why': v(KAIZEN, 'công cụ tìm nguyên nhân gốc'), brainstorm: v(KAIZEN, 'công cụ tìm ý tưởng'),
-  '5s': { he: '5S', day_du: 'phương pháp quản lý nơi làm việc, không chỉ là dọn dẹp', vai: 'hệ thống' }, kaizen: { he: 'Kaizen', day_du: 'cải tiến liên tục, việc hằng ngày của mọi người', vai: 'hệ thống' },
-  '3m': v(TOYOTA, 'gốc rễ'), smart: v(MUC_TIEU, 'chuẩn đặt mục tiêu'), breakdown: v(MUC_TIEU, 'bước chia mục tiêu'), qcdmse: v(MUC_TIEU, 'khung hạng mục quản lý'), okr: v(MUC_TIEU, 'một cách làm'),
-  quan_ly_tieu_chuan: { he: 'quản lý hằng ngày', day_du: 'tiêu chuẩn, quản lý bằng mắt và 5S', vai: 'trụ cột' }, quan_ly_bang_mat: { he: 'quản lý hằng ngày', day_du: 'tiêu chuẩn, quản lý bằng mắt và 5S', vai: 'trụ cột' },
-  teamwork: { ...DOI, he: 'đội làm việc', vai: 'hệ thống' }, y_lai_nhom: v(DOI, 'vấn đề'), raci: v(DOI, 'công cụ phân vai'), phu_thuoc: v(DOI, 'nền tảng'),
-  chi_dan_cong_viec: { he: 'TWI', day_du: 'huấn luyện trong công việc cho người quản lý tuyến đầu', vai: 'phần' }, kyt: { he: 'quản lý an toàn', day_du: 'hệ thống an toàn tại hiện trường', vai: 'công cụ' },
+const TQM = { he: 'TQM', day_du: 'quản lý chất lượng toàn diện' }, KZ = { he: 'Kaizen', day_du: 'cải tiến liên tục' }
+const MT = { he: 'quản lý theo mục tiêu', day_du: 'từ mục tiêu công ty xuống mục tiêu, kế hoạch, báo cáo của từng người' }
+const HN = { he: 'quản lý hằng ngày', day_du: 'tiêu chuẩn, quản lý bằng mắt, 5S và vòng PDCA mỗi ngày' }
+const DOI = { he: 'làm việc nhóm', day_du: 'mục tiêu chung, vai trò riêng, hợp lực' }
+const LEAN = { he: 'Lean', day_du: 'sản xuất tinh gọn theo cách của Toyota' }
+const NL = { he: 'quản trị nguồn nhân lực', day_du: 'tuyển, dùng, phát triển và giữ người' }
+const v = (h: { he: string; day_du: string }, vai: string): HeMe => ({ ...h, vai })
+export const VI_TRI: Record<string, { buoc: number; he?: HeMe }> = {
+  // 1. Chiến lược
+  lanh_dao_quan_ly: { buoc: 1 }, vai_tro_xa_hoi: { buoc: 1 }, tu_duy_he_thong: { buoc: 1 }, toi_uu_cuc_bo: { buoc: 1 },
+  xac_nhan: { buoc: 1 }, chi_phi_chim: { buoc: 1 }, thien_kien_hien_trang: { buoc: 1 }, tu_duy_nhom: { buoc: 1 },
+  // 2. Mục tiêu và kế hoạch
+  chinh_sach: { buoc: 2, he: v(TQM, 'cách triển khai chiến lược') }, smart: { buoc: 2, he: v(MT, 'chuẩn đặt mục tiêu') }, breakdown: { buoc: 2, he: v(MT, 'bước chia mục tiêu') },
+  okr: { buoc: 2, he: v(MT, 'một cách làm') }, qcdmse: { buoc: 2, he: v(MT, 'khung hạng mục quản lý') }, '5w2h': { buoc: 2, he: v(MT, 'công cụ lập kế hoạch') }, eisenhower: { buoc: 2 },
+  // 3. Tổ chức thực thi
+  pdca: { buoc: 3, he: v(HN, 'vòng quay') }, quan_ly_tieu_chuan: { buoc: 3, he: v(HN, 'trụ cột') }, quan_ly_bang_mat: { buoc: 3, he: v(HN, 'trụ cột') }, tam_hien: { buoc: 3, he: v(TQM, 'nguyên tắc') },
+  horenso: { buoc: 3, he: v(TQM, 'nếp phối hợp') }, raci: { buoc: 3, he: v(DOI, 'công cụ phân vai') }, uy_quyen: { buoc: 3 }, phu_thuoc: { buoc: 3 },
+  chi_dan_cong_viec: { buoc: 3, he: { he: 'TWI', day_du: 'huấn luyện trong công việc cho quản lý tuyến đầu', vai: 'phần' } }, kyt: { buoc: 3, he: { he: 'quản lý an toàn', day_du: 'an toàn tại hiện trường', vai: 'công cụ' } },
+  // 4. Mạnh hóa tổ chức
+  teamwork: { buoc: 4, he: v(DOI, 'hệ thống') }, y_lai_nhom: { buoc: 4, he: v(DOI, 'vấn đề') }, nguoi_ngoai_cuoc: { buoc: 4, he: v(DOI, 'vấn đề') }, noi_quy_y_thuc: { buoc: 4 },
+  '5s': { buoc: 4, he: { he: '5S', day_du: 'phương pháp quản lý nơi làm việc, không chỉ là dọn dẹp', vai: 'hệ thống' } }, cua_so_vo: { buoc: 4, he: v(HN, 'lý do phải có') },
+  an_toan_tam_ly: { buoc: 4 }, katz: { buoc: 4 }, phong_cach_lanh_dao: { buoc: 4 }, xung_dot: { buoc: 4 }, lang_nghe: { buoc: 4 }, quan_he_cv_tc: { buoc: 4 },
+  // 5. Động lực con người
+  dong_co: { buoc: 5 }, maslow: { buoc: 5, he: v(NL, 'nền tảng') }, herzberg: { buoc: 5, he: v(NL, 'nền tảng') }, thuyet_xy: { buoc: 5 }, pygmalion: { buoc: 5 },
+  reaching_out: { buoc: 5 }, diem_manh: { buoc: 5, he: v(NL, 'cách dùng người') }, y_thuc_hoan_thanh: { buoc: 5 }, vong_anh_huong: { buoc: 5 },
+  // 6. Quản trị kết quả
+  khach_hang: { buoc: 6, he: v(TQM, 'nguyên tắc nền tảng') }, dst_pdca: { buoc: 6, he: v(TQM, 'vòng kiểm soát hằng ngày') }, goodhart: { buoc: 6, he: v(MT, 'bẫy') },
+  quan_tri_rui_ro: { buoc: 6 },
+  // 7. Cải tiến
+  kaizen: { buoc: 7, he: { he: 'Kaizen', day_du: 'cải tiến liên tục, việc hằng ngày của mọi người', vai: 'hệ thống' } }, bon_buoc_cai_tien: { buoc: 7, he: v(KZ, 'quy trình') },
+  '5why': { buoc: 7, he: v(KZ, 'công cụ tìm nguyên nhân gốc') }, brainstorm: { buoc: 7, he: v(KZ, 'công cụ tìm ý tưởng') }, phat_hien_van_de: { buoc: 7, he: v(KZ, 'kỹ năng nền') },
+  qc_story: { buoc: 7, he: v(TQM, 'cách giải quyết vấn đề') }, '7qc': { buoc: 7, he: v(TQM, 'bộ công cụ') }, pareto: { buoc: 7, he: v(TQM, 'một trong bảy công cụ QC') },
+  '3m': { buoc: 7, he: v(LEAN, 'gốc rễ') }, diem_nghen: { buoc: 7 },
 }
-export const heMe = (id?: string) => (id ? HE_ME[id] : undefined)
+export const viTri = (id?: string) => (id ? VI_TRI[id] : undefined)
+export const heMe = (id?: string) => viTri(id)?.he
+export const tangCua = (id?: string) => { const t = viTri(id); return t ? BAN_DO[t.buoc - 1] : undefined }
 export const timKhaiNiem = (id?: string) => KHAI_NIEM.find((k) => k.id === id)
 export const moTaKhaiNiem = (k: KhaiNiem) => `"${k.ten}" (${k.goc}): ${k.mo_ta}${k.luu_y ? ` Lưu ý: ${k.luu_y}` : ''}${k.he_thong ? ` Hệ thống áp dụng trong doanh nghiệp: ${k.he_thong}` : ''}`
 // Người xem ở phiếu → cấp (chủ doanh nghiệp xem như cấp cao; người học quản trị: mọi cấp).

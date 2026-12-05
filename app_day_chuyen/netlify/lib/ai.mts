@@ -15,7 +15,7 @@ export async function napNguyenVan(id?: string) {
 }
 const nguyenVan = (id?: string) => { const v = id ? NV_MAP[id] : undefined; return v?.van ? `\nNGUYÊN VĂN BẢN GỐC ("${v.ten_goc}"), kể lại bám sát bản này${v.wikisource ? ' (chữ Hán; phần cuối "世間之人亦復如是…/凡夫…" là lời giảng đạo của kinh, KHÔNG kể lại)' : /[\u4e00-\u9fff]/.test(v.van) ? ' (chữ Hán cổ; kể lại bằng tiếng Việt dễ hiểu, giữ đúng tình tiết và cách kết)' : /[\u0400-\u04ff]/.test(v.van) ? ' (thơ ngụ ngôn tiếng Nga; kể lại bằng văn xuôi tiếng Việt, giữ đúng tình tiết và cách kết, BỎ các câu răn dạy của tác giả ở đầu hoặc cuối bài)' : ''}:\n${v.van}` : '' }
 import { DNA_IP, GIONG_NGU_NGON, TRUYEN_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
-import { heMe, KHAI_NIEM, moTaKhaiNiem, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
+import { BAN_DO, heMe, KHAI_NIEM, moTaKhaiNiem, tangCua, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { MO_TA_GIONG_NOI, type GiongNoi } from '../../src/du_lieu/giong.ts'
 export type Luat = { ma: string; noi_dung: string }
 export type Phieu = { nhu_cau: string; nguoi_xem?: string; muc_dich?: string; nguon?: string; ghi_chu?: string; khai_niem?: string }
@@ -172,7 +172,7 @@ export type PhanCanh = {
   mo_dau: string
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string; huong: 'trai' | 'phai'; co: 'lon' | 'vua' | 'nho'; bieu_cam: string[]; giong_noi: GiongNoi }[]
   boi_canh: { ten: string; mo_ta: string }[]
-  the: { nhom: string; tieu_de: string; doan: string; lien_he: string; hoi: string; khai_niem?: string }
+  the: { nhom: string; tieu_de: string; doan: string; lien_he: string; hoi: string; khai_niem?: string; ban_do?: { so: number; ten: string; tang: string[]; he?: string } }
 }
 
 export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, loiBinh?: string, anhToiDa?: number) {
@@ -331,7 +331,11 @@ BẮT BUỘC:
 (b) Không nói sai điều truyện kể: mọi chi tiết nhắc tới phải có thật trong bản truyện đã duyệt; không suy thêm điều truyện không nói.
 (c) BẮT BUỘC NÓI TÊN KHÁI NIỆM trong phần đọc (van_ban) — anh Hải 04/12: người xem phải nghe được tên (ví dụ Thuyết cửa sổ vỡ, Kaizen, Reaching Out, tháp nhu cầu Maslow) để thấy giá trị và tự tra cứu thêm. Nói NGUYÊN VĂN tên đã chọn ở phiếu, dùng đúng bản chất, nói bằng lời thường nó ứng vào truyện ra sao.
 (d) Không giáo điều, không "hãy…", không khẩu hiệu, không lên lớp.
-(e) ĐẶT KHÁI NIỆM VÀO HỆ THỐNG CỦA NÓ (anh Hải 05/12) — khi đầu vào ghi HỆ THỐNG MẸ: phần đọc phải nói tên hệ thống đó (ví dụ "TQM — quản lý chất lượng toàn diện") và cho thấy khái niệm chỉ là MỘT PHẦN của hệ thống. Người xem phải thấy: tổ chức mình đang yếu đúng chỗ này, và chỗ yếu ấy chỉ khắc phục được khi áp dụng cả hệ thống, không làm lẻ một mảnh. Gợi tò mò về hệ thống (nó còn những phần nào, vận hành ra sao) chứ không giải thích hết, không quảng cáo, không mời học. Khi khái niệm chính là hệ thống (vai = hệ thống), nói rõ nó là cách quản lý cả tổ chức, không phải một việc làm một lần.
+(e) MẢNH GHÉP TRÊN BẢN ĐỒ QUẢN TRỊ (anh Hải 05/12). Cả bộ phim là một bản đồ 7 tầng: chiến lược → mục tiêu và kế hoạch → tổ chức thực thi → mạnh hóa tổ chức → động lực con người → quản trị kết quả → cải tiến. Mỗi phim là một mảnh; xem càng nhiều, người xem càng thấy doanh nghiệp cần trọn vòng. Đầu vào cho biết TẦNG (và HỆ THỐNG MẸ nếu có) của khái niệm. Phần đọc phải:
+  - nói tên khái niệm, và nếu có hệ thống mẹ thì nói tên hệ thống (ví dụ "TQM, quản lý chất lượng toàn diện") để người xem thấy khái niệm chỉ là MỘT PHẦN, tò mò về cả hệ thống;
+  - chạm đúng dấu hiệu yếu của tầng đó mà người đi làm gặp hằng ngày (đầu vào có gợi ý), để người xem nhận ra tổ chức mình đang yếu chỗ này;
+  - cho thấy chỗ yếu ấy không vá lẻ được: cần áp dụng đầy đủ (cả hệ thống, và nối với tầng trước, tầng sau). Chỉ gợi, không giảng hết, không quảng cáo, không mời học.
+  Không cần đọc tên tầng: phim tự hiện "bản đồ quản trị" với tầng đang nói.
 Lời bình đọc trên nền hình ở cuối phim, cả phim không quá 60 giây: van_ban khoảng 25–60 chữ, câu ngắn, nhịp nói tự nhiên.
 hoi: một câu hỏi ngắn để người xem tự soi việc của mình — chỉ viết khi thật sự đáng hỏi; không cần thì để chuỗi rỗng.
 lien_he: để chuỗi rỗng (máy tự ghi tên khái niệm và tên gốc để người xem tra cứu).
@@ -359,14 +363,17 @@ export function kiemLoiBinh(lb: LoiBinh): string[] {
 export function theTuLoiBinh(lb: LoiBinh) {
   const vb = lb.van_ban.replace(/\s*\n+\s*/g, ' ').trim()
   const m = vb.match(/^(.+?[.!?…])\s+(.+)$/s)
-  return { nhom: 'LỜI BÌNH', tieu_de: m ? m[1] : vb, doan: m ? m[2] : '', lien_he: lb.lien_he, hoi: lb.hoi, khai_niem: lb.khai_niem }
+  const id = KHAI_NIEM.find((k) => k.ten.normalize('NFC').toLowerCase() === (lb.khai_niem ?? '').normalize('NFC').toLowerCase())?.id
+  const tg = tangCua(id), hm = heMe(id) // bản đồ quản trị: phim hiện tầng đang nói (anh Hải 05/12)
+  return { nhom: 'LỜI BÌNH', tieu_de: m ? m[1] : vb, doan: m ? m[2] : '', lien_he: lb.lien_he, hoi: lb.hoi, khai_niem: lb.khai_niem, ...(tg ? { ban_do: { so: tg.so, ten: tg.ten, tang: BAN_DO.map((t) => t.ten), ...(hm && hm.vai !== 'hệ thống' ? { he: hm.he } : {}) } } : {}) }
 }
 
 export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string, khaiNiemId?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const kn = timKhaiNiem(khaiNiemId)
-  const hm = heMe(kn?.id)
+  const hm = heMe(kn?.id), tg = tangCua(kn?.id)
   const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nPhần đọc (van_ban) BẮT BUỘC nói nguyên văn cụm "${kn.ten}"; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '',
+    tg ? `TẦNG TRÊN BẢN ĐỒ QUẢN TRỊ: ${tg.so}/7 ${tg.ten} — câu hỏi của tầng: ${tg.hoi}; dấu hiệu tổ chức yếu ở tầng này: ${tg.yeu}.` : '',
     hm ? `HỆ THỐNG MẸ: ${hm.he} (${hm.day_du}); vị trí của khái niệm: ${hm.vai}. Phần đọc BẮT BUỘC nói cụm "${hm.he}" theo quy tắc (e).` : '', `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
     gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
   const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'khai_niem', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, khai_niem: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }

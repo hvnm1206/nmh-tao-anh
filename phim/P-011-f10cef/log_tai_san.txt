@@ -3,9 +3,9 @@ dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
 có rồi phim/P-011-f10cef/tai_san/huou.png
 có rồi phim/P-011-f10cef/tai_san/huou_mo.png
 có rồi phim/P-011-f10cef/tai_san/huou_nham.png
-có rồi phim/P-011-f10cef/tai_san/huou_dau_xot.png
-có rồi phim/P-011-f10cef/tai_san/huou_dau_xot_mo.png
-tạo phim/P-011-f10cef/tai_san/bai_co_ven_bien.png 19.0s {"input_tokens":257,"input_tokens_details":{"image_tokens":0,"text_tokens":257},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1389}
-tạo phim/P-011-f10cef/tai_san/c01.png 20.4s {"input_tokens":1373,"input_tokens_details":{"image_tokens":1024,"text_tokens":349},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2505}
+tạo phim/P-011-f10cef/tai_san/huou_dau_xot.png 14.1s {"input_tokens":1304,"input_tokens_details":{"image_tokens":1024,"text_tokens":280},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2753}
+tạo phim/P-011-f10cef/tai_san/huou_dau_xot_mo.png 17.2s {"input_tokens":1236,"input_tokens_details":{"image_tokens":1024,"text_tokens":212},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2685}
+có rồi phim/P-011-f10cef/tai_san/bai_co_ven_bien.png
+có rồi phim/P-011-f10cef/tai_san/c01.png
 có rồi phim/P-011-f10cef/tai_san/c02.png
-tạo phim/P-011-f10cef/tai_san/c03.png 27.6s {"input_tokens":1371,"input_tokens_details":{"image_tokens":1024,"text_tokens":347},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2503}
+có rồi phim/P-011-f10cef/tai_san/c03.png

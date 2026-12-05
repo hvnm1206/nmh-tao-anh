@@ -277,5 +277,41 @@
    },
    "total_tokens": 2503
   }
+ },
+ {
+  "loai": "anh",
+  "ten": "huou_dau_xot",
+  "giay": 14.092,
+  "usage": {
+   "input_tokens": 1304,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 280
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2753
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "huou_dau_xot_mo",
+  "giay": 17.164,
+  "usage": {
+   "input_tokens": 1236,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 212
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2685
+  }
  }
 ]

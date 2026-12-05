@@ -1,0 +1,50 @@
+givemotion: 1920x1080 24fps 46.96s (1127 frames) → /tmp/goc.mp4.dung/hinh.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    2%  23/1127 frames  22.3 fps  eta 50s
+    4%  48/1127 frames  23.5 fps  eta 46s
+    7%  74/1127 frames  23.7 fps  eta 44s
+    9%  103/1127 frames  24.5 fps  eta 42s
+   12%  133/1127 frames  25.5 fps  eta 39s
+   14%  162/1127 frames  25.9 fps  eta 37s
+   17%  189/1127 frames  25.9 fps  eta 36s
+   19%  213/1127 frames  25.5 fps  eta 36s
+   22%  244/1127 frames  26.0 fps  eta 34s
+   24%  274/1127 frames  26.4 fps  eta 32s
+   27%  303/1127 frames  26.5 fps  eta 31s
+   29%  332/1127 frames  26.6 fps  eta 30s
+   32%  360/1127 frames  26.7 fps  eta 29s
+   34%  387/1127 frames  26.7 fps  eta 28s
+   36%  411/1127 frames  26.5 fps  eta 27s
+   39%  441/1127 frames  26.7 fps  eta 26s
+   42%  470/1127 frames  26.7 fps  eta 25s
+   44%  498/1127 frames  26.8 fps  eta 23s
+   47%  527/1127 frames  26.8 fps  eta 22s
+   49%  555/1127 frames  26.8 fps  eta 21s
+   52%  582/1127 frames  26.8 fps  eta 20s
+   54%  608/1127 frames  26.7 fps  eta 19s
+   56%  636/1127 frames  26.8 fps  eta 18s
+   59%  668/1127 frames  26.9 fps  eta 17s
+   62%  698/1127 frames  27.0 fps  eta 16s
+   64%  723/1127 frames  26.9 fps  eta 15s
+   66%  748/1127 frames  26.8 fps  eta 14s
+   69%  778/1127 frames  26.9 fps  eta 13s
+   71%  803/1127 frames  26.8 fps  eta 12s
+   74%  832/1127 frames  26.9 fps  eta 11s
+   77%  863/1127 frames  26.9 fps  eta 10s
+   79%  893/1127 frames  27.0 fps  eta 9s
+   82%  923/1127 frames  27.1 fps  eta 8s
+   84%  952/1127 frames  27.1 fps  eta 6s
+   87%  980/1127 frames  27.1 fps  eta 5s
+   89%  1007/1127 frames  27.1 fps  eta 4s
+   92%  1036/1127 frames  27.1 fps  eta 3s
+   94%  1064/1127 frames  27.1 fps  eta 2s
+   97%  1090/1127 frames  27.1 fps  eta 1s
+   99%  1113/1127 frames  26.9 fps  eta 1s
+  100%  1127/1127 frames  26.9 fps  eta 0s
+done in 56.1s (20.1 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh.mp4
+giọng ke: Achird gốc 162 Hz → 162 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 139 Hz → 139 Hz (mục tiêu -), cao độ ×1.00
+giọng huou: Achernar gốc 245 Hz → 250 Hz (mục tiêu 250), cao độ ×1.02
+KIỂM PHÂN BIỆT GIỌNG: đạt
+tong 47.0s, 4 cảnh, 8 câu
+xong /tmp/goc.mp4
+xong bản dọc /tmp/P-011-f10cef-doc.mp4 11 khung chữ

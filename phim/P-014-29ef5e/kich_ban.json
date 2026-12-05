@@ -1,0 +1,228 @@
+{
+ "ten": "Bầy chó và tấm da",
+ "toc_do": 1,
+ "nv": {
+  "cho_lon": {
+   "thuong": [
+    "cho_lon",
+    null,
+    "cho_lon_nham"
+   ]
+  },
+  "cho_nho": {
+   "thuong": [
+    "cho_nho",
+    null,
+    "cho_nho_nham"
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Ngày xưa, có một bầy chó đói meo."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Thấy mấy tấm da ngâm dưới sông, chúng mon men xuống mép nước,"
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "nhưng sông sâu quá, chẳng con nào với tới."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Bầy chó chụm đầu bàn nhau, tính cứ uống nước sông"
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "cho đến khi nước hạ xuống đủ để với lấy mấy tấm da."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Thế là cả bầy cúi xuống uống."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Nước còn lâu mới hạ đến chỗ với được da thì chúng đã uống đến vỡ bụng."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l02",
+    "l03"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bai_soi",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "cho_nho",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "buoc_toi",
+       "tre": 0.4
+      },
+      {
+       "luc": "l05",
+       "kieu": "gat_dau",
+       "tre": 1.2
+      }
+     ]
+    },
+    {
+     "id": "cho_lon",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "cui",
+       "tre": 0.9
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l06"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l07"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Đích rõ chưa chắc đã có cách đạt với nguồn lực hiện có.",
+  "doan": "Trong quản lý theo mục tiêu, nguyên tắc SMART là chuẩn đặt mục tiêu: cụ thể, đo được, khả thi, gắn với kết quả chung và có hạn chót. Nếu cứ giao theo ước chừng, đến cuối kỳ mới biết hụt thì kế hoạch sau cũng chậm theo.",
+  "lien_he": "Liên hệ quản trị: nguyên tắc SMART · chuẩn đặt mục tiêu của quản lý theo mục tiêu (từ mục tiêu công ty xuống mục tiêu, kế hoạch, báo cáo của từng người) — SMART (George T. Doran, 1981); VTCC MC1 – Mục tiêu và kế hoạch",
+  "hoi": "",
+  "khai_niem": "nguyên tắc SMART",
+  "ban_do": {
+   "vi": "V2",
+   "nhan": "Vòng vận hành 2/5 · Triển khai mục tiêu, kế hoạch",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "quản lý theo mục tiêu"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

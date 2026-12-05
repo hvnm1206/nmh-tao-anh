@@ -1,0 +1,156 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "cho_lon",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One lean adult female Mediterranean village dog standing naturally on all four paws, facing frame left with her left flank visible. She has a short, uniform sand-colored coat, a narrow muzzle, naturally folded ear tips, and an attentive expression. She is the slightly larger of the two reference dogs, with the same build and features. No collar, clothing, or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cho_lon_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cho_lon",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "cho_nho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One lean adult female Mediterranean village dog standing naturally on all four paws, facing frame right with her right flank visible. She has a short, uniform sand-colored coat, a narrow muzzle, naturally folded ear tips, and an attentive expression. She is a slightly smaller match to the other reference dog, with the same build and features. No collar, clothing, or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cho_nho_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cho_nho",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "bai_soi",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An ancient Greek countryside riverbank in flat 2D style. Leave a broad, unobstructed gravel shelf across the lower center for character placement, so two dogs can stand facing each other. Low tufts of dry grass frame the lower corners. Behind the shelf, a pale limestone ledge drops to the blue-green river in the left background. Wild olive trees and sun-warmed limestone slopes line the far bank. Clear morning light. No characters and no text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "cho_lon",
+    "cho_nho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame wide view of a sunlit river valley in the ancient Greek countryside. In the foreground at right, a pack of lean, sand-colored dogs with short coats and folded ear tips follows a dusty trail toward the left, noses low as they search for food. The two reference dogs lead. Both face frame left, showing their left flanks. Every dog shares the same female build, coat design, and intent expression, varying only slightly in size. Dry grasses border the trail, and a blue-green river curves between low limestone slopes and wild olive trees in the background. Flat 2D illustration with warm morning light. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "cho_lon",
+    "cho_nho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame low view of a steep Mediterranean riverbank. At right in the foreground, the two reference dogs creep along a narrow gravel shelf toward frame left, their left flanks visible from the dry side. The shelf drops away just beyond their forepaws. On the far side of the dogs' silhouettes, in the left background, several broad tan hides are visible just below the surface in a deep blue-green channel, with a wide stretch of open water between the hides and the dogs. More dogs bunch up farther right on the dry bank, all with the same female build, short sandy coat, folded ear tips, and wary expression, varying only slightly in size. Show a pale limestone rock with a dark wet band at the waterline in the middle distance. Flat 2D illustration in clear morning light. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "cho_lon",
+    "cho_nho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame view along the gravel edge of the same ancient Greek river. The two reference dogs are prominent at right, facing frame left with their left flanks visible, all four paws planted on the bank as they lower their muzzles to lap at the shallow water in the left foreground. The rest of the pack laps along the shore behind them. All dogs share the same natural female build, short sand-colored coat, folded ear tips, and focused expression, varying only slightly in size. Small rings spread around their muzzles. Beyond their hidden flanks, the hides remain submerged in the deep channel in the left background, and the river still meets the dark wet band on the pale limestone rock. Flat 2D illustration in bright daylight. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame still view of the same river from low on the bank. Dry grass and rounded pebbles fill the foreground at right, partly obscuring the motionless pack on the gravel. The dogs share the same lean female build, short sand-colored coat, folded ear tips, and slack expression, varying only slightly in size. Keep their bodies largely hidden by the grass; no blood or visible injuries. In clear focus in the middle distance, the water still touches the dark band on the same pale limestone rock. The tan hides remain out of reach below the surface in the left background. Flat 2D illustration in quiet daylight. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Ngày xưa, có một bầy chó đói meo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Thấy mấy tấm da ngâm dưới sông, chúng mon men xuống mép nước,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "nhưng sông sâu quá, chẳng con nào với tới.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Bầy chó chụm đầu bàn nhau, tính cứ uống nước sông",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "cho đến khi nước hạ xuống đủ để với lấy mấy tấm da.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Thế là cả bầy cúi xuống uống.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Nước còn lâu mới hạ đến chỗ với được da thì chúng đã uống đến vỡ bụng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Đích rõ chưa chắc đã có cách đạt với nguồn lực hiện có. Trong quản lý theo mục tiêu, nguyên tắc SMART là chuẩn đặt mục tiêu: cụ thể, đo được, khả thi, gắn với kết quả chung và có hạn chót. Nếu cứ giao theo ước chừng, đến cuối kỳ mới biết hụt thì kế hoạch sau cũng chậm theo.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

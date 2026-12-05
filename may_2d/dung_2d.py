@@ -66,14 +66,22 @@ def giong(ten):  # cắt lặng đầu/cuối, đổi cao độ theo vai (giữ 
     return len(x) / sr, ''.join(map(str, mo))
 
 # Lịch thời gian: mỗi cảnh nối tiếp, mỗi câu cách nhau một nhịp ngắn
+# Mở đầu (tùy chọn, K['mo_dau'] = {'loi': mã}): phát trước một câu móc của nhân vật (thường là câu hỏi then chốt) ở cận cảnh,
+# để người xem có tiếng nói và nhân vật ngay giây đầu; không tốn thêm ảnh hay giọng vì dùng lại câu sẵn có.
 t, loi, canh = 0.0, [], []
-for ci, c in enumerate(K['canh']):
-    bd = t; t += 1.2 if ci == 0 else 0.45
+DS_CANH = list(K['canh']); MO = K.get('mo_dau')
+if MO:
+    goc_canh = next(c for c in K['canh'] if MO['loi'] in c['loi'])
+    DS_CANH.insert(0, dict(goc_canh, loi=[MO['loi']], gan=True, mo_dau=True,
+                           nv=[dict(n, dong=[]) for n in goc_canh.get('nv', [])]))
+for ci, c in enumerate(DS_CANH):
+    bd = t; t += (0.25 if c.get('mo_dau') else 1.2) if ci == 0 else 0.45
     for ma in c['loi']:
         L = K['loi'][ma]; d, mo = giong(ma)
         loi.append({'ma': ma, 'ai': L['ai'], 'chu': L['chu'], 'bd': round(t, 3), 'kt': round(t + d, 3), 'mo': mo, 'rung': L.get('rung', False), 'canh': ci})
         t += d + 0.35
     t += 0.4; canh.append(dict(c, bd=round(bd, 3), kt=round(t, 3)))
+TD_KT = round(canh[0]['kt'] + 0.6, 3) if MO else 3.9  # dải tên truyện hiện suốt đoạn mở đầu
 the = dict(K['the'], bd=round(t, 3)); t += 1.0; am_the = []; dai_the = []
 for ma in the['loi']:
     d, _ = giong(ma); am_the.append((ma, t)); dai_the.append(d); t += d + 0.7
@@ -107,7 +115,7 @@ for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
 # Dòng bản quyền: chủ sở hữu là anh Phạm Hải (NMH chưa đăng ký pháp nhân; anh Hải chốt 05/12/2026)
 import datetime
 BAN_QUYEN = f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
-D = {'bq': BAN_QUYEN, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten']}
+D = {'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten']}
 html = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__D__', json.dumps(D, ensure_ascii=False)).replace('__TONG__', f'{tong:.3f}')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(html)
 print(f'tong {tong:.1f}s, {len(canh)} cảnh, {len(loi)} câu')

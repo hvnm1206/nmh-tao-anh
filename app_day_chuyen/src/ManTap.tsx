@@ -7,6 +7,7 @@ import type { Tap as TapT } from './du_lieu/mau'
 // Phim trong bản phát hành GitHub phát qua /xem-phim/<tên> của app (đúng nhãn video/mp4, tua được) — Safari iPhone mới phát được.
 const phatPhim = (url: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.mp4)$/); return m ? `/xem-phim/${m[1]}` : url }
 import { timKhaiNiem } from './du_lieu/khai_niem'
+import { soanLoiDang } from './loi_dang'
 import type { KetCham, TruyenMay } from './du_lieu/mau'
 
 export const PHIM_HO = '/phim/vua_ho_2d.mp4' // bản 720p, dựng lại từ tap_2d_ho bằng may_2d
@@ -236,8 +237,23 @@ export function PhimXem({ tap }: { tap: TapT }) {
           <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
           <div><a className="underline" href={tap.phim.url}>Tải MP4 ngang</a>{tap.phim.doc && <> · <a className="underline" href={tap.phim.doc}>Tải MP4 dọc</a></>} · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
           {lb?.ung_dung && <div className="border-t border-[var(--vien)] pt-2"><b>Gợi ý chú thích bài đăng:</b> {lb.ung_dung}</div>}
+          <LoiDang tap={tap} />
         </div>
       </div>
+    </div>
+  )
+}
+
+function LoiDang({ tap }: { tap: TapT }) {
+  const [da, setDa] = useState(false)
+  const chu = soanLoiDang(tap)
+  return (
+    <div className="border-t border-[var(--vien)] pt-2">
+      <div className="mb-1 flex items-center justify-between"><b>Lời đăng Facebook (soạn sẵn)</b>
+        <button type="button" className="rounded bg-[var(--nau)] px-2 py-1 text-xs text-white" onClick={() => { void navigator.clipboard.writeText(chu).then(() => { setDa(true); setTimeout(() => setDa(false), 2000) }) }}>{da ? 'Đã chép' : 'Chép'}</button>
+      </div>
+      <textarea readOnly value={chu} rows={9} className="w-full rounded border border-[var(--vien)] bg-white/70 p-2 text-[13px] leading-5" />
+      <div className="text-xs text-stone-500">Đăng <b>bản dọc</b> làm Reels, dán lời này vào phần mô tả.</div>
     </div>
   )
 }

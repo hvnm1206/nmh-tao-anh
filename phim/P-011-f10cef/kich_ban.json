@@ -1,0 +1,137 @@
+{
+ "ten": "Con hươu một mắt",
+ "toc_do": 1,
+ "nv": {
+  "huou": {
+   "thuong": [
+    "huou",
+    "huou_mo",
+    "huou_nham"
+   ],
+   "dau_xot": [
+    "huou_dau_xot",
+    "huou_dau_xot_mo",
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Có một con hươu chột một mắt đang gặm cỏ ven biển."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Nó quay mắt lành về phía đất liền để hễ chó săn đến thì trông thấy,"
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "còn mắt chột hướng ra biển, bụng nghĩ phía ấy chẳng có gì đáng lo."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Vừa lúc ấy, một chiếc thuyền đi men theo bờ."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Các thủy thủ trông thấy Hươu, bắn một mũi tên trúng nó."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Nằm chờ chết, Hươu than:"
+  },
+  "l07": {
+   "ai": "huou",
+   "chu": "Khổ thân ta! Ta canh chừng phía đất liền thì chẳng có ai tới hại."
+  },
+  "l08": {
+   "ai": "huou",
+   "chu": "Phía biển ta chẳng lo, vậy mà lại bỏ mạng vì phía ấy!"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l04"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l05"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bai_co_ven_bien",
+   "loi": [
+    "l06",
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "huou",
+     "x": 960,
+     "h": 600,
+     "bieu": "dau_xot"
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Khi mải để mắt đến mối nguy quen thuộc, ta dễ tưởng phía mình ít để ý là phía an toàn.",
+  "doan": "Trong quản trị rủi ro, điều đáng xem lại là vì sao ta tin một chuyện khó xảy ra, và nếu nó xảy ra, ta sẽ mất gì.",
+  "lien_he": "Liên hệ quản trị: quản trị rủi ro — Risk management (ISO 31000)",
+  "hoi": "",
+  "khai_niem": "quản trị rủi ro",
+  "loi": [
+   "t01"
+  ]
+ }
+}

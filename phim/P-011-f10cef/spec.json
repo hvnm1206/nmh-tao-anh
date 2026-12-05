@@ -1,0 +1,164 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "huou",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A natural adult female fallow deer with no antlers, slender legs, and a tawny summer coat with small white spots. Her left eye is clouded pale gray and her right eye is clear dark brown. Show her facing screen left in a three-quarter view from her left side. Use clean, flat 2D shapes and accurate deer anatomy, with no clothing or props. The neutral reference is a relaxed four-legged stance. For the lament, she lies naturally on her chest and flank with her head held low and ears slack, still showing the cloudy eye., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "huou_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "huou",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "huou_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "huou",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "huou_dau_xot",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "huou",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: dau_xot. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "huou_dau_xot_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "huou_dau_xot",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "bai_co_ven_bien",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A flat 2D Aegean coastal meadow in warm daylight, with low Mediterranean scrub inland, a pale limestone shelf, and a strip of calm blue sea beyond. Leave a broad, unobstructed patch of short grass in the lower center for a deer lying down. No animals, people, boats, or lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "huou"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration of an Aegean shore in warm morning light. A tawny, white-spotted fallow doe, huou, grazes on a narrow shelf of coastal grass. Her body runs parallel to the shore, her healthy right eye turned toward a gap in the inland scrub and her cloudy left eye facing the calm blue sea. A slightly elevated view shows the empty inland path, pale limestone, and quiet water in one continuous landscape. No dogs, boats, lettering, or symbols. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D seascape on the ancient Aegean coast. Seen from a low limestone outcrop, a small wooden boat carrying several sailors in plain linen tunics glides along the near shore, following the curve of the rocks. A thin wake trails across the sunlit blue water, and tufts of dry grass frame the foreground. No deer or lettering."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "huou"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D view at the edge of an Aegean coastal meadow. In the foreground, the tawny, white-spotted fallow doe, huou, buckles into the grass after being struck, with no visible wound or blood. Her cloudy left eye is visible in profile. Beyond a narrow strip of pale rock, the nearby wooden boat carries sailors in plain linen tunics looking toward the shore. Warm daylight and an unbroken blue sea keep the geography clear. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Có một con hươu chột một mắt đang gặm cỏ ven biển.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Nó quay mắt lành về phía đất liền để hễ chó săn đến thì trông thấy,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "còn mắt chột hướng ra biển, bụng nghĩ phía ấy chẳng có gì đáng lo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Vừa lúc ấy, một chiếc thuyền đi men theo bờ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Các thủy thủ trông thấy Hươu, bắn một mũi tên trúng nó.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Nằm chờ chết, Hươu than:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "huou",
+   "text": "Khổ thân ta! Ta canh chừng phía đất liền thì chẳng có ai tới hại.",
+   "google": {
+    "giong": "Achernar",
+    "cao_do": 1.01,
+    "toc_do": 0.99,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "huou",
+   "text": "Phía biển ta chẳng lo, vậy mà lại bỏ mạng vì phía ấy!",
+   "google": {
+    "giong": "Achernar",
+    "cao_do": 1.01,
+    "toc_do": 0.99,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Khi mải để mắt đến mối nguy quen thuộc, ta dễ tưởng phía mình ít để ý là phía an toàn. Trong quản trị rủi ro, điều đáng xem lại là vì sao ta tin một chuyện khó xảy ra, và nếu nó xảy ra, ta sẽ mất gì.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

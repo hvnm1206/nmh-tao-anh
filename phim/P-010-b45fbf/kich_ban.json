@@ -1,0 +1,293 @@
+{
+ "ten": "Chuột thành phố và chuột đồng quê",
+ "toc_do": 1,
+ "nv": {
+  "chuot_pho": {
+   "thuong": [
+    "chuot_pho",
+    "chuot_pho_mo",
+    "chuot_pho_nham"
+   ],
+   "hoang_hot": [
+    "chuot_pho_hoang_hot",
+    "chuot_pho_hoang_hot_mo",
+    null
+   ]
+  },
+  "chuot_que": {
+   "thuong": [
+    "chuot_que",
+    "chuot_que_mo",
+    "chuot_que_nham"
+   ],
+   "hoang_hot": [
+    "chuot_que_hoang_hot",
+    "chuot_que_hoang_hot_mo",
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Một hôm, Chuột Đồng Quê mời Chuột Thành Phố đến nhà, đãi hạt lúa mạch và rễ cây."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Khách chê:"
+  },
+  "l03": {
+   "ai": "chuot_pho",
+   "chu": "Anh ăn chẳng hơn gì kiến."
+  },
+  "l04": {
+   "ai": "chuot_pho",
+   "chu": "Lên phố với tôi, tha hồ ăn ngon!"
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Chuột Đồng Quê theo bạn lên phố."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Vào kho, thấy nào sung, nào mật,"
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "nó chưa kịp ăn mấy miếng thì có người mở cửa."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Cả hai vội chui vào một cái lỗ chật ních."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Đợi yên, chúng bò ra."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Lại có người vào, cả hai chạy trốn lần nữa."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Chuột Đồng Quê từ biệt:"
+  },
+  "l12": {
+   "ai": "chuot_que",
+   "chu": "Thôi, tôi về."
+  },
+  "l13": {
+   "ai": "chuot_que",
+   "chu": "Ở đây lắm món ngon mà cũng lắm phen hú vía."
+  },
+  "l14": {
+   "ai": "chuot_que",
+   "chu": "Về nhà, tôi ăn rễ cây với hạt lúa mạch còn được yên thân."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "cua_hang_dong",
+   "loi": [
+    "l02",
+    "l03",
+    "l04"
+   ],
+   "nv": [
+    {
+     "id": "chuot_que",
+     "x": 640,
+     "h": 480
+    },
+    {
+     "id": "chuot_pho",
+     "x": 1280,
+     "h": 480
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l05"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l06"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "kho_mo_cua",
+   "loi": [
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "chuot_que",
+     "x": 640,
+     "h": 480,
+     "bieu": "hoang_hot"
+    },
+    {
+     "id": "chuot_pho",
+     "x": 1280,
+     "h": 480,
+     "bieu": "hoang_hot"
+    }
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c08",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_sau_kho",
+   "loi": [
+    "l11",
+    "l12"
+   ],
+   "nv": [
+    {
+     "id": "chuot_que",
+     "x": 640,
+     "h": 480
+    },
+    {
+     "id": "chuot_pho",
+     "x": 1280,
+     "h": 480
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_sau_kho",
+   "loi": [
+    "l13",
+    "l14"
+   ],
+   "nv": [
+    {
+     "id": "chuot_que",
+     "x": 640,
+     "h": 480
+    },
+    {
+     "id": "chuot_pho",
+     "x": 1280,
+     "h": 480
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Trong tháp nhu cầu Maslow, cái ăn và sự an toàn nằm ở đáy tháp.",
+  "doan": "Khi những nhu cầu ấy chưa được đáp ứng đủ, người ta thường ưu tiên chúng hơn sự ghi nhận hay cơ hội phát triển. Thứ tự ấy không cứng nhắc: có cái ăn rồi, được ăn yên ổn vẫn là chuyện khác.",
+  "lien_he": "Liên hệ quản trị: tháp nhu cầu Maslow — Maslow's hierarchy of needs (1943); VTCC MC1 – Sự thỏa mãn trong công việc",
+  "hoi": "",
+  "khai_niem": "tháp nhu cầu Maslow",
+  "loi": [
+   "t01"
+  ]
+ }
+}

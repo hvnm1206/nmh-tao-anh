@@ -1,0 +1,309 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "chuot_pho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A natural adult gray-brown house mouse in three-quarter view facing left, with a rounded back, large rounded ears, a tapered muzzle, fine whiskers and a long slender tail. Match chuot_que's proportions and ordinary facial features; the only distinguishing detail is a small pale fleck on the rim of the left ear. All four paws stay on the ground in the neutral pose. When startled, the body crouches and the ears tilt back. No clothing or props. Flat 2D shapes., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chuot_pho_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_pho",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_pho_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_pho",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_pho_hoang_hot",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_pho",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: hoang_hot. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "chuot_pho_hoang_hot_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_pho_hoang_hot",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_que",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A natural adult gray-brown house mouse in three-quarter view facing right, with a rounded back, large rounded ears, a tapered muzzle, fine whiskers and a long slender tail. Match chuot_pho's proportions and ordinary facial features, but keep the left ear rim uniformly gray-brown without a pale fleck. All four paws stay on the ground in the neutral pose. When startled, the body crouches and the ears tilt back. No clothing or props. Flat 2D shapes., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chuot_que_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_que",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_que_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_que",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chuot_que_hoang_hot",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_que",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: hoang_hot. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "chuot_que_hoang_hot_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chuot_que_hoang_hot",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "cua_hang_dong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Mouse-height view at the edge of a Mediterranean barley field, with a burrow under a grass tuft at the side. A few barley grains and thin roots lie on a flat stone near one edge. Warm morning light, muted ochre soil and simple flat 2D shapes. Leave a broad, clear patch of level ground at the lower center for the mice. No characters or text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "kho_mo_cua",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Mouse-height interior of an old Mediterranean limestone storeroom. A shallow fig basket and an earthenware honey jar sit near the wall. In the distance, an open plank door casts a sharp band of daylight across the wall and the far side of the earthen floor. Leave the lower center level, empty and in soft shade for the mice. Flat 2D shapes, no characters or text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "loi_sau_kho",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A sheltered strip of ground along the outside of the same old Mediterranean limestone storeroom. At left, a low stone wall gives way to a narrow path toward open fields; at right, the storeroom wall continues into shade. Soft reflected daylight and muted earth tones. Leave level, uncluttered ground across the lower center for the mice. Flat 2D shapes, no characters or text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chuot_que",
+    "chuot_pho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame, flat 2D illustration at ground level beside a sunlit barley field in the Mediterranean countryside. In the foreground, chuot_que noses loose barley grains and thin roots toward chuot_pho on a smooth stone beside a burrow beneath a tuft of grass. Both are natural adult gray-brown house mice with matching body shapes and ordinary faces, distinguished only by the small pale fleck on chuot_pho's left ear rim. Warm morning light falls across the stone and the short grass. No lettering or symbols. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chuot_pho",
+    "chuot_que"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame, flat 2D landscape looking along a dusty footpath from a dry barley field toward an old Mediterranean market town. In the near foreground, chuot_pho leads along the sheltered verge and chuot_que follows close behind. Both are natural adult gray-brown house mice with matching body shapes and ordinary faces; the small pale fleck on chuot_pho's left ear rim is the only design difference. The path curves uphill toward low stone walls and clay-tiled roofs in clear daylight. No lettering or symbols. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chuot_que",
+    "chuot_pho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame, flat 2D illustration from mouse height inside a traditional Mediterranean stone storeroom. Soft daylight from a high vent catches a shallow basket of ripe figs and a bead of honey trailing from the rim of an earthenware jar. Chuot_que sniffs an exposed fig while chuot_pho stands nearby on all fours beside the jar. Both are natural adult gray-brown house mice with matching body shapes and ordinary faces, with only a small pale fleck on chuot_pho's left ear rim to distinguish them. No lettering or symbols. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chuot_pho",
+    "chuot_que"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame, flat 2D close view of a tight gap at the base of the storeroom's limestone wall. Chuot_pho squeezes through the gap just ahead of chuot_que, whose hind paws and tail are still out on the packed earth. Both are natural adult gray-brown house mice of the same build and ordinary facial design; chuot_pho has a small pale fleck on the left ear rim, visible as its ear grazes the stone. A sharp stripe of doorway light stops just short of the gap. No lettering or symbols. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chuot_que",
+    "chuot_pho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame, flat 2D view along the quiet storeroom floor after the plank door has closed. Chuot_que creeps out of a gap under the limestone wall, belly low to the earth, with chuot_pho following nose to tail. Both are natural adult gray-brown house mice with matching body shapes and ordinary faces; only chuot_pho has a small pale fleck on the left ear rim. The floor lies in soft shade and a basket of figs rests beyond them. No lettering or symbols. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c08",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chuot_que",
+    "chuot_pho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame, flat 2D illustration at floor level inside the same Mediterranean storeroom. At the back, the sandaled foot and plain undyed tunic hem of a person entering cross a bright threshold. In the foreground, chuot_que and chuot_pho dart together along the stone wall toward the tight gap, tails trailing behind. Both are natural adult gray-brown house mice with matching body shapes and ordinary faces; only chuot_pho has a small pale fleck on the left ear rim. The light from the open door cuts across the earthen floor behind them. No lettering or symbols. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Một hôm, Chuột Đồng Quê mời Chuột Thành Phố đến nhà, đãi hạt lúa mạch và rễ cây.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Khách chê:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "chuot_pho",
+   "text": "Anh ăn chẳng hơn gì kiến.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "chuot_pho",
+   "text": "Lên phố với tôi, tha hồ ăn ngon!",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Chuột Đồng Quê theo bạn lên phố.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Vào kho, thấy nào sung, nào mật,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "nó chưa kịp ăn mấy miếng thì có người mở cửa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Cả hai vội chui vào một cái lỗ chật ních.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Đợi yên, chúng bò ra.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Lại có người vào, cả hai chạy trốn lần nữa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Chuột Đồng Quê từ biệt:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "chuot_que",
+   "text": "Thôi, tôi về.",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.2,
+    "toc_do": 0.83,
+    "hz": 214
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "chuot_que",
+   "text": "Ở đây lắm món ngon mà cũng lắm phen hú vía.",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.2,
+    "toc_do": 0.83,
+    "hz": 214
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "chuot_que",
+   "text": "Về nhà, tôi ăn rễ cây với hạt lúa mạch còn được yên thân.",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.2,
+    "toc_do": 0.83,
+    "hz": 214
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Trong tháp nhu cầu Maslow, cái ăn và sự an toàn nằm ở đáy tháp. Khi những nhu cầu ấy chưa được đáp ứng đủ, người ta thường ưu tiên chúng hơn sự ghi nhận hay cơ hội phát triển. Thứ tự ấy không cứng nhắc: có cái ăn rồi, được ăn yên ổn vẫn là chuyện khác.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

@@ -23,8 +23,8 @@ function TheTriThucNho({ ma }: { ma: string }) {
   const t = THE_TRI_THUC.find((x) => x.ma === ma)!
   return (
     <div className={the('p-5')}>
-      <div className="mb-2 flex items-center gap-2"><Nhan mau="nau">{t.ma}</Nhan><span className="font-semibold">{t.ten}</span><Nhan>{t.trang_thai}</Nhan></div>
-      <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-2 text-sm">
+      <div className="mb-2 flex flex-wrap items-center gap-2"><Nhan mau="nau">{t.ma}</Nhan><span className="font-semibold">{t.ten}</span><Nhan>{t.trang_thai}</Nhan></div>
+      <dl className="grid grid-cols-[100px_1fr] gap-x-3 gap-y-2 text-sm md:grid-cols-[140px_1fr] md:gap-x-4">
         <dt className="text-stone-500">Định nghĩa</dt><dd>{t.dinh_nghia}</dd>
         <dt className="text-stone-500">Cơ chế</dt><dd>{t.co_che}</dd>
         <dt className="text-stone-500">Giới hạn</dt><dd>{t.gioi_han}</dd>
@@ -42,7 +42,7 @@ function TheQuanTriHo() {
     <div className="rounded-xl border border-[var(--vien)] bg-[#f6efe0] p-5 text-[#4a2e14]">
       <div className="text-xs font-bold tracking-wide">{t.nhom}</div>
       <div className="mt-1 text-lg font-bold">{t.tieu_de}</div>
-      {t.doan ? <p className="mt-2 font-serif text-[15px] leading-7">{t.doan}</p> : <ul className="mt-2 flex gap-3 text-sm">{(t.y ?? []).map((y) => <li key={y} className="rounded bg-white/70 px-2 py-1">✓ {y}</li>)}</ul>}
+      {t.doan ? <p className="mt-2 font-serif text-[15px] leading-7">{t.doan}</p> : <ul className="mt-2 flex flex-wrap gap-3 text-sm">{(t.y ?? []).map((y) => <li key={y} className="rounded bg-white/70 px-2 py-1">✓ {y}</li>)}</ul>}
       <div className="mt-3 text-sm italic">Câu hỏi: {t.hoi}</div>
     </div>
   )
@@ -145,7 +145,7 @@ export function PhanCanhXem({ pc }: { pc: KetQuaPhanCanh }) {
         {pc.dat && <Nhan mau="xanh">PC-02 thoại ở cảnh nhân vật ✓</Nhan>}
         <Nhan mau="nau">{kb.canh.length} cảnh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'tranh').length} tranh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'nv').length} hoạt hình</Nhan>
         <span className="text-xs text-stone-500">làm lần {pc.lan} · chi phí trạm 3: {pc.chi_phi_usd.toFixed(3)} USD</span>
-        <span className="ml-auto flex gap-2"><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('kich_ban.json', kb)}>Tải kich_ban.json</NutPhu><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('spec.json', pc.spec)}>Tải spec.json</NutPhu></span>
+        <span className="flex flex-wrap gap-2 md:ml-auto"><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('kich_ban.json', kb)}>Tải kich_ban.json</NutPhu><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('spec.json', pc.spec)}>Tải spec.json</NutPhu></span>
       </div>
       {!pc.dat && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{pc.kiem.join(' · ')}</div>}
       <LoiBinhXem lb={pc.loi_binh} />
@@ -208,7 +208,7 @@ export function BanNhapXem({ tap }: { tap: TapT }) {
         </div>
       ))}
       <LoiBinhXem lb={pc.loi_binh} />
-      <div className={the('p-3 text-sm')}><b>Lời đọc thẻ cuối phim (rút từ lời bình)</b><div className="mt-1 flex gap-4"><audio controls preload="none" src={tiengUrl('t01')} className="h-8 w-72" /><audio controls preload="none" src={tiengUrl('t02')} className="h-8 w-72" /></div></div>
+      <div className={the('p-3 text-sm')}><b>Lời đọc thẻ cuối phim (rút từ lời bình)</b><div className="mt-1 flex flex-wrap gap-2"><audio controls preload="none" src={tiengUrl('t01')} className="h-8 w-full md:w-72" /><audio controls preload="none" src={tiengUrl('t02')} className="h-8 w-full md:w-72" /></div></div>
     </div>
   )
 }
@@ -224,7 +224,7 @@ export function PhimXem({ tap }: { tap: TapT }) {
           {tap.phim.doc && (
             <div>
               <div className="mb-1 text-sm font-semibold">Bản dọc 9:16 (reels)</div>
-              <video controls playsInline preload="metadata" src={phatPhim(tap.phim.doc)} className="mx-auto aspect-[9/16] w-full max-w-[380px] rounded-xl bg-black" />
+              <video controls playsInline preload="metadata" src={phatPhim(tap.phim.doc)} className="mx-auto aspect-[9/16] max-h-[78vh] w-full max-w-[380px] rounded-xl bg-black object-contain" />
             </div>
           )}
           <div>
@@ -282,7 +282,7 @@ export function ChonYTruyen({ tap, chon, datChon }: { tap: TapT; chon?: number; 
   if (!ds.length) return <Trong>Chưa có ý truyện. Bấm "Chạy trạm 1: đề xuất 3 ý truyện".</Trong>
   const daChon = tap.y_truyen?.chon
   return (
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       {ds.map((y, i) => {
         const dangChon = datChon ? chon === i : daChon === i
         return (
@@ -309,7 +309,7 @@ function DauRaHo({ tram }: { tram: number }) {
     <div className="space-y-4">
       <div className={the('p-5 text-sm')}>
         <div className="font-semibold">Đơn chuẩn hóa</div>
-        <dl className="mt-2 grid grid-cols-[160px_1fr] gap-y-1">
+        <dl className="mt-2 grid grid-cols-[110px_1fr] gap-x-2 gap-y-1 md:grid-cols-[160px_1fr]">
           <dt className="text-stone-500">Chủ đề trọng tâm</dt><dd>Giao việc: mệnh lệnh không có thước đo (SMART)</dd>
           <dt className="text-stone-500">Cơ chế cốt lõi</dt><dd>Mục tiêu mơ hồ → mỗi người tự chọn thước đo dễ đạt nhất với mình → ai cũng "đạt" mà hệ thống thất bại</dd>
           <dt className="text-stone-500">Nguồn ý tưởng</dt><dd>Kho ý tưởng ban đầu, yêu cầu gốc mục IX</dd>
@@ -333,7 +333,7 @@ function DauRaHo({ tram }: { tram: number }) {
   )
   if (tram === 3) return (
     <div className="space-y-4">
-      <div className="flex gap-2 text-sm"><Nhan mau="nau">{kb.canh.length} cảnh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'tranh').length} cảnh tranh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'nv').length} cảnh nhân vật (hoạt hình)</Nhan><Nhan>tốc độ {kb.toc_do}</Nhan></div>
+      <div className="flex flex-wrap gap-2 text-sm"><Nhan mau="nau">{kb.canh.length} cảnh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'tranh').length} cảnh tranh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'nv').length} cảnh nhân vật (hoạt hình)</Nhan><Nhan>tốc độ {kb.toc_do}</Nhan></div>
       <div className={the('overflow-hidden')}>
         <table className="w-full text-sm">
           <thead className="bg-[var(--nen)] text-left text-xs text-stone-500"><tr><th className="px-3 py-2">#</th><th>Hình</th><th>Kiểu</th><th>Lời</th><th>Nhân vật · biểu cảm</th><th className="pr-3">Hiệu ứng</th></tr></thead>
@@ -366,7 +366,7 @@ function DauRaHo({ tram }: { tram: number }) {
           {nhom.map(([ten, ds]) => (
             <div key={ten}>
               <div className="mb-2 text-sm font-semibold">{ten} · {ds.length} ảnh</div>
-              <div className={`grid gap-2 ${ds[0].size === '1024x1024' ? 'grid-cols-7' : 'grid-cols-4'}`}>
+              <div className={`grid gap-2 ${ds[0].size === '1024x1024' ? 'grid-cols-4 md:grid-cols-7' : 'grid-cols-2 md:grid-cols-4'}`}>
                 {ds.map((a) => (
                   <button key={a.ten} onClick={() => setAnhMo(a.ten)} className={`overflow-hidden rounded-lg border bg-[repeating-conic-gradient(#eee_0_25%,#fff_0_50%)_0_0/16px_16px] text-left ${anhMo === a.ten ? 'border-[var(--nau)] ring-2 ring-[var(--nau)]' : 'border-[var(--vien)]'}`}>
                     <img src={anh('tap_2d_ho', a.ten)} alt={a.ten} loading="lazy" className={`w-full ${a.size === '1024x1024' ? 'aspect-square object-contain' : 'aspect-[3/2] object-cover'}`} />
@@ -460,7 +460,7 @@ export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
   if (tram === 1) return (
     <div className={the('p-5 text-sm')}>
       <div className="mb-2 font-semibold">Phiếu đặt phim</div>
-      <dl className="grid grid-cols-[140px_1fr] gap-y-1">
+      <dl className="grid grid-cols-[110px_1fr] gap-x-2 gap-y-1 md:grid-cols-[140px_1fr]">
         {timKhaiNiem(tap.phieu.khai_niem) && <><dt className="text-stone-500">Khái niệm</dt><dd className="font-semibold">{timKhaiNiem(tap.phieu.khai_niem)!.ten}</dd></>}
         <dt className="text-stone-500">Nhu cầu</dt><dd>{tap.phieu.nhu_cau}</dd>
         <dt className="text-stone-500">Người xem</dt><dd>{tap.phieu.nguoi_xem}</dd>

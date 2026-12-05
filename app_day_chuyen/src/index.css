@@ -1,4 +1,5 @@
 @import "tailwindcss";
 :root { --nen:#faf6ee; --vien:#e6dccb; --nau:#8a4a1c; --nau-nhat:#f3e9d8; --chu:#2b1d12; --do:#b3261e; }
-html,body{ background:#fffdf8; color:var(--chu); font-family:'Be Vietnam Pro',system-ui,sans-serif; min-width:1280px }
+html,body{ background:#fffdf8; color:var(--chu); font-family:'Be Vietnam Pro',system-ui,sans-serif; overflow-wrap:break-word }
+@media (max-width:767px){ table{display:block;overflow-x:auto;max-width:100%} }
 .font-serif{ font-family:'Noto Serif',Georgia,serif }

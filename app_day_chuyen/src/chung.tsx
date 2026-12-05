@@ -17,7 +17,7 @@ export function Nhan({ mau = 'xam', children }: { mau?: 'xam' | 'xanh' | 'vang' 
 
 export function TieuDe({ chinh, phu, phai }: { chinh: string; phu?: ReactNode; phai?: ReactNode }) {
   return (
-    <div className="mb-6 flex items-end justify-between gap-6">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3 md:gap-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-[var(--chu)]">{chinh}</h1>
         {phu && <p className="mt-1 max-w-3xl text-sm text-stone-600">{phu}</p>}

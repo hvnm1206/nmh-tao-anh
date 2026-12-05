@@ -15,7 +15,7 @@ export async function napNguyenVan(id?: string) {
 }
 const nguyenVan = (id?: string) => { const v = id ? NV_MAP[id] : undefined; return v?.van ? `\nNGUYÊN VĂN BẢN GỐC ("${v.ten_goc}"), kể lại bám sát bản này${v.wikisource ? ' (chữ Hán; phần cuối "世間之人亦復如是…/凡夫…" là lời giảng đạo của kinh, KHÔNG kể lại)' : /[\u4e00-\u9fff]/.test(v.van) ? ' (chữ Hán cổ; kể lại bằng tiếng Việt dễ hiểu, giữ đúng tình tiết và cách kết)' : /[\u0400-\u04ff]/.test(v.van) ? ' (thơ ngụ ngôn tiếng Nga; kể lại bằng văn xuôi tiếng Việt, giữ đúng tình tiết và cách kết, BỎ các câu răn dạy của tác giả ở đầu hoặc cuối bài)' : ''}:\n${v.van}` : '' }
 import { DNA_IP, GIONG_NGU_NGON, TRUYEN_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
-import { moTaKhaiNiem, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
+import { heMe, KHAI_NIEM, moTaKhaiNiem, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { MO_TA_GIONG_NOI, type GiongNoi } from '../../src/du_lieu/giong.ts'
 export type Luat = { ma: string; noi_dung: string }
 export type Phieu = { nhu_cau: string; nguoi_xem?: string; muc_dich?: string; nguon?: string; ghi_chu?: string; khai_niem?: string }
@@ -331,6 +331,7 @@ BẮT BUỘC:
 (b) Không nói sai điều truyện kể: mọi chi tiết nhắc tới phải có thật trong bản truyện đã duyệt; không suy thêm điều truyện không nói.
 (c) BẮT BUỘC NÓI TÊN KHÁI NIỆM trong phần đọc (van_ban) — anh Hải 04/12: người xem phải nghe được tên (ví dụ Thuyết cửa sổ vỡ, Kaizen, Reaching Out, tháp nhu cầu Maslow) để thấy giá trị và tự tra cứu thêm. Nói NGUYÊN VĂN tên đã chọn ở phiếu, dùng đúng bản chất, nói bằng lời thường nó ứng vào truyện ra sao.
 (d) Không giáo điều, không "hãy…", không khẩu hiệu, không lên lớp.
+(e) ĐẶT KHÁI NIỆM VÀO HỆ THỐNG CỦA NÓ (anh Hải 05/12) — khi đầu vào ghi HỆ THỐNG MẸ: phần đọc phải nói tên hệ thống đó (ví dụ "TQM — quản lý chất lượng toàn diện") và cho thấy khái niệm chỉ là MỘT PHẦN của hệ thống. Người xem phải thấy: tổ chức mình đang yếu đúng chỗ này, và chỗ yếu ấy chỉ khắc phục được khi áp dụng cả hệ thống, không làm lẻ một mảnh. Gợi tò mò về hệ thống (nó còn những phần nào, vận hành ra sao) chứ không giải thích hết, không quảng cáo, không mời học. Khi khái niệm chính là hệ thống (vai = hệ thống), nói rõ nó là cách quản lý cả tổ chức, không phải một việc làm một lần.
 Lời bình đọc trên nền hình ở cuối phim, cả phim không quá 60 giây: van_ban khoảng 25–60 chữ, câu ngắn, nhịp nói tự nhiên.
 hoi: một câu hỏi ngắn để người xem tự soi việc của mình — chỉ viết khi thật sự đáng hỏi; không cần thì để chuỗi rỗng.
 lien_he: để chuỗi rỗng (máy tự ghi tên khái niệm và tên gốc để người xem tra cứu).
@@ -348,6 +349,8 @@ export function kiemLoiBinh(lb: LoiBinh): string[] {
   const kn = (lb.khai_niem ?? '').trim()
   if (!kn) loi.push('Thiếu tên khái niệm quản trị (khai_niem)')
   else if (!nho(lb.van_ban).includes(nho(kn))) loi.push(`Phần đọc trong phim phải nói nguyên văn tên khái niệm "${kn}" (anh Hải 04/12: người xem phải nghe được tên để tra cứu)`)
+  const hm = heMe(KHAI_NIEM.find((k) => nho(k.ten) === nho(kn))?.id)
+  if (hm && !nho(lb.van_ban).includes(nho(hm.he))) loi.push(`Phần đọc phải nói tên hệ thống mẹ "${hm.he}" và cho thấy "${kn}" là một phần của hệ thống đó (anh Hải 05/12)`)
   if (h > 25) loi.push(`Câu hỏi cuối ${h} chữ, cần một câu ngắn (≤ 25 chữ) hoặc bỏ`)
   return loi
 }
@@ -362,12 +365,14 @@ export function theTuLoiBinh(lb: LoiBinh) {
 export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string, khaiNiemId?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const kn = timKhaiNiem(khaiNiemId)
-  const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nPhần đọc (van_ban) BẮT BUỘC nói nguyên văn cụm "${kn.ten}"; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '', `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
+  const hm = heMe(kn?.id)
+  const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nPhần đọc (van_ban) BẮT BUỘC nói nguyên văn cụm "${kn.ten}"; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '',
+    hm ? `HỆ THỐNG MẸ: ${hm.he} (${hm.day_du}); vị trí của khái niệm: ${hm.vai}. Phần đọc BẮT BUỘC nói cụm "${hm.he}" theo quy tắc (e).` : '', `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
     gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
   const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'khai_niem', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, khai_niem: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }
   const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
   const lb = ket as LoiBinh
-  if (kn) { lb.khai_niem = kn.ten; lb.lien_he = `Liên hệ quản trị: ${kn.ten} — ${kn.goc}` } // tên và nguồn tra cứu lấy từ danh mục, không để máy tự đặt
+  if (kn) { lb.khai_niem = kn.ten; lb.lien_he = `Liên hệ quản trị: ${kn.ten}${hm ? ` · ${hm.vai === 'hệ thống' ? 'hệ thống' : hm.vai + ' của'} ${hm.he} (${hm.day_du})` : ''} — ${kn.goc}` } // tên và nguồn tra cứu lấy từ danh mục, không để máy tự đặt
   return { lb, usage }
 }
 

@@ -27,14 +27,14 @@
    "size": "1024x1024",
    "background": "transparent",
    "tu": "huou",
-   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: dau_xot. MOUTH CLOSED. Isolated, no background."
+   "prompt": "ONLY ONE deer in the image. Take the LYING deer at the bottom of the reference sheet (same tawny coat with small white spots, same face). She lies on her chest and side on the ground, head low, ears slack, sorrowful dying expression, MOUTH CLOSED. Her LEFT eye, the eye facing the viewer, is clouded pale gray and blind; her right eye is hidden. Three-quarter view, head toward screen LEFT. Flat 2D cartoon, clean bold outlines. Isolated on a fully transparent background: no ground, no shadow, no glow, no dark backdrop, no second deer."
   },
   {
    "ten": "huou_dau_xot_mo",
    "size": "1024x1024",
    "background": "transparent",
    "tu": "huou_dau_xot",
-   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+   "prompt": "The SAME single lying deer from the reference, identical pose, size, framing, colors and the same clouded pale left eye. Change ONLY the mouth: mouth OPEN mid-sentence as if talking weakly. Everything else exactly the same. Isolated, transparent background, one deer only."
   },
   {
    "ten": "bai_co_ven_bien",

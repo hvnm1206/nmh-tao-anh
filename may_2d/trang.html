@@ -1,6 +1,7 @@
 <!doctype html>
 <html data-width="1920" data-height="1080" data-fps="24" data-background="#000"><head><meta charset="utf-8"><title>Phim 2D</title>
 <style>body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;inset:0}
+body.doc #bb{max-width:820px}
 #bb{position:absolute;left:0;top:0;max-width:760px;padding:22px 36px;background:#fff;border:5px solid #1d1d1f;border-radius:44px;font:800 44px/1.22 Inter,sans-serif;color:#1d1d1f;text-align:center;opacity:0;transform-origin:50% 100%}
 #du{position:absolute;bottom:-21px;width:34px;height:34px;background:#fff;border-right:5px solid #1d1d1f;border-bottom:5px solid #1d1d1f;transform:rotate(45deg)}
 #pd{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);width:1500px;text-align:center;font:700 44px/1.3 Inter,sans-serif;color:#fffdf5;text-shadow:0 0 6px #000,0 3px 10px #000,0 0 22px rgba(0,0,0,.8)}
@@ -105,11 +106,29 @@ function lat(c, n, t) { // hệ số lật ngang của ảnh, chuyển mượt 0
   return a * g; }
 function phu(img, z, ox, oy) { const k = Math.max(1920 / img.width, 1080 / img.height) * z, w = img.width * k, h = img.height * k;
   ctx.drawImage(img, 960 - w / 2 + ox * (w - 1920) / 2, 540 - h / 2 + oy * (h - 1080) / 2, w, h); }
+// BẢN DỌC: khung dọc chỉ rộng 896 điểm giữa cảnh (512–1408). Không cắt nhân vật: xếp lại cả nhóm vào khung,
+// co nhỏ cho vừa, cho đứng so le hai hàng (hàng sau cao hơn, nhỏ hơn) để nhiều nhân vật vẫn đủ lớn.
+const KD = { l: 512 + 22, r: 1408 - 22 };
+function doc(c) {
+  if (!D.doc || c.kieu !== 'nv') return null; if (c._doc) return c._doc;
+  const ds = [...c.nv].sort((a, b) => a.x - b.x);
+  const rong = ds.map(n => { const b = B[D.nv[n.id][n.bieu || 'thuong'][0]]; return b ? Math.min(n.h / b.h, 1000 / b.w) * b.w : n.h * .8; });
+  const sau = ds.map((n, k) => ds.length > 2 && k % 2 === 1), he = ds.map((n, k) => sau[k] ? .86 : 1);
+  const buoc = (k) => rong[k] * he[k] * (ds.length > 2 ? .74 : .9);
+  const tong = rong.reduce((a, w, k) => a + (k < rong.length - 1 ? buoc(k) : w * he[k]), 0);
+  const s = Math.min(1, (KD.r - KD.l) / tong), x = {}, y = {}, sc = {};
+  let cur = 960 - tong * s / 2;
+  ds.forEach((n, k) => { x[n.id] = cur + rong[k] * he[k] * s / 2; y[n.id] = sau[k] ? -.3 * n.h * s : 0; sc[n.id] = s * he[k]; cur += buoc(k) * s; });
+  return (c._doc = { x, y, sc, sau: Object.fromEntries(ds.map((n, k) => [n.id, sau[k]])) });
+}
+const xN = (c, n) => { const d = doc(c); return d ? d.x[n.id] : n.x; };
 function mayNV(c, t) { // máy quay cảnh nhân vật: đẩy nhẹ, nghiêng về người đang nói
   let cx = c.tam || 960, z = 1.0 + .035 * sm(t, c.bd, c.kt), w = 0, sx = cx;
-  for (const l of D.loi) { const n = c.nv.find(n => n.id === l.ai); if (!n) continue; const q = sm(t, l.bd - .45, l.bd + .15) * (1 - sm(t, l.kt + .1, l.kt + .7)); if (q > w) { w = q; sx = n.x + dongTac(c, n, t).dx; } }
-  z += .08 * w + (c.gan ? .5 : 0); const W = 1920 * 1.2 / 2, H = 1080 * 1.2 / 2;   // nền phóng 1,2 lần; giữ khung hình luôn nằm trong nền
-  return { cx: cl(lp(cx, lp(cx, sx, c.gan ? .9 : .45), c.gan ? 1 : w), 960 - W + 960 / z, 960 + W - 960 / z), cy: cl(c.gan ? CY - 60 - .5 * Math.max(...c.nv.map(n => { const b = B[D.nv[n.id][n.bieu || 'thuong'][0]]; return b ? Math.min(n.h, b.h * 1000 / b.w) : n.h; })) : 560, 540 - H + 540 / z, 540 + H - 540 / z), z }; }
+  for (const l of D.loi) { const n = c.nv.find(n => n.id === l.ai); if (!n) continue; const q = sm(t, l.bd - .45, l.bd + .15) * (1 - sm(t, l.kt + .1, l.kt + .7)); if (q > w) { w = q; sx = xN(c, n) + dongTac(c, n, t).dx; } }
+  if (D.doc) w = 0; // bản dọc: cả nhóm đã nằm trong khung, máy quay không lia theo người nói
+  // bản dọc: không phóng cận cảnh để khỏi cắt nhân vật
+  z += .08 * w + (c.gan ? (D.doc ? 0 : .5) : 0); const W = 1920 * 1.2 / 2, H = 1080 * 1.2 / 2;   // nền phóng 1,2 lần; giữ khung hình luôn nằm trong nền
+  return { cx: cl(lp(cx, lp(cx, sx, c.gan ? .9 : .45), c.gan && !D.doc ? 1 : w), 960 - W + 960 / z, 960 + W - 960 / z), cy: cl(c.gan && !D.doc ? CY - 60 - .5 * Math.max(...c.nv.map(n => { const b = B[D.nv[n.id][n.bieu || 'thuong'][0]]; const hh = b ? Math.min(n.h, b.h * 1000 / b.w) : n.h; return hh * (doc(c) ? doc(c).sc[n.id] : 1); })) : 560, 540 - H + 540 / z, 540 + H - 540 / z), z }; }
 
 // Lớp chuyển động nhẹ cho cảnh (vẽ bằng mã, không tốn tiền): mỗi hạt là hàm của thời gian nên dựng khung nào cũng ra đúng một hình
 const R = (() => { let x = 12345; return () => (x = (x * 16807) % 2147483647) / 2147483647; })(), HAT = Array.from({ length: 220 }, () => [R(), R(), R(), R()]);
@@ -153,14 +172,15 @@ function veCanh(c, t, a) {
   else {
     const M = mayNV(c, t); ctx.translate(960, 540); ctx.scale(M.z, M.z); ctx.translate(-M.cx, -M.cy); c._M = M;
     phu(I[c.nen], 1.2, 0, 0);
-    for (const n of [...c.nv].sort((a, b) => a.h - b.h)) {
-      const [ten, goc] = anhNV(c, n, t), b = B[goc], k = Math.min(n.h / b.h, 1000 / b.w), img = I[ten]; // dáng nằm/ngang: giới hạn bề ngang
+    const dd = doc(c);
+    for (const n of [...c.nv].sort((a, b) => dd ? (dd.sau[b.id] - dd.sau[a.id]) || a.h - b.h : a.h - b.h)) {
+      const [ten, goc] = anhNV(c, n, t), b = B[goc], k = Math.min(n.h / b.h, 1000 / b.w) * (dd ? dd.sc[n.id] : 1), img = I[ten], NX = dd ? dd.x[n.id] : n.x, NY = dd ? dd.y[n.id] : 0; // dáng nằm/ngang: giới hạn bề ngang
       const noi = D.loi.some(l => l.ai === n.id && t >= l.bd && t < l.kt), nhun = noi ? Math.abs(Math.sin(t * 9)) * 5 : 0;
       const tho = 1 + .008 * Math.sin(t * 2.2 + n.x * .01); let rung = 0;
       const lr = D.loi.find(l => l.rung && l.ai === n.id && t > l.bd && t < l.bd + .5); if (lr) rung = Math.sin(t * 70) * 8 * (1 - (t - lr.bd) / .5);
-      const o = dongTac(c, n, t), fl = o.mat ? o.mat * (n.huong === 'phai' ? 1 : -1) : lat(c, n, t); n._x = n.x + o.dx;
-      ctx.fillStyle = 'rgba(40,25,10,' + (.22 * (1 + o.dy / 200)) + ')'; ctx.beginPath(); ctx.ellipse(n._x, CY + 6, b.w * k * .4 * o.sx * (1 + o.dy / 300), 20, 0, 0, 7); ctx.fill();
-      ctx.save(); ctx.translate(n._x + rung, CY - nhun + o.dy); ctx.rotate(o.rot * Math.PI / 180); ctx.scale(k * o.sx * fl, k * tho * o.sy); ctx.drawImage(img, -(b.x0 + b.w / 2), -b.y1); ctx.restore();
+      const o = dongTac(c, n, t), fl = o.mat ? o.mat * (n.huong === 'phai' ? 1 : -1) : lat(c, n, t); n._x = NX + o.dx * (dd ? dd.sc[n.id] : 1); n._y = NY;
+      ctx.fillStyle = 'rgba(40,25,10,' + (.22 * (1 + o.dy / 200)) + ')'; ctx.beginPath(); ctx.ellipse(n._x, CY + 6 + NY, b.w * k * .4 * o.sx * (1 + o.dy / 300), 20, 0, 0, 7); ctx.fill();
+      ctx.save(); ctx.translate(n._x + rung, CY + NY - nhun + o.dy); ctx.rotate(o.rot * Math.PI / 180); ctx.scale(k * o.sx * fl, k * tho * o.sy); ctx.drawImage(img, -(b.x0 + b.w / 2), -b.y1); ctx.restore();
     }
   }
   ctx.restore(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); hieuUng(c.hieu_ung, s, a); ctx.restore(); }
@@ -178,9 +198,9 @@ gm.onFrame(t => {
   $('pd').textContent = l && l.ai === 'ke' ? l.chu : '';
   const cc = l && D.canh[l.canh], n = cc && cc.nv && cc.nv.find(n => n.id === l.ai);
   if (n && cc._M && t < cc.kt) {
-    const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + ((n._x ?? n.x) - M.cx) * M.z, hy = 540 + (CY - Math.min(n.h, b.h * 1000 / b.w) - 50 - M.cy) * M.z;
+    const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + ((n._x ?? n.x) - M.cx) * M.z, dsc = cc._doc ? cc._doc.sc[n.id] : 1, hy = 540 + (CY + (n._y || 0) - Math.min(n.h, b.h * 1000 / b.w) * dsc - 50 - M.cy) * M.z;
     bs.textContent = l.chu; const w = bb.offsetWidth, h = bb.offsetHeight;
-    const x = cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, 24, 1080 - h - 40);
+    const x = D.doc ? cl(hx - w / 2, KD.l - 12, KD.r + 12 - w) : cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, 24, 1080 - h - 40);
     const p = sm(t, l.bd - .1, l.bd + .12), q = 1 - sm(t, l.kt + .15, l.kt + .35);
     bb.style.left = x + 'px'; bb.style.top = y + 'px'; du.style.left = cl(hx - x - 17, 40, w - 74) + 'px';
     bb.style.opacity = p * q; bb.style.transform = 'scale(' + (.6 + .4 * p + (p < 1 ? .06 * Math.sin(p * 3.14) : 0)) + ')';

@@ -126,6 +126,7 @@ CW = 896  # khung cắt 896×1080 → phóng 1080×1300 trong bản dọc
 def _sm(x, a, b):
     x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x)
 def tam_doc(t):
+    return 960  # bản dọc: trang tự xếp nhân vật và tranh vào giữa khung (trang.html: doc())
     if t >= the['bd'] - .3: return 960  # lời bình: giữa khung, hình ngôi nhà quản trị nằm giữa
     c = next((c for c in canh if c['bd'] <= t < c['kt']), canh[-1])
     if c['kieu'] != 'nv' or not c.get('nv'): return 960

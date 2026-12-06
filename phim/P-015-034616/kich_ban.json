@@ -1,0 +1,429 @@
+{
+ "ten": "Gà, vịt và chim khách",
+ "toc_do": 1,
+ "nv": {
+  "ga": {
+   "thuong": [
+    "ga",
+    "ga_mo",
+    "ga_nham"
+   ],
+   "tuc_gian": [
+    "ga_tuc_gian",
+    "ga_tuc_gian_mo",
+    null
+   ]
+  },
+  "vit": {
+   "thuong": [
+    "vit",
+    null,
+    "vit_nham"
+   ]
+  },
+  "chim_khach": {
+   "thuong": [
+    "chim_khach",
+    "chim_khach_mo",
+    "chim_khach_nham"
+   ],
+   "thach_thuc": [
+    "chim_khach_thach_thuc",
+    "chim_khach_thach_thuc_mo",
+    null
+   ]
+  },
+  "troi": {
+   "thuong": [
+    "troi",
+    null,
+    "troi_nham"
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Chim Khách hay kêu báo có khách."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Nhà có khách, chủ lại bắt Gà hoặc Vịt làm thịt đãi khách."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Gà, Vịt tức lắm, rủ nhau lên kiện Trời:"
+  },
+  "l04": {
+   "ai": "ga",
+   "chu": "Nó cứ kêu cho khách đến, hại chúng con bị làm thịt!"
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Trời gọi Chim Khách đến hỏi. Chim Khách thưa:"
+  },
+  "l06": {
+   "ai": "chim_khach",
+   "chu": "Tôi biết có khách thì kêu báo, chứ có gọi khách đâu."
+  },
+  "l07": {
+   "ai": "chim_khach",
+   "chu": "Chủ nuôi hai anh cốt để có dịp làm thịt. Việc ấy nào phải tại tôi!"
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Trời xử Chim Khách phải, Gà, Vịt thua, rồi đuổi cả về."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Gà, Vịt còn giận, bảo Chim Khách khách khí. Chim Khách đáp:"
+  },
+  "l10": {
+   "ai": "chim_khach",
+   "chu": "Đã kiện ta thì ta cứ kêu mãi, xem làm gì được ta!"
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Nói rồi, Chim Khách cất cánh bay cao."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Gà, Vịt lạch đạch chui về chuồng."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l02"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_troi",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "nv": [
+    {
+     "id": "ga",
+     "x": 560,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "buoc_toi",
+       "tre": 1.2
+      }
+     ],
+     "bieu": "tuc_gian"
+    },
+    {
+     "id": "vit",
+     "x": 1000,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "gat_dau",
+       "tre": 0.8
+      }
+     ]
+    },
+    {
+     "id": "troi",
+     "x": 1440,
+     "h": 700,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_troi",
+   "loi": [
+    "l05",
+    "l06",
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "ga",
+     "x": 460,
+     "h": 600,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "vit",
+     "x": 1000,
+     "h": 600,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "troi",
+     "x": 1290,
+     "h": 700,
+     "huong": "trai",
+     "dong": []
+    },
+    {
+     "id": "chim_khach",
+     "x": 1560,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "vao_phai",
+       "tre": 1
+      },
+      {
+       "luc": "l06",
+       "kieu": "cui",
+       "tre": -0.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_troi",
+   "loi": [
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "ga",
+     "x": 460,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "ra_trai",
+       "tre": 3.3
+      }
+     ],
+     "bieu": "tuc_gian"
+    },
+    {
+     "id": "vit",
+     "x": 1000,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "cui",
+       "tre": 1.8
+      },
+      {
+       "luc": "l08",
+       "kieu": "ra_trai",
+       "tre": 3.5
+      }
+     ]
+    },
+    {
+     "id": "troi",
+     "x": 1290,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "gat_dau",
+       "tre": 0.8
+      }
+     ]
+    },
+    {
+     "id": "chim_khach",
+     "x": 1560,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "ra_phai",
+       "tre": 3.4
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_nha",
+   "loi": [
+    "l09",
+    "l10"
+   ],
+   "nv": [
+    {
+     "id": "ga",
+     "x": 560,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "buoc_toi",
+       "tre": 0.9
+      }
+     ],
+     "bieu": "tuc_gian"
+    },
+    {
+     "id": "vit",
+     "x": 1000,
+     "h": 600,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "chim_khach",
+     "x": 1440,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "gat_dau",
+       "tre": 0.5
+      }
+     ],
+     "bieu": "thach_thuc"
+    }
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l11",
+    "l12"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l10"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Dấu hiệu dễ thấy nhất chưa chắc là nguyên nhân.",
+  "doan": "Loại hàng lỗi, ca sau vẫn gặp lỗi cũ. Trong Kaizen, phương pháp 5 Tại sao dùng mỗi câu trả lời để hỏi tiếp, lần ra nguyên nhân gốc. Tìm được chỗ cần sửa, còn phải đổi cách làm chung để ca sau không lặp lỗi.",
+  "lien_he": "Liên hệ quản trị: phương pháp 5 Tại sao · công cụ tìm nguyên nhân gốc của Kaizen (cải tiến liên tục) — 5 Whys (Sakichi Toyoda, Toyota); VTCC BC1",
+  "hoi": "",
+  "khai_niem": "phương pháp 5 Tại sao",
+  "ban_do": {
+   "vi": "V5",
+   "nhan": "Vòng vận hành 5/5 · Cải tiến",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "Kaizen"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

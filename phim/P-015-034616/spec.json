@@ -1,0 +1,278 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "ga",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult domestic rooster with russet neck and body feathers, a bright red single comb, and a distinctive sweep of dark green-black tail feathers. Natural chicken proportions, standing on both feet in a screen-right profile with the right flank visible. Flat 2D shapes, no clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "ga_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ga",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "ga_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ga",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "ga_tuc_gian",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ga",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: tuc_gian. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "ga_tuc_gian_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ga_tuc_gian",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "vit",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult cream-colored domestic drake with a broad pale orange bill and a small sandy marking on the crown. Natural duck proportions, standing on webbed feet in a screen-right profile with the right flank visible. Flat 2D shapes, no clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "vit_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "vit",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chim_khach",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult female racket-tailed treepie, Crypsirina temia, with charcoal plumage, a subtle blue-green sheen, a dark bill, and a distinctive long tail with widened racket-like tips. Naturally perched upright on both feet in a screen-left profile with the left flank visible. Flat 2D shapes, no clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chim_khach_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chim_khach",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chim_khach_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chim_khach",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "chim_khach_thach_thuc",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chim_khach",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: thach_thuc. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "chim_khach_thach_thuc_mo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chim_khach_thach_thuc",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the mouth: mouth OPEN mid-sentence as if talking. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "troi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One Vietnamese celestial ruler from a folk tale, a composed middle-aged man in a traditional ochre Vietnamese cross-collared ceremonial robe and dark folded headcloth. He stands upright with his hands resting together at the waist, facing screen-left in three-quarter profile with the left side of his face visible. Flat 2D shapes., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "troi_nham",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "troi",
+   "prompt": "The SAME character from the reference, identical pose, size, framing and colors. Change ONLY the eyes: eyes CLOSED (blinking). Mouth closed. Everything else exactly the same. Isolated, no background."
+  },
+  {
+   "ten": "san_troi",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An empty celestial audience terrace in a Vietnamese folk-tale landscape, with a low stone dais toward the right in the background, soft clouds behind it, and distant limestone peaks. Leave a broad, flat stretch of pale stone clear in the lower center foreground for the standing characters, with open routes to both frame edges. Flat 2D shapes, soft daylight, no figures or text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "san_nha",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An empty packed-earth farmyard in traditional northern Vietnam. A low woven bamboo coop sits near the far right edge of the foreground, its entrance angled toward the open yard. A tiled farmhouse, bamboo fence, and banana leaves sit in the background. Leave a broad area of bare earth clear in the lower center. Flat 2D shapes, warm daylight, no figures or text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chim_khach"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration of a traditional northern Vietnamese farmstead in morning light. In the upper right foreground, Chim Khach, the charcoal racket-tailed treepie with a muted blue-green sheen, perches on a bamboo branch facing screen-left, its visible left side and open beak clear against the sky. On the left in the middle distance, a visitor in a plain indigo tunic walks along an earthen lane toward the open bamboo gate. The branch frames a low tiled farmhouse and banana leaves. No lettering or signage. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "vit"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration of a packed-earth courtyard at a traditional northern Vietnamese farmhouse. In the lower foreground, Ga, the russet rooster with a red comb and dark green-black tail, is held securely under the farm owner's arm with no injury shown. Nearby, Vit, the cream domestic drake with a sandy mark on his crown, stands beside a low woven bamboo coop. Across the courtyard in the background, the visitor in an indigo tunic sits on the shaded veranda. A band of warm sunlight separates the farmyard from the shaded house. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "chim_khach",
+    "ga",
+    "vit"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration of the same northern Vietnamese farmyard in warm daylight. High in the upper left, Chim Khach climbs above the bamboo with wings spread and its long racket-tipped tail trailing behind. In the lower right foreground, Ga and Vit dip their heads beneath the low entrance of the woven bamboo coop, the rooster's green-black tail and the cream drake's sandy crown marking distinguishing them clearly. Open sky above the yard emphasizes the distance between the flying bird and the two birds at ground level. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Chim Khách hay kêu báo có khách.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Nhà có khách, chủ lại bắt Gà hoặc Vịt làm thịt đãi khách.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Gà, Vịt tức lắm, rủ nhau lên kiện Trời:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ga",
+   "text": "Nó cứ kêu cho khách đến, hại chúng con bị làm thịt!",
+   "google": {
+    "giong": "Zubenelgenubi",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Trời gọi Chim Khách đến hỏi. Chim Khách thưa:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "chim_khach",
+   "text": "Tôi biết có khách thì kêu báo, chứ có gọi khách đâu.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "chim_khach",
+   "text": "Chủ nuôi hai anh cốt để có dịp làm thịt. Việc ấy nào phải tại tôi!",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Trời xử Chim Khách phải, Gà, Vịt thua, rồi đuổi cả về.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Gà, Vịt còn giận, bảo Chim Khách khách khí. Chim Khách đáp:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "chim_khach",
+   "text": "Đã kiện ta thì ta cứ kêu mãi, xem làm gì được ta!",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Nói rồi, Chim Khách cất cánh bay cao.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Gà, Vịt lạch đạch chui về chuồng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Dấu hiệu dễ thấy nhất chưa chắc là nguyên nhân. Loại hàng lỗi, ca sau vẫn gặp lỗi cũ. Trong Kaizen, phương pháp 5 Tại sao dùng mỗi câu trả lời để hỏi tiếp, lần ra nguyên nhân gốc. Tìm được chỗ cần sửa, còn phải đổi cách làm chung để ca sau không lặp lỗi.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

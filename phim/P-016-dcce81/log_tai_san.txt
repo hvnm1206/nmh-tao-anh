@@ -1,0 +1,27 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-016-dcce81/tai_san/nguoi_ngheo.png 15.8s {"input_tokens":255,"input_tokens_details":{"image_tokens":0,"text_tokens":255},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1704}
+tạo phim/P-016-dcce81/tai_san/nguoi_ngheo_met_ruoi.png 14.9s {"input_tokens":1218,"input_tokens_details":{"image_tokens":1024,"text_tokens":194},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2667}
+tạo phim/P-016-dcce81/tai_san/vua.png 15.8s {"input_tokens":252,"input_tokens_details":{"image_tokens":0,"text_tokens":252},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1701}
+tạo phim/P-016-dcce81/tai_san/vua_thuong_cam.png 17.4s {"input_tokens":1218,"input_tokens_details":{"image_tokens":1024,"text_tokens":194},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2667}
+tạo phim/P-016-dcce81/tai_san/nguoi_xem_a.png 14.1s {"input_tokens":251,"input_tokens_details":{"image_tokens":0,"text_tokens":251},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1700}
+tạo phim/P-016-dcce81/tai_san/nguoi_xem_a_cuoi_o.png 15.8s {"input_tokens":1218,"input_tokens_details":{"image_tokens":1024,"text_tokens":194},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2667}
+tạo phim/P-016-dcce81/tai_san/nguoi_xem_b.png 16.8s {"input_tokens":252,"input_tokens_details":{"image_tokens":0,"text_tokens":252},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1701}
+tạo phim/P-016-dcce81/tai_san/nguoi_xem_b_cuoi_o.png 17.0s {"input_tokens":1218,"input_tokens_details":{"image_tokens":1024,"text_tokens":194},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2667}
+tạo phim/P-016-dcce81/tai_san/san_vua.png 20.3s {"input_tokens":259,"input_tokens_details":{"image_tokens":0,"text_tokens":259},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1391}
+tạo phim/P-016-dcce81/tai_san/chan_cau_thang.png 16.7s {"input_tokens":244,"input_tokens_details":{"image_tokens":0,"text_tokens":244},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1376}
+tạo phim/P-016-dcce81/tai_san/c01.png 22.2s {"input_tokens":1325,"input_tokens_details":{"image_tokens":1024,"text_tokens":301},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2457}
+tạo phim/P-016-dcce81/tai_san/c03.png 24.3s {"input_tokens":1359,"input_tokens_details":{"image_tokens":1024,"text_tokens":335},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2491}
+tạo phim/P-016-dcce81/tai_san/c04.png 23.3s {"input_tokens":1363,"input_tokens_details":{"image_tokens":1024,"text_tokens":339},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2495}
+tạo phim/P-016-dcce81/tai_san/c05.png 26.4s {"input_tokens":1355,"input_tokens_details":{"image_tokens":1024,"text_tokens":331},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2487}
+tạo phim/P-016-dcce81/tai_san/c07.png 25.8s {"input_tokens":1383,"input_tokens_details":{"image_tokens":1024,"text_tokens":359},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2515}
+giọng phim/P-016-dcce81/tai_san/l01.wav Achird
+giọng phim/P-016-dcce81/tai_san/l02.wav Achird
+giọng phim/P-016-dcce81/tai_san/l03.wav Achird
+giọng phim/P-016-dcce81/tai_san/l04.wav Achird
+giọng phim/P-016-dcce81/tai_san/l05.wav Achird
+giọng phim/P-016-dcce81/tai_san/l06.wav Achird
+giọng phim/P-016-dcce81/tai_san/l07.wav Achird
+giọng phim/P-016-dcce81/tai_san/l08.wav Achird
+giọng phim/P-016-dcce81/tai_san/l09.wav Achird
+giọng phim/P-016-dcce81/tai_san/t01.wav Rasalgethi

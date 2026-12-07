@@ -1,0 +1,276 @@
+{
+ "phong_cach": "2D hand-drawn animation still in the style of a warm Japanese slice-of-life family TV anime (original characters, not any existing franchise): clean confident line art, soft cel shading with one shadow tone, warm palette (peach, honey, soft green, sky blue), gentle afternoon light. Expressive faces and eyes, appealing but NOT babyish: normal head-to-body proportions, not chibi, not 3D, not photorealistic. Anthropomorphic animal family: the parents and sons stand upright on two legs and wear everyday modern Vietnamese home clothes; the family dog is a real dog on four legs. No text, no letters, no logo, no watermark.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "bo",
+   "size": "1024x1536",
+   "background": "transparent",
+   "prompt": "Character: BỐ (the father), a middle-aged male pig, plump and kind, soft pink skin, small round glasses, short tidy hair tuft, wearing a light-blue checked short-sleeve shirt and dark trousers, house slippers. Cheerful, eager expression, eyebrows raised, smiling with mouth closed. Full body, the ENTIRE figure visible from head to feet with a small margin, standing, three-quarter view with the body and face turned toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "me",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "Use the reference ONLY for art style, line weight, colouring and proportions. Draw a DIFFERENT character: MẸ (the mother), a middle-aged female pig, gentle and wise, soft pink skin, dark hair in a low bun, wearing a soft sage-green cardigan over a cream home dress. Calm, warm half-smile, mouth closed. Full body, the ENTIRE figure visible from head to feet with a small margin, standing, three-quarter view with the body and face turned toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "meo",
+   "size": "1024x1536",
+   "background": "transparent",
+   "prompt": "Character: ANH MÈO (the elder son), a young adult male cat around 25 years old, slim, grey tabby fur with darker stripes, green eyes, wearing a navy hoodie and jeans, looking down at a smartphone held in both hands, absorbed and busy, mouth closed. Full body, the ENTIRE figure visible from head to feet with a small margin, standing, three-quarter view with the body and face turned toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "ho",
+   "size": "1024x1536",
+   "background": "transparent",
+   "prompt": "Character: EM HỔ (the younger son), a teenage male tiger around 14 years old, orange fur with black stripes, white muzzle, lanky, wearing a white school T-shirt and blue shorts, holding an open exercise book and a pencil, frowning in concentration at the book, mouth closed. Full body, the ENTIRE figure visible from head to feet with a small margin, standing, three-quarter view with the body and face turned toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "mit",
+   "size": "1536x1024",
+   "background": "transparent",
+   "prompt": "Character: MÍT, the family dog, a Cardigan Welsh Corgi: long low body, short legs, very large upright rounded ears, LONG fluffy tail (Cardigan corgis keep their long tail), red-and-white coat with a white blaze, white chest and white paws. A real dog on all four legs, natural dog anatomy, no clothes. Happy, bright eyes, mouth closed, tail up. Full body, entire dog visible, side three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow."
+  },
+  {
+   "ten": "mit_buon",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "The SAME dog as the reference (same corgi, same red-and-white coat markings, same large ears, same LONG fluffy tail, same art style). Now LYING on its belly, chin resting on a small red ball held between its front paws, ears drooping sideways, eyes looking up sadly, tail lying flat. Facing toward the RIGHT side of the image. One dog only, one pose. Isolated on a transparent background: no ground, no shadow."
+  },
+  {
+   "ten": "may_bong",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Prop: an automatic ball-launcher machine for dogs, a squat rounded white-and-teal plastic device about knee height with a wide funnel on top and a round launch opening on the front, one small red ball sitting in the funnel, a tiny green power light. Front three-quarter view with the launch opening facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no characters."
+  },
+  {
+   "ten": "phong_khach",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background, no characters, no animals: the living room of a cosy modern Vietnamese family apartment in late afternoon. Left side: a work desk with a laptop and a desk lamp against the wall. Right side: a sofa with cushions and a low wooden coffee table, potted plants, a window with light curtains letting in golden light. The lower-middle of the picture is a clear open wooden floor where characters will stand. Eye-level camera, wide shot."
+  },
+  {
+   "ten": "san",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background, no characters, no animals: the small front yard of a Vietnamese family house in golden late-afternoon light: a patch of green grass, potted flowers along a low painted wall, a frangipani tree, the open front door of the house on the far left. The lower-middle of the picture is open grass where characters will stand. Eye-level camera, wide shot."
+  },
+  {
+   "ten": "c_cuoi",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bo",
+    "me",
+    "meo",
+    "ho",
+    "mit"
+   ],
+   "prompt": "Wide illustrated scene using EXACTLY these five characters from the references, keeping their looks, clothes and the same art style: in the sunny front yard of the house, BỐ the father pig has just thrown a small red ball and laughs; MÍT the corgi leaps joyfully after the ball; MẸ the mother pig, ANH MÈO the grey tabby cat son and EM HỔ the tiger son stand together laughing and clapping (the cat's phone is put away in his pocket). Through the open front door on the far left, inside the house, the white-and-teal ball-launcher machine sits switched off and forgotten in a corner. Warm golden light, joyful, a family moment. Each character appears exactly once."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Bố Lợn mua cho Mít một chiếc máy ném bóng tự động.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "bo",
+   "text": "Mít! Từ nay con muốn chơi lúc nào cũng được!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1,
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "mit",
+   "text": "Gâu! Gâu!",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "mit",
+   "text": "Bố sắp chơi với mình rồi!",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Máy ném bóng. Mít chạy đi nhặt, rồi mang bóng về đặt dưới chân bố.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Bố bỏ bóng vào máy:",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "bo",
+   "text": "Không cần bố nữa. Tự chơi được rồi nhé!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1,
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Rồi bố quay về bàn làm việc.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Mít mang bóng đến mẹ, anh Mèo và em Hổ. Ai cũng đang bận.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "mit",
+   "text": "Gâu?",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Mít nhìn chiếc máy.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "mit",
+   "text": "Cái máy này giỏi thật. Nhưng nó chẳng bao giờ cười khi mình bắt được bóng.",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Một lúc sau, bố thấy Mít không chơi nữa. Bố kiểm tra máy:",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "bo",
+   "text": "Pin đầy. Cảm biến tốt. Động cơ bình thường. Sao lại không chơi nhỉ?",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1,
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "ke",
+   "text": "Mẹ nhìn Mít đang nằm ôm quả bóng dưới chân bố:",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l16",
+   "ai": "me",
+   "text": "Anh thử tắt máy đi.",
+   "google": {
+    "giong": "Aoede",
+    "toc_do": 1,
+    "cao_do": 1,
+    "hz": 215
+   }
+  },
+  {
+   "ten": "l17",
+   "ai": "ke",
+   "text": "Bố tắt máy, cầm bóng ném ra sân. Mít lập tức bật dậy, chạy theo.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l18",
+   "ai": "ke",
+   "text": "Cả nhà cùng ra sân chơi. Tiếng cười vang lên. Chiếc máy nằm im trong góc nhà.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l19",
+   "ai": "mit",
+   "text": "Cuối cùng bố cũng biết chơi rồi!",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "hz": 285
+   }
+  }
+ ]
+}

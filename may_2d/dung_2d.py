@@ -78,14 +78,16 @@ for ci, c in enumerate(DS_CANH):
     bd = t; t += (0.25 if c.get('mo_dau') else 1.2) if ci == 0 else 0.45
     for ma in c['loi']:
         L = K['loi'][ma]; d, mo = giong(ma)
-        loi.append({'ma': ma, 'ai': L['ai'], 'chu': L['chu'], 'bd': round(t, 3), 'kt': round(t + d, 3), 'mo': mo, 'rung': L.get('rung', False), 'canh': ci})
+        loi.append({'ma': ma, 'ai': L['ai'], 'chu': L['chu'], 'bd': round(t, 3), 'kt': round(t + d, 3), 'mo': mo, 'rung': L.get('rung', False), 'long': L.get('long', False), 'canh': ci})
         t += d + 0.35
     t += 0.4; canh.append(dict(c, bd=round(bd, 3), kt=round(t, 3)))
 TD_KT = round(canh[0]['kt'] + 0.6, 3) if MO else 3.9  # dải tên truyện hiện suốt đoạn mở đầu
-the = dict(K['the'], bd=round(t, 3)); t += 1.0; am_the = []; dai_the = []
+# Kênh (tùy chọn, K['kenh'] = {'ten', 'ban_quyen'}): mặc định là NMH Ngụ ngôn Quản trị. Thẻ cuối (K['the']) tùy chọn: phim không lời bình thì không có.
+KENH = K.get('kenh') or {}; K.setdefault('the', {'nhom': '', 'tieu_de': '', 'hoi': '', 'loi': []}); CO_THE = bool(K['the'].get('loi'))
+the = dict(K['the'], bd=round(t, 3) if CO_THE else 1e6); t += 1.0 if CO_THE else 0; am_the = []; dai_the = []
 for ma in the['loi']:
     d, _ = giong(ma); am_the.append((ma, t)); dai_the.append(d); t += d + 0.7
-tong = round(t + 2.0, 3); the['tong'] = tong; the['t1'] = am_the[0][1]; the['t2'] = am_the[-1][1]
+tong = round(t + (2.0 if CO_THE else 1.2), 3); the['tong'] = tong; the['t1'] = am_the[0][1] if am_the else 1e6; the['t2'] = am_the[-1][1] if am_the else 1e6
 # Chuẩn 1.1 (f): lời bình đọc trên nền cảnh cuối, chữ hiện từng câu theo lúc đọc (không còn màn chữ đứng yên).
 # Mỗi tệp đọc được tách câu, chia thời gian theo số chữ; câu hỏi (tệp cuối) hiện kiểu riêng.
 import re as _re
@@ -114,8 +116,8 @@ anh = sorted({x for c in canh for x in ([c.get('anh')] if c['kieu'] == 'tranh' e
 for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
 # Dòng bản quyền: chủ sở hữu là anh Phạm Hải (NMH chưa đăng ký pháp nhân; anh Hải chốt 05/12/2026)
 import datetime
-BAN_QUYEN = f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
-D = {'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten']}
+BAN_QUYEN = KENH.get('ban_quyen') or f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
+D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten']}
 MAU = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__TONG__', f'{tong:.3f}')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(D, ensure_ascii=False)))
 open(OUT + '/index_doc.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(dict(D, doc=True), ensure_ascii=False)))  # bản dọc: cùng cảnh, không chữ
@@ -151,9 +153,9 @@ with open(OUT + '/cat_doc.txt', 'w') as f:
 print(f'tong {tong:.1f}s, {len(canh)} cảnh, {len(loi)} câu')
 # Lịch chữ cho bản dọc 9:16 (may_2d/doc_916.py): mỗi câu đọc + thời điểm.
 chu_the = [f"{K['the'].get('tieu_de', '')} {K['the'].get('doan', '')}".strip(), K['the'].get('hoi', '')]
-json.dump({'bq': BAN_QUYEN, 'canh_doc': None if '--khong-doc' in sys.argv else RA + '.canh_doc.mp4', 'ban_do': K['the'].get('ban_do'), 'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'khai_niem': K['the'].get('khai_niem', ''), 'tong': tong,
+json.dump({'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'canh_doc': None if '--khong-doc' in sys.argv else RA + '.canh_doc.mp4', 'ban_do': K['the'].get('ban_do'), 'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'khai_niem': K['the'].get('khai_niem', ''), 'tong': tong,
            'cau': [{'bd': l['bd'], 'kt': l['kt'], 'chu': l['chu'], 'ai': l['ai']} for l in loi]
-                  + [{'bd': round(b, 3), 'kt': round(b + d, 3), 'chu': c, 'ai': 'loi_binh'} for (_, b), d, c in zip(am_the, dai_the, chu_the)]},
+                  + [{'bd': round(b, 3), 'kt': round(b + d, 3), 'chu': c, 'ai': 'loi_binh'} for (_, b), d, c in zip(am_the, dai_the, chu_the)], 'tieng_long': [m for m, v in K['loi'].items() if v.get('long')]},
           open(RA + '.thoi_gian.json', 'w', encoding='utf-8'), ensure_ascii=False)
 if '--chi-trang' in sys.argv: sys.exit()
 

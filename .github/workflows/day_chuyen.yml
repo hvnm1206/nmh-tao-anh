@@ -42,6 +42,8 @@ jobs:
           mkdir -p "$D/tai_san"
           # ảnh nhân vật đã có trong thư viện 2D: chép sang để không vẽ lại
           python3 -c "import json,shutil,os,sys; d=sys.argv[1]; [shutil.copy(f'tap_2d_ho/tai_san/{t}.png', f'{d}/tai_san/{t}.png') for t in json.load(open(f'{d}/spec.json')).get('chep_tu_tap_2d_ho',[]) if os.path.exists(f'tap_2d_ho/tai_san/{t}.png') and not os.path.exists(f'{d}/tai_san/{t}.png')]" "$D"
+          # kho nhân vật theo kênh (spec "kho": {"thu_muc": "bo_nha_mit", "anh": [...]}): chép ảnh đã có, không vẽ lại
+          python3 -c "import json,shutil,os,sys; d=sys.argv[1]; k=json.load(open(f'{d}/spec.json')).get('kho') or {}; [shutil.copy(f'{k[\"thu_muc\"]}/{t}.png', f'{d}/tai_san/{t}.png') for t in k.get('anh',[]) if os.path.exists(f'{k[\"thu_muc\"]}/{t}.png') and not os.path.exists(f'{d}/tai_san/{t}.png')]" "$D"
           set -o pipefail; node tao_tai_san.mjs "$D" 2>&1 | tee "$D/log_tai_san.txt"
       # ---------- Trạm 6 ----------
       - name: Cài máy dựng

@@ -35,7 +35,7 @@ def viet(d, chu, f, y, mau, rong=W - 120, gian=1.25, toi_da=None):
 def khung(dong_duoi):
     im = Image.new('RGB', (W, H), NEN); d = ImageDraw.Draw(im)
     if CANH: return khung_day(im, d, dong_duoi)
-    y = viet(d, 'NGỤ NGÔN QUẢN TRỊ', font(True, 28), 110, NHAN)
+    y = viet(d, (L.get('kenh') or 'NGỤ NGÔN QUẢN TRỊ').upper(), font(True, 28), 110, NHAN)
     y = viet(d, L['ten'], font(True, 58), y + 14, CHU)
     if L.get('khai_niem'):  # khái niệm quản trị = điều người xem học được: dòng riêng, nổi bật
         kn = L['khai_niem'][0].upper() + L['khai_niem'][1:]
@@ -53,7 +53,7 @@ def khung(dong_duoi):
     return im
 
 def khung_day(im, d, dong_duoi):  # đầu khung gọn (tên truyện, khái niệm, vị trí ngôi nhà), chữ đang đọc ở đáy
-    y = viet(d, 'NGỤ NGÔN QUẢN TRỊ', font(True, 24), 34, NHAN)
+    y = viet(d, (L.get('kenh') or 'NGỤ NGÔN QUẢN TRỊ').upper(), font(True, 24), 34, NHAN)
     y = viet(d, L['ten'], font(True, 48), y + 6, CHU, toi_da=None)
     kn = (L.get('khai_niem') or '')
     if kn:

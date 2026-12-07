@@ -274,9 +274,11 @@ function gopYTram3(tap: Tap) {
   const tl = [...tap.lich_su].reverse().find((l) => l.hanh_dong === 'tra_lai' && (l.cong === 'C2' || l.cong === 'C3'))
   return tl && tap.tram === 3 ? `Anh Hải trả lại ở ${tl.cong}: ${tl.ghi_chu}` : undefined
 }
+// Mã truyện vàng anh chọn ở C0 đi kèm truyện sang trạm 3 (lời bình lấy trọng tâm theo mã, không đoán theo tên).
+const kemMa = <T extends object>(tap: Tap, truyen: T) => { const y = tap.y_truyen?.chon != null ? tap.y_truyen.ds[tap.y_truyen.chon] : undefined; return y?.kho_id ? { ...truyen, kho_id: y.kho_id } : truyen }
 export async function guiTram3(ma: string, truyen: { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string }) {
   const tap = trangThai.tap.find((t) => t.ma === ma)!
-  const id = await guiViec({ loai: 'tram3', truyen, phieu: tap.phieu, luat: [], gop_y: gopYTram3(tap) })
+  const id = await guiViec({ loai: 'tram3', truyen: kemMa(tap, truyen), phieu: tap.phieu, luat: [], gop_y: gopYTram3(tap) })
   sua(ma, (t) => ({ ...t, viec: id }))
 }
 
@@ -286,7 +288,7 @@ export async function chayTram3(ma: string, truyen: { ten: string; chu_de: strin
   let id = tap.viec
   if (!id) {
     baoTienDo('Đang gửi việc phân cảnh cho máy…')
-    id = await guiViec({ loai: 'tram3', truyen, phieu: tap.phieu, luat: [], gop_y: gopYTram3(tap) })
+    id = await guiViec({ loai: 'tram3', truyen: kemMa(tap, truyen), phieu: tap.phieu, luat: [], gop_y: gopYTram3(tap) })
     sua(ma, (t) => ({ ...t, viec: id }))
   }
   try {

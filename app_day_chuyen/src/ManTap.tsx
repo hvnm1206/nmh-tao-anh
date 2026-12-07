@@ -23,6 +23,7 @@ function LuuVaoMay({ url, ten }: { url: string; ten: string }) {
 }
 const phatPhim = (url: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.mp4)$/); return m ? `/xem-phim/${m[1]}` : url }
 import { timKhaiNiem } from './du_lieu/khai_niem'
+import { knHieuLuc } from './du_lieu/danh_sach_vang'
 import { soanLoiDang } from './loi_dang'
 import type { KetCham, TruyenMay } from './du_lieu/mau'
 
@@ -478,7 +479,7 @@ export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
     <div className={the('p-5 text-sm')}>
       <div className="mb-2 font-semibold">Phiếu đặt phim</div>
       <dl className="grid grid-cols-[110px_1fr] gap-x-2 gap-y-1 md:grid-cols-[140px_1fr]">
-        {timKhaiNiem(tap.phieu.khai_niem) && <><dt className="text-stone-500">Khái niệm</dt><dd className="font-semibold">{timKhaiNiem(tap.phieu.khai_niem)!.ten}</dd></>}
+        {(() => { const k = timKhaiNiem(knHieuLuc(tap.phieu.khai_niem, tap.y_truyen?.chon != null ? tap.y_truyen.ds[tap.y_truyen.chon]?.kho_id : undefined)); return k && <><dt className="text-stone-500">Khái niệm</dt><dd className="font-semibold">{k.ten}</dd></> })()}
         <dt className="text-stone-500">Nhu cầu</dt><dd>{tap.phieu.nhu_cau}</dd>
         <dt className="text-stone-500">Người xem</dt><dd>{tap.phieu.nguoi_xem}</dd>
         <dt className="text-stone-500">Mục đích</dt><dd>{tap.phieu.muc_dich}</dd>

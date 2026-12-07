@@ -22,7 +22,7 @@ export function soanLoiDang(tap: Tap): string {
   const kb = pc?.kich_ban
   const yt = tap.y_truyen?.chon != null ? tap.y_truyen.ds[tap.y_truyen.chon] : undefined
   const vang = yt?.kho_id ? DANH_SACH_VANG.find((v) => v.id === yt.kho_id) : undefined
-  const kn = timKhaiNiem(knHieuLuc(tap.phieu?.khai_niem ?? vang?.kn, vang?.ten) ?? '')
+  const kn = timKhaiNiem(knHieuLuc(tap.phieu?.khai_niem ?? vang?.kn, vang?.id) ?? '')
   const ten = vang?.ten ?? kb?.ten ?? yt?.ten_tam ?? tap.ten
   const hoi = pc?.loi_binh?.hoi || kb?.the?.hoi || ''
   const dong: string[] = [ten]

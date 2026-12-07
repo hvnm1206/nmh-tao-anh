@@ -188,7 +188,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     tom_tat: 'Đôi bồ câu hái quả đầy tổ. Quả khô dần, còn nửa tổ. Trống bảo mái ăn vụng; mái nói quả tự vơi. Trống không tin, mổ chết mái. Ít hôm trời mưa, quả ngấm nước đầy tổ lại như cũ. Trống hối hận kêu thương.', vi_sao: 'Kết luận khi chưa nhìn đúng sự thật.' },
   { so: 80, id: 'bdk-39', ten: 'Năm người chung một đầy tớ', nguon: BDK('五人買婢共使作喻'), vai: 'năm người chủ, người đầy tớ', kn: 'raci', khop: 'ro',
     tom_tat: 'Năm người góp tiền mua chung một đầy tớ. Người thứ nhất sai giặt áo, người thứ hai cũng sai giặt áo. Đầy tớ bảo phải giặt cho người trước. Người sau giận: tôi cũng góp tiền mua cô, đánh mười roi. Cứ thế năm người mỗi người đánh mười roi.', vi_sao: 'Một việc nhiều người cùng ra lệnh, không ai phân định.' },
-  { so: 81, id: 'bdk-40', ten: 'Nếm từng quả xoài', nguon: BDK('嘗菴婆羅果喻'), vai: 'trưởng giả, người đi mua, chủ vườn', kn: '7qc', khop: 'vua',
+  { so: 81, id: 'bdk-40', ten: 'Nếm từng quả xoài', nguon: BDK('嘗菴婆羅果喻'), vai: 'trưởng giả, người đi mua, chủ vườn', kn: 'lay_mau', khop: 'vua',
     tom_tat: 'Trưởng giả sai người đi mua xoài ngọt. Chủ vườn bảo nếm một quả là biết cả cây. Người mua không tin, cắn nếm từng quả rồi mang về. Trưởng giả thấy quả nào cũng bị cắn, ghê không ăn, vứt hết.', vi_sao: 'Kiểm tra từng cái một đến hỏng cả lô (nên lấy mẫu).' },
   { so: 82, id: 'bdk-41', ten: 'Kéo lạc đà lên lầu mài dao', nguon: BDK('就樓磨刀喻'), vai: 'người nghèo, nhà vua', kn: 'muda', khop: 'ro',
     tom_tat: 'Người nghèo được vua cho con lạc đà chết. Lột da thấy dao cùn, đá mài lại ở trên lầu. Lên xuống mài mãi mệt, anh treo cả con lạc đà lên lầu để mài dao cho gần. Ai cũng cười.', vi_sao: 'Công nhiều mà được ít: lãng phí vận chuyển, đi lại (Muda).' },
@@ -310,5 +310,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
 ]
 
 export const vangTheoKhaiNiem = (kn: string) => DANH_SACH_VANG.filter((v) => v.kn === kn).sort((a, b) => (a.khop === 'ro' ? 0 : 1) - (b.khop === 'ro' ? 0 : 1) || a.so - b.so)
-// Tập đặt trước khi đổi khái niệm (ví dụ '3m' đã tách 07/12): lấy khái niệm hiện hành của truyện trong danh sách vàng.
-export const knHieuLuc = (kn: string | undefined, tenTruyen?: string) => (kn && timKhaiNiem(kn) ? kn : DANH_SACH_VANG.find((v) => v.ten === tenTruyen)?.kn ?? kn)
+// Truyện vàng của một tập, theo mã truyện anh chọn ở C0 (tap.y_truyen → truyen.kho_id).
+export const vangCua = (khoId?: string) => DANH_SACH_VANG.find((v) => v.id === khoId)
+// Khái niệm hiện hành: khái niệm ở phiếu nếu còn trong danh mục; nếu đã bị tách/đổi (ví dụ '3m' tách 07/12) thì lấy khái niệm hiện hành của truyện vàng.
+export const knHieuLuc = (kn: string | undefined, khoId?: string) => (kn && timKhaiNiem(kn) ? kn : vangCua(khoId)?.kn ?? kn)

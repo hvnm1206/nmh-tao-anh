@@ -1,6 +1,6 @@
 // Lõi AI của trạm 1–2, dùng chung cho hàm chạy nền. Luật là dữ liệu gửi kèm; không có danh sách từ hay ngoại lệ viết cứng.
 import { KHO_TRUYEN } from '../../src/du_lieu/kho_truyen.ts'
-import { vangTheoKhaiNiem } from '../../src/du_lieu/danh_sach_vang.ts'
+import { knHieuLuc, vangCua, vangTheoKhaiNiem } from '../../src/du_lieu/danh_sach_vang.ts'
 import NGUYEN_VAN from './nguyen_van.json' with { type: 'json' }
 type NV = { ten_goc: string; van?: string; wikisource?: string }
 export const NV_MAP = NGUYEN_VAN as Record<string, NV>
@@ -19,7 +19,7 @@ import { NHA, heMe, KHAI_NIEM, moTaKhaiNiem, tangCua, timKhaiNiem } from '../../
 import { MO_TA_GIONG_NOI, type GiongNoi } from '../../src/du_lieu/giong.ts'
 export type Luat = { ma: string; noi_dung: string }
 export type Phieu = { nhu_cau: string; nguoi_xem?: string; muc_dich?: string; nguon?: string; ghi_chu?: string; khai_niem?: string }
-export type Truyen = { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string; ly_do_hop_chu_de?: string; khai_niem?: string }
+export type Truyen = { ten: string; chu_de: string; co_che?: string; nguon: string; vai: string; ban_chu: string; ly_do_hop_chu_de?: string; khai_niem?: string; kho_id?: string }
 export type Usage = { prompt_tokens: number; completion_tokens: number }
 
 const HUONG_DAN_VIET = `Bạn là người viết của IP "NMH Ngụ ngôn Quản trị". Làm đúng Bộ DNA IP dưới đây.
@@ -128,15 +128,16 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string, y
     `DỮ KIỆN ĐO BẰNG MÃ: bản chữ có ${soChu} chữ (tính theo khoảng trắng).`,
     yLoai === 'suu_tam' ? 'TRUYỆN SƯU TẦM (Chuẩn 1.1): chấm BẢN KỂ LẠI — có trung thành với bản gốc không, kể có mộc mạc, rõ, kết rõ không. Những gì bản gốc vốn có (nhân vật là người, nhân vật không tên, ít đối đáp, nhân vật một chiều, cách mở truyện) KHÔNG làm trượt luật và KHÔNG trừ điểm diem_hay; điểm diem_hay chấm cách kể lại so với chính bản gốc.' : '',
     yLoai === 'sang_tac' ? 'DỮ KIỆN CỦA DÂY CHUYỀN: ở trạm 1 máy đã đối chiếu toàn bộ kho truyện gốc với khái niệm và nhu cầu của phiếu rồi đề xuất SÁNG TÁC; anh Hải đã duyệt chọn ý sáng tác ở cổng C0. Vế "chỉ sáng tác khi kho không có truyện hợp" của TR-01 coi như đã kiểm; với TR-01 chỉ chấm vế sáng tác có đúng DNA, nguyên bản, không bắt chước máy móc (kể cả không lặp lại nhân vật, bối cảnh, tình tiết của truyện mẫu).' : '',
+    khoId && vangCua(khoId) ? `CỔNG TRỌNG TÂM (07/12): truyện được chọn để làm phim về "${timKhaiNiem(knHieuLuc(truyen.khai_niem, khoId))?.ten ?? ''}", trọng tâm anh Hải duyệt: ${vangCua(khoId)!.vi_sao}\nChấm trong_tam_dat: bản kể lại có cho người xem THẤY RÕ đúng trọng tâm này qua diễn biến không (không cần thuật ngữ). trong_tam_ly_do: một câu, chỉ ra tình tiết thể hiện hoặc chỗ thiếu.` : 'CỔNG TRỌNG TÂM: không áp dụng — đặt trong_tam_dat = true, trong_tam_ly_do = "".',
     `BẢNG LOÀI (đặc tính nhận diện): ${bangLoaiChu()}`,
     '', 'BỘ LUẬT:', ...luat.map((l) => `${l.ma}: ${l.noi_dung}`), '', 'BẢN TRUYỆN:', truyen.ban_chu,
   ].filter((x) => x !== '').join('\n')
-  const s = { type: 'object', additionalProperties: false, required: ['cham', 'diem_hay', 'nhan_xet_hay', 'ket_luan', 'nhan_xet'], properties: {
-    diem_hay: { type: 'integer' }, nhan_xet_hay: { type: 'string' },
+  const s = { type: 'object', additionalProperties: false, required: ['cham', 'diem_hay', 'nhan_xet_hay', 'ket_luan', 'nhan_xet', 'trong_tam_dat', 'trong_tam_ly_do'], properties: {
+    diem_hay: { type: 'integer' }, nhan_xet_hay: { type: 'string' }, trong_tam_dat: { type: 'boolean' }, trong_tam_ly_do: { type: 'string' },
     cham: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ma', 'dat', 'bang_chung', 'ly_do'], properties: { ma: { type: 'string' }, dat: { type: 'boolean' }, bang_chung: { type: 'string' }, ly_do: { type: 'string' } } } },
     ket_luan: { type: 'string', enum: ['dat', 'truot'] }, nhan_xet: { type: 'string' } } }
   const { ket, usage, mo_hinh } = await goiGpt(moHinh, HUONG_DAN_CHAM, dauVao, 'cham_truyen', s)
-  const k = ket as { cham: { ma: string; dat: boolean; bang_chung: string; ly_do: string }[]; diem_hay: number; nhan_xet_hay: string; ket_luan: 'dat' | 'truot'; nhan_xet: string }
+  const k = ket as { cham: { ma: string; dat: boolean; bang_chung: string; ly_do: string }[]; diem_hay: number; nhan_xet_hay: string; ket_luan: 'dat' | 'truot'; nhan_xet: string; trong_tam_dat: boolean; trong_tam_ly_do: string; dung?: boolean }
   // Kết luận do mã quyết theo đúng quy tắc (không phó mặc mô hình): đạt mọi luật và điểm hay ≥ 7
   // Truyện sưu tầm (anh Hải 04/12): trạm 2 chỉ lo KỂ LẠI cho trung thành và hay. Truyện có khớp khái niệm hay không là việc
   // anh Hải đã quyết khi chọn truyện ở C0; nối truyện với khái niệm là việc của lời bình (trạm 3) — "ẩn ý do người đọc áp vào".
@@ -145,6 +146,8 @@ export async function chamTruyen(truyen: Truyen, luat: Luat[], khoId?: string, y
   // Chuẩn 1.1 mục 1: luật đòi thứ bản gốc không có (muôn loài TR-04, giọng mở TR-06, thiện–ác TR-08, đối đáp TR-11) không áp cho truyện sưu tầm
   const chiLuuY = (c: { ma: string }) => suuTam && ['TR-02', 'TR-04', 'TR-06', 'TR-08', 'TR-10', 'TR-11'].includes(c.ma)
   k.ket_luan = k.cham.every((c) => c.dat || chiLuuY(c)) && k.diem_hay >= 7 ? 'dat' : 'truot'
+  // Cổng trọng tâm: truyện không thể hiện đúng trọng tâm thì dừng ngay, trước khi viết lời bình (07/12, sau P-016)
+  if (khoId && vangCua(khoId) && !k.trong_tam_dat) { k.ket_luan = 'truot'; k.dung = true; k.nhan_xet = `Máy dừng chờ anh: truyện kể lại không thể hiện rõ trọng tâm "${vangCua(khoId)!.vi_sao}" — ${k.trong_tam_ly_do}. Viết lại truyện sưu tầm không chữa được lỗi này; anh chọn truyện khác hoặc đổi khái niệm. ${k.nhan_xet}` }
   const luuY = k.cham.filter((c) => !c.dat && chiLuuY(c))
   if (luuY.length) k.nhan_xet = `${k.nhan_xet} Lưu ý cho anh khi duyệt C1 (truyện sưu tầm giữ nguyên bản gốc, không tính trượt): ${luuY.map((c) => `${c.ma} — ${c.ly_do}`).join('; ')}`
   return { ...k, so_chu: soChu, usage, mo_hinh }
@@ -370,13 +373,17 @@ export function theTuLoiBinh(lb: LoiBinh) {
   return { nhom: 'LỜI BÌNH', tieu_de: m ? m[1] : vb, doan: m ? m[2] : '', lien_he: lb.lien_he, hoi: lb.hoi, khai_niem: lb.khai_niem, ...(tg ? { ban_do: { vi: tg.ma, nhan: tg.nhan, nha: NHA.map((n) => ({ ma: n.ma, khu: n.khu, ten: n.ten })), ...(hm && hm.vai !== 'hệ thống' ? { he: hm.he } : {}) } } : {}) }
 }
 
+// 07/12 (P-016 trượt 3 lần): lời bình chỉ giải nghĩa phần của khái niệm mà truyện thật sự thể hiện — lấy từ danh sách vàng anh đã duyệt.
+export const trongTamCua = (truyen: Truyen) => vangCua(truyen.kho_id)?.vi_sao
+const dongTrongTam = (tt?: string) => tt ? `TRỌNG TÂM — phần của khái niệm mà truyện thể hiện (danh sách vàng anh Hải duyệt): ${tt}\nChỉ giải nghĩa phần này. Nếu khái niệm gồm nhiều phần (nhiều chữ, nhiều bước, nhiều nguyên tắc, nhiều loại) thì nói rõ truyện ứng với phần nào; KHÔNG liệt kê hay giải nghĩa các phần truyện không có. Không đưa thêm khái niệm thứ hai.` : ''
+
 export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string, khaiNiemId?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
-  const kn = timKhaiNiem(khaiNiemId)
+  const kn = timKhaiNiem(knHieuLuc(khaiNiemId, truyen.kho_id)), tt = trongTamCua(truyen)
   const hm = heMe(kn?.id), tg = tangCua(kn?.id)
   const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nPhần đọc (van_ban) BẮT BUỘC nói nguyên văn cụm "${kn.ten}"; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '',
     tg ? `VỊ TRÍ TRÊN NGÔI NHÀ QUẢN TRỊ: ${tg.nhan} — câu hỏi: ${tg.hoi}; dấu hiệu doanh nghiệp đang yếu ở đây: ${tg.yeu}.` : '',
-    hm ? `HỆ THỐNG MẸ: ${hm.he} (${hm.day_du}); vị trí của khái niệm: ${hm.vai}. Phần đọc BẮT BUỘC nói cụm "${hm.he}" theo quy tắc (e).` : '', `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
+    hm ? `HỆ THỐNG MẸ: ${hm.he} (${hm.day_du}); vị trí của khái niệm: ${hm.vai}. Phần đọc BẮT BUỘC nói cụm "${hm.he}" theo quy tắc (e).` : '', tt ? dongTrongTam(tt) : `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
     gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
   const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'khai_niem', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, khai_niem: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }
   const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
@@ -389,15 +396,16 @@ const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ng�
 Tiêu chí (phần đọc trong phim = van_ban + hoi):
 1 KHÔNG KỂ LẠI TRUYỆN.
 2 KHÔNG NÓI SAI TRUYỆN: đối chiếu từng chi tiết với bản truyện; nhắc điều truyện không có, hoặc suy thêm điều truyện không nói là trượt.
-3 NÓI TÊN ĐÚNG MỘT KHÁI NIỆM: phần đọc nói rõ tên khái niệm (thiếu tên trong phần đọc là trượt), dùng đúng bản chất, khớp với diễn biến chính của truyện (không gán ghép), giải thích bằng lời thường đủ để người chưa học quản trị hiểu.
+3 NÓI TÊN ĐÚNG MỘT KHÁI NIỆM: phần đọc nói rõ tên khái niệm (thiếu tên trong phần đọc là trượt), dùng đúng bản chất, khớp với diễn biến chính của truyện (không gán ghép), giải thích bằng lời thường đủ để người chưa học quản trị hiểu. Nếu đầu vào có TRỌNG TÂM: phần đọc chỉ giải nghĩa đúng phần đó; liệt kê hay giải nghĩa các phần khác của khái niệm mà truyện không có, hoặc kéo thêm khái niệm thứ hai, là trượt.
 4 KHÔNG GIÁO ĐIỀU: không "hãy…", không khẩu hiệu, không lên lớp; điềm đạm, sắc, có chiều sâu.
 5 ỨNG DỤNG (ung_dung, không đọc trong phim): đúng bản chất, có việc làm được ngay.
 ${TRUYEN_MAU}
 Trả dat (true chỉ khi đạt cả 5 tiêu chí), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa và sửa thế nào).`
 
 export async function chamLoiBinh(truyen: Truyen, lb: LoiBinh, nhuCau?: string) {
+  const tt = trongTamCua(truyen)
   const moHinh = Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol'
   const s = { type: 'object', additionalProperties: false, required: ['dat', 'nhan_xet'], properties: { dat: { type: 'boolean' }, nhan_xet: { type: 'string' } } }
-  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_CHAM_LB, `${nhuCau ? `PHIẾU: ${nhuCau}\n\n` : ''}TRUYỆN:\n${truyen.ban_chu}\n\nLỜI BÌNH (đọc trong phim):\n${lb.van_ban}\nCâu hỏi: ${lb.hoi}\n\nỨNG DỤNG (bài đăng, tài liệu):\n${lb.ung_dung}\n${lb.lien_he}`, 'cham_loi_binh', s)
+  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_CHAM_LB, `${nhuCau ? `PHIẾU: ${nhuCau}\n\n` : ''}${tt ? `KHÁI NIỆM: ${lb.khai_niem}\n${dongTrongTam(tt)}\n\n` : ''}TRUYỆN:\n${truyen.ban_chu}\n\nLỜI BÌNH (đọc trong phim):\n${lb.van_ban}\nCâu hỏi: ${lb.hoi}\n\nỨNG DỤNG (bài đăng, tài liệu):\n${lb.ung_dung}\n${lb.lien_he}`, 'cham_loi_binh', s)
   return { ...(ket as { dat: boolean; nhan_xet: string }), usage }
 }

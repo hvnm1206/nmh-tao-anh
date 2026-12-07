@@ -102,7 +102,8 @@ function matCan(c, n, t) {
   const ls = D.loi.filter(l => l.canh === ci && t >= l.bd - .3); const l = ls[ls.length - 1], ai = l && c.nv.find(m => m.id === l.ai);
   if (ai && ai !== n) return ai.x > n.x ? 1 : -1;
   const tb = khac.reduce((a, m) => a + m.x, 0) / khac.length; return tb > n.x ? 1 : -1; }
-function matHuong(c, n, t) { const g = n.huong === 'phai' ? 1 : -1, m = matCan(c, n, t); return m || g; }
+// n.vat: đồ vật (ví dụ máy ném bóng) không quay mặt theo người nói
+function matHuong(c, n, t) { const g = n.huong === 'phai' ? 1 : -1; if (n.vat) return g; const m = matCan(c, n, t); return m || g; }
 function lat(c, n, t) { // hệ số lật ngang của ảnh, chuyển mượt 0,18 giây khi đổi hướng
   const g = n.huong === 'phai' ? 1 : -1, a = matHuong(c, n, t);
   for (let k = 1; k <= 5; k++) { const b = matHuong(c, n, t - k * .04); if (b !== a) return lp(b * g, a * g, k * .04 / .2); }

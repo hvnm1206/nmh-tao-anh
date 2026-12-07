@@ -164,7 +164,8 @@
      "x": 900,
      "h": 250,
      "huong": "phai",
-     "dong": []
+     "dong": [],
+     "vat": true
     },
     {
      "id": "mit",
@@ -220,7 +221,8 @@
      "x": 900,
      "h": 250,
      "huong": "phai",
-     "dong": []
+     "dong": [],
+     "vat": true
     },
     {
      "id": "mit",
@@ -253,7 +255,7 @@
    "nv": [
     {
      "id": "me",
-     "x": 420,
+     "x": 300,
      "h": 640,
      "huong": "phai",
      "dong": [
@@ -266,7 +268,7 @@
     },
     {
      "id": "meo",
-     "x": 820,
+     "x": 740,
      "h": 700,
      "huong": "phai",
      "dong": [
@@ -279,7 +281,7 @@
     },
     {
      "id": "ho",
-     "x": 1180,
+     "x": 1190,
      "h": 600,
      "huong": "phai",
      "dong": [
@@ -292,7 +294,7 @@
     },
     {
      "id": "mit",
-     "x": 1560,
+     "x": 1620,
      "h": 320,
      "huong": "phai",
      "dong": [
@@ -319,7 +321,8 @@
      "x": 700,
      "h": 250,
      "huong": "phai",
-     "dong": []
+     "dong": [],
+     "vat": true
     },
     {
      "id": "mit",
@@ -365,7 +368,8 @@
      "x": 880,
      "h": 250,
      "huong": "phai",
-     "dong": []
+     "dong": [],
+     "vat": true
     },
     {
      "id": "mit",
@@ -416,7 +420,8 @@
      "x": 880,
      "h": 250,
      "huong": "phai",
-     "dong": []
+     "dong": [],
+     "vat": true
     },
     {
      "id": "mit",

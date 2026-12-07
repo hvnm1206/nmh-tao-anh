@@ -1,3 +1,4 @@
+import { timKhaiNiem } from './khai_niem.ts'
 // Danh sách vàng v1 (anh Hải duyệt 04/12/2026 23:40; Project: claude/DANH_SACH_VANG_v1.md) — truyện 1–28.
 // v2 (05/12/2026): thêm truyện 31–94; v3 (05/12): thêm 95–117 ngụ ngôn Trung Hoa; 118–132 Krylov, 133 Trang Tử (Project: claude/DANH_SACH_VANG_v2.md), CHỜ ANH DUYỆT.
 // Máy CHỈ lấy truyện trong danh sách này. Mỗi truyện đúng 1 khái niệm (Chuẩn 1.1 mục 6). Tóm tắt viết từ nguyên văn.
@@ -145,7 +146,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     tom_tat: 'Cậu bé tắm sông bị đuối. Một người nghe kêu, ra bờ đứng mắng cậu bất cẩn mà không cứu. Cậu kêu: ông cứu cháu trước, mắng sau.', vi_sao: 'Người gặp sự cố mà bị mắng trước thì lần sau không dám kêu.' },
   { so: 59, id: 'aesop-vj-44', ten: 'Vua khỉ và hai người lữ hành', nguon: AE('The Apes and the Two Travellers'), vai: 'vua khỉ, bầy khỉ, hai người lữ hành', kn: 'an_toan_tam_ly', khop: 'vua',
     tom_tat: 'Vua khỉ hỏi hai người lữ hành nghĩ gì về mình. Người hay nói dối khen vua oai, được thưởng. Người thật thà đáp: ngài là con khỉ đẹp, thần dân cũng là những con khỉ đẹp. Vua nổi giận sai cào chết.', vi_sao: 'Nơi nói thật bị phạt thì chỉ còn lời khen.' },
-  { so: 60, id: 'aesop-vj-75', ten: 'Cậu bé và lọ hạt dẻ', nguon: AE('The Boy and the Filberts'), vai: 'cậu bé, người đứng xem', kn: '3m', khop: 'vua',
+  { so: 60, id: 'aesop-vj-75', ten: 'Cậu bé và lọ hạt dẻ', nguon: AE('The Boy and the Filberts'), vai: 'cậu bé, người đứng xem', kn: 'muri', khop: 'vua',
     tom_tat: 'Cậu bé thò tay vào lọ, nắm thật nhiều hạt dẻ, miệng lọ hẹp không rút ra được, khóc òa. Người đứng xem bảo: bớt một nửa thì rút ra dễ thôi.', vi_sao: 'Ôm quá sức thì chẳng được gì (Muri).' },
   { so: 61, id: 'aesop-vj-85', ten: 'Người lữ hành và con chó', nguon: AE('The Traveller and His Dog'), vai: 'người lữ hành, con chó', kn: 'diem_nghen', khop: 'vua',
     tom_tat: 'Người lữ hành sắp đi xa, mắng con chó còn nằm ngáp, giục nó chuẩn bị. Chó vẫy đuôi: tôi sẵn sàng rồi, tôi đang chờ ông đấy.', vi_sao: 'Khâu chậm nhất có khi là chính người đang giục.' },
@@ -159,7 +160,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     tom_tat: 'Thấy giặc đến, ông lão giục lừa chạy kẻo bị bắt. Lừa hỏi: bị bắt thì chúng có bắt tôi chở nặng hơn không. Ông bảo không. Lừa nói: thế thì tôi chẳng chạy làm gì.', vi_sao: 'Người làm không có phần gì trong kết quả thì không cố.' },
   { so: 66, id: 'aesop-vj-51', ten: 'Con lừa và cái bóng', nguon: AE('The Ass and His Shadow'), vai: 'người thuê lừa, chủ lừa, con lừa', kn: '5w2h', khop: 'vua',
     tom_tat: 'Người thuê lừa đi đường, trưa muốn nằm dưới bóng lừa. Chủ lừa không cho: anh thuê con lừa, không thuê cái bóng. Hai bên cãi rồi đánh nhau; lừa chạy mất.', vi_sao: 'Giao kèo không nói rõ phạm vi thì cãi nhau và mất cả.' },
-  { so: 67, id: 'bdk-4', ten: 'Dồn sữa trong bụng bò', nguon: BDK('愚人集牛乳喻'), vai: 'người ngu, con bò mẹ, khách', kn: '3m', khop: 'vua',
+  { so: 67, id: 'bdk-4', ten: 'Dồn sữa trong bụng bò', nguon: BDK('愚人集牛乳喻'), vai: 'người ngu, con bò mẹ, khách', kn: 'mura', khop: 'vua',
     tom_tat: 'Người kia sắp đãi khách, sợ vắt sữa hằng ngày không có chỗ chứa, bèn để sữa trong bụng bò, tách bê ra. Một tháng sau đến ngày đãi khách mới dắt bò ra vắt thì sữa đã cạn. Khách người giận người cười.', vi_sao: 'Không làm đều mà dồn một lần (Mura).' },
   { so: 68, id: 'bdk-5', ten: 'Khát thấy nước không uống', nguon: BDK('渴見水喻'), vai: 'người khát, người bên cạnh', kn: 'breakdown', khop: 'ro',
     tom_tat: 'Người khát nước đi tìm nước, đến sông lớn lại đứng nhìn không uống. Người bên cạnh hỏi. Anh đáp: nước nhiều quá, uống không hết, nên tôi không uống. Ai nghe cũng cười.', vi_sao: 'Thấy việc lớn quá nên không bắt đầu phần nào.' },
@@ -189,7 +190,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     tom_tat: 'Năm người góp tiền mua chung một đầy tớ. Người thứ nhất sai giặt áo, người thứ hai cũng sai giặt áo. Đầy tớ bảo phải giặt cho người trước. Người sau giận: tôi cũng góp tiền mua cô, đánh mười roi. Cứ thế năm người mỗi người đánh mười roi.', vi_sao: 'Một việc nhiều người cùng ra lệnh, không ai phân định.' },
   { so: 81, id: 'bdk-40', ten: 'Nếm từng quả xoài', nguon: BDK('嘗菴婆羅果喻'), vai: 'trưởng giả, người đi mua, chủ vườn', kn: '7qc', khop: 'vua',
     tom_tat: 'Trưởng giả sai người đi mua xoài ngọt. Chủ vườn bảo nếm một quả là biết cả cây. Người mua không tin, cắn nếm từng quả rồi mang về. Trưởng giả thấy quả nào cũng bị cắn, ghê không ăn, vứt hết.', vi_sao: 'Kiểm tra từng cái một đến hỏng cả lô (nên lấy mẫu).' },
-  { so: 82, id: 'bdk-41', ten: 'Kéo lạc đà lên lầu mài dao', nguon: BDK('就樓磨刀喻'), vai: 'người nghèo, nhà vua', kn: '3m', khop: 'ro',
+  { so: 82, id: 'bdk-41', ten: 'Kéo lạc đà lên lầu mài dao', nguon: BDK('就樓磨刀喻'), vai: 'người nghèo, nhà vua', kn: 'muda', khop: 'ro',
     tom_tat: 'Người nghèo được vua cho con lạc đà chết. Lột da thấy dao cùn, đá mài lại ở trên lầu. Lên xuống mài mãi mệt, anh treo cả con lạc đà lên lầu để mài dao cho gần. Ai cũng cười.', vi_sao: 'Công nhiều mà được ít: lãng phí vận chuyển, đi lại (Muda).' },
   { so: 83, id: 'bdk-43', ten: 'Đầu và đuôi rắn', nguon: BDK('蛇頭尾共爭在前喻'), vai: 'con rắn (đầu và đuôi)', kn: 'lanh_dao_quan_ly', khop: 'vua',
     tom_tat: 'Đuôi rắn đòi đi trước. Đầu không chịu; đuôi quấn cây, rắn không đi được. Đầu nhường, đuôi đi trước, cả con rắn rơi vào hố lửa chết cháy.', vi_sao: 'Người không thấy đường mà giành dẫn đường.' },
@@ -259,7 +260,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     tom_tat: 'Một người mất rìu, nghi con nhà hàng xóm. Nhìn dáng đi, nét mặt, lời nói của nó, thấy cái gì cũng giống kẻ trộm rìu. Rồi anh đào hố tìm thấy cái rìu. Hôm sau gặp lại, thấy đứa trẻ chẳng có gì giống kẻ trộm.', vi_sao: 'Đã nghĩ sẵn thì thấy gì cũng thành bằng chứng.' },
   { so: 116, id: 'zh-doi-cay', ten: 'Dời cây lập tín', nguon: ZH('史記·商君列傳'), vai: 'Thương Ưởng, dân nước Tần', kn: 'noi_quy_y_thuc', khop: 'vua',
     tom_tat: 'Thương Ưởng soạn xong luật mới, sợ dân không tin. Ông dựng cây gỗ ba trượng ở cửa nam chợ, hứa ai vác sang cửa bắc thưởng mười lạng vàng. Dân lạ, không ai làm. Ông nâng lên năm mươi lạng. Một người vác thử, được thưởng ngay năm mươi lạng. Sau đó luật mới ban ra.', vi_sao: 'Luật chỉ có sức khi người ta tin nó được giữ đúng.' },
-  { so: 117, id: 'zh-ran-chan', ten: 'Vẽ rắn thêm chân', nguon: ZH('戰國策·齊策二'), vai: 'mấy người hầu, bình rượu', kn: '3m', khop: 'vua',
+  { so: 117, id: 'zh-ran-chan', ten: 'Vẽ rắn thêm chân', nguon: ZH('戰國策·齊策二'), vai: 'mấy người hầu, bình rượu', kn: 'muda', khop: 'vua',
     tom_tat: 'Mấy người hầu được thưởng một bình rượu, thi vẽ rắn, ai xong trước được uống. Một người vẽ xong trước, cầm bình định uống, lại vẽ thêm chân cho rắn. Chưa xong thì người khác vẽ xong, giật bình: rắn làm gì có chân. Người vẽ chân mất rượu.', vi_sao: 'Làm thừa phần không ai cần thì mất cả phần đã làm xong (Muda).' },
   { so: 118, id: 'kry-coi-xay', ten: 'Người thợ cối xay', nguon: KRY('Мельник'), vai: 'người thợ cối xay, đàn gà', kn: 'pareto', khop: 'ro',
     tom_tat: 'Đập nước của cối xay bị rò. Lúc đầu chỉ cần bỏ chút công là bịt được, nhưng người thợ bảo nước còn nhiều, chẳng lo. Chỗ rò to dần đến khi cối ngừng quay. Ông ra đập xem, thấy mấy con gà đến uống nước, liền chửi chúng uống phí nước của ông, vớ khúc củi ném chết. Cuối cùng ông mất cả nước lẫn gà.', vi_sao: 'Lo giữ từng giọt nhỏ, bỏ mặc chỗ rò lớn.' },
@@ -275,7 +276,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     tom_tat: 'Khỉ, lừa, dê, gấu lập ban nhạc, chơi không ra gì. Khỉ bảo do ngồi sai chỗ, đổi chỗ, vẫn dở. Lừa bảo ngồi thành hàng, vẫn dở. Chúng cãi nhau mãi chuyện chỗ ngồi, rồi nhờ họa mi. Họa mi bảo: muốn chơi nhạc thì phải biết chơi; các anh ngồi kiểu gì cũng không thành nhạc công.', vi_sao: 'Đổi cách sắp xếp mà không phân tích cái thật sự thiếu.' },
   { so: 124, id: 'kry-cao-duoi', ten: 'Con cáo kẹt đuôi', nguon: KRY('Лиса'), vai: 'con cáo, con sói', kn: 'chi_phi_chim', khop: 'vua',
     tom_tat: 'Cáo uống nước ở lỗ băng, chóp đuôi bị đóng băng dính. Giật mạnh thì chỉ mất vài sợi lông, nhưng cáo tiếc bộ đuôi đẹp, chờ băng tan. Đuôi càng dính chặt. Trời sáng, người sắp ra, cáo kêu sói cứu. Sói cắn đứt luôn cả cái đuôi.', vi_sao: 'Không chịu mất một ít lúc đầu, cuối cùng mất nhiều hơn.' },
-  { so: 125, id: 'kry-khi-khuc-go', ten: 'Con khỉ và khúc gỗ', nguon: KRY('Обезьяна'), vai: 'người nông dân, con khỉ', kn: '3m', khop: 'ro',
+  { so: 125, id: 'kry-khi-khuc-go', ten: 'Con khỉ và khúc gỗ', nguon: KRY('Обезьяна'), vai: 'người nông dân, con khỉ', kn: 'muda', khop: 'ro',
     tom_tat: 'Người nông dân cày ruộng mồ hôi đầm đìa, ai đi qua cũng cảm ơn, khen ngợi. Khỉ ghen, cũng tìm một khúc gỗ, khi khiêng, khi kéo, khi lăn, mồ hôi như tắm, thở không ra hơi. Chẳng ai khen một câu.', vi_sao: 'Bận rộn, vất vả mà không tạo ra giá trị nào (Muda).' },
   { so: 126, id: 'kry-ngua-cuong-vang', ten: 'Con ngựa đeo cương vàng', nguon: KRY('Конь'), vai: 'con ngựa chiến, người chủ cũ, người chủ mới', kn: 'herzberg', khop: 'vua',
     tom_tat: 'Con ngựa chiến tuyệt đẹp, theo chủ cũ xông pha trận mạc. Chủ mất, ngựa về tay chủ mới không biết cưỡi. Ông cho buộc ngựa trong chuồng, cho ăn uống đủ, thưởng cái cương vàng, nhưng không bao giờ cưỡi. Năm này qua năm khác, mắt ngựa tắt lửa, người gầy rạc.', vi_sao: 'Ăn ngon, cương vàng không giữ được lửa; con ngựa cần được làm việc của nó.' },
@@ -309,3 +310,5 @@ export const DANH_SACH_VANG: TruyenVang[] = [
 ]
 
 export const vangTheoKhaiNiem = (kn: string) => DANH_SACH_VANG.filter((v) => v.kn === kn).sort((a, b) => (a.khop === 'ro' ? 0 : 1) - (b.khop === 'ro' ? 0 : 1) || a.so - b.so)
+// Tập đặt trước khi đổi khái niệm (ví dụ '3m' đã tách 07/12): lấy khái niệm hiện hành của truyện trong danh sách vàng.
+export const knHieuLuc = (kn: string | undefined, tenTruyen?: string) => (kn && timKhaiNiem(kn) ? kn : DANH_SACH_VANG.find((v) => v.ten === tenTruyen)?.kn ?? kn)

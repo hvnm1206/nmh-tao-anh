@@ -1,6 +1,6 @@
 // Lời đăng Facebook/Reels soạn sẵn cho mỗi phim, lấy từ dữ liệu đã có (danh sách vàng, khái niệm, lời bình).
 // Không gọi GPT, không tốn tiền. Khung: tên truyện · câu móc · khái niệm · câu hỏi mời bình luận · nguồn · hashtag.
-import { DANH_SACH_VANG } from './du_lieu/danh_sach_vang'
+import { DANH_SACH_VANG, knHieuLuc } from './du_lieu/danh_sach_vang'
 import { heMe, tangCua, timKhaiNiem } from './du_lieu/khai_niem'
 import type { Tap } from './du_lieu/mau'
 
@@ -22,7 +22,7 @@ export function soanLoiDang(tap: Tap): string {
   const kb = pc?.kich_ban
   const yt = tap.y_truyen?.chon != null ? tap.y_truyen.ds[tap.y_truyen.chon] : undefined
   const vang = yt?.kho_id ? DANH_SACH_VANG.find((v) => v.id === yt.kho_id) : undefined
-  const kn = timKhaiNiem(tap.phieu?.khai_niem ?? vang?.kn ?? '')
+  const kn = timKhaiNiem(knHieuLuc(tap.phieu?.khai_niem ?? vang?.kn, vang?.ten) ?? '')
   const ten = vang?.ten ?? kb?.ten ?? yt?.ten_tam ?? tap.ten
   const hoi = pc?.loi_binh?.hoi || kb?.the?.hoi || ''
   const dong: string[] = [ten]

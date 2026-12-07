@@ -5,6 +5,7 @@ import { getStore } from '@netlify/blobs'
 import { coMa } from '../lib/khoa.mts'
 import { GIA_ANH, NGAN_SACH_TAP, soAnhToiDa, uocTram45 } from '../../src/du_lieu/gia.ts'
 import { chamLoiBinh, kiemLoiBinh, theTuLoiBinh, type LoiBinh, chamTruyen, deXuatY, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
+import { knHieuLuc } from '../../src/du_lieu/danh_sach_vang.ts'
 
 const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá OpenAI công bố)
 const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
@@ -40,7 +41,7 @@ export default async (req: Request) => {
       for (let lan = 1; lan <= 3; lan++) {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/3: đang viết…` })
         const phieuChu = body.phieu ? `nhu cầu: ${body.phieu.nhu_cau}; người xem: ${body.phieu.nguoi_xem ?? ''}; mục đích: ${body.phieu.muc_dich ?? ''}${body.phieu.ghi_chu ? `; ghi chú: ${body.phieu.ghi_chu}` : ''}` : ''
-        const v = await vietLoiBinh(body.truyen, phieuChu, gopLb, body.phieu?.khai_niem ?? body.truyen.khai_niem)
+        const v = await vietLoiBinh(body.truyen, phieuChu, gopLb, knHieuLuc(body.phieu?.khai_niem ?? body.truyen.khai_niem, body.truyen.ten))
         chiPhi += tien(v.usage)
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/3: giám khảo đang chấm…` })
         const c = await chamLoiBinh(body.truyen, v.lb, phieuChu)

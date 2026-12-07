@@ -83,6 +83,8 @@ function dongTac(c, n, t) { // trả độ dời, xoay, co giãn và hướng m�
     const [t0, t1] = moc(c, d), s = t - t0, k = d.kieu;
     if (k === 'vao_trai' || k === 'vao_phai') { const xa = k === 'vao_trai' ? -(n.x + 420) : 1920 - n.x + 420, T = 1.3;
       if (s < T) { o.dx += lp(xa, 0, ez(s / T)); if (s > 0) { o.dy -= Math.abs(Math.sin(s * 11)) * 16; o.rot += Math.sin(s * 11) * 2.5; } o.mat = k === 'vao_trai' ? 1 : -1; } }
+    // đã ra rồi lại vào (vao_* đứng sau trong n.dong): từ lúc bắt đầu vào, bỏ độ dời của lần ra
+    if ((k === 'ra_trai' || k === 'ra_phai') && (n.dong || []).some(e => (e.kieu === 'vao_trai' || e.kieu === 'vao_phai') && moc(c, e)[0] > t0 && t >= moc(c, e)[0])) continue;
     if (k === 'ra_trai' || k === 'ra_phai') { const xa = k === 'ra_trai' ? -(n.x + 420) : 1920 - n.x + 420, T = 1.3;
       if (s > 0) { o.dx += lp(0, xa, ez(s / T)); if (s < T) { o.dy -= Math.abs(Math.sin(s * 11)) * 16; o.rot += Math.sin(s * 11) * 2.5; } o.mat = k === 'ra_trai' ? -1 : 1; } }
     if (k === 'buoc_toi' && s > 0) { const T = .8; o.dx += f * 150 * ez(s / T); o.sx *= 1 + .05 * ez(s / T); o.sy *= 1 + .05 * ez(s / T); if (s < T) { o.dy -= Math.abs(Math.sin(s * 3.93 * 2)) * 14; o.rot += f * Math.sin(s * 7.85) * 2; } }

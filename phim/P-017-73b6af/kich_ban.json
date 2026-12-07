@@ -1,0 +1,326 @@
+{
+ "ten": "Hươu soi bóng",
+ "toc_do": 1,
+ "nv": {
+  "huou": {
+   "thuong": [
+    "huou",
+    null,
+    null
+   ],
+   "tu_hao": [
+    "huou_tu_hao",
+    null,
+    null
+   ],
+   "khuy_chan_mac_sung": [
+    "huou_khuy_chan_mac_sung",
+    null,
+    null
+   ]
+  },
+  "sutu": {
+   "thuong": [
+    "sutu",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Một hôm, Hươu khát nước, xuống ao uống."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Cúi đầu, nó thấy bóng mình dưới nước."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Nó ngắm cặp sừng xòe rộng, lấy làm thích lắm,"
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "chỉ chê đôi chân sao mà gầy yếu."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Hươu còn mải soi thì Sư tử trông thấy, lao tới."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Hươu co chân chạy, chẳng mấy chốc đã bỏ xa Sư tử."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Suốt quãng đất trống, Sư tử không sao đuổi kịp."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Vừa chạy vào rừng, Hươu mắc sừng vào cành cây."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Sư tử đuổi tới, vồ lấy nó."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Hươu thều thào trước khi tắt thở:"
+  },
+  "l11": {
+   "ai": "huou",
+   "chu": "Khốn thân ta!"
+  },
+  "l12": {
+   "ai": "huou",
+   "chu": "Đôi chân ta chê thì suýt cứu được ta, còn cặp sừng ta vẫn tự hào lại làm ta mất mạng!"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_ao",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "nv": [
+    {
+     "id": "huou",
+     "x": 960,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "lac_dau",
+       "tre": 1.1
+      }
+     ],
+     "bieu": "tu_hao"
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l05"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "ria_rung",
+   "loi": [
+    "l09",
+    "l10",
+    "l11"
+   ],
+   "nv": [
+    {
+     "id": "huou",
+     "x": 640,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "giat_minh",
+       "tre": 0.95
+      }
+     ],
+     "bieu": "khuy_chan_mac_sung"
+    },
+    {
+     "id": "sutu",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "vao_phai",
+       "tre": 0.05
+      },
+      {
+       "luc": "l09",
+       "kieu": "buoc_toi",
+       "tre": 0.8
+      }
+     ]
+    }
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "ria_rung",
+   "loi": [
+    "l12"
+   ],
+   "nv": [
+    {
+     "id": "huou",
+     "x": 640,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l12",
+       "kieu": "cui",
+       "tre": 4
+      }
+     ],
+     "bieu": "khuy_chan_mac_sung"
+    },
+    {
+     "id": "sutu",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "mo_dau": {
+  "loi": "l11"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Một người nói hay trong cuộc họp chưa chắc gỡ được việc đang tắc.",
+  "doan": "Người gỡ được việc đôi khi lại ít được để ý. Trong quản trị nguồn nhân lực, phát huy điểm mạnh bắt đầu từ việc nhìn vào kết quả, thay vì dựa vào ấn tượng để giao việc.",
+  "lien_he": "Liên hệ quản trị: phát huy điểm mạnh · cách dùng người của quản trị nguồn nhân lực (tuyển, dùng, phát triển và giữ người) — VTCC MC1 – Kiểm soát điểm mạnh và phẩm chất đặc biệt",
+  "hoi": "",
+  "khai_niem": "phát huy điểm mạnh",
+  "ban_do": {
+   "vi": "B",
+   "nhan": "Móng B · Con người và động lực",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "quản trị nguồn nhân lực"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "huou",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural adult male fallow deer standing on all four slender legs in left-facing profile, with the left flank visible. He has broad, fan-shaped palmate antlers, a warm tan coat with white spots, and a small white crescent above the visible left forehoof. Flat 2D shapes, natural deer anatomy, no clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "huou_tu_hao",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "huou",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: tu_hao. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "huou_khuy_chan_mac_sung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "huou",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: khuy_chan_mac_sung. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "sutu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural adult male lion in a low forward stance on all four paws, facing frame left with his left flank visible. He has a tawny coat, a dark honey-brown mane with a lighter patch under the chin, and a dark tail tuft. Flat 2D shapes, natural lion anatomy, no clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bo_ao",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A still pond in dry eastern Mediterranean oak country, in soft morning light. The water fills the left foreground, beside a low shore that leaves bare standing space at the lower center and right. A few reeds frame the near edge without obscuring the water; low oaks and pale rocks line the far bank. Keep the water clear and empty, with no animal or animal reflection in the background asset. Flat 2D illustration, no text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "ria_rung",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: The shaded edge of an eastern Mediterranean oak woodland. A low forked branch from an oak at frame left projects into the foreground, its outer tip at antler height just left of center. Leave the lower center open for the buck and the lower right open for the lion. The bright clearing is visible through the trees in the right background. Scattered dry oak leaves on the ground, flat 2D illustration, no characters or text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "huou"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single wide view of a still pond in a dry eastern Mediterranean oak woodland. The fallow buck stands on the right at the water's edge, facing frame left with his left flank visibly lit. His muzzle hangs just above the water after a sip; a few small ripples spread from it. The clear water in the left foreground shows his own reflection, with the broad palmate antlers easy to read. Reeds and low oaks soften the far bank in warm morning light. Flat 2D illustration with clean shapes, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "huou",
+    "sutu"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single wide view along the reedy bank of a pond in dry eastern Mediterranean oak country. At the left foreground, the fallow buck still faces frame left with his visible left flank angled toward the viewer and his muzzle lowered toward the water. From the right background, the tawny male lion bursts out of golden grass, facing frame left with his left flank visible and his gaze fixed on the buck. His paws kick up a small puff of pale dust. Morning sunlight separates both silhouettes from the darker scrub. Flat 2D illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "huou",
+    "sutu"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single panoramic view of an open stretch of dry golden grass between scattered eastern Mediterranean oaks. In the left foreground the fallow buck gallops toward frame left, his visible left flank and long slender legs clear against sunlit grass. Far back on the right, the tawny male lion also runs toward frame left, showing his left flank but looking much smaller with distance. Leave a broad uninterrupted stretch of open ground between them so the buck's lead reads immediately. Flat 2D illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "huou"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single medium-wide view just inside a dense patch of eastern Mediterranean oak woodland. The fallow buck has run in from frame right and faces frame left, his left flank clearly visible in the foreground. A low forked oak branch juts in from the left foreground and catches the outer edge of his visible left palmate antler. His slender forelegs brace in the leaf litter as his forward motion stops. The bright clearing remains visible at the far right behind the trunks. Flat 2D illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Một hôm, Hươu khát nước, xuống ao uống.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Cúi đầu, nó thấy bóng mình dưới nước.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Nó ngắm cặp sừng xòe rộng, lấy làm thích lắm,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "chỉ chê đôi chân sao mà gầy yếu.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Hươu còn mải soi thì Sư tử trông thấy, lao tới.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Hươu co chân chạy, chẳng mấy chốc đã bỏ xa Sư tử.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Suốt quãng đất trống, Sư tử không sao đuổi kịp.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Vừa chạy vào rừng, Hươu mắc sừng vào cành cây.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Sư tử đuổi tới, vồ lấy nó.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Hươu thều thào trước khi tắt thở:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "huou",
+   "text": "Khốn thân ta!",
+   "google": {
+    "giong": "Umbriel",
+    "cao_do": 1.02,
+    "toc_do": 0.98,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "huou",
+   "text": "Đôi chân ta chê thì suýt cứu được ta, còn cặp sừng ta vẫn tự hào lại làm ta mất mạng!",
+   "google": {
+    "giong": "Umbriel",
+    "cao_do": 1.02,
+    "toc_do": 0.98,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Một người nói hay trong cuộc họp chưa chắc gỡ được việc đang tắc. Người gỡ được việc đôi khi lại ít được để ý. Trong quản trị nguồn nhân lực, phát huy điểm mạnh bắt đầu từ việc nhìn vào kết quả, thay vì dựa vào ấn tượng để giao việc.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

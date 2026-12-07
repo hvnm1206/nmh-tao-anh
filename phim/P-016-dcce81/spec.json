@@ -1,0 +1,217 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "nguoi_ngheo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One gaunt young adult man standing in right-facing profile, his right side visible, with hollow cheeks and a short dark forelock. He wears a plain sand-colored tunic, a faded indigo sash, and worn leather sandals appropriate to a historic West Asian oasis settlement., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nguoi_ngheo_met_ruoi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "nguoi_ngheo",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: met_ruoi. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "vua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One middle-aged king standing in left-facing profile, his left side visible, with a close-trimmed dark beard. He wears a muted crimson robe with woven gold edging, a cream turban, and leather slippers appropriate to a historic West Asian oasis court., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "vua_thuong_cam",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "vua",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: thuong_cam. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "nguoi_xem_a",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult woman standing in right-facing profile, her right side visible, with a small dark mole on her cheek. She wears a modest plum-colored robe, a light woven headscarf, and leather sandals appropriate to a historic West Asian oasis settlement., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nguoi_xem_a_cuoi_o",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "nguoi_xem_a",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: cuoi_o. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "nguoi_xem_b",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult man standing in right-facing profile, his right side visible, with a thick dark eyebrow and a closely cropped beard. He wears an olive woven tunic, a simple brown head wrap, and leather sandals appropriate to a historic West Asian oasis settlement., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nguoi_xem_b_cuoi_o",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "nguoi_xem_b",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: cuoi_o. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "san_vua",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A historic West Asian oasis palace courtyard with an earthen arcade and date-palm shadows, softly lit from frame left. In a shaded recess in the back left lies the motionless body of a sandy dromedary with a darker shoulder patch, partly covered by a plain woven mat, with no blood or wounds visible. Leave the lower center as clear packed earth for the two standing figures. No people, no live animals, no text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "chan_cau_thang",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An earthen service courtyard at a historic West Asian oasis dwelling. An exterior staircase rises from just right of the lower center toward a high landing in the back right. A low mud-brick wall and distant date palms frame the left side. Keep a broad patch of packed earth empty across the lower center. Warm afternoon light, no people, no animals, no text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nguoi_ngheo"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single wide flat 2D illustration of a historic royal compound in a dry West Asian oasis. The poor worker, a lean young man with a dark forelock and a faded indigo sash, carries a clay water jar across the packed-earth courtyard toward a shaded service arch at frame right. He faces right, with his right side visible to the viewer. Date palms rise beyond the earthen walls, and the long early-morning shadows cross the open yard. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nguoi_ngheo"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single wide flat 2D illustration of an earthen service yard beside a historic oasis dwelling. In the left foreground, a dead sandy dromedary with a darker shoulder patch lies on its side, shown discreetly without blood or visible wounds. Beside it, the gaunt worker with a dark forelock and faded indigo sash holds his small work knife lowered and turns toward the exterior stairway as he looks for a whetstone. He faces frame right, with his right side visible. The stairway rises from the center foreground toward an upper landing at the back right. Hard daylight falls across the dusty courtyard. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nguoi_ngheo"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single flat 2D illustration viewed obliquely from just above the upper landing of an earthen oasis dwelling. The gaunt worker with a dark forelock and faded indigo sash crouches beside a flat gray whetstone at foreground right, sharpening his work knife. He faces frame right with his right side visible, and the stone is on the viewer-facing edge of the landing within his reach. Beyond the low parapet, the stairway leads away into the lower yard at background left, where the dead sandy dromedary lies motionless in shade, without blood or visible wounds. Warm daylight catches the edge of the stone. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nguoi_ngheo"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single flat 2D illustration from ground level in a dry oasis service yard. The gaunt worker with a dark forelock and faded indigo sash climbs the exterior earthen stairs again, his small work knife held down at his side. He faces frame right, his right side visible, as the steps rise diagonally from the center foreground to the background right. The gray whetstone sits on the upper landing, while the dead sandy dromedary with a darker shoulder patch remains on its side at ground level in the left foreground, without blood or visible wounds. Afternoon shadows stripe the worn steps. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nguoi_ngheo"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single wide flat 2D illustration looking across an old earthen oasis yard. The exterior stairway runs diagonally from the foreground left to the upper landing at the background right. The gaunt worker with a dark forelock and faded indigo sash strains on the landing, hauling on a taut rope, his face turned toward frame left and his left side visible to the viewer. The rope runs down toward the foreground, where the dead sandy dromedary with a darker shoulder patch slides awkwardly up the steps, its weight sagging across the stairway. Show no blood or visible wounds. The small gray whetstone rests beside the parapet in the background right, visibly tiny beside the camel. Dust catches the late-afternoon light. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Ngày xưa, có một người nghèo làm việc cho nhà vua.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Làm lâu ngày, người ấy gầy rộc đi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Vua thấy thương, cho anh một con lạc đà đã chết.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Anh đem lột da, thấy dao cùn bèn đi tìm đá mài.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Kiếm được một hòn trên lầu, anh mài dao cho bén rồi xuống lột tiếp.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Dao lại cùn, anh lại lên lầu.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Lên lên xuống xuống mãi, anh mệt, ngại phải leo thêm.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Thế là anh buộc dây kéo cả xác lạc đà lên lầu cho gần hòn đá mài.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Mọi người trông thấy, cười ồ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Trong Lean, Muda là một trong ba thứ cần loại bỏ. Ở đây, đó là công đi lại, vận chuyển mà việc chính không tiến thêm. Xoay xở từng chuyến có thể giúp xong việc trước mắt. Muốn bớt công, phải nhìn lại cách bố trí công việc.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

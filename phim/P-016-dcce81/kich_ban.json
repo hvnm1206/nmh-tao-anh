@@ -1,0 +1,347 @@
+{
+ "ten": "Kéo lạc đà lên lầu mài dao",
+ "toc_do": 1,
+ "nv": {
+  "nguoi_ngheo": {
+   "thuong": [
+    "nguoi_ngheo",
+    null,
+    null
+   ],
+   "met_ruoi": [
+    "nguoi_ngheo_met_ruoi",
+    null,
+    null
+   ]
+  },
+  "vua": {
+   "thuong": [
+    "vua",
+    null,
+    null
+   ],
+   "thuong_cam": [
+    "vua_thuong_cam",
+    null,
+    null
+   ]
+  },
+  "nguoi_xem_a": {
+   "thuong": [
+    "nguoi_xem_a",
+    null,
+    null
+   ],
+   "cuoi_o": [
+    "nguoi_xem_a_cuoi_o",
+    null,
+    null
+   ]
+  },
+  "nguoi_xem_b": {
+   "thuong": [
+    "nguoi_xem_b",
+    null,
+    null
+   ],
+   "cuoi_o": [
+    "nguoi_xem_b_cuoi_o",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Ngày xưa, có một người nghèo làm việc cho nhà vua."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Làm lâu ngày, người ấy gầy rộc đi."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Vua thấy thương, cho anh một con lạc đà đã chết."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Anh đem lột da, thấy dao cùn bèn đi tìm đá mài."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Kiếm được một hòn trên lầu, anh mài dao cho bén rồi xuống lột tiếp."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Dao lại cùn, anh lại lên lầu."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Lên lên xuống xuống mãi, anh mệt, ngại phải leo thêm."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Thế là anh buộc dây kéo cả xác lạc đà lên lầu cho gần hòn đá mài."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Mọi người trông thấy, cười ồ."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_vua",
+   "loi": [
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "nguoi_ngheo",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "cui",
+       "tre": 1.7
+      }
+     ]
+    },
+    {
+     "id": "vua",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "gat_dau",
+       "tre": 1.1
+      }
+     ],
+     "bieu": "thuong_cam"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l04"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l05"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l06"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "chan_cau_thang",
+   "loi": [
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "nguoi_ngheo",
+     "x": 960,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "cui",
+       "tre": 1.2
+      }
+     ],
+     "bieu": "met_ruoi"
+    }
+   ],
+   "hieu_ung": [
+    "nong"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "chan_cau_thang",
+   "loi": [
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "nguoi_xem_a",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "giat_minh",
+       "tre": 0.35
+      }
+     ],
+     "bieu": "cuoi_o"
+    },
+    {
+     "id": "nguoi_xem_b",
+     "x": 1280,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "cui",
+       "tre": 0.95
+      }
+     ],
+     "bieu": "cuoi_o"
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Trong Lean, Muda là một trong ba thứ cần loại bỏ.",
+  "doan": "Ở đây, đó là công đi lại, vận chuyển mà việc chính không tiến thêm. Xoay xở từng chuyến có thể giúp xong việc trước mắt. Muốn bớt công, phải nhìn lại cách bố trí công việc.",
+  "lien_he": "Liên hệ quản trị: Muda · một trong ba thứ cần loại bỏ (3M) của Lean (sản xuất tinh gọn theo cách của Toyota) — Muda – một trong 3M của Toyota (Muda, Mura, Muri); VTCC BC2",
+  "hoi": "",
+  "khai_niem": "Muda",
+  "ban_do": {
+   "vi": "V5",
+   "nhan": "Vòng vận hành 5/5 · Cải tiến",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "Lean"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

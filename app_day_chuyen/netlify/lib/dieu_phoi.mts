@@ -87,8 +87,8 @@ export async function dieuPhoi(): Promise<BaoCao> {
         if (k?.trang_thai === 'xong' && tuoi(k.luc) > CHO_APP) {
           if (buoc === 'tai_san') {
             const uoc = uocTram45(k.so_anh ?? 0, k.so_giong ?? 0)
-            t = { ...t, gh: undefined, tram: 5, trang_thai: 'cho_duyet', tai_san: { so_anh: k.so_anh ?? 0, so_giong: k.so_giong ?? 0, run: k.run, chi_phi_uoc: uoc }, chi_phi: { ...t.chi_phi, t45: (t.chi_phi?.t45 ?? 0) + uoc },
-              lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 5, ghi_chu: `Trạm 4–5 xong (máy tự ghi): vẽ mới ${k.so_anh} ảnh, đọc ${k.so_giong} câu (ước ${uoc.toFixed(2)} USD). Chờ C2.` }] }
+            t = { ...t, gh: undefined, tram: 5, trang_thai: 'cho_duyet', tai_san: { so_anh: k.so_anh ?? 0, so_giong: k.so_giong ?? 0, run: k.run, chi_phi_uoc: uoc }, chi_phi: { ...t.chi_phi, t45: k.usd ?? uoc }, // usd = chi phí thật cả tập (cộng mọi lần vẽ) do máy tính từ token; gán, không cộng dồn (trước đây cộng hai lần)
+              lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 5, ghi_chu: `Trạm 4–5 xong (máy tự ghi): vẽ mới ${k.so_anh} ảnh, đọc ${k.so_giong} câu (${k.usd != null ? 'thật ' + k.usd.toFixed(2) : 'ước ' + uoc.toFixed(2)} USD cả tập). Chờ C2.` }] }
           } else {
             t = { ...t, gh: undefined, tram: 6, trang_thai: 'cho_duyet', phim: { url: k.phim, thoi_luong: k.thoi_luong ?? 0, run: k.run, doc: k.phim_doc },
               lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 6, den: 6, ghi_chu: `Trạm 6 xong (máy tự ghi): phim ${Math.round(k.thoi_luong ?? 0)} giây. Chờ C3.` }] }

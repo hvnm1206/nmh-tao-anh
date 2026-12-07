@@ -82,6 +82,9 @@ jobs:
               nk = json.load(open(os.path.join(ts, 'nhat_ky.json'))) if os.path.exists(os.path.join(ts, 'nhat_ky.json')) else []
               r.update(thieu=thieu, so_anh=sum(1 for x in nk if x['loai'] == 'anh'), so_giong=sum(1 for x in nk if x['loai'] == 'giong'),
                        usage_anh=[x.get('usage') for x in nk if x['loai'] == 'anh'], ky_tu_giong=sum(x.get('ky_tu', 0) for x in nk if x['loai'] == 'giong'))
+              # Chi phí THẬT cả tập (mọi lần chạy cộng lại) tính từ số token OpenAI trả về: ảnh ra 30 USD/triệu, ảnh vào 8, chữ vào 5; giọng tính 30 USD/triệu ký tự
+              def _u(u): d = u.get('input_tokens_details') or {}; return u.get('output_tokens', 0) * 30e-6 + d.get('image_tokens', 0) * 8e-6 + d.get('text_tokens', 0) * 5e-6
+              r['usd'] = round(sum(_u(u) for u in r['usage_anh'] if u) + r['ky_tu_giong'] * 30e-6, 4)
               if thieu: r['trang_thai'] = 'loi'; r['loi'] = 'Thiếu ' + ', '.join(thieu[:8]) + (' …' if len(thieu) > 8 else '') + ' — xem log_tai_san.txt'
           else:
               r.update(phim='https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/' + os.environ['TM'] + '.mp4', thoi_luong=float(os.environ['TL'] or 0))

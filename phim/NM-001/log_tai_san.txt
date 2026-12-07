@@ -1,0 +1,31 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/NM-001/tai_san/bo.png 18.5s {"input_tokens":263,"input_tokens_details":{"image_tokens":0,"text_tokens":263},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1395}
+tạo phim/NM-001/tai_san/me.png 21.8s {"input_tokens":1816,"input_tokens_details":{"image_tokens":1536,"text_tokens":280},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2948}
+tạo phim/NM-001/tai_san/meo.png 19.1s {"input_tokens":260,"input_tokens_details":{"image_tokens":0,"text_tokens":260},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1392}
+tạo phim/NM-001/tai_san/ho.png 17.9s {"input_tokens":262,"input_tokens_details":{"image_tokens":0,"text_tokens":262},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1394}
+tạo phim/NM-001/tai_san/mit.png 17.6s {"input_tokens":289,"input_tokens_details":{"image_tokens":0,"text_tokens":289},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1421}
+tạo phim/NM-001/tai_san/mit_buon.png 20.0s {"input_tokens":1787,"input_tokens_details":{"image_tokens":1536,"text_tokens":251},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2919}
+tạo phim/NM-001/tai_san/may_bong.png 16.4s {"input_tokens":230,"input_tokens_details":{"image_tokens":0,"text_tokens":230},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1679}
+tạo phim/NM-001/tai_san/phong_khach.png 22.4s {"input_tokens":235,"input_tokens_details":{"image_tokens":0,"text_tokens":235},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1367}
+tạo phim/NM-001/tai_san/san.png 24.6s {"input_tokens":223,"input_tokens_details":{"image_tokens":0,"text_tokens":223},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1355}
+tạo phim/NM-001/tai_san/c_cuoi.png 29.8s {"input_tokens":8034,"input_tokens_details":{"image_tokens":7680,"text_tokens":354},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":9166}
+giọng phim/NM-001/tai_san/l01.wav Sulafat
+giọng phim/NM-001/tai_san/l02.wav Charon
+giọng phim/NM-001/tai_san/l03.wav Leda
+giọng phim/NM-001/tai_san/l04.wav Leda
+giọng phim/NM-001/tai_san/l05.wav Sulafat
+giọng phim/NM-001/tai_san/l06.wav Sulafat
+giọng phim/NM-001/tai_san/l07.wav Charon
+giọng phim/NM-001/tai_san/l08.wav Sulafat
+giọng phim/NM-001/tai_san/l09.wav Sulafat
+giọng phim/NM-001/tai_san/l10.wav Leda
+giọng phim/NM-001/tai_san/l11.wav Sulafat
+giọng phim/NM-001/tai_san/l12.wav Leda
+giọng phim/NM-001/tai_san/l13.wav Sulafat
+giọng phim/NM-001/tai_san/l14.wav Charon
+giọng phim/NM-001/tai_san/l15.wav Sulafat
+giọng phim/NM-001/tai_san/l16.wav Aoede
+giọng phim/NM-001/tai_san/l17.wav Sulafat
+giọng phim/NM-001/tai_san/l18.wav Sulafat
+giọng phim/NM-001/tai_san/l19.wav Leda

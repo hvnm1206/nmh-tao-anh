@@ -31,14 +31,14 @@
    "ten": "mit",
    "size": "1536x1024",
    "background": "transparent",
-   "prompt": "Character: MÍT, the family dog, a Cardigan Welsh Corgi: long low body, short legs, very large upright rounded ears, LONG fluffy tail (Cardigan corgis keep their long tail), red-and-white coat with a white blaze, white chest and white paws. A real dog on all four legs, natural dog anatomy, no clothes. Happy, bright eyes, mouth closed, tail up. Full body, entire dog visible, side three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow."
+   "prompt": "Character: MÍT, the family dog, a Cardigan Welsh Corgi: long low body, short legs, very large upright rounded ears, LONG fluffy tail (Cardigan corgis keep their long tail), BLUE MERLE coat: soft blue-grey fur marbled with irregular black patches, white blaze on the face, white chest, white collar and white paws (grey + black + white only, no red or tan). A real dog on all four legs, natural dog anatomy, no clothes. Happy, bright eyes, mouth closed, tail up. Full body, entire dog visible, side three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow."
   },
   {
    "ten": "mit_buon",
    "size": "1536x1024",
    "background": "transparent",
    "tu": "mit",
-   "prompt": "The SAME dog as the reference (same corgi, same red-and-white coat markings, same large ears, same LONG fluffy tail, same art style). Now LYING on its belly, chin resting on a small red ball held between its front paws, ears drooping sideways, eyes looking up sadly, tail lying flat. Facing toward the RIGHT side of the image. One dog only, one pose. Isolated on a transparent background: no ground, no shadow."
+   "prompt": "The SAME dog as the reference (same corgi, same blue-merle grey-black-white coat markings, same large ears, same LONG fluffy tail, same art style). Now LYING on its belly, chin resting on a small red ball held between its front paws, ears drooping sideways, eyes looking up sadly, tail lying flat. Facing toward the RIGHT side of the image. One dog only, one pose. Isolated on a transparent background: no ground, no shadow."
   },
   {
    "ten": "may_bong",
@@ -69,7 +69,7 @@
     "ho",
     "mit"
    ],
-   "prompt": "Wide illustrated scene using EXACTLY these five characters from the references, keeping their looks, clothes and the same art style: in the sunny front yard of the house, BỐ the father pig has just thrown a small red ball and laughs; MÍT the corgi leaps joyfully after the ball; MẸ the mother pig, ANH MÈO the grey tabby cat son and EM HỔ the tiger son stand together laughing and clapping (the cat's phone is put away in his pocket). Through the open front door on the far left, inside the house, the white-and-teal ball-launcher machine sits switched off and forgotten in a corner. Warm golden light, joyful, a family moment. Each character appears exactly once."
+   "prompt": "Wide illustrated scene using EXACTLY these five characters from the references, keeping their looks, clothes and the same art style: in the sunny front yard of the house, BỐ the father pig has just thrown a small red ball and laughs; MÍT the blue-merle (grey, black and white) corgi leaps joyfully after the ball; MẸ the mother pig, ANH MÈO the grey tabby cat son and EM HỔ the tiger son stand together laughing and clapping (the cat's phone is put away in his pocket). Through the open front door on the far left, inside the house, the white-and-teal ball-launcher machine sits switched off and forgotten in a corner. Warm golden light, joyful, a family moment. Each character appears exactly once."
   }
  ],
  "giong": [

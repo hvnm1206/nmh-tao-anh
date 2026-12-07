@@ -311,5 +311,41 @@
   "ten": "l19",
   "ky_tu": 32,
   "giay": 0.46
+ },
+ {
+  "loai": "anh",
+  "ten": "phong_khach",
+  "giay": 25.542,
+  "usage": {
+   "input_tokens": 217,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 217
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1349
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "san",
+  "giay": 21.912,
+  "usage": {
+   "input_tokens": 205,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 205
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1337
+  }
  }
 ]

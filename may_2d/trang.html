@@ -175,7 +175,9 @@ function veCanh(c, t, a) {
     const dd = doc(c);
     for (const n of [...c.nv].sort((a, b) => dd ? (dd.sau[b.id] - dd.sau[a.id]) || a.h - b.h : a.h - b.h)) {
       const [ten, goc] = anhNV(c, n, t), b = B[goc], k = Math.min(n.h / b.h, 1000 / b.w) * (dd ? dd.sc[n.id] : 1), img = I[ten], NX = dd ? dd.x[n.id] : n.x, NY = dd ? dd.y[n.id] : 0; // dáng nằm/ngang: giới hạn bề ngang
-      const noi = D.loi.some(l => l.ai === n.id && t >= l.bd && t < l.kt), nhun = noi ? Math.abs(Math.sin(t * 9)) * 5 : 0;
+      const lnoi = D.loi.find(l => l.ai === n.id && t >= l.bd && t < l.kt), coMieng = !!D.nv[n.id][bieu(c, n, t)][1];
+      // không có ảnh mở miệng (tiết kiệm): nhân vật nhún theo nhịp tiếng nói (khung có tiếng = '1'), người xem vẫn thấy ai đang nói
+      const am = lnoi ? (lnoi.mo[Math.floor((t - lnoi.bd) * 24)] === '1' ? 1 : 0) : 0, nhun = lnoi ? (coMieng ? Math.abs(Math.sin(t * 9)) * 5 : 3 + am * 7 + Math.abs(Math.sin(t * 7)) * 2) : 0;
       const tho = 1 + .008 * Math.sin(t * 2.2 + n.x * .01); let rung = 0;
       const lr = D.loi.find(l => l.rung && l.ai === n.id && t > l.bd && t < l.bd + .5); if (lr) rung = Math.sin(t * 70) * 8 * (1 - (t - lr.bd) / .5);
       const o = dongTac(c, n, t), fl = o.mat ? o.mat * (n.huong === 'phai' ? 1 : -1) : lat(c, n, t); n._x = NX + o.dx * (dd ? dd.sc[n.id] : 1); n._y = NY;

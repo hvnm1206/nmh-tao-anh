@@ -268,8 +268,9 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
       const sanCo = co?.bieu[b]
       if (sanCo) { nv[n.id][b] = sanCo; sanCo.filter(Boolean).forEach((x) => chep.push(x!)); continue }
       const goc = b === 'thuong' ? n.id : `${n.id}_${b}`
-      const mo = noi.has(n.id) ? `${goc}_mo` : null
-      const nham = b === 'thuong' && bieuDung[n.id] ? `${n.id}_nham` : null // chớp mắt chỉ cần khi nhân vật đứng trong cảnh hoạt hình
+      // 07/12 anh Hải duyệt: bỏ ảnh mở miệng và ảnh nhắm mắt (chiếm ~40% tiền ảnh). Khi nói, máy dựng cho nhân vật nhún theo nhịp tiếng nói.
+      const mo: string | null = null
+      const nham: string | null = null
       nv[n.id][b] = [goc, mo, nham]
       const huong = n.huong === 'phai' ? 'RIGHT' : 'LEFT'
       if (b === 'thuong') anhNhanVatMoi.push({ ten: goc, size: '1024x1024', background: 'transparent', prompt: `Full body character: ${n.mo_ta_hinh}, in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing ${huong}, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background.` })

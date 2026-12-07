@@ -1,0 +1,111 @@
+givemotion: 1920x1080 24fps 52.58s (1262 frames) → /tmp/goc.mp4.dung/hinh.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    2%  24/1262 frames  23.5 fps  eta 53s
+    4%  51/1262 frames  25.2 fps  eta 48s
+    6%  78/1262 frames  25.5 fps  eta 46s
+    8%  104/1262 frames  25.6 fps  eta 45s
+   10%  132/1262 frames  25.9 fps  eta 44s
+   13%  158/1262 frames  25.8 fps  eta 43s
+   15%  186/1262 frames  26.0 fps  eta 41s
+   16%  203/1262 frames  24.8 fps  eta 43s
+   19%  234/1262 frames  25.4 fps  eta 41s
+   21%  263/1262 frames  25.7 fps  eta 39s
+   23%  290/1262 frames  25.7 fps  eta 38s
+   25%  318/1262 frames  25.8 fps  eta 37s
+   27%  346/1262 frames  25.9 fps  eta 35s
+   29%  372/1262 frames  25.9 fps  eta 34s
+   31%  389/1262 frames  25.3 fps  eta 34s
+   33%  421/1262 frames  25.7 fps  eta 33s
+   36%  450/1262 frames  25.8 fps  eta 31s
+   38%  478/1262 frames  25.9 fps  eta 30s
+   40%  506/1262 frames  25.8 fps  eta 29s
+   42%  535/1262 frames  26.0 fps  eta 28s
+   44%  560/1262 frames  25.9 fps  eta 27s
+   46%  584/1262 frames  25.8 fps  eta 26s
+   49%  614/1262 frames  26.0 fps  eta 25s
+   51%  643/1262 frames  26.1 fps  eta 24s
+   53%  670/1262 frames  26.1 fps  eta 23s
+   55%  697/1262 frames  26.1 fps  eta 22s
+   57%  725/1262 frames  26.2 fps  eta 21s
+   60%  753/1262 frames  26.2 fps  eta 19s
+   61%  774/1262 frames  26.0 fps  eta 19s
+   64%  805/1262 frames  26.1 fps  eta 18s
+   66%  835/1262 frames  26.2 fps  eta 16s
+   68%  863/1262 frames  26.2 fps  eta 15s
+   71%  893/1262 frames  26.3 fps  eta 14s
+   73%  922/1262 frames  26.4 fps  eta 13s
+   75%  951/1262 frames  26.4 fps  eta 12s
+   77%  977/1262 frames  26.4 fps  eta 11s
+   80%  1006/1262 frames  26.4 fps  eta 10s
+   82%  1035/1262 frames  26.5 fps  eta 9s
+   84%  1065/1262 frames  26.5 fps  eta 7s
+   87%  1092/1262 frames  26.5 fps  eta 6s
+   89%  1121/1262 frames  26.6 fps  eta 5s
+   91%  1144/1262 frames  26.5 fps  eta 4s
+   93%  1172/1262 frames  26.5 fps  eta 3s
+   95%  1196/1262 frames  26.4 fps  eta 2s
+   96%  1217/1262 frames  26.3 fps  eta 2s
+   98%  1239/1262 frames  26.2 fps  eta 1s
+  100%  1261/1262 frames  26.1 fps  eta 0s
+  100%  1262/1262 frames  26.1 fps  eta 0s
+done in 60.0s (21 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh.mp4
+givemotion: 1920x1080 24fps 52.58s (1262 frames) → /tmp/goc.mp4.dung/hinh_doc.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    1%  16/1262 frames  16.0 fps  eta 78s
+    3%  38/1262 frames  18.9 fps  eta 65s
+    4%  56/1262 frames  18.5 fps  eta 65s
+    6%  79/1262 frames  19.4 fps  eta 61s
+    8%  103/1262 frames  20.2 fps  eta 57s
+   10%  127/1262 frames  20.7 fps  eta 55s
+   12%  150/1262 frames  20.9 fps  eta 53s
+   14%  174/1262 frames  21.1 fps  eta 52s
+   16%  196/1262 frames  21.2 fps  eta 50s
+   17%  217/1262 frames  21.1 fps  eta 49s
+   19%  239/1262 frames  21.2 fps  eta 48s
+   21%  265/1262 frames  21.5 fps  eta 46s
+   23%  288/1262 frames  21.5 fps  eta 45s
+   25%  312/1262 frames  21.7 fps  eta 44s
+   27%  336/1262 frames  21.8 fps  eta 42s
+   29%  360/1262 frames  21.9 fps  eta 41s
+   30%  384/1262 frames  22.0 fps  eta 40s
+   32%  409/1262 frames  22.2 fps  eta 39s
+   34%  431/1262 frames  22.1 fps  eta 38s
+   36%  454/1262 frames  22.1 fps  eta 37s
+   38%  479/1262 frames  22.2 fps  eta 35s
+   40%  504/1262 frames  22.3 fps  eta 34s
+   42%  529/1262 frames  22.3 fps  eta 33s
+   44%  554/1262 frames  22.4 fps  eta 32s
+   46%  581/1262 frames  22.6 fps  eta 30s
+   48%  608/1262 frames  22.7 fps  eta 29s
+   50%  635/1262 frames  22.8 fps  eta 27s
+   52%  662/1262 frames  22.9 fps  eta 26s
+   54%  687/1262 frames  23.0 fps  eta 25s
+   57%  714/1262 frames  23.1 fps  eta 24s
+   59%  743/1262 frames  23.2 fps  eta 22s
+   61%  767/1262 frames  23.2 fps  eta 21s
+   63%  793/1262 frames  23.3 fps  eta 20s
+   65%  814/1262 frames  23.2 fps  eta 19s
+   67%  842/1262 frames  23.3 fps  eta 18s
+   69%  869/1262 frames  23.4 fps  eta 17s
+   71%  895/1262 frames  23.5 fps  eta 16s
+   73%  922/1262 frames  23.5 fps  eta 14s
+   75%  949/1262 frames  23.6 fps  eta 13s
+   77%  971/1262 frames  23.5 fps  eta 12s
+   79%  999/1262 frames  23.6 fps  eta 11s
+   81%  1018/1262 frames  23.5 fps  eta 10s
+   83%  1044/1262 frames  23.5 fps  eta 9s
+   85%  1067/1262 frames  23.5 fps  eta 8s
+   86%  1091/1262 frames  23.5 fps  eta 7s
+   88%  1113/1262 frames  23.4 fps  eta 6s
+   90%  1135/1262 frames  23.4 fps  eta 5s
+   92%  1159/1262 frames  23.4 fps  eta 4s
+   94%  1181/1262 frames  23.3 fps  eta 3s
+   96%  1207/1262 frames  23.4 fps  eta 2s
+   97%  1230/1262 frames  23.4 fps  eta 1s
+   99%  1253/1262 frames  23.3 fps  eta 0s
+  100%  1262/1262 frames  23.2 fps  eta 0s
+done in 57.7s (21.9 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh_doc.mp4
+giọng ke: Achird gốc 153 Hz → 153 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 146 Hz → 146 Hz (mục tiêu -), cao độ ×1.00
+KIỂM PHÂN BIỆT GIỌNG: đạt
+tong 52.6s, 8 cảnh, 9 câu
+xong /tmp/goc.mp4
+xong bản dọc /tmp/P-016-dcce81-doc.mp4 14 khung chữ

@@ -1,0 +1,232 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for a storybook adventure that children and adults both enjoy: clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Not chibi, not 3D. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "ga_trung/nhan_vat",
+  "anh": [
+   "ga",
+   "trung",
+   "v2_nv1",
+   "v2_nv2",
+   "v2_nv3"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "ga",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real reddish-brown hen with alert yellow eyes, standing upright, slightly ruffled feathers, sturdy orange legs., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "trung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real chicken egg, smooth light brown shell, a tiny crack line, resting on muddy ground, no face., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv1",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real female lesser whistling duck (Bống Rậm), mottled brown and tan plumage, bright eyes, slightly larger, calm posture., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv2",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real juvenile lesser whistling duck (Lướt Cỏ), fluffier pale brown feathers, small, nervous movements., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv3",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real male lesser whistling duck (Xoáy Lau), darker brown head, sleek, slim build, cautious stance., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Early morning, thick fog over a flooded marsh. A small muddy mound among tall reeds, water rising. The Hen frantically scratches at the mud, the Egg trembling beside her, both tense. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "v2_nv1",
+    "v2_nv2",
+    "v2_nv3"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Dense reeds, water swirling. Bống Rậm leads a worried flock deeper into the thicket. Xoáy Lau splits off, swimming away with a small group. Lướt Cỏ hesitates, looking back at the Hen and Egg. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Close-up on the muddy mound shrinking under rising water. Above, a hawk circles low. The Egg glances nervously at shimmering water nearby, the Hen tries to shield the Egg. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). The Egg rolls slightly, eyes the glint of sunlight on water at the edge of reeds. The Hen crouches beside, both scanning for danger. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv1",
+    "v2_nv2",
+    "v2_nv3"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). The Hen and Egg dash toward the drier spot. Bống Rậm spots them, signals the flock, everyone moves together. Xoáy Lau hesitates, then follows. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv1"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Inside an old whistling duck nest, everyone huddles close, mud-stained but safe. Bống Rậm looks at the Egg, surprised. The Hen and Egg immediately begin bickering. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Sương mù tan, nước bãi lầy dâng vùn vụt, lau sậy ngập sâu.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ga",
+   "text": "Lùi lại đi! Để chị ở trên mới chắc.",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "trung",
+   "text": "Em mà lăn xuống là chị hết vai vế ngay!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Bống Rậm báo động, kéo bầy vào lau rậm. Xoáy Lau tách nhóm, bỏ mặc hai kẻ lạ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "v2_nv2",
+   "text": "Ơ... còn Gà với Trứng kia kìa!",
+   "google": {
+    "giong": "Despina",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "trung",
+   "text": "Diều hâu kìa! Chị mà che không kỹ là em đi toi.",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "trung",
+   "text": "Chỗ kia có ánh sáng lạ, chắc là lối khô!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ga",
+   "text": "Chỉ được cái đoán mò, rồi ai chịu trách nhiệm?",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Cả nhóm ào về phía lối an toàn, tránh xa diều hâu và nước xiết.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "trung",
+   "text": "Nếu không có em chỉ đường, chị trôi mất rồi!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ga",
+   "text": "Chứ không có chị che chắn, em làm mồi cho diều hâu à?",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Muốn biết về trứng đầu tiên, hãy tìm cộng đồng chim di cư.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

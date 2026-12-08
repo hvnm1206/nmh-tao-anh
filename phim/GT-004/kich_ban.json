@@ -1,0 +1,213 @@
+{
+ "ten": "Bãi Lầy Lau Sậy - Tranh Cãi Giữa Nước Xiết",
+ "toc_do": 1,
+ "nv": {
+  "ga": {
+   "thuong": [
+    "ga",
+    null,
+    null
+   ]
+  },
+  "trung": {
+   "thuong": [
+    "trung",
+    null,
+    null
+   ]
+  },
+  "v2_nv1": {
+   "thuong": [
+    "v2_nv1",
+    null,
+    null
+   ]
+  },
+  "v2_nv2": {
+   "thuong": [
+    "v2_nv2",
+    null,
+    null
+   ]
+  },
+  "v2_nv3": {
+   "thuong": [
+    "v2_nv3",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Sương mù tan, nước bãi lầy dâng vùn vụt, lau sậy ngập sâu."
+  },
+  "l02": {
+   "ai": "ga",
+   "chu": "Lùi lại đi! Để chị ở trên mới chắc."
+  },
+  "l03": {
+   "ai": "trung",
+   "chu": "Em mà lăn xuống là chị hết vai vế ngay!"
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Bống Rậm báo động, kéo bầy vào lau rậm. Xoáy Lau tách nhóm, bỏ mặc hai kẻ lạ."
+  },
+  "l05": {
+   "ai": "v2_nv2",
+   "chu": "Ơ... còn Gà với Trứng kia kìa!"
+  },
+  "l06": {
+   "ai": "trung",
+   "chu": "Diều hâu kìa! Chị mà che không kỹ là em đi toi."
+  },
+  "l07": {
+   "ai": "trung",
+   "chu": "Chỗ kia có ánh sáng lạ, chắc là lối khô!"
+  },
+  "l08": {
+   "ai": "ga",
+   "chu": "Chỉ được cái đoán mò, rồi ai chịu trách nhiệm?"
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Cả nhóm ào về phía lối an toàn, tránh xa diều hâu và nước xiết."
+  },
+  "l10": {
+   "ai": "trung",
+   "chu": "Nếu không có em chỉ đường, chị trôi mất rồi!"
+  },
+  "l11": {
+   "ai": "ga",
+   "chu": "Chứ không có chị che chắn, em làm mồi cho diều hâu à?"
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Muốn biết về trứng đầu tiên, hãy tìm cộng đồng chim di cư."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l06"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l07",
+    "l08"
+   ],
+   "may": [
+    1,
+    1.1,
+    0.2,
+    0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1.1,
+    1,
+    -0.3,
+    0,
+    0,
+    0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l05"
+ },
+ "kenh": {
+  "ten": "GÀ & TRỨNG"
+ }
+}

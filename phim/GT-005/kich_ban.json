@@ -1,0 +1,208 @@
+{
+ "ten": "GÀ & TRỨNG - TẬP 5: LŨ LỤT Ở BÃI LẦY",
+ "toc_do": 1,
+ "nv": {
+  "ga": {
+   "thuong": [
+    "ga",
+    null,
+    null
+   ]
+  },
+  "trung": {
+   "thuong": [
+    "trung",
+    null,
+    null
+   ]
+  },
+  "bong_ram": {
+   "thuong": [
+    "bong_ram",
+    null,
+    null
+   ]
+  },
+  "xoay_lau": {
+   "thuong": [
+    "xoay_lau",
+    null,
+    null
+   ]
+  },
+  "luot_co": {
+   "thuong": [
+    "luot_co",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Một cơn mưa lớn trút xuống, nước lũ dâng ngập ụ đất nhỏ giữa bãi lau."
+  },
+  "l02": {
+   "ai": "ga",
+   "chu": "Trứng mà lăn nữa là mất toi bây giờ!"
+  },
+  "l03": {
+   "ai": "trung",
+   "chu": "Nếu Gà lỏng tay thì Trứng tự cứu mình đấy!"
+  },
+  "l04": {
+   "ai": "bong_ram",
+   "chu": "Rắn kìa! Cứu, cứu với!"
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Bống Rậm giả vờ bị thương, gây náo loạn để đánh lạc hướng rắn."
+  },
+  "l06": {
+   "ai": "xoay_lau",
+   "chu": "Bề trên gì mà để Trứng lăn lóc thế kia!?"
+  },
+  "l07": {
+   "ai": "ga",
+   "chu": "Nhờ Gà nên Trứng mới còn nguyên đấy!"
+  },
+  "l08": {
+   "ai": "trung",
+   "chu": "Nếu không có Trứng chỉ đường thì Gà đã ngã lâu rồi!"
+  },
+  "l09": {
+   "ai": "bong_ram",
+   "chu": "Ở đây, giữ được con là phải biết nhường nhau."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Gà và Trứng được phép hỏi chuyện các mẹ le le về nguồn gốc."
+  },
+  "l11": {
+   "ai": "xoay_lau",
+   "chu": "Muốn biết trứng đầu tiên, hỏi mấy con chim di cư ấy!"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l06"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l07",
+    "l08"
+   ],
+   "may": [
+    1,
+    1.1,
+    0.2,
+    0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1.1,
+    1,
+    -0.3,
+    0,
+    0,
+    0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l10",
+    "l11"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l03"
+ },
+ "kenh": {
+  "ten": "GÀ & TRỨNG"
+ }
+}

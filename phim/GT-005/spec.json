@@ -1,0 +1,218 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for a storybook adventure that children and adults both enjoy: clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Not chibi, not 3D. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "ga_trung/nhan_vat",
+  "anh": [
+   "ga",
+   "trung",
+   "bong_ram",
+   "xoay_lau",
+   "luot_co"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "ga",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real brown hen, alert eyes, soft feathers, red comb, standing on muddy ground., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "trung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A genuine chicken egg, white shell, slightly glossy, lying close to the hen., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bong_ram",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real female Lesser Whistling Duck, brown plumage, dark beak, keeping close to ducklings., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "xoay_lau",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real male Lesser Whistling Duck, sleeker, darker head, standing alert on higher mound., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "luot_co",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real female duckling, fluffy, yellow-brown, huddling near rushes., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Heavy rain pours over a flooded rushy marsh. The hen clutches the egg atop a shrinking muddy mound; water swirls around, sky gray. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bong_ram"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Underwater, a water snake glides toward the mound; nearby, Bống Rậm splashes and calls loudly, ducklings cluster behind her. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "xoay_lau"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Xoáy Lau stands on a higher mound, watching intently. The hen slips slightly, the egg wobbles. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "luot_co"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). The hen carries the egg, edging through rushes, avoiding the strongest currents. Lướt Cỏ shouts from afar. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "bong_ram"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Everyone reaches a higher, drier patch. Bống Rậm gathers her ducklings, looking satisfied. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "xoay_lau"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Le le community gathers, sun peeks through clouds. Xoáy Lau looks back with a sly grin. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Một cơn mưa lớn trút xuống, nước lũ dâng ngập ụ đất nhỏ giữa bãi lau.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ga",
+   "text": "Trứng mà lăn nữa là mất toi bây giờ!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "trung",
+   "text": "Nếu Gà lỏng tay thì Trứng tự cứu mình đấy!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "bong_ram",
+   "text": "Rắn kìa! Cứu, cứu với!",
+   "google": {
+    "giong": "Laomedeia",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Bống Rậm giả vờ bị thương, gây náo loạn để đánh lạc hướng rắn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "xoay_lau",
+   "text": "Bề trên gì mà để Trứng lăn lóc thế kia!?",
+   "google": {
+    "giong": "Orus",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ga",
+   "text": "Nhờ Gà nên Trứng mới còn nguyên đấy!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "trung",
+   "text": "Nếu không có Trứng chỉ đường thì Gà đã ngã lâu rồi!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "bong_ram",
+   "text": "Ở đây, giữ được con là phải biết nhường nhau.",
+   "google": {
+    "giong": "Laomedeia",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Gà và Trứng được phép hỏi chuyện các mẹ le le về nguồn gốc.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "xoay_lau",
+   "text": "Muốn biết trứng đầu tiên, hỏi mấy con chim di cư ấy!",
+   "google": {
+    "giong": "Orus",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

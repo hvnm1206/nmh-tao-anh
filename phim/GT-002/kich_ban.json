@@ -1,0 +1,218 @@
+{
+ "ten": "GÀ & TRỨNG - TẬP 2: BÃI LẦY LAU SẬY",
+ "toc_do": 1,
+ "nv": {
+  "ga": {
+   "thuong": [
+    "ga",
+    null,
+    null
+   ]
+  },
+  "trung": {
+   "thuong": [
+    "trung",
+    null,
+    null
+   ]
+  },
+  "v2_nv1": {
+   "thuong": [
+    "v2_nv1",
+    null,
+    null
+   ]
+  },
+  "v2_nv2": {
+   "thuong": [
+    "v2_nv2",
+    null,
+    null
+   ]
+  },
+  "v2_nv3": {
+   "thuong": [
+    "v2_nv3",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Tin đồn về Gà lạ và Trứng biết nói lan khắp bãi lầy lau sậy."
+  },
+  "l02": {
+   "ai": "v2_nv3",
+   "chu": "Hai kẻ lạ kia, chứng minh đi! Đừng để tổ tôi gặp xui!"
+  },
+  "l03": {
+   "ai": "ga",
+   "chu": "Phải để tôi dẫn đầu, Trứng! Nhớ đi sát tôi."
+  },
+  "l04": {
+   "ai": "trung",
+   "chu": "Nếu không có Trứng, ai cần ẩn nấp làm gì chứ?"
+  },
+  "l05": {
+   "ai": "v2_nv2",
+   "chu": "Coi chừng trứng lăn kìa!"
+  },
+  "l06": {
+   "ai": "ga",
+   "chu": "Giấu kỹ vào, tôi giỏi giấu hơn mà!"
+  },
+  "l07": {
+   "ai": "trung",
+   "chu": "Ối! Sắp vỡ rồi!"
+  },
+  "l08": {
+   "ai": "ga",
+   "chu": "Đứng im! Để tôi cứu!"
+  },
+  "l09": {
+   "ai": "trung",
+   "chu": "Ơ, có gì trườn ở đây này!"
+  },
+  "l10": {
+   "ai": "v2_nv1",
+   "chu": "Rắn nước! Báo động, mọi người tránh xa tổ!"
+  },
+  "l11": {
+   "ai": "v2_nv1",
+   "chu": "Các ngươi được phép hỏi chuyện các mẹ già rồi."
+  },
+  "l12": {
+   "ai": "ga",
+   "chu": "Thấy chưa, nhờ tôi hết đấy!"
+  },
+  "l13": {
+   "ai": "trung",
+   "chu": "Nếu không có cú lăn của Trứng thì ai biết mà tránh!"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l05",
+    "l06"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l07",
+    "l08"
+   ],
+   "may": [
+    1,
+    1.1,
+    0.2,
+    0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09",
+    "l10"
+   ],
+   "may": [
+    1.1,
+    1,
+    -0.3,
+    0,
+    0,
+    0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l11",
+    "l12",
+    "l13"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l04"
+ },
+ "kenh": {
+  "ten": "GÀ & TRỨNG"
+ }
+}

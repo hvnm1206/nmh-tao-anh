@@ -1,0 +1,244 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for a storybook adventure that children and adults both enjoy: clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Not chibi, not 3D. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "ga_trung/nhan_vat",
+  "anh": [
+   "ga",
+   "trung",
+   "v2_nv1",
+   "v2_nv2",
+   "v2_nv3"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "ga",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real brown hen with glossy feathers, alert eyes, sturdy legs, standing upright., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "trung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real chicken egg, pale beige, slightly speckled, smooth shell, small in size., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv1",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real adult female wild duck (le le), sleek mottled brown feathers, calm, with wise eyes., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv2",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real juvenile wild duck (le le), smaller than adults, fluffy light brown feathers, curious look., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv3",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real male wild duck (le le), darker head, sharp gaze, alert posture., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv1",
+    "v2_nv2",
+    "v2_nv3"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A misty marshland with dense reeds and muddy water. Gà and Trứng are surrounded by a semicircle of le le (wild ducks), Xoáy Lau stands at the front, Bống Rậm observes nearby. Early morning, soft light. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv3"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Closer view of Gà pulling Trứng close to her side among reeds, both watching le le ducklings blend into the grass. Xoáy Lau eyes them critically. Morning light filters through reeds. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv2"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). All le le ducklings dart into the reeds, almost invisible. Gà awkwardly tries to cover Trứng with her body, Trứng attempts to roll behind reed roots. Overhead view, patchy sunlight. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv3"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Trứng accidentally rolls out from behind the reeds, nearly falling into the mud. Gà rushes in panic to catch Trứng. Le le group looks surprised, some gasp. Tension in the air. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "trung",
+    "v2_nv1"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Trứng halts near a muddy patch where a snake's skin is visible. Bống Rậm leans in, alarmed, as a water snake moves near the le le nests. Sunlight sharpens, all eyes on the danger. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv1"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Le le flock gathers safely on higher ground, grateful looks toward Gà and Trứng. The marsh stretches into the distance. Gà and Trứng stand side by side, still bickering, Bống Rậm nods approvingly. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Tin đồn về Gà lạ và Trứng biết nói lan khắp bãi lầy lau sậy.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "v2_nv3",
+   "text": "Hai kẻ lạ kia, chứng minh đi! Đừng để tổ tôi gặp xui!",
+   "google": {
+    "giong": "Iapetus",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ga",
+   "text": "Phải để tôi dẫn đầu, Trứng! Nhớ đi sát tôi.",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "trung",
+   "text": "Nếu không có Trứng, ai cần ẩn nấp làm gì chứ?",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "v2_nv2",
+   "text": "Coi chừng trứng lăn kìa!",
+   "google": {
+    "giong": "Despina",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ga",
+   "text": "Giấu kỹ vào, tôi giỏi giấu hơn mà!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "trung",
+   "text": "Ối! Sắp vỡ rồi!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ga",
+   "text": "Đứng im! Để tôi cứu!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "trung",
+   "text": "Ơ, có gì trườn ở đây này!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "v2_nv1",
+   "text": "Rắn nước! Báo động, mọi người tránh xa tổ!",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "v2_nv1",
+   "text": "Các ngươi được phép hỏi chuyện các mẹ già rồi.",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ga",
+   "text": "Thấy chưa, nhờ tôi hết đấy!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "trung",
+   "text": "Nếu không có cú lăn của Trứng thì ai biết mà tránh!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

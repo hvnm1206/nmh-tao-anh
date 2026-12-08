@@ -1,0 +1,40 @@
+{
+  "ip": "GÀ & TRỨNG",
+  "hang_so": [
+    "Gà và Trứng cùng đi tìm nguồn gốc của mình; câu hỏi nguồn gốc không bao giờ khép lại, mỗi chặng chỉ hé một mảnh và mở câu hỏi mới",
+    "Gà và Trứng tranh nhau vai vế, ai có trước, ai là bề trên; cuộc tranh này không bao giờ phân thắng bại"
+  ],
+  "nhan_vat_chinh": [
+    {
+      "id": "ga",
+      "ten": "Gà",
+      "la": "một con gà thật"
+    },
+    {
+      "id": "trung",
+      "ten": "Trứng",
+      "la": "một quả trứng gà thật, nói chuyện được"
+    }
+  ],
+  "ban_sac": [
+    "Hai nhân vật chính vừa cãi nhau vừa không thể bỏ nhau",
+    "Giọng hài, châm biếm nhẹ; chuyển được sang phiêu lưu, hồi hộp, xúc động",
+    "Kẻ càng tin mình là bề trên càng dễ bị kẻ dưới qua mặt"
+  ],
+  "luat_the_gioi_co_dinh": [
+    "Mọi nhân vật là con vật thật, chỉ làm được điều loài đó làm được; được phép nói chuyện với nhau",
+    "Trứng lăn được, dễ vỡ, cần giữ ấm; Gà mang đủ giới hạn của một con gà",
+    "Đặc điểm sinh học của mọi loài phải đúng khoa học",
+    "Không có phép thuật"
+  ],
+  "nguon_bien_so": "Mỗi cộng đồng có một tiêu chuẩn vai vế riêng, suy ra từ đặc điểm sinh học thật của loài sống ở đó (cách đẻ, ấp, nuôi con, kiếm ăn, tự vệ) và từ sinh thái vùng đất",
+  "nam_cham": "Mỗi cộng đồng muốn một thứ khác từ Gà và từ Trứng, suy ra từ văn hóa của chính cộng đồng đó",
+  "chu_de_ngam": "Sự thật và cách diễn giải sự thật: cùng một sự thật, mỗi phe diễn giải theo cách có lợi cho mình",
+  "khan_gia": "Hai lớp người xem: trẻ em xem vì nhân vật, phiêu lưu, tiếng cười; người lớn nhận ra chuyện nguồn gốc và địa vị, cái tôi, bè phái, việc đổi nguyên tắc khi lợi ích bị đe dọa. Thông điệp tự toát ra từ tình huống; không lời bình giảng bài, không bài học đạo đức đặt trước.",
+  "rang_buoc_noi_dung": [
+    "Gà và Trứng không chết",
+    "Không có cái chết bạo lực trên màn hình; hiểm nguy thật nhưng phù hợp trẻ em",
+    "Lối thoát phải đến từ những gì đã có trong thế giới và lịch sử, không từ trên trời rơi xuống"
+  ],
+  "do_dai_tap": "Khoảng 1 phút phim, khoảng 6 cảnh, 8-10 lời thoại"
+}

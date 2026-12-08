@@ -1,0 +1,28 @@
+# NMH Story Engine — IP Gà & Trứng. Tự sinh N tập và đưa qua dây chuyền làm phim (day_chuyen.yml), không cần người nhập.
+# Chỉ thêm thư mục ga_trung/ và phim/GT-xxx; không sửa gì của dây chuyền Ngụ ngôn Quản trị.
+# Trần chi phí GPT: 5 USD/tháng (ga_trung/chi_phi.json); chạm trần thì tự dừng.
+name: ga_trung
+on:
+  workflow_dispatch:
+    inputs:
+      so_tap: { description: 'Số tập chạy liền', required: true, default: '5' }
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ga_trung
+  cancel-in-progress: false
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chạy các tập
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "${{ inputs.so_tap }}" =~ ^[0-9]+$ ]] || { echo "số tập không hợp lệ"; exit 1; }
+          git config user.name "nmh-story-engine"; git config user.email "nmh-bot@users.noreply.github.com"
+          cd ga_trung && python3 chay.py "${{ inputs.so_tap }}"

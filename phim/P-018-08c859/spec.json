@@ -1,0 +1,173 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "dieu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult brown kite standing naturally on its talons in a right-facing profile, with the right flank visible. It has a hooked bill, folded long wings, a shallow-forked tail, and a pale buff head that stands out against the warm brown plumage. Natural raptor proportions, no clothing or props, flat 2D storybook style., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "qua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult black crow standing naturally on its feet in a left-facing profile, with the left flank visible. It has folded wings, a stout dark bill, and a subtle violet sheen at the throat. Its silhouette is compact and visibly smaller than the kite's. No clothing or props, flat 2D storybook style., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "phuong_hoang",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One phoenix from Vietnamese folklore standing in a natural bird posture on both taloned feet, in a right-facing profile with its right flank visible. The long-necked bird has folded bronze-red wings, sweeping russet tail coverts and a single bright gold crest curving backward as its identifying feature. Entirely avian anatomy, no flames, clothing, jewelry or props, flat 2D storybook style., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "phuong_hoang_nghiem",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "phuong_hoang",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: nghiem. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "doi_da_voi",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An empty limestone clearing on a wooded Vietnamese hillside, in flat 2D storybook style. A low, broad stone shelf just left of center sits slightly behind the open earth on the right. Keep the lower middle and right foreground broad, flat and unbroken, with no plants or stones blocking the space. Ferns frame the outer edges, bamboo rises in the background, and soft daylight comes from the upper left. No figures, animals or lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "dieu",
+    "qua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide, flat 2D storybook illustration of a rural Vietnamese foothill at dawn. Kite (dieu), the larger brown bird with a pale buff head and a shallow-forked tail, and Crow (qua), the smaller black bird with a violet sheen at the throat, fly low together over a grassy rice-field bank. Both head toward frame right, their visible right flanks catching the warm foreground light. Dewy wild grass fills the foreground; terraced paddies and a dark bamboo ridge recede into morning mist. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "dieu",
+    "qua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A low, close full-frame 2D illustration at the edge of a bamboo thicket in the Vietnamese countryside. One cream-colored hen's egg lies in a shallow hollow of trampled grass in the center foreground. Kite (dieu) stands on frame left facing right, its visible right flank and pale buff head angled down to the egg. Crow (qua) stands on frame right facing left, its visible left flank and violet-sheened throat angled down to the same egg. Both birds have their feet planted, with their beaks close to the shell and neither in possession of it. Their far flanks face the shaded bamboo in the background. Dappled daylight draws the eye to the egg. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "dieu",
+    "qua",
+    "phuong_hoang"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide flat 2D illustration of a wooded Vietnamese hillside, with exposed limestone and a clearing uphill. Kite (dieu) and Crow (qua) fly side by side diagonally uphill toward frame left, their visible left flanks turned toward the viewer. Phoenix (phuong_hoang), with a golden crest and long russet tail coverts, stands facing right on a raised limestone shelf at frame left. The approaching birds are closer to the viewer than Phoenix and lie in the direction of Phoenix's visible right flank. Ferns and a sunlit ledge border the foreground, while bamboo and layered hills recede behind the shelf. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "dieu",
+    "qua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One continuous flat 2D landscape on a sunlit grassy bank beside Vietnamese rice paddies. Both birds fly toward frame left at different heights, showing their left flanks to the viewer. On frame left in the foreground, the larger brown Kite (dieu) lifts one small yellow chick from the short grass in its talons, with no visible injury. On frame right a little farther back, the smaller black Crow (qua) skims past the bamboo fringe carrying one intact cream-colored hen's egg in its beak. A winding grassy bank connects both actions in the same space, with water glinting in the paddies beyond. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Xưa, Diều và Quạ rủ nhau đi kiếm ăn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Cả hai bắt được một quả trứng gà, tranh nhau mãi, chẳng bên nào chịu nhường.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Không biết ai được ăn, hai đứa kéo nhau lên kiện Phượng hoàng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Phượng hoàng xử rằng:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "phuong_hoang",
+   "text": "Có một quả trứng mà chúng mày tranh nhau mãi, xấu lắm!",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 230
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "phuong_hoang",
+   "text": "Từ nay Diều to thì kiếm gà con, Quạ nhỏ thì kiếm trứng gà.",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 230
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "phuong_hoang",
+   "text": "Đứa nào ăn thứ nấy, còn ăn lẫn, tranh nhau nữa thì có đòn!",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 230
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Bởi chuyện ấy mà có câu: “Diều bắt gà, quạ tha trứng”.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Khi hai bên cùng cần một nguồn lực, phân xử đúng sai chỉ xong một lượt tranh. Ở đây, giải quyết xung đột là chia rõ phần mỗi bên được dùng. Nếu lần nào cũng phải chờ quản lý phân xử, việc chung cũng phải chờ.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

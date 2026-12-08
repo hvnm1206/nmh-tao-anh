@@ -1,0 +1,299 @@
+{
+ "ten": "Diều, quạ tranh nhau",
+ "toc_do": 1,
+ "nv": {
+  "dieu": {
+   "thuong": [
+    "dieu",
+    null,
+    null
+   ]
+  },
+  "qua": {
+   "thuong": [
+    "qua",
+    null,
+    null
+   ]
+  },
+  "phuong_hoang": {
+   "thuong": [
+    "phuong_hoang",
+    null,
+    null
+   ],
+   "nghiem": [
+    "phuong_hoang_nghiem",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Xưa, Diều và Quạ rủ nhau đi kiếm ăn."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Cả hai bắt được một quả trứng gà, tranh nhau mãi, chẳng bên nào chịu nhường."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Không biết ai được ăn, hai đứa kéo nhau lên kiện Phượng hoàng."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Phượng hoàng xử rằng:"
+  },
+  "l05": {
+   "ai": "phuong_hoang",
+   "chu": "Có một quả trứng mà chúng mày tranh nhau mãi, xấu lắm!"
+  },
+  "l06": {
+   "ai": "phuong_hoang",
+   "chu": "Từ nay Diều to thì kiếm gà con, Quạ nhỏ thì kiếm trứng gà."
+  },
+  "l07": {
+   "ai": "phuong_hoang",
+   "chu": "Đứa nào ăn thứ nấy, còn ăn lẫn, tranh nhau nữa thì có đòn!"
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Bởi chuyện ấy mà có câu: “Diều bắt gà, quạ tha trứng”."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l02"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l03"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "doi_da_voi",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "phuong_hoang",
+     "x": 560,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "buoc_toi",
+       "tre": 0.7
+      }
+     ],
+     "bieu": "nghiem"
+    },
+    {
+     "id": "dieu",
+     "x": 1000,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "cui",
+       "tre": 3
+      }
+     ]
+    },
+    {
+     "id": "qua",
+     "x": 1440,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "cui",
+       "tre": 3.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "doi_da_voi",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "phuong_hoang",
+     "x": 560,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "lac_dau",
+       "tre": 2.2
+      }
+     ],
+     "bieu": "nghiem"
+    },
+    {
+     "id": "dieu",
+     "x": 1000,
+     "h": 600,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "qua",
+     "x": 1440,
+     "h": 480,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l05"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Khi hai bên cùng cần một nguồn lực, phân xử đúng sai chỉ xong một lượt tranh.",
+  "doan": "Ở đây, giải quyết xung đột là chia rõ phần mỗi bên được dùng. Nếu lần nào cũng phải chờ quản lý phân xử, việc chung cũng phải chờ.",
+  "lien_he": "Liên hệ quản trị: giải quyết xung đột — VTCC MC2 – Giao tiếp tốt và giải quyết xung đột",
+  "hoi": "",
+  "khai_niem": "giải quyết xung đột",
+  "ban_do": {
+   "vi": "A",
+   "nhan": "Móng A · Tổ chức và đội ngũ",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "ten": "Gà & Trứng - Mù Sương Bãi Lầy",
+ "toc_do": 1,
+ "nv": {
+  "ga": {
+   "thuong": [
+    "ga",
+    null,
+    null
+   ]
+  },
+  "trung": {
+   "thuong": [
+    "trung",
+    null,
+    null
+   ]
+  },
+  "v2_nv1": {
+   "thuong": [
+    "v2_nv1",
+    null,
+    null
+   ]
+  },
+  "v2_nv2": {
+   "thuong": [
+    "v2_nv2",
+    null,
+    null
+   ]
+  },
+  "v2_nv3": {
+   "thuong": [
+    "v2_nv3",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Sương mù phủ kín bãi lầy, mọi thứ trở nên mờ ảo, nguy hiểm rình rập."
+  },
+  "l02": {
+   "ai": "ga",
+   "chu": "Theo ta đi, ta mới biết đường an toàn!"
+  },
+  "l03": {
+   "ai": "trung",
+   "chu": "Nếu tôi đi trước, đã chẳng lạc thế này!"
+  },
+  "l04": {
+   "ai": "trung",
+   "chu": "Để tôi thử cách của tôi nhé!"
+  },
+  "l05": {
+   "ai": "ga",
+   "chu": "Đừng làm bậy, vỡ thì đừng trách!"
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Một tiếng lách cách vang lên, lao xao cả rặng lau."
+  },
+  "l07": {
+   "ai": "v2_nv3",
+   "chu": "Coi chừng, có kẻ lạ! Báo động!"
+  },
+  "l08": {
+   "ai": "v2_nv1",
+   "chu": "Lướt Cỏ, theo mẹ mau!"
+  },
+  "l09": {
+   "ai": "v2_nv2",
+   "chu": "Mẹ ơi, có gì thế?"
+  },
+  "l10": {
+   "ai": "trung",
+   "chu": "Thấy chưa, đâu phải lúc nào cũng cần ai dẫn đầu!"
+  },
+  "l11": {
+   "ai": "ga",
+   "chu": "Chỉ là may mắn thôi!"
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Tin đồn về hai kẻ lạ bắt đầu lan ra khắp bãi lầy."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l08",
+    "l09"
+   ],
+   "may": [
+    1,
+    1.1,
+    0.2,
+    0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l10",
+    "l11"
+   ],
+   "may": [
+    1.1,
+    1,
+    -0.3,
+    0,
+    0,
+    0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l12"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l03"
+ },
+ "kenh": {
+  "ten": "GÀ & TRỨNG"
+ }
+}

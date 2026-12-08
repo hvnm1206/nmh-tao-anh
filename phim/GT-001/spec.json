@@ -1,0 +1,227 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for a storybook adventure that children and adults both enjoy: clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Not chibi, not 3D. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "ga_trung/nhan_vat",
+  "anh": [
+   "ga",
+   "trung",
+   "v2_nv1",
+   "v2_nv2",
+   "v2_nv3"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "ga",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real hen: medium size, reddish-brown feathers, bright eyes, yellow beak and legs, slightly ruffled from stress, alert posture., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "trung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real chicken egg: smooth, pale cream shell, small and oval, sometimes trembling slightly, subtle cracks of expression., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv1",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real female wild duck: grey-brown mottled feathers, sturdy body, calm and watchful eyes, slightly muddy flanks., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv2",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real duckling: soft yellow-brown fuzz, oversized feet, small and clumsy, eyes wide with curiosity and anxiety., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv3",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real young male wild duck: sleek dark brown feathers, slimmer build, twitchy movements, sharp gaze., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Dense morning fog covers a muddy marsh. Hen stands at water's edge, egg nestled close to her belly, tall reeds loom overhead. Everything is muted, visibility low. Soft light filtering through the mist. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Close-up: egg wiggles, almost slips from under hen. Hen tenses, glances around anxiously. Reeds sway, water ripples nearby. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "trung",
+    "v2_nv3"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Egg rolls and bumps a dry reed, making a sharp sound. In the background, a male wild duck (Xoáy Lau) peers through reeds, startled. His body tenses, ready to sound alarm. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "v2_nv1",
+    "v2_nv2"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Sudden chaos: wild ducks scatter, mother duck (Bống Rậm) herds ducklings (Lướt Cỏ) deeper into reeds. Hen and egg go unnoticed amid the confusion. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Hen quickly scoops up egg and sneaks along the muddy bank, slipping between reeds to a safer, drier patch. The marsh grows quieter behind them. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Safe amid thick reeds, hen and egg resume bickering. Far away, a dark shape slips beneath water. In the distance, wild ducks whisper to each other, casting wary glances toward the newcomers. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Sương mù phủ kín bãi lầy, mọi thứ trở nên mờ ảo, nguy hiểm rình rập.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ga",
+   "text": "Theo ta đi, ta mới biết đường an toàn!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "trung",
+   "text": "Nếu tôi đi trước, đã chẳng lạc thế này!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "trung",
+   "text": "Để tôi thử cách của tôi nhé!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ga",
+   "text": "Đừng làm bậy, vỡ thì đừng trách!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Một tiếng lách cách vang lên, lao xao cả rặng lau.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "v2_nv3",
+   "text": "Coi chừng, có kẻ lạ! Báo động!",
+   "google": {
+    "giong": "Iapetus",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "v2_nv1",
+   "text": "Lướt Cỏ, theo mẹ mau!",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "v2_nv2",
+   "text": "Mẹ ơi, có gì thế?",
+   "google": {
+    "giong": "Despina",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "trung",
+   "text": "Thấy chưa, đâu phải lúc nào cũng cần ai dẫn đầu!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ga",
+   "text": "Chỉ là may mắn thôi!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Tin đồn về hai kẻ lạ bắt đầu lan ra khắp bãi lầy.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

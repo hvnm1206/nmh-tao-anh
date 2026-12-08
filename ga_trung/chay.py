@@ -10,7 +10,7 @@ from viet_dong_goi import viet, kiem_gene, dong_goi
 
 REPO = ROOT.parent
 GENE = json.loads((ROOT / "gene.json").read_text())
-KHO_DIR = ROOT / "kho"; KHO_DIR.mkdir(exist_ok=True)
+KHO_DIR = ROOT / "kho"; KHO_DIR.mkdir(exist_ok=True); (ROOT / "nhan_vat").mkdir(exist_ok=True)
 NHAT_KY = ROOT / "nhat_ky.jsonl"
 sh = lambda *a: subprocess.run(a, check=True, cwd=REPO, capture_output=True, text=True).stdout
 

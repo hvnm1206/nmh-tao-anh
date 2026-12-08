@@ -1,0 +1,234 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "lua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural ash-gray donkey in flat 2D, standing on all four hooves in left-facing profile. Both eyes are blind and visibly milky, with the cloudy left eye visible to the viewer. Long upright ears, a short dark mane, a dark shoulder stripe, and a pale muzzle. No tack or clothing., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural russet tawny owl in flat 2D, upright in a left-facing perching stance with both feet close together, talons curved around an unseen perch and wings folded. Rounded head without ear tufts, dark eyes, barred breast, and a pale V marking above the eyes., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cu_mat_toi_quat_tren_lung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cu",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: mat_toi_quat_tren_lung. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "duong_ven_khe",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An unoccupied flat 2D woodland dirt road at sunrise, with open ground in the lower center and ample clear space above it. At screen left in the foreground, a crisp earthen lip drops into a deep, shaded ravine. At screen right and farther back, the track broadens into plainly visible dry, firm earth without any puddle. Low morning sun warms that open ground, contrasting with the shadow below the foreground edge. Temperate oaks and grasses in the distance. No figures, no text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "lua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration of a temperate oak and hornbeam forest at night. In the middle ground, the ash-gray donkey faces screen left, with its cloudy left eye and dark shoulder stripe visible. A low tangle of brambles blocks the way at screen left, and dense thorny growth closes off the way back at screen right. Moonlight picks out the donkey's long ears and the tips of the thorns. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "cu",
+    "lua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration of a narrow forest track under cool moonlight. The russet tawny owl with a pale V above its dark eyes flies low toward screen left, just ahead of the ash-gray donkey. The donkey follows in left profile, its cloudy eye visible, placing a hoof on a clear strip of earth between a raised mound in the foreground and a dark hole farther back. Oak trunks and fern fronds frame the winding track. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "lua",
+    "cu"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration at the edge of the forest just before sunrise. An even dirt road stretches toward screen left, with the dark trees receding at screen right. The ash-gray donkey faces screen left on the level road, its cloudy left eye visible. The russet tawny owl sits upright and self-important on the donkey's bare back, folded wings tight to its sides, also facing screen left. A thin band of peach light edges the sky. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "lua",
+    "cu"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D illustration in clear morning light. An exposed trail lip breaks away at screen left in the foreground into a deep shaded ravine, while the road on screen right recedes into the background as continuous dry, pale earth with no puddle. Just below the foreground lip, the ash-gray donkey tumbles toward the lower left, its cloudy left eye and dark shoulder stripe visible. The russet tawny owl tumbles free just above its back, wings splayed and face turned toward screen left. A few pebbles fall beside them. No injuries, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Có con Lừa mù đi xa, lạc vào rừng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Đến đêm, nó sa vào chỗ rậm, tới lui đều không được.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "May có Cú ở gần nhận dẫn đường.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Đêm tối, Cú trông rõ từng mô đất, từng cái hố.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Gần sáng, cả hai ra được đường bằng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Lừa mời Cú đi cùng cho khắp thế gian.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Cú ngồi chễm chệ trên lưng Lừa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Mặt trời vừa lên, mắt Cú đã tối sầm.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Nó vẫn quát:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "cu",
+   "text": "Coi chừng! Sang phải là sa vào vũng!",
+   "google": {
+    "giong": "Enceladus",
+    "cao_do": 0.92,
+    "toc_do": 1.08,
+    "hz": 119
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Bên phải chẳng có vũng nào, thế mà Cú lại giục:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "cu",
+   "text": "Sang trái nữa! Thêm một bước sang trái!",
+   "google": {
+    "giong": "Enceladus",
+    "cao_do": 0.92,
+    "toc_do": 1.08,
+    "hz": 119
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Lừa bước theo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Thế là cả Lừa lẫn Cú lăn nhào xuống khe sâu.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Cách dẫn dắt hợp lúc này có thể hỏng lúc khác. Đó là một điểm của phong cách lãnh đạo theo tình huống. Hồi ít người, chủ nhắc từng việc thì việc chạy. Đội đã đông mà ai cũng quen chờ chủ nhắc, việc chung dễ chẳng ai nhận, khâu sau cũng phải chờ.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Việc nào đội đã làm thạo mà vẫn phải chờ anh chị nhắc?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

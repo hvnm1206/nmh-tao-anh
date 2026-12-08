@@ -1,0 +1,305 @@
+{
+ "ten": "Cú dẫn đường",
+ "toc_do": 1,
+ "nv": {
+  "lua": {
+   "thuong": [
+    "lua",
+    null,
+    null
+   ]
+  },
+  "cu": {
+   "thuong": [
+    "cu",
+    null,
+    null
+   ],
+   "mat_toi_quat_tren_lung": [
+    "cu_mat_toi_quat_tren_lung",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Có con Lừa mù đi xa, lạc vào rừng."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Đến đêm, nó sa vào chỗ rậm, tới lui đều không được."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "May có Cú ở gần nhận dẫn đường."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Đêm tối, Cú trông rõ từng mô đất, từng cái hố."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Gần sáng, cả hai ra được đường bằng."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Lừa mời Cú đi cùng cho khắp thế gian."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Cú ngồi chễm chệ trên lưng Lừa."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Mặt trời vừa lên, mắt Cú đã tối sầm."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Nó vẫn quát:"
+  },
+  "l10": {
+   "ai": "cu",
+   "chu": "Coi chừng! Sang phải là sa vào vũng!"
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Bên phải chẳng có vũng nào, thế mà Cú lại giục:"
+  },
+  "l12": {
+   "ai": "cu",
+   "chu": "Sang trái nữa! Thêm một bước sang trái!"
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Lừa bước theo."
+  },
+  "l14": {
+   "ai": "ke",
+   "chu": "Thế là cả Lừa lẫn Cú lăn nhào xuống khe sâu."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l05",
+    "l06",
+    "l07"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "duong_ven_khe",
+   "loi": [
+    "l08",
+    "l09",
+    "l10"
+   ],
+   "nv": [
+    {
+     "id": "lua",
+     "x": 640,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "giat_minh",
+       "tre": 0.2
+      }
+     ]
+    },
+    {
+     "id": "cu",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "gat_dau",
+       "tre": 0.4
+      }
+     ],
+     "bieu": "mat_toi_quat_tren_lung"
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "duong_ven_khe",
+   "loi": [
+    "l11",
+    "l12"
+   ],
+   "nv": [
+    {
+     "id": "lua",
+     "x": 640,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l12",
+       "kieu": "gat_dau",
+       "tre": 1
+      }
+     ]
+    },
+    {
+     "id": "cu",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l12",
+       "kieu": "gat_dau",
+       "tre": 0.3
+      }
+     ],
+     "bieu": "mat_toi_quat_tren_lung"
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l13",
+    "l14"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l10"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Cách dẫn dắt hợp lúc này có thể hỏng lúc khác.",
+  "doan": "Đó là một điểm của phong cách lãnh đạo theo tình huống. Hồi ít người, chủ nhắc từng việc thì việc chạy. Đội đã đông mà ai cũng quen chờ chủ nhắc, việc chung dễ chẳng ai nhận, khâu sau cũng phải chờ.",
+  "lien_he": "Liên hệ quản trị: phong cách lãnh đạo theo tình huống — Situational leadership (Hersey, Blanchard); VTCC MC2 – Bổn phận và trách nhiệm",
+  "hoi": "Việc nào đội đã làm thạo mà vẫn phải chờ anh chị nhắc?",
+  "khai_niem": "phong cách lãnh đạo theo tình huống",
+  "ban_do": {
+   "vi": "A",
+   "nhan": "Móng A · Tổ chức và đội ngũ",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

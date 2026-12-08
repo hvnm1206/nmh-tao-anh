@@ -1,0 +1,218 @@
+{
+ "ten": "Tập 3: Sóng Đầu Sóng Cuối",
+ "toc_do": 1,
+ "nv": {
+  "ga": {
+   "thuong": [
+    "ga",
+    null,
+    null
+   ]
+  },
+  "trung": {
+   "thuong": [
+    "trung",
+    null,
+    null
+   ]
+  },
+  "v2_nv1": {
+   "thuong": [
+    "v2_nv1",
+    null,
+    null
+   ]
+  },
+  "v2_nv2": {
+   "thuong": [
+    "v2_nv2",
+    null,
+    null
+   ]
+  },
+  "v2_nv3": {
+   "thuong": [
+    "v2_nv3",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Một buổi sáng, Gà và Trứng bị hai phe le le vây quanh, tranh cãi về vai vế."
+  },
+  "l02": {
+   "ai": "ga",
+   "chu": "Tôi có trước, nên tôi được hỏi trước chứ!"
+  },
+  "l03": {
+   "ai": "trung",
+   "chu": "Chưa chắc! Không có tôi thì lấy đâu ra chị!"
+  },
+  "l04": {
+   "ai": "v2_nv1",
+   "chu": "Luật từ xưa: ai kinh nghiệm, người ấy chọn tổ!"
+  },
+  "l05": {
+   "ai": "v2_nv3",
+   "chu": "Phải đổi mới chứ! Phát hiện nguy hiểm mới là quan trọng!"
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Bị nghi ngờ, Gà và Trứng giả bộ nhường nhịn, xin được nói lời cuối."
+  },
+  "l07": {
+   "ai": "ga",
+   "chu": "Ừ, rút lui cũng được, nhưng cho tôi hỏi một câu!"
+  },
+  "l08": {
+   "ai": "trung",
+   "chu": "Nếu mẹ là đầu sóng, ai là sóng đầu tiên?"
+  },
+  "l09": {
+   "ai": "ga",
+   "chu": "Còn ai phát hiện nguy hiểm đầu tiên trong lịch sử?"
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Câu hỏi khiến cả cộng đồng le le tranh luận, phe nào cũng thiếu câu trả lời."
+  },
+  "l11": {
+   "ai": "v2_nv1",
+   "chu": "Các cháu thông minh đấy, mời vào hỏi chuyện các mẹ già."
+  },
+  "l12": {
+   "ai": "trung",
+   "chu": "Ý tưởng của tôi hay hơn mà!"
+  },
+  "l13": {
+   "ai": "ga",
+   "chu": "Không phải, nhờ tôi đặt câu hỏi mới có cửa chứ!"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l08",
+    "l09"
+   ],
+   "may": [
+    1,
+    1.1,
+    0.2,
+    0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1.1,
+    1,
+    -0.3,
+    0,
+    0,
+    0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l11",
+    "l12",
+    "l13"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l02"
+ },
+ "kenh": {
+  "ten": "GÀ & TRỨNG"
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for a storybook adventure that children and adults both enjoy: clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Not chibi, not 3D. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "ga_trung/nhan_vat",
+  "anh": [
+   "ga",
+   "trung",
+   "v2_nv1",
+   "v2_nv2",
+   "v2_nv3"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "ga",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real hen, brown feathers, alert eyes, stands upright, yellow legs, red comb., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "trung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A real chicken egg, light brown shell, small, slightly shiny, sometimes slightly wobbling., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv1",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A mature female lesser whistling duck, brownish body, grey bill, sits tall in reeds., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv2",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A juvenile lesser whistling duck, fluffier, lighter feathers, smaller size, curious look., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "v2_nv3",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A young male lesser whistling duck, darker head, sleeker, lively posture, keen stare., in the natural posture of its kind, three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv1",
+    "v2_nv2",
+    "v2_nv3"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Dense reeds and muddy water under soft morning light. Gà and Trứng in the middle, surrounded by an agitated group of le le ducks, old and young on either side. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "v2_nv1",
+    "v2_nv3",
+    "v2_nv2",
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Close-up on Bống Rậm standing tall among tall reeds, Xoáy Lau faces her with some young ducks. The group splits, some look hesitant, some defiant. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv1",
+    "v2_nv3",
+    "v2_nv2"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Gà and Trứng huddle close, whispering. Le le ducks look on suspiciously. Sunlight breaks through reeds, long shadows. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv1",
+    "v2_nv3",
+    "v2_nv2"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Gà and Trứng face the group, Gà slightly forward, Trứng at her side. The le le ducks focus on them, tension in the air. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "v2_nv1",
+    "v2_nv3",
+    "v2_nv2",
+    "ga",
+    "trung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). All the ducks, old and young, animatedly debate among reeds. Some gesture with beaks, others ponder. Gà and Trứng watch, half-smiling. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "ga",
+    "trung",
+    "v2_nv1",
+    "v2_nv3"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). Soft afternoon light. Bống Rậm and Xoáy Lau stand together, motioning Gà and Trứng forward. The reeds part, a sense of welcome. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Một buổi sáng, Gà và Trứng bị hai phe le le vây quanh, tranh cãi về vai vế.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ga",
+   "text": "Tôi có trước, nên tôi được hỏi trước chứ!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "trung",
+   "text": "Chưa chắc! Không có tôi thì lấy đâu ra chị!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "v2_nv1",
+   "text": "Luật từ xưa: ai kinh nghiệm, người ấy chọn tổ!",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "v2_nv3",
+   "text": "Phải đổi mới chứ! Phát hiện nguy hiểm mới là quan trọng!",
+   "google": {
+    "giong": "Iapetus",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Bị nghi ngờ, Gà và Trứng giả bộ nhường nhịn, xin được nói lời cuối.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ga",
+   "text": "Ừ, rút lui cũng được, nhưng cho tôi hỏi một câu!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "trung",
+   "text": "Nếu mẹ là đầu sóng, ai là sóng đầu tiên?",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ga",
+   "text": "Còn ai phát hiện nguy hiểm đầu tiên trong lịch sử?",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Câu hỏi khiến cả cộng đồng le le tranh luận, phe nào cũng thiếu câu trả lời.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "v2_nv1",
+   "text": "Các cháu thông minh đấy, mời vào hỏi chuyện các mẹ già.",
+   "google": {
+    "giong": "Leda",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "trung",
+   "text": "Ý tưởng của tôi hay hơn mà!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ga",
+   "text": "Không phải, nhờ tôi đặt câu hỏi mới có cửa chứ!",
+   "google": {
+    "giong": "Kore",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

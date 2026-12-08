@@ -66,21 +66,25 @@ def goi(system, user, model=MODEL_RE, temperature=0.7):
 
 
 class Kho:
-    """Trạng thái chung: mỗi thực thể là một bản ghi JSON theo loại (lược đồ ở design/state_schema.json)."""
+    """Trạng thái chung: mỗi thực thể là một bản ghi JSON theo loại (lược đồ ở design/state_schema.json).
+    Mở kết nối mới cho mỗi thao tác: file kho nằm trong repo và bị git thay thế khi pull/rebase,
+    nên không được giữ một kết nối mở lâu (kết nối cũ sẽ trỏ vào file đã bị xóa và thành chỉ-đọc)."""
     LOAI = ("vung", "luat", "cong_dong", "nhan_vat", "quan_he", "su_kien", "tuyen_treo", "doan", "chan_troi")
 
     def __init__(self, path):
-        self.db = sqlite3.connect(path)
-        self.db.execute("create table if not exists tt(loai text, id text, data text, primary key(loai, id))")
+        self.path = str(path)
+        with sqlite3.connect(self.path) as db:
+            db.execute("create table if not exists tt(loai text, id text, data text, primary key(loai, id))")
 
     def ghi(self, loai, ban_ghi):
         assert loai in self.LOAI, loai
-        self.db.execute("insert or replace into tt values(?,?,?)",
-                        (loai, ban_ghi["id"], json.dumps(ban_ghi, ensure_ascii=False)))
-        self.db.commit()
+        with sqlite3.connect(self.path) as db:
+            db.execute("insert or replace into tt values(?,?,?)",
+                       (loai, ban_ghi["id"], json.dumps(ban_ghi, ensure_ascii=False)))
 
     def lay(self, loai):
-        return [json.loads(r[0]) for r in self.db.execute("select data from tt where loai=?", (loai,))]
+        with sqlite3.connect(self.path) as db:
+            return [json.loads(r[0]) for r in db.execute("select data from tt where loai=?", (loai,))]
 
     def tat_ca(self):
         return {l: self.lay(l) for l in self.LOAI}

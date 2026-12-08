@@ -1,0 +1,20 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-018-08c859/tai_san/dieu.png 18.5s {"input_tokens":272,"input_tokens_details":{"image_tokens":0,"text_tokens":272},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1721}
+tạo phim/P-018-08c859/tai_san/qua.png 18.1s {"input_tokens":265,"input_tokens_details":{"image_tokens":0,"text_tokens":265},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1714}
+tạo phim/P-018-08c859/tai_san/phuong_hoang.png 18.8s {"input_tokens":282,"input_tokens_details":{"image_tokens":0,"text_tokens":282},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1731}
+tạo phim/P-018-08c859/tai_san/phuong_hoang_nghiem.png 21.7s {"input_tokens":1217,"input_tokens_details":{"image_tokens":1024,"text_tokens":193},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2666}
+tạo phim/P-018-08c859/tai_san/doi_da_voi.png 18.5s {"input_tokens":261,"input_tokens_details":{"image_tokens":0,"text_tokens":261},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1393}
+tạo phim/P-018-08c859/tai_san/c01.png 24.9s {"input_tokens":2374,"input_tokens_details":{"image_tokens":2048,"text_tokens":326},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3506}
+tạo phim/P-018-08c859/tai_san/c02.png 21.8s {"input_tokens":2408,"input_tokens_details":{"image_tokens":2048,"text_tokens":360},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3540}
+tạo phim/P-018-08c859/tai_san/c03.png 25.5s {"input_tokens":3429,"input_tokens_details":{"image_tokens":3072,"text_tokens":357},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4561}
+tạo phim/P-018-08c859/tai_san/c06.png 23.9s {"input_tokens":2395,"input_tokens_details":{"image_tokens":2048,"text_tokens":347},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3527}
+giọng phim/P-018-08c859/tai_san/l01.wav Achird
+giọng phim/P-018-08c859/tai_san/l02.wav Achird
+giọng phim/P-018-08c859/tai_san/l03.wav Achird
+giọng phim/P-018-08c859/tai_san/l04.wav Achird
+giọng phim/P-018-08c859/tai_san/l05.wav Kore
+giọng phim/P-018-08c859/tai_san/l06.wav Kore
+giọng phim/P-018-08c859/tai_san/l07.wav Kore
+giọng phim/P-018-08c859/tai_san/l08.wav Achird
+giọng phim/P-018-08c859/tai_san/t01.wav Rasalgethi

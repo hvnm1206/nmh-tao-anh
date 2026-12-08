@@ -1,0 +1,26 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+có rồi phim/GT-003/tai_san/ga.png
+có rồi phim/GT-003/tai_san/trung.png
+có rồi phim/GT-003/tai_san/v2_nv1.png
+có rồi phim/GT-003/tai_san/v2_nv2.png
+có rồi phim/GT-003/tai_san/v2_nv3.png
+tạo phim/GT-003/tai_san/c01.png 33.4s {"input_tokens":5374,"input_tokens_details":{"image_tokens":5120,"text_tokens":254},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":6506}
+tạo phim/GT-003/tai_san/c02.png 25.2s {"input_tokens":5374,"input_tokens_details":{"image_tokens":5120,"text_tokens":254},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":6506}
+tạo phim/GT-003/tai_san/c03.png 24.3s {"input_tokens":5366,"input_tokens_details":{"image_tokens":5120,"text_tokens":246},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":6498}
+tạo phim/GT-003/tai_san/c04.png 24.1s {"input_tokens":5370,"input_tokens_details":{"image_tokens":5120,"text_tokens":250},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":6502}
+tạo phim/GT-003/tai_san/c05.png 28.7s {"input_tokens":5371,"input_tokens_details":{"image_tokens":5120,"text_tokens":251},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":6503}
+tạo phim/GT-003/tai_san/c06.png 27.6s {"input_tokens":4338,"input_tokens_details":{"image_tokens":4096,"text_tokens":242},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":5470}
+giọng phim/GT-003/tai_san/l01.wav Achird
+giọng phim/GT-003/tai_san/l02.wav Kore
+giọng phim/GT-003/tai_san/l03.wav Charon
+giọng phim/GT-003/tai_san/l04.wav Leda
+giọng phim/GT-003/tai_san/l05.wav Iapetus
+giọng phim/GT-003/tai_san/l06.wav Achird
+giọng phim/GT-003/tai_san/l07.wav Kore
+giọng phim/GT-003/tai_san/l08.wav Charon
+giọng phim/GT-003/tai_san/l09.wav Kore
+giọng phim/GT-003/tai_san/l10.wav Achird
+giọng phim/GT-003/tai_san/l11.wav Leda
+giọng phim/GT-003/tai_san/l12.wav Charon
+giọng phim/GT-003/tai_san/l13.wav Kore

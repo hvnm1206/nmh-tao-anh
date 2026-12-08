@@ -1,0 +1,24 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+có rồi phim/GT-005/tai_san/ga.png
+có rồi phim/GT-005/tai_san/trung.png
+tạo phim/GT-005/tai_san/bong_ram.png 21.1s {"input_tokens":173,"input_tokens_details":{"image_tokens":0,"text_tokens":173},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1622}
+tạo phim/GT-005/tai_san/xoay_lau.png 16.5s {"input_tokens":171,"input_tokens_details":{"image_tokens":0,"text_tokens":171},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1620}
+tạo phim/GT-005/tai_san/luot_co.png 18.5s {"input_tokens":169,"input_tokens_details":{"image_tokens":0,"text_tokens":169},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1618}
+c01 {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+c02 {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+c03 {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+tạo phim/GT-005/tai_san/c04.png 20.8s {"input_tokens":3295,"input_tokens_details":{"image_tokens":3072,"text_tokens":223},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4427}
+c05 {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+c06 {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","param":null,"code":"credit_balance_exhausted"}}
+giọng phim/GT-005/tai_san/l01.wav Achird
+giọng phim/GT-005/tai_san/l02.wav Kore
+giọng phim/GT-005/tai_san/l03.wav Charon
+giọng phim/GT-005/tai_san/l04.wav Laomedeia
+giọng phim/GT-005/tai_san/l05.wav Achird
+giọng phim/GT-005/tai_san/l06.wav Orus
+giọng phim/GT-005/tai_san/l07.wav Kore
+giọng phim/GT-005/tai_san/l08.wav Charon
+giọng phim/GT-005/tai_san/l09.wav Laomedeia
+giọng phim/GT-005/tai_san/l10.wav Achird
+giọng phim/GT-005/tai_san/l11.wav Orus

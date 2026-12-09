@@ -5,12 +5,14 @@ from pathlib import Path
 
 GOC = Path(__file__).parent
 REPO = GOC.parent
-MO_HINH_LAP = os.environ.get("MO_HINH_LAP", "gpt-4.1")
-MO_HINH_VIET = os.environ.get("MO_HINH_VIET", "gpt-4.1")
+MO_HINH_LAP = os.environ.get("MO_HINH_LAP", "manh_nhat")   # 'manh_nhat' = model GPT-5 mới nhất tài khoản có (anh Hải duyệt 09/12/2026)
+MO_HINH_VIET = os.environ.get("MO_HINH_VIET", "manh_nhat")
 MO_HINH_CHAM = os.environ.get("MO_HINH_CHAM", "gpt-4.1")
-GIA = {"gpt-4.1": (2.0, 8.0), "gpt-4.1-mini": (0.4, 1.6), "gpt-5": (1.25, 10.0), "gpt-5-mini": (0.25, 2.0)}  # USD / 1 triệu token (vào, ra)
+GIA = {"gpt-4.1": (2.0, 8.0), "gpt-4.1-mini": (0.4, 1.6), "gpt-5": (1.25, 10.0), "gpt-5-mini": (0.25, 2.0), "gpt-5.1": (1.25, 10.0)}
+GIA_KHONG_RO = (5.0, 20.0)  # model chưa có giá trong bảng: tính cao để chốt an toàn không bị hụt; nhật ký ghi rõ là ước  # USD / 1 triệu token (vào, ra)
 CHOT_AN_TOAN_USD = float(os.environ.get("CHOT_AN_TOAN_USD", "3"))  # chống lỗi lặp: 1 lượt vượt mức này thì dừng (không phải ngân sách)
 CHI = {"gpt": 0.0, "anh_giong": 0.0}
+DUNG = set()
 
 
 class DungLai(Exception):
@@ -26,17 +28,41 @@ def kiem_chot():
         raise DungLai(f"Chốt an toàn: lượt này đã tốn {tong_chi()} USD > {CHOT_AN_TOAN_USD} USD — dừng để kiểm lỗi")
 
 
+_DS_MO_HINH = None
+
+
+def chon_mo_hinh(ten):
+    """'manh_nhat' → model gpt-5.x mới nhất có trong danh sách thật của tài khoản (không đoán tên)."""
+    global _DS_MO_HINH
+    if ten != "manh_nhat":
+        return ten
+    if _DS_MO_HINH is None:
+        req = urllib.request.Request("https://api.openai.com/v1/models", headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            _DS_MO_HINH = sorted(m["id"] for m in json.loads(r.read())["data"])
+        print("model GPT tài khoản có:", [m for m in _DS_MO_HINH if m.startswith("gpt-")], flush=True)
+    ung = [m for m in _DS_MO_HINH if re.fullmatch(r"gpt-5(\.\d+)?", m)]
+    chon = max(ung, key=lambda m: [int(x) for x in re.findall(r"\d+", m)]) if ung else "gpt-4.1"
+    return chon
+
+
 def goi(model, he_thong, nguoi_dung, nhiet=0.8):
     kiem_chot()
-    body = {"model": model, "temperature": nhiet, "response_format": {"type": "json_object"},
+    model = chon_mo_hinh(model)
+    body = {"model": model, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": he_thong}, {"role": "user", "content": nguoi_dung}]}
+    if model.startswith("gpt-5"):
+        body["reasoning_effort"] = os.environ.get("MUC_SUY_LUAN", "medium")  # model suy luận không nhận temperature
+    else:
+        body["temperature"] = nhiet
     for lan in range(3):
         try:
             req = urllib.request.Request("https://api.openai.com/v1/chat/completions", json.dumps(body).encode(),
                                          {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]})
-            with urllib.request.urlopen(req, timeout=300) as r:
+            with urllib.request.urlopen(req, timeout=900) as r:
                 d = json.loads(r.read())
-            u = d.get("usage", {}); pin, pout = GIA.get(model, (5.0, 15.0))
+            u = d.get("usage", {}); pin, pout = GIA.get(model, GIA_KHONG_RO)
+            DUNG.add(model)
             CHI["gpt"] += u.get("prompt_tokens", 0) / 1e6 * pin + u.get("completion_tokens", 0) / 1e6 * pout
             return json.loads(d["choices"][0]["message"]["content"])
         except Exception:

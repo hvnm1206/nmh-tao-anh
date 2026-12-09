@@ -158,6 +158,7 @@ def main(che_do):
     except T.DungLai as e:
         dong.update({"ket_qua": "dung", "ly_do": str(e)}); log("DỪNG:", e)
     dong["usd_luot_nay"] = T.tong_chi(); dong["usd_gpt"] = round(T.CHI["gpt"], 4); dong["usd_anh_giong"] = round(T.CHI["anh_giong"], 4)
+    dong["mo_hinh"] = sorted(T.DUNG)
     with open(NHAT_KY, "a") as f:
         f.write(json.dumps(dong, ensure_ascii=False) + "\n")
     git_day(f"NHÀ MÍT: {dong.get('ma_phan', '')} {dong['ket_qua']}")

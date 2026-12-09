@@ -1,0 +1,34 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+giọng phim/MIT-PHAN1/tai_san/l01.wav Kore
+giọng phim/MIT-PHAN1/tai_san/l02.wav Leda
+giọng phim/MIT-PHAN1/tai_san/l03.wav Sulafat
+giọng phim/MIT-PHAN1/tai_san/l04.wav Kore
+giọng phim/MIT-PHAN1/tai_san/l05.wav Despina
+giọng phim/MIT-PHAN1/tai_san/l06.wav Leda
+giọng phim/MIT-PHAN1/tai_san/l07.wav Despina
+giọng phim/MIT-PHAN1/tai_san/l08.wav Leda
+giọng phim/MIT-PHAN1/tai_san/l09.wav Despina
+giọng phim/MIT-PHAN1/tai_san/l10.wav Sulafat
+giọng phim/MIT-PHAN1/tai_san/l11.wav Algenib
+giọng phim/MIT-PHAN1/tai_san/l12.wav Charon
+giọng phim/MIT-PHAN1/tai_san/l13.wav Leda
+giọng phim/MIT-PHAN1/tai_san/l14.wav Sulafat
+giọng phim/MIT-PHAN1/tai_san/l15.wav Algenib
+giọng phim/MIT-PHAN1/tai_san/l16.wav Leda
+giọng phim/MIT-PHAN1/tai_san/l17.wav Sulafat
+giọng phim/MIT-PHAN1/tai_san/l18.wav Algenib
+giọng phim/MIT-PHAN1/tai_san/l19.wav Charon
+giọng phim/MIT-PHAN1/tai_san/l20.wav Leda
+giọng phim/MIT-PHAN1/tai_san/l21.wav Sulafat
+giọng phim/MIT-PHAN1/tai_san/l22.wav Sulafat
+giọng phim/MIT-PHAN1/tai_san/l23.wav Charon
+giọng phim/MIT-PHAN1/tai_san/l24.wav Despina
+giọng phim/MIT-PHAN1/tai_san/l25.wav Rasalgethi
+giọng phim/MIT-PHAN1/tai_san/l26.wav Charon
+giọng phim/MIT-PHAN1/tai_san/l27.wav Sulafat
+giọng phim/MIT-PHAN1/tai_san/l28.wav Sulafat
+giọng phim/MIT-PHAN1/tai_san/l29.wav Algenib
+giọng phim/MIT-PHAN1/tai_san/l30.wav Sulafat
+giọng phim/MIT-PHAN1/tai_san/l31.wav Despina
+giọng phim/MIT-PHAN1/tai_san/l32.wav Sulafat

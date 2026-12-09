@@ -45,32 +45,40 @@ def da_xong(ma, buoc):
     return f.exists() and json.loads(f.read_text()).get("trang_thai") == "xong"
 
 
-# ---------- sinh kịch bản cả phần ----------
-def sinh_kich_ban(so):
-    ngay = datetime.date.today().isoformat(); phan = so["phan_cuoi"] + 1
-    kh = None
-    for lan in range(3):
-        kh, loi = T.lap_phan(so, ngay)
-        if not loi:
-            break
-        log("Lập phần trượt:", loi)
-    else:
-        raise T.DungLai("Trạm Lập phần trượt 3 lần: " + "; ".join(loi))
-    tg_tam = T.the_gioi(so)
-    for n in kh.get("nhan_vat_moi") or []:  # nhân vật mới: gán chiều cao, giọng theo giới
-        ds = tg_tam["giong_nguoi_moi"]["nu" if n.get("gioi") == "nu" else "nam"]
-        dung = {v.get("giong", {}).get("giong") for v in so.get("nhan_vat_moi", {}).values()}
-        g = next((x for x in ds if x not in dung), ds[0])
-        so.setdefault("nhan_vat_moi", {})[n["id"]] = {"ten": n["ten"], "loai": "nguoi", "h": 600 if (n.get("tuoi") or 30) < 16 else 630,
-                                                      "mo_ta": n.get("mo_ta", ""), "ngoai_hinh_en": n["ngoai_hinh_en"], "giong": {"giong": g}}
-    tg = T.the_gioi(so); kho = T.kho_hinh()
+# ---------- sinh kịch bản cả phần (lưu tiến độ sau từng tập: lỗi giữa chừng thì lượt sau làm tiếp, không viết lại) ----------
+def luu(dang, thong_diep):
+    DANG.write_text(json.dumps(dang, ensure_ascii=False, indent=1)); git_day(thong_diep)
+
+
+def sinh_kich_ban(so, dang=None):
+    if dang is None:
+        ngay = datetime.date.today().isoformat(); phan = so["phan_cuoi"] + 1
+        for lan in range(3):
+            kh, loi = T.lap_phan(so, ngay)
+            if not loi:
+                break
+            log("Lập phần trượt:", loi)
+        else:
+            raise T.DungLai("Trạm Lập phần trượt 3 lần: " + "; ".join(loi))
+        tg_tam = T.the_gioi(so); moi = {}
+        for n in kh.get("nhan_vat_moi") or []:  # nhân vật mới: gán chiều cao, giọng theo giới
+            ds = tg_tam["giong_nguoi_moi"]["nu" if n.get("gioi") == "nu" else "nam"]
+            dung = {v.get("giong", {}).get("giong") for v in so.get("nhan_vat_moi", {}).values()}
+            g = next((x for x in ds if x not in dung), ds[0])
+            moi[n["id"]] = {"ten": n["ten"], "loai": "nguoi", "h": 600 if (n.get("tuoi") or 30) < 16 else 630,
+                            "mo_ta": n.get("mo_ta", ""), "ngoai_hinh_en": n["ngoai_hinh_en"], "giong": {"giong": g}}
+        dang = {"phan": phan, "ma_phan": f"MIT-PHAN{phan}", "ngay": ngay, "ke_hoach": kh, "nhan_vat_moi": moi,
+                "tap": [], "them_kho": [], "kb": [], "diem_cham": [], "xong_kich_ban": False}
+        luu(dang, f"NHÀ MÍT {dang['ma_phan']}: kế hoạch phần")
+    so["nhan_vat_moi"] = {**so.get("nhan_vat_moi", {}), **dang["nhan_vat_moi"]}
+    kh = dang["ke_hoach"]; tg = T.the_gioi(so); kho = T.kho_hinh()
     nv_ok = set(tg["nhan_vat"]); giong_ok = set(tg["giong"])
-    ds_tap, ve_truoc, them_kho, tom_tat_truoc, cham_ds = [], [], [], [], []
-    for i in (1, 2, 3):
+    for i in range(len(dang["tap"]) + 1, 4):
         ma = f"MIT-{so['tap_cuoi'] + i:03d}C"; gop_y = None; kb = None
+        tom_tat_truoc = [{"ten": k["ten"], "tom_tat": k.get("tom_tat"), "thoai": [f"{x['ai']}: {x['chu']}" for x in k["cau"]]} for k in dang["kb"]]
+        hm_truoc = [h for k in dang["kb"] for h in k.get("hinh_moi") or []]
         for lan in range(5):  # viết → (luật máy, rẻ) → chấm; trượt thì sửa trên bản trước kèm lý do
             kb = T.viet_tap(so, kh, i, tom_tat_truoc, gop_y, kb)
-            hm_truoc = [h for x in them_kho for h in x["hinh"]]
             loi = T.kiem_luat(kb, nv_ok, giong_ok, kho, hm_truoc)
             if loi:
                 gop_y = loi; log(ma, "luật máy trả lại:", loi); continue
@@ -80,16 +88,18 @@ def sinh_kich_ban(so):
             gop_y = c.get("loi") or ["chưa đạt"]
         else:
             raise T.DungLai(f"{ma}: viết 5 lần chưa đạt — {gop_y}")
-        cham_ds.append(c.get("diem"))
-        ve, tk = G.dong_goi(ma, kb, tg, ve_truoc)
-        ve_truoc += ve; them_kho.append({"ma": ma, "kho": tk, "hinh": kb.get("hinh_moi") or []})
-        tom_tat_truoc.append({"ten": kb["ten"], "tom_tat": kb.get("tom_tat"), "thoai": [f"{x['ai']}: {x['chu']}" for x in kb["cau"]]})
-        ds_tap.append({"ma": ma, "ten": kb["ten"], "tom_tat": kb.get("tom_tat"), "ve": ve})
+        ve_truoc = [t for x in dang["tap"] for t in x["ve"]]
+        bang_truoc = {}
+        for x in dang["them_kho"]:
+            for nv, d in x["nhan_vat"].items():
+                bang_truoc.setdefault(nv, {}).update(d)
+        ve, tk = G.dong_goi(ma, kb, tg, ve_truoc, bang_truoc)
+        dang["tap"].append({"ma": ma, "ten": kb["ten"], "tom_tat": kb.get("tom_tat"), "ve": ve})
+        dang["them_kho"].append(tk); dang["kb"].append(kb); dang["diem_cham"].append(c.get("diem"))
+        dang["usd_kich_ban"] = round(dang.get("usd_kich_ban", 0) + T.tong_chi() - dang.get("_da_tinh", 0), 4); dang["_da_tinh"] = T.tong_chi()
         log(ma, kb["ten"], "· vẽ mới:", ve or "không")
-    dang = {"phan": phan, "ma_phan": f"MIT-PHAN{phan}", "ngay": ngay, "ke_hoach": kh, "tap": ds_tap, "them_kho": them_kho,
-            "nhan_vat_moi": {n["id"]: so["nhan_vat_moi"][n["id"]] for n in kh.get("nhan_vat_moi") or []},
-            "diem_cham": cham_ds, "usd_kich_ban": T.tong_chi()}
-    DANG.write_text(json.dumps(dang, ensure_ascii=False, indent=1))
+        luu(dang, f"NHÀ MÍT {ma}: kịch bản tự sinh")
+    dang["xong_kich_ban"] = True; dang.pop("_da_tinh", None)
     return dang
 
 
@@ -102,7 +112,7 @@ def dung_phan(dang):
             T.kiem_chot(); kq = chay_buoc(ma, "tai_san"); T.CHI["anh_giong"] += kq.get("usd") or 0
             if kq.get("trang_thai") != "xong":
                 raise T.DungLai(f"{ma}: vẽ/đọc lỗi ({kq.get('trang_thai')}) — xem phim/{ma}/log_tai_san.txt")
-        cat = G.cat_kho(ma, tk["kho"]); git_day(f"NHÀ MÍT {ma}: cất {len(cat)} hình vào kho")
+        cat = G.cat_kho(ma, tk); git_day(f"NHÀ MÍT {ma}: cất {len(cat)} hình vào kho")
     for t in dang["tap"]:  # dựng 3 tập (lần lượt, để log rõ ràng)
         if not da_xong(t["ma"], "dung"):
             kq = chay_buoc(t["ma"], "dung")
@@ -143,11 +153,11 @@ def ghi_so(dang):
 def main(che_do):
     so = json.loads(SO.read_text()); dong = {"luc": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z", "che_do": che_do}
     try:
-        if DANG.exists():
-            dang = json.loads(DANG.read_text()); log("Làm tiếp phần đang dở:", dang["ma_phan"])
-        else:
-            dang = sinh_kich_ban(so)
-            git_day(f"NHÀ MÍT {dang['ma_phan']}: kịch bản tự sinh 3 tập")
+        dang = json.loads(DANG.read_text()) if DANG.exists() else None
+        if dang:
+            log("Làm tiếp phần đang dở:", dang["ma_phan"], "— đã có", len(dang["tap"]), "tập")
+        if not dang or not dang.get("xong_kich_ban"):
+            dang = sinh_kich_ban(so, dang); luu(dang, f"NHÀ MÍT {dang['ma_phan']}: đủ kịch bản 3 tập")
         dong.update({"ma_phan": dang["ma_phan"], "ten": dang["ke_hoach"]["ten_phan"], "tap": [t["ma"] for t in dang["tap"]], "diem_cham": dang.get("diem_cham")})
         if che_do == "lam_tiep":
             kq = dung_phan(dang); ghi_so(dang); DANG.unlink()
@@ -157,6 +167,9 @@ def main(che_do):
             dong["ket_qua"] = "kich_ban_xong"
     except T.DungLai as e:
         dong.update({"ket_qua": "dung", "ly_do": str(e)}); log("DỪNG:", e)
+    except Exception as e:  # lỗi code: vẫn ghi nhật ký + chi phí đã tiêu rồi mới báo lỗi
+        import traceback; traceback.print_exc()
+        dong.update({"ket_qua": "dung", "ly_do": f"lỗi máy: {type(e).__name__}: {e}"})
     dong["usd_luot_nay"] = T.tong_chi(); dong["usd_gpt"] = round(T.CHI["gpt"], 4); dong["usd_anh_giong"] = round(T.CHI["anh_giong"], 4)
     dong["mo_hinh"] = sorted(T.DUNG)
     with open(NHAT_KY, "a") as f:

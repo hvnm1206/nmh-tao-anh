@@ -46,7 +46,7 @@ def yeu_cau_ve(h, tg, da_co):
                       + h["mo_ta_en"] + " No text."}
 
 
-def dong_goi(ma, kb, tg, ve_truoc):
+def dong_goi(ma, kb, tg, ve_truoc, bang_truoc=None):
     """kb: kịch bản máy viết (đã qua kiểm). ve_truoc: tên các hình đã đặt vẽ ở tập trước trong cùng phần (sẽ có trong kho lúc tập này chạy).
     Trả (tên các hình tập này phải vẽ, mô tả kho cần thêm)."""
     K = kho(); m = {c["id"]: f"l{i + 1:02d}" for i, c in enumerate(kb["cau"])}
@@ -82,7 +82,7 @@ def dong_goi(ma, kb, tg, ve_truoc):
         else:
             them_kho[h["loai"]].append(h["ten"])
     # bảng nét mặt của tập: kho + hình mới
-    bang = {i: dict(K["nhan_vat"].get(i, {})) for i in dung_nv}
+    bang = {i: {**K["nhan_vat"].get(i, {}), **(bang_truoc or {}).get(i, {})} for i in dung_nv}  # kho + hình đã đặt vẽ ở tập trước cùng phần
     for i, d in them_kho["nhan_vat"].items():
         bang.setdefault(i, {}).update(d)
     for h in (kb.get("hinh_moi") or []):

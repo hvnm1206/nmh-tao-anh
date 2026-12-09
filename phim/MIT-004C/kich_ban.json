@@ -1,46 +1,24 @@
 {
- "ten": "Ai cào áo bố?",
+ "ten": "Phong bì dưới thùng",
  "toc_do": 1,
  "kenh": {
   "ten": "Nhà Mít",
   "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
  },
  "nv": {
-  "bo": {
+  "bao_ve": {
+   "roi": [
+    "bao_ve_roi",
+    null,
+    null
+   ],
    "thuong": [
-    "bo",
+    "bao_ve",
     null,
     null
    ],
-   "dt": [
-    "bo_dt",
-    null,
-    null
-   ],
-   "hoang": [
-    "bo_hoang_mat_nghi",
-    null,
-    null
-   ]
-  },
-  "mit": {
-   "thuong": [
-    "mit",
-    null,
-    null
-   ],
-   "lo": [
-    "mit_lo_cup_tai",
-    null,
-    null
-   ],
-   "can": [
-    "mit_can",
-    null,
-    null
-   ],
-   "vui": [
-    "mit_vui",
+   "sung": [
+    "bao_ve_sung",
     null,
     null
    ]
@@ -52,7 +30,41 @@
     null
    ],
    "lo": [
-    "me_lo_me_gap",
+    "me_lo",
+    null,
+    null
+   ]
+  },
+  "mit": {
+   "ngui": [
+    "mit_ngui",
+    null,
+    null
+   ],
+   "thuong": [
+    "mit",
+    null,
+    null
+   ],
+   "sua": [
+    "mit_sua",
+    null,
+    null
+   ],
+   "lo": [
+    "mit_lo",
+    null,
+    null
+   ]
+  },
+  "khoi": {
+   "thuong": [
+    "khoi",
+    null,
+    null
+   ],
+   "khung": [
+    "khoi_khung",
     null,
     null
    ]
@@ -60,108 +72,109 @@
  },
  "loi": {
   "l01": {
-   "ai": "bo",
-   "chu": "Cái áo mới của bố xước thế này là sao?"
+   "ai": "bao_ve",
+   "chu": "Ơ, phong bì ban cư dân đâu rồi nhỉ?"
   },
   "l02": {
-   "ai": "bo",
-   "chu": "Mít! Lại mày đúng không?"
+   "ai": "me",
+   "chu": "Chú vừa cầm ở quầy mà, rơi đâu được?"
   },
   "l03": {
    "ai": "mit",
-   "chu": "Ơ... bố nhìn hằm hằm nhưng mắt vẫn hiền, mùi người nhà thôi mà.",
+   "chu": "Mùi giấy... chỗ xe đẩy vừa quệt. Mình nhớ mà.",
    "long": true
   },
   "l04": {
-   "ai": "mit",
-   "chu": "(Cụp tai, cúi đầu) Đừng quát nha, mình có làm gì đâu...",
-   "long": true
+   "ai": "me",
+   "chu": "Mít, thôi nào! Đừng bới hàng người ta."
   },
   "l05": {
-   "ai": "bo",
-   "chu": "Nhìn cái mặt biết tội kìa! Lần này bố phạt đấy."
-  },
-  "l06": {
-   "ai": "me",
-   "chu": "Ơ khoan! Nhìn này, lông mèo dính đầy áo. Bố bị cào trong phòng gửi đồ siêu thị rồi!"
-  },
-  "l07": {
-   "ai": "bo",
-   "chu": "Ờ... xin lỗi, Mít nhé... (nói nhỏ, ngượng)"
-  },
-  "l08": {
    "ai": "mit",
-   "chu": "Ơn trời, mình vẫn là chó ngoan!",
+   "chu": "Đúng chỗ này. Mùi giấy cũ còn đây. Mình vừa thấy mà.",
    "long": true
   },
-  "l09": {
+  "l06": {
+   "ai": "ke",
+   "chu": "Mít ép bụng xuống sàn, húc mép thùng rồi chặn lì trước khe."
+  },
+  "l07": {
+   "ai": "vong",
+   "chu": "Mít, giữ nguyên đi. Tao liều bật đèn nhé.",
+   "long": true
+  },
+  "l08": {
    "ai": "me",
-   "chu": "Ôi, group cư dân vừa vote mạnh lệnh cấm chó này..."
+   "chu": "Ơ, máy tự sáng à... khoan, dưới kia có góc phong bì!"
+  },
+  "l09": {
+   "ai": "bao_ve",
+   "chu": "Tìm thấy rồi! Giấy mời họp nuôi thú cưng tối Chủ nhật cơ à?"
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Cửa thang máy mở. Khôi ôm laptop bước ra, ngẩng lên rồi khựng lại."
   }
  },
  "canh": [
   {
    "kieu": "nv",
-   "nen": "phong_khach_c",
+   "nen": "sanh_c",
    "loi": [
     "l01",
     "l02",
-    "l03",
-    "l04",
-    "l05"
+    "l03"
    ],
    "nv": [
     {
-     "id": "bo",
-     "x": 700,
+     "id": "bao_ve",
+     "x": 520,
      "h": 640,
      "huong": "phai",
      "dong": [
       {
        "luc": "l01",
-       "kieu": "dung_len",
-       "tre": 0.15
-      },
-      {
-       "luc": "l02",
-       "kieu": "dung_len",
+       "kieu": "giat_minh",
        "tre": 0.15
       }
      ],
-     "bieu": "dt",
-     "doi": {
-      "l02": "hoang"
-     }
+     "bieu": "roi"
+    },
+    {
+     "id": "me",
+     "x": 1080,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "lac_dau",
+       "tre": 0.15
+      }
+     ]
     },
     {
      "id": "mit",
-     "x": 1300,
+     "x": 1500,
      "h": 330,
      "huong": "phai",
      "dong": [
       {
        "luc": "l03",
-       "kieu": "cui",
-       "tre": 0.15
-      },
-      {
-       "luc": "l04",
-       "kieu": "cui",
+       "kieu": "buoc_toi",
        "tre": 0.15
       }
      ],
-     "bieu": "can",
-     "doi": {
-      "l04": "lo"
-     }
+     "bieu": "ngui"
     }
    ],
    "hieu_ung": []
   },
   {
    "kieu": "nv",
-   "nen": "phong_khach_c",
+   "nen": "sanh_c",
    "loi": [
+    "l04",
+    "l05",
     "l06",
     "l07",
     "l08"
@@ -174,8 +187,13 @@
      "huong": "phai",
      "dong": [
       {
-       "luc": "l06",
-       "kieu": "dung_len",
+       "luc": "l04",
+       "kieu": "buoc_toi",
+       "tre": 0.15
+      },
+      {
+       "luc": "l08",
+       "kieu": "cui",
        "tre": 0.15
       }
      ],
@@ -188,52 +206,71 @@
      "huong": "phai",
      "dong": [
       {
-       "luc": "l08",
-       "kieu": "dung_len",
+       "luc": "l06",
+       "kieu": "ra_trai",
        "tre": 0.15
       }
      ],
-     "bieu": "lo",
+     "bieu": "sua",
      "doi": {
-      "l08": "vui"
+      "l05": "ngui",
+      "l06": "lo"
      }
     },
     {
-     "id": "bo",
+     "id": "bao_ve",
      "x": 1500,
      "h": 640,
      "huong": "phai",
      "dong": [
       {
-       "luc": "l07",
-       "kieu": "dung_len",
+       "luc": "l08",
+       "kieu": "cui",
        "tre": 0.15
       }
-     ]
+     ],
+     "bieu": "roi"
     }
    ],
    "hieu_ung": []
   },
   {
    "kieu": "nv",
-   "nen": "phong_khach_c",
+   "nen": "sanh_c",
    "loi": [
-    "l09"
+    "l09",
+    "l10"
    ],
    "nv": [
     {
-     "id": "me",
-     "x": 960,
+     "id": "bao_ve",
+     "x": 520,
      "h": 640,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "sung"
+    },
+    {
+     "id": "mit",
+     "x": 1080,
+     "h": 330,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "lo"
+    },
+    {
+     "id": "khoi",
+     "x": 1500,
+     "h": 650,
      "huong": "phai",
      "dong": [
       {
-       "luc": "l09",
-       "kieu": "dung_len",
+       "luc": "l10",
+       "kieu": "vao_trai",
        "tre": 0.15
       }
      ],
-     "bieu": "lo"
+     "bieu": "khung"
     }
    ],
    "hieu_ung": []

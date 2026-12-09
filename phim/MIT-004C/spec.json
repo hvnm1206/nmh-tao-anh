@@ -4,64 +4,77 @@
   "thu_muc": "nha_mit_chibi",
   "anh": [
    "bo",
-   "bo_dt",
    "me",
+   "me_lo",
    "mit",
-   "mit_can",
-   "mit_vui",
-   "phong_khach_c"
+   "mit_lo",
+   "mit_ngui",
+   "mit_sua",
+   "sanh_c"
   ]
  },
  "anh": [
   {
-   "ten": "mit_lo_cup_tai",
-   "size": "1536x1024",
-   "background": "transparent",
-   "tu": "mit",
-   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now MÍT, a blue merle corgi, ears drooped low, big eyes looking down, guilty but sad. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
-  },
-  {
-   "ten": "bo_hoang_mat_nghi",
+   "ten": "bao_ve",
    "size": "1024x1536",
    "background": "transparent",
    "tu": "bo",
-   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now BỐ, Vietnamese man about 52, engineer, face sharp with suspicion, eyebrows furrowed, mouth tight. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+   "prompt": "Use the reference ONLY for art style. Draw a DIFFERENT character, a chibi HUMAN: CHÚ BẢO VỆ, a kind Vietnamese apartment security guard about 45, light-blue uniform shirt with a badge, matching cap, dark trousers, a walkie-talkie on his belt. Friendly tired smile. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
   },
   {
-   "ten": "me_lo_me_gap",
+   "ten": "khoi",
    "size": "1024x1536",
    "background": "transparent",
-   "tu": "me",
-   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now MẸ, Vietnamese woman about 50, face surprised and worried, mouth open, one brow raised. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+   "tu": "bo",
+   "prompt": "Use the reference ONLY for art style. Draw a DIFFERENT character, a chibi HUMAN: KHÔI, a quiet Vietnamese young man about 25, slightly messy black hair, calm sleepy eyes, big over-ear headphones resting around his neck, dark grey hoodie, black jeans, white sneakers, holding a thin laptop under one arm. Calm neutral expression. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "bao_ve_roi",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bao_ve",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now CHU BAO VE, chibi anxious flustered expression, sweaty forehead, raised eyebrows, worried open mouth, slightly hunched in light-blue security uniform with cap and walkie-talkie. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "bao_ve_sung",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bao_ve",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now CHU BAO VE, chibi relieved and surprised expression, eyes widened with joy, open smile, holding a recovered brown envelope in his hand, light-blue security uniform and cap. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "khoi_khung",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "khoi",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now KHOI, chibi sudden frozen surprise, sleepy eyes widened, lips slightly parted, stiff posture, black messy hair, dark grey hoodie, headphones around neck, thin laptop under one arm. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
   }
  ],
  "giong": [
   {
    "ten": "l01",
-   "ai": "bo",
-   "text": "Cái áo mới của bố xước thế này là sao?",
+   "ai": "bao_ve",
+   "text": "Ơ, phong bì ban cư dân đâu rồi nhỉ?",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Charon",
-    "hz": 118
+    "giong": "Alnilam"
    }
   },
   {
    "ten": "l02",
-   "ai": "bo",
-   "text": "Mít! Lại mày đúng không?",
+   "ai": "me",
+   "text": "Chú vừa cầm ở quầy mà, rơi đâu được?",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Charon",
-    "hz": 118
+    "giong": "Kore"
    }
   },
   {
    "ten": "l03",
    "ai": "mit",
-   "text": "Ơ... bố nhìn hằm hằm nhưng mắt vẫn hiền, mùi người nhà thôi mà.",
+   "text": "Mùi giấy... chỗ xe đẩy vừa quệt. Mình nhớ mà.",
    "google": {
     "toc_do": 1.03,
     "cao_do": 1,
@@ -71,51 +84,18 @@
   },
   {
    "ten": "l04",
-   "ai": "mit",
-   "text": "(Cụp tai, cúi đầu) Đừng quát nha, mình có làm gì đâu...",
+   "ai": "me",
+   "text": "Mít, thôi nào! Đừng bới hàng người ta.",
    "google": {
-    "toc_do": 1.03,
+    "toc_do": 1,
     "cao_do": 1,
-    "giong": "Leda",
-    "hz": 285
+    "giong": "Kore"
    }
   },
   {
    "ten": "l05",
-   "ai": "bo",
-   "text": "Nhìn cái mặt biết tội kìa! Lần này bố phạt đấy.",
-   "google": {
-    "toc_do": 1,
-    "cao_do": 1,
-    "giong": "Charon",
-    "hz": 118
-   }
-  },
-  {
-   "ten": "l06",
-   "ai": "me",
-   "text": "Ơ khoan! Nhìn này, lông mèo dính đầy áo. Bố bị cào trong phòng gửi đồ siêu thị rồi!",
-   "google": {
-    "toc_do": 1,
-    "cao_do": 1,
-    "giong": "Kore"
-   }
-  },
-  {
-   "ten": "l07",
-   "ai": "bo",
-   "text": "Ờ... xin lỗi, Mít nhé... (nói nhỏ, ngượng)",
-   "google": {
-    "toc_do": 1,
-    "cao_do": 1,
-    "giong": "Charon",
-    "hz": 118
-   }
-  },
-  {
-   "ten": "l08",
    "ai": "mit",
-   "text": "Ơn trời, mình vẫn là chó ngoan!",
+   "text": "Đúng chỗ này. Mùi giấy cũ còn đây. Mình vừa thấy mà.",
    "google": {
     "toc_do": 1.03,
     "cao_do": 1,
@@ -124,13 +104,53 @@
    }
   },
   {
-   "ten": "l09",
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Mít ép bụng xuống sàn, húc mép thùng rồi chặn lì trước khe.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "vong",
+   "text": "Mít, giữ nguyên đi. Tao liều bật đèn nhé.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l08",
    "ai": "me",
-   "text": "Ôi, group cư dân vừa vote mạnh lệnh cấm chó này...",
+   "text": "Ơ, máy tự sáng à... khoan, dưới kia có góc phong bì!",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
     "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "bao_ve",
+   "text": "Tìm thấy rồi! Giấy mời họp nuôi thú cưng tối Chủ nhật cơ à?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Alnilam"
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Cửa thang máy mở. Khôi ôm laptop bước ra, ngẩng lên rồi khựng lại.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
    }
   }
  ]

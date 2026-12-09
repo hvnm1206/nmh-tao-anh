@@ -72,9 +72,261 @@
   "mach_mua_sau": "Bước 2: lệnh cấm chó không còn chỉ là tờ giấy dọa nữa; ban cư dân đã chốt lịch họp lấy ý kiến tối Chủ nhật, nghĩa là việc cấm nuôi chó đang bước vào quy trình thật."
  },
  "nhan_vat_moi": {},
- "tap": [],
- "them_kho": [],
- "kb": [],
- "diem_cham": [],
- "xong_kich_ban": false
+ "tap": [
+  {
+   "ma": "MIT-004C",
+   "ten": "Phong bì dưới thùng",
+   "tom_tat": "Ở sảnh chung cư, chú bảo vệ cuống lên vì làm thất lạc phong bì của ban cư dân. Mít nhớ rõ mình vừa thấy phong bì bị xe đẩy quệt lọt dưới thùng nước, nhưng lao vào chỉ chỗ lại bị tưởng đang phá hàng. Khi Vòng liều làm điện thoại của Mẹ tự bật đèn pin, góc phong bì lộ ra — và bên trong là giấy mời họp về quy định nuôi thú cưng.",
+   "ve": [
+    "bao_ve",
+    "khoi",
+    "bao_ve_roi",
+    "bao_ve_sung",
+    "khoi_khung"
+   ]
+  }
+ ],
+ "them_kho": [
+  {
+   "nhan_vat": {
+    "bao_ve": {
+     "thuong": "bao_ve",
+     "roi": "bao_ve_roi",
+     "sung": "bao_ve_sung"
+    },
+    "khoi": {
+     "thuong": "khoi",
+     "khung": "khoi_khung"
+    }
+   },
+   "nen": [],
+   "tranh": [],
+   "mo_ta": {
+    "bao_ve": "chú bảo vệ dáng bình thường",
+    "khoi": "Khôi dáng bình thường",
+    "bao_ve_roi": "CHU BAO VE, chibi anxious flustered expression, sweaty forehead, raised eyebrows, worried open mouth, slightly hunched in light-blue security uniform with cap and walkie-talkie.",
+    "bao_ve_sung": "CHU BAO VE, chibi relieved and surprised expression, eyes widened with joy, open smile, holding a recovered brown envelope in his hand, light-blue security uniform and cap.",
+    "khoi_khung": "KHOI, chibi sudden frozen surprise, sleepy eyes widened, lips slightly parted, stiff posture, black messy hair, dark grey hoodie, headphones around neck, thin laptop under one arm."
+   }
+  }
+ ],
+ "kb": [
+  {
+   "ten": "Phong bì dưới thùng",
+   "tom_tat": "Ở sảnh chung cư, chú bảo vệ cuống lên vì làm thất lạc phong bì của ban cư dân. Mít nhớ rõ mình vừa thấy phong bì bị xe đẩy quệt lọt dưới thùng nước, nhưng lao vào chỉ chỗ lại bị tưởng đang phá hàng. Khi Vòng liều làm điện thoại của Mẹ tự bật đèn pin, góc phong bì lộ ra — và bên trong là giấy mời họp về quy định nuôi thú cưng.",
+   "cau": [
+    {
+     "id": "c1",
+     "ai": "bao_ve",
+     "chu": "Ơ, phong bì ban cư dân đâu rồi nhỉ?",
+     "rung": false
+    },
+    {
+     "id": "c2",
+     "ai": "me",
+     "chu": "Chú vừa cầm ở quầy mà, rơi đâu được?",
+     "rung": false
+    },
+    {
+     "id": "c3",
+     "ai": "mit",
+     "chu": "Mùi giấy... chỗ xe đẩy vừa quệt. Mình nhớ mà.",
+     "rung": false
+    },
+    {
+     "id": "c4",
+     "ai": "me",
+     "chu": "Mít, thôi nào! Đừng bới hàng người ta.",
+     "rung": false
+    },
+    {
+     "id": "c5",
+     "ai": "mit",
+     "chu": "Đúng chỗ này. Mùi giấy cũ còn đây. Mình vừa thấy mà.",
+     "rung": false
+    },
+    {
+     "id": "c6",
+     "ai": "ke",
+     "chu": "Mít ép bụng xuống sàn, húc mép thùng rồi chặn lì trước khe.",
+     "rung": false
+    },
+    {
+     "id": "c7",
+     "ai": "vong",
+     "chu": "Mít, giữ nguyên đi. Tao liều bật đèn nhé.",
+     "rung": false
+    },
+    {
+     "id": "c8",
+     "ai": "me",
+     "chu": "Ơ, máy tự sáng à... khoan, dưới kia có góc phong bì!",
+     "rung": false
+    },
+    {
+     "id": "c9",
+     "ai": "bao_ve",
+     "chu": "Tìm thấy rồi! Giấy mời họp nuôi thú cưng tối Chủ nhật cơ à?",
+     "rung": false
+    },
+    {
+     "id": "c10",
+     "ai": "ke",
+     "chu": "Cửa thang máy mở. Khôi ôm laptop bước ra, ngẩng lên rồi khựng lại.",
+     "rung": false
+    }
+   ],
+   "canh": [
+    {
+     "kieu": "nv",
+     "nen": "sanh_c",
+     "cau": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "nv": [
+      {
+       "id": "bao_ve",
+       "bieu": "roi",
+       "dong": [
+        {
+         "cau": "c1",
+         "kieu": "giat_minh"
+        }
+       ]
+      },
+      {
+       "id": "me",
+       "bieu": "thuong",
+       "dong": [
+        {
+         "cau": "c2",
+         "kieu": "lac_dau"
+        }
+       ]
+      },
+      {
+       "id": "mit",
+       "bieu": "ngui",
+       "dong": [
+        {
+         "cau": "c3",
+         "kieu": "buoc_toi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kieu": "nv",
+     "nen": "sanh_c",
+     "cau": [
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+     ],
+     "nv": [
+      {
+       "id": "me",
+       "bieu": "lo",
+       "dong": [
+        {
+         "cau": "c4",
+         "kieu": "buoc_toi"
+        },
+        {
+         "cau": "c8",
+         "kieu": "cui"
+        }
+       ]
+      },
+      {
+       "id": "mit",
+       "bieu": "sua",
+       "doi": {
+        "c5": "ngui",
+        "c6": "lo"
+       },
+       "dong": [
+        {
+         "cau": "c6",
+         "kieu": "ra_trai"
+        }
+       ]
+      },
+      {
+       "id": "bao_ve",
+       "bieu": "roi",
+       "dong": [
+        {
+         "cau": "c8",
+         "kieu": "cui"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kieu": "nv",
+     "nen": "sanh_c",
+     "cau": [
+      "c9",
+      "c10"
+     ],
+     "nv": [
+      {
+       "id": "bao_ve",
+       "bieu": "sung"
+      },
+      {
+       "id": "mit",
+       "bieu": "lo"
+      },
+      {
+       "id": "khoi",
+       "bieu": "khung",
+       "dong": [
+        {
+         "cau": "c10",
+         "kieu": "vao_trai"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "hinh_moi": [
+    {
+     "ten": "bao_ve_roi",
+     "loai": "net_mat",
+     "nv": "bao_ve",
+     "bieu": "roi",
+     "mo_ta_en": "CHU BAO VE, chibi anxious flustered expression, sweaty forehead, raised eyebrows, worried open mouth, slightly hunched in light-blue security uniform with cap and walkie-talkie."
+    },
+    {
+     "ten": "bao_ve_sung",
+     "loai": "net_mat",
+     "nv": "bao_ve",
+     "bieu": "sung",
+     "mo_ta_en": "CHU BAO VE, chibi relieved and surprised expression, eyes widened with joy, open smile, holding a recovered brown envelope in his hand, light-blue security uniform and cap."
+    },
+    {
+     "ten": "khoi_khung",
+     "loai": "net_mat",
+     "nv": "khoi",
+     "bieu": "khung",
+     "mo_ta_en": "KHOI, chibi sudden frozen surprise, sleepy eyes widened, lips slightly parted, stiff posture, black messy hair, dark grey hoodie, headphones around neck, thin laptop under one arm."
+    }
+   ]
+  }
+ ],
+ "diem_cham": [
+  10
+ ],
+ "xong_kich_ban": false,
+ "usd_kich_ban": 0.3423,
+ "_da_tinh": 0.3423
 }

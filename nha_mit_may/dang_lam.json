@@ -849,7 +849,6 @@
   10,
   10
  ],
- "xong_kich_ban": false,
- "usd_kich_ban": 0.7312,
- "_da_tinh": 0.7312
+ "xong_kich_ban": true,
+ "usd_kich_ban": 0.7312
 }

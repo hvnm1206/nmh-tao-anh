@@ -244,10 +244,10 @@
  },
  "the": {
   "nhom": "LỜI BÌNH",
-  "tieu_de": "Ít đơn, chủ còn tự xoay để giao đúng hẹn.",
-  "doan": "Đơn tăng nhanh hơn sức đội ngũ, khách cũ cũng phải chờ rồi không quay lại. Đó là chỗ dễ hụt của tăng trưởng bền vững: doanh số đi trước, còn khả năng giữ lời với khách không theo kịp.",
+  "tieu_de": "Ép lớn nhanh hơn sức mình có thể làm hỏng cả những gì đang có.",
+  "doan": "Cốt lõi của tăng trưởng bền vững là quy mô lớn lên cùng năng lực. Thúc doanh số hay mở rộng khi đội ngũ và quy trình chưa đủ sức, doanh nghiệp có thể mất cả những khách hàng từng gắn bó.",
   "lien_he": "Liên hệ quản trị: tăng trưởng bền vững — Sustainable growth: quy mô lớn lên cùng năng lực tổ chức",
-  "hoi": "Nếu đơn tăng gấp đôi, lời hẹn nào với khách dễ vỡ trước?",
+  "hoi": "",
   "khai_niem": "tăng trưởng bền vững",
   "ban_do": {
    "vi": "M",
@@ -301,8 +301,7 @@
    ]
   },
   "loi": [
-   "t01",
-   "t02"
+   "bmxfobh1y_1"
   ]
  }
 }

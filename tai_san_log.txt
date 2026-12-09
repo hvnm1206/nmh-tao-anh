@@ -115,4 +115,4 @@ mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o
 dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
 có rồi bo_trang_fb/tai_san/bia.png
 có rồi bo_trang_fb/tai_san/dai_dien.png
-tạo bo_trang_fb/tai_san/bia2.png 22.9s {"input_tokens":408,"input_tokens_details":{"image_tokens":0,"text_tokens":408},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1540}
+có rồi bo_trang_fb/tai_san/bia2.png

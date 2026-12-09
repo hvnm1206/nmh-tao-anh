@@ -1,1 +1,1 @@
-{"buoc":"tai_san","trang_thai":"dang_chay","run":"48246758532","luc":"2026-12-09T06:50:02Z"}
+{"buoc": "tai_san", "trang_thai": "xong", "run": "48246758532", "luc": "2026-12-09T06:50:39Z", "thieu": [], "so_anh": 1, "so_giong": 10, "usage_anh": [{"input_tokens": 3273, "input_tokens_details": {"image_tokens": 3072, "text_tokens": 201}, "output_tokens": 1132, "output_tokens_details": {"image_tokens": 1132, "text_tokens": 0}, "total_tokens": 4405}], "ky_tu_giong": 553, "usd": 0.0761}

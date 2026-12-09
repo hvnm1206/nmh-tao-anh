@@ -1,0 +1,24 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/MIT-002C/tai_san/mit.png 17.6s {"input_tokens":240,"input_tokens_details":{"image_tokens":0,"text_tokens":240},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1372}
+tạo phim/MIT-002C/tai_san/mit_ngui.png 19.6s {"input_tokens":1745,"input_tokens_details":{"image_tokens":1536,"text_tokens":209},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2877}
+tạo phim/MIT-002C/tai_san/mit_lo.png 17.1s {"input_tokens":1742,"input_tokens_details":{"image_tokens":1536,"text_tokens":206},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2874}
+tạo phim/MIT-002C/tai_san/mit_can.png 23.9s {"input_tokens":1757,"input_tokens_details":{"image_tokens":1536,"text_tokens":221},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2889}
+tạo phim/MIT-002C/tai_san/bo.png 18.6s {"input_tokens":1769,"input_tokens_details":{"image_tokens":1536,"text_tokens":233},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2901}
+tạo phim/MIT-002C/tai_san/bo_hoang.png 18.4s {"input_tokens":1746,"input_tokens_details":{"image_tokens":1536,"text_tokens":210},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2878}
+tạo phim/MIT-002C/tai_san/bac_tu.png 21.5s {"input_tokens":1781,"input_tokens_details":{"image_tokens":1536,"text_tokens":245},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2913}
+tạo phim/MIT-002C/tai_san/bac_tu_met.png 22.4s {"input_tokens":1763,"input_tokens_details":{"image_tokens":1536,"text_tokens":227},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2895}
+tạo phim/MIT-002C/tai_san/sanh_c.png 18.3s {"input_tokens":1738,"input_tokens_details":{"image_tokens":1536,"text_tokens":202},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2870}
+tạo phim/MIT-002C/tai_san/thang_c.png 19.6s {"input_tokens":1726,"input_tokens_details":{"image_tokens":1536,"text_tokens":190},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2858}
+tạo phim/MIT-002C/tai_san/c_khe_cua_c.png 22.5s {"input_tokens":3282,"input_tokens_details":{"image_tokens":3072,"text_tokens":210},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4414}
+giọng phim/MIT-002C/tai_san/l01.wav Algenib
+giọng phim/MIT-002C/tai_san/l02.wav Charon
+giọng phim/MIT-002C/tai_san/l03.wav Leda
+giọng phim/MIT-002C/tai_san/l04.wav Sulafat
+giọng phim/MIT-002C/tai_san/l05.wav Algenib
+giọng phim/MIT-002C/tai_san/l06.wav Leda
+giọng phim/MIT-002C/tai_san/l07.wav Sulafat
+giọng phim/MIT-002C/tai_san/l08.wav Algenib
+giọng phim/MIT-002C/tai_san/l09.wav Charon
+giọng phim/MIT-002C/tai_san/l10.wav Leda
+giọng phim/MIT-002C/tai_san/l11.wav Sulafat

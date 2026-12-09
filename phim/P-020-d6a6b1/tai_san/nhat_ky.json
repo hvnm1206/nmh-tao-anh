@@ -262,5 +262,12 @@
   "ten": "t02",
   "ky_tu": 56,
   "giay": 0.563
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "bmxfobh1y_1",
+  "ky_tu": 249,
+  "giay": 1.976
  }
 ]

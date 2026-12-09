@@ -1,0 +1,87 @@
+givemotion: 1920x1080 24fps 38.88s (933 frames) → /tmp/goc.mp4.dung/hinh.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    3%  26/933 frames  25.9 fps  eta 35s
+    5%  51/933 frames  25.3 fps  eta 35s
+    8%  73/933 frames  24.1 fps  eta 36s
+   11%  99/933 frames  24.5 fps  eta 34s
+   14%  128/933 frames  25.3 fps  eta 32s
+   17%  156/933 frames  25.6 fps  eta 30s
+   20%  185/933 frames  26.0 fps  eta 29s
+   22%  209/933 frames  25.6 fps  eta 28s
+   26%  242/933 frames  26.2 fps  eta 26s
+   29%  273/933 frames  26.5 fps  eta 25s
+   32%  300/933 frames  26.5 fps  eta 24s
+   35%  328/933 frames  26.6 fps  eta 23s
+   38%  356/933 frames  26.6 fps  eta 22s
+   41%  379/933 frames  26.2 fps  eta 21s
+   43%  405/933 frames  26.2 fps  eta 20s
+   47%  434/933 frames  26.3 fps  eta 19s
+   50%  463/933 frames  26.4 fps  eta 18s
+   53%  492/933 frames  26.5 fps  eta 17s
+   56%  521/933 frames  26.6 fps  eta 15s
+   59%  550/933 frames  26.7 fps  eta 14s
+   61%  572/933 frames  26.5 fps  eta 14s
+   65%  603/933 frames  26.6 fps  eta 12s
+   67%  629/933 frames  26.6 fps  eta 11s
+   70%  657/933 frames  26.6 fps  eta 10s
+   73%  684/933 frames  26.6 fps  eta 9s
+   76%  711/933 frames  26.6 fps  eta 8s
+   79%  739/933 frames  26.6 fps  eta 7s
+   82%  763/933 frames  26.5 fps  eta 6s
+   85%  791/933 frames  26.6 fps  eta 5s
+   88%  820/933 frames  26.6 fps  eta 4s
+   91%  845/933 frames  26.6 fps  eta 3s
+   93%  872/933 frames  26.6 fps  eta 2s
+   96%  899/933 frames  26.6 fps  eta 1s
+   99%  924/933 frames  26.5 fps  eta 0s
+  100%  933/933 frames  26.1 fps  eta 0s
+done in 47.4s (19.7 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh.mp4
+givemotion: 1920x1080 24fps 38.88s (933 frames) → /tmp/goc.mp4.dung/hinh_doc.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    2%  18/933 frames  17.4 fps  eta 52s
+    5%  42/933 frames  20.5 fps  eta 43s
+    7%  65/933 frames  21.3 fps  eta 41s
+   10%  90/933 frames  22.0 fps  eta 38s
+   12%  116/933 frames  22.6 fps  eta 36s
+   15%  142/933 frames  23.1 fps  eta 34s
+   18%  168/933 frames  23.4 fps  eta 33s
+   21%  192/933 frames  23.5 fps  eta 32s
+   23%  218/933 frames  23.7 fps  eta 30s
+   26%  243/933 frames  23.7 fps  eta 29s
+   28%  265/933 frames  23.5 fps  eta 28s
+   32%  294/933 frames  23.9 fps  eta 27s
+   34%  317/933 frames  23.8 fps  eta 26s
+   37%  342/933 frames  23.8 fps  eta 25s
+   39%  368/933 frames  24.0 fps  eta 24s
+   42%  393/933 frames  24.0 fps  eta 23s
+   45%  418/933 frames  23.9 fps  eta 22s
+   47%  441/933 frames  23.9 fps  eta 21s
+   50%  464/933 frames  23.8 fps  eta 20s
+   52%  489/933 frames  23.7 fps  eta 19s
+   55%  509/933 frames  23.5 fps  eta 18s
+   58%  540/933 frames  23.9 fps  eta 16s
+   61%  567/933 frames  24.0 fps  eta 15s
+   63%  592/933 frames  24.0 fps  eta 14s
+   66%  615/933 frames  23.9 fps  eta 13s
+   69%  643/933 frames  24.0 fps  eta 12s
+   72%  668/933 frames  24.0 fps  eta 11s
+   74%  693/933 frames  24.1 fps  eta 10s
+   77%  715/933 frames  24.0 fps  eta 9s
+   79%  734/933 frames  23.8 fps  eta 8s
+   81%  754/933 frames  23.7 fps  eta 8s
+   83%  779/933 frames  23.7 fps  eta 7s
+   86%  799/933 frames  23.5 fps  eta 6s
+   88%  818/933 frames  23.4 fps  eta 5s
+   90%  838/933 frames  23.3 fps  eta 4s
+   92%  855/933 frames  23.1 fps  eta 3s
+   94%  875/933 frames  23.0 fps  eta 3s
+   96%  897/933 frames  23.0 fps  eta 2s
+   98%  917/933 frames  22.9 fps  eta 1s
+  100%  933/933 frames  22.6 fps  eta 0s
+done in 44.3s (21.1 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh_doc.mp4
+giọng me: Kore gốc 233 Hz → 233 Hz (mục tiêu -), cao độ ×1.00
+giọng ke: Sulafat gốc 233 Hz → 233 Hz (mục tiêu -), cao độ ×1.00
+giọng vong: Despina gốc 231 Hz → 231 Hz (mục tiêu -), cao độ ×1.00
+giọng mit: Leda gốc 242 Hz → 285 Hz (mục tiêu 285), cao độ ×1.18
+KIỂM PHÂN BIỆT GIỌNG: CẢNH BÁO các vai gần nhau [('vong', 'me', 1.01), ('me', 'ke', 1.0)]
+tong 38.9s, 5 cảnh, 11 câu
+xong /tmp/goc.mp4
+xong bản dọc /tmp/MIT-001C-doc.mp4 12 khung chữ

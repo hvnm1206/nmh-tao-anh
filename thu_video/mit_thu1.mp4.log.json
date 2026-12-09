@@ -1,0 +1,82 @@
+[
+ {
+  "duong": "vertex",
+  "model": "veo-3.1-lite-generate-preview",
+  "http": 401,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"Request is missing required authentication credential. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.\",\n    \"status\": \"UNAUTHENTICATED\",\n "
+  }
+ },
+ {
+  "duong": "vertex",
+  "model": "veo-3.1-lite-generate-001",
+  "http": 401,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"Request is missing required authentication credential. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.\",\n    \"status\": \"UNAUTHENTICATED\",\n "
+  }
+ },
+ {
+  "duong": "vertex",
+  "model": "veo-3.1-fast-generate-001",
+  "http": 401,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"Request is missing required authentication credential. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.\",\n    \"status\": \"UNAUTHENTICATED\",\n "
+  }
+ },
+ {
+  "duong": "vertex",
+  "model": "veo-3.1-fast-generate-preview",
+  "http": 401,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"Request is missing required authentication credential. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.\",\n    \"status\": \"UNAUTHENTICATED\",\n "
+  }
+ },
+ {
+  "duong": "vertex",
+  "model": "veo-3.0-fast-generate-001",
+  "http": 401,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"Request is missing required authentication credential. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.\",\n    \"status\": \"UNAUTHENTICATED\",\n "
+  }
+ },
+ {
+  "duong": "gemini",
+  "model": "veo-3.1-lite-generate-preview",
+  "http": 403,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Permission denied on the service.\",\n    \"status\": \"PERMISSION_DENIED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_DENIED\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n  "
+  }
+ },
+ {
+  "duong": "gemini",
+  "model": "veo-3.1-lite-generate-001",
+  "http": 403,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Permission denied on the service.\",\n    \"status\": \"PERMISSION_DENIED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_DENIED\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n  "
+  }
+ },
+ {
+  "duong": "gemini",
+  "model": "veo-3.1-fast-generate-001",
+  "http": 403,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Permission denied on the service.\",\n    \"status\": \"PERMISSION_DENIED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_DENIED\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n  "
+  }
+ },
+ {
+  "duong": "gemini",
+  "model": "veo-3.1-fast-generate-preview",
+  "http": 403,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Permission denied on the service.\",\n    \"status\": \"PERMISSION_DENIED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_DENIED\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n  "
+  }
+ },
+ {
+  "duong": "gemini",
+  "model": "veo-3.0-fast-generate-001",
+  "http": 403,
+  "tra_loi": {
+   "loi": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Permission denied on the service.\",\n    \"status\": \"PERMISSION_DENIED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_DENIED\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n  "
+  }
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "_ghi_chu": "Sổ nhân quả NHÀ MÍT: trạng thái thế giới sau phần mới nhất. Máy đọc trước mỗi lượt và ghi lại sau mỗi phần. Khởi tạo từ Phần 1 (dựng tay, 09/12/2026).",
+ "phan_cuoi": 1,
+ "tap_cuoi": 3,
+ "ngay_phan_cuoi": "2026-12-09",
+ "tom_tat_phan": [
+  {"phan": 1, "ten": "Ba mươi nghìn", "ngay": "2026-12-09", "tap": [
+   {"ma": "MIT-001C", "tom_tat": "Mẹ đọc thông báo ban quản trị định cấm nuôi chó từ mùng 1 Tết. Mít ngửi thấy mẹ toát mồ hôi lạnh. Mẹ mua cho Mít chiếc vòng cổ ở hiệu đồ cũ giá 30 nghìn. Đêm đó vòng khởi động, nói chuyện với Mít, bảo phải tìm ra ai viết tờ thông báo; viên đá lóe đỏ."},
+   {"ma": "MIT-002C", "tom_tat": "Bác Tư tầng 12 dọa báo phường nếu còn thấy con chó. Mít ngửi thấy bác có mùi lạ, tay run. Trong thang máy Mít ngoạm gấu quần bác khi bác định ra, bị mắng là chó dữ. Cửa thang khép lại."},
+   {"ma": "MIT-003C", "tom_tat": "Mít sủa không ngừng; vòng dùng điện thoại của bố gọi bảo vệ bằng một giọng đàn ông lạ. Bảo vệ đến kịp: bác Tư tụt đường huyết, uống cốc nước đường là tỉnh. Cả tòa bảo bác Tư số đỏ. Bác Tư không giơ chổi với Mít nữa. Vòng nhận ra giọng đàn ông vừa tự bật ra là giọng chủ cũ của nó."}
+  ]}
+ ],
+ "nguoi": {
+  "me": {"xuat_hien": true, "quan_he_voi_mit": "thương Mít; lo lệnh cấm; người mua vòng cổ"},
+  "bo": {"xuat_hien": true, "quan_he_voi_mit": "nghiêm, hay quát Mít; ngơ ngác vì máy mình tự gọi điện"},
+  "khoi": {"xuat_hien": false, "quan_he_voi_mit": "chưa xuất hiện"},
+  "tun": {"xuat_hien": false, "quan_he_voi_mit": "chưa xuất hiện"},
+  "bac_tu": {"xuat_hien": true, "quan_he_voi_mit": "ghét chó → dịu đi một nấc (không giơ chổi nữa) sau khi được cứu, nhưng không biết Mít cứu mình"},
+  "bao_ve": {"xuat_hien": true, "quan_he_voi_mit": "chưa tiếp xúc trực tiếp; là người đến cứu bác Tư"}
+ },
+ "da_dung": [
+  {"tap": "MIT-001C", "nguoi": "me", "be_tac": "thông báo cấm nuôi chó", "nang_luc": "mui_cang_thang", "cong_cu_vong": "chưa dùng"},
+  {"tap": "MIT-002C", "nguoi": "bac_tu", "be_tac": "tụt đường huyết trong thang máy", "nang_luc": "mui_tut_duong_huyet", "cong_cu_vong": "chưa dùng"},
+  {"tap": "MIT-003C", "nguoi": "bac_tu", "be_tac": "ngã ở hành lang tầng 12", "nang_luc": "mui_tut_duong_huyet", "cong_cu_vong": "gọi điện bằng điện thoại của bố, giọng lạ"}
+ ],
+ "cong_cu_vong_da_mo": ["nói chuyện riêng với Mít", "viên đá đổi màu (xanh/đỏ)", "gọi điện bằng điện thoại trong nhà, bật ra một giọng đàn ông lạ"],
+ "moc_mo": [
+  "Lệnh cấm nuôi chó từ mùng 1 Tết vẫn treo; chưa biết ai đứng sau tờ thông báo.",
+  "Vòng nhận ra giọng đàn ông tự bật ra là giọng chủ cũ của nó.",
+  "Bác Tư đã dịu một nấc nhưng vẫn là trưởng ban cư dân, chưa rõ thái độ với lệnh cấm."
+ ],
+ "mach_mua": "Bước 1: thông báo cấm chó vừa dán; một người phản đối nhiều nhất (bác Tư) bắt đầu dịu."
+}

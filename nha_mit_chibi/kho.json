@@ -1,0 +1,40 @@
+{
+ "_ghi_chu": "Danh mục kho hình NHÀ MÍT. Máy đọc file này để biết nhân vật nào có nét mặt nào; cảnh nền/cảnh tranh ở mục 'canh'. Vẽ thêm hình thì thêm dòng ở đây.",
+ "nhan_vat": {
+  "mit": {
+   "thuong": "mit",
+   "ngui": "mit_ngui",
+   "lo": "mit_lo",
+   "can": "mit_can",
+   "vui": "mit_vui",
+   "sua": "mit_sua"
+  },
+  "bo": {
+   "thuong": "bo",
+   "hoang": "bo_hoang",
+   "dt": "bo_dt"
+  },
+  "bac_tu": {
+   "thuong": "bac_tu",
+   "met": "bac_tu_met",
+   "diu": "bac_tu_diu"
+  },
+  "me": {
+   "thuong": "me",
+   "lo": "me_lo"
+  }
+ },
+ "canh": {
+  "nen": [
+   "sanh_c",
+   "thang_c",
+   "phong_khach_c"
+  ],
+  "tranh": [
+   "c_dem_c",
+   "c_vong_do_c",
+   "c_khe_cua_c",
+   "c_bao_ve_c"
+  ]
+ }
+}

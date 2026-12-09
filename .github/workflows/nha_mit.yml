@@ -1,0 +1,31 @@
+# Máy NHÀ MÍT — mỗi lượt sinh trọn 1 phần (3 tập + bản ghép ~2 phút), không cần người nhập.
+#   che_do=lam_tiep : làm tiếp phần đang dở (nếu có) hoặc tự sinh phần mới → vẽ/đọc → dựng → ghép → ghi sổ
+#   che_do=kich_ban : chỉ sinh + kiểm kịch bản 3 tập (không vẽ, không dựng); lượt lam_tiep sau dùng lại kịch bản này
+# Chỉ thêm nha_mit_may/, nha_mit_chibi/ và phim/MIT-xxx; không sửa gì của dây chuyền Ngụ ngôn Quản trị.
+# Không trần chi phí (anh Hải chốt 09/12/2026); chỉ có chốt an toàn chống lỗi lặp: 1 lượt > 3 USD thì dừng.
+name: nha_mit
+on:
+  workflow_dispatch:
+    inputs:
+      che_do: { description: 'lam_tiep | kich_ban', required: true, default: 'lam_tiep' }
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: nha_mit
+  cancel-in-progress: false
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chạy máy NHÀ MÍT
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          CHE_DO: ${{ inputs.che_do }}
+        run: |
+          [[ "$CHE_DO" == lam_tiep || "$CHE_DO" == kich_ban ]] || { echo "chế độ không hợp lệ"; exit 1; }
+          git config user.name "nmh-nha-mit"; git config user.email "nmh-bot@users.noreply.github.com"
+          cd nha_mit_may && python3 chay.py "$CHE_DO"

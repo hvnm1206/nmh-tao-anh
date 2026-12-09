@@ -1,0 +1,47 @@
+{
+ "_ghi_chu": "Bối cảnh IP NHÀ MÍT anh Hải đã duyệt (09/12/2026). Đây là dữ liệu nhân vật và luật chơi, KHÔNG chứa tình huống hay câu thoại mẫu. Máy đọc file này mỗi lượt.",
+ "ten": "NHÀ MÍT",
+ "khung": "Chó đến nhà thì sang: gia đình người hư cấu ở một chung cư Hà Nội nuôi Mít; Mít âm thầm gỡ bế tắc cho người quanh mình, người ta tưởng là may mắn.",
+ "muc_dich": "Mỗi tập cho người xem thấy một điều có thật về chó mà người chưa hiểu, để họ thương và trân trọng chó hơn. Không giảng bài, không lời bình, không nói thẳng bài học.",
+ "nhan_vat": {
+  "mit": {"ten": "Mít", "loai": "cho", "h": 330,
+   "mo_ta": "Corgi Cardigan đực 8 tuổi, lông blue merle, đuôi dài. Mê gan, chê hạt; sợ tắm và sợ tiêm. Thông minh nhưng bướng. Thân với người, nhất là phụ nữ và trẻ em. Được dắt xuống sân 2 lần mỗi ngày. KHÔNG nói thành lời với người; hiểu lời người; suy nghĩ chỉ hiện thành tiếng lòng. Cảm nhận như chó thật: mũi đi trước mắt, bản năng giữ đàn (giống chó chăn), đo thời gian bằng mùi nhạt dần, đọc nét mặt và giọng người. Dòng dõi chó chăn xứ Wales hơn 3.000 năm — chỉ hé dần, không bao giờ khẳng định là kiếp trước."},
+  "bo": {"ten": "Bố", "loai": "nguoi", "h": 640,
+   "mo_ta": "Khoảng 52 tuổi, kỹ sư, đang làm giám đốc. Nghiêm, thích gọn gàng sạch sẽ; mê nhạc, chụp ảnh, công nghệ."},
+  "me": {"ten": "Mẹ", "loai": "nguoi", "h": 640,
+   "mo_ta": "Khoảng 50 tuổi. Thích đi chơi, ngại việc nhà, mù công nghệ. Ngày xưa không muốn nuôi chó, giờ là người mua vòng cổ cho Mít."},
+  "khoi": {"ten": "Khôi", "loai": "nguoi", "h": 650,
+   "mo_ta": "Con trai cả, khoảng 25 tuổi, đã đi làm. Trầm tính, mê nhạc, rành AI.",
+   "ngoai_hinh_en": "KHÔI, a quiet Vietnamese young man about 25, slightly messy black hair, calm sleepy eyes, big over-ear headphones resting around his neck, dark grey hoodie, black jeans, white sneakers, holding a thin laptop under one arm. Calm neutral expression."},
+  "tun": {"ten": "Tũn", "loai": "nguoi", "h": 600,
+   "mo_ta": "Con trai út, khoảng 16 tuổi. Chơi ghi-ta, mê game, nhẹ chuyện học nhưng chín chắn hơn tuổi.",
+   "ngoai_hinh_en": "TŨN, a Vietnamese teenage boy about 16, short spiky black hair, oversized faded orange t-shirt, knee-length shorts, slip-on sandals, an acoustic guitar slung on his back, a handheld game console in one hand. Easy-going relaxed grin."},
+  "bac_tu": {"ten": "bác Tư", "loai": "nguoi", "h": 620,
+   "mo_ta": "Hàng xóm tầng 12, khoảng 68 tuổi, trưởng ban cư dân. Ghét chó (nguyên nhân chưa hé)."},
+  "bao_ve": {"ten": "chú bảo vệ", "loai": "nguoi", "h": 640,
+   "mo_ta": "Bảo vệ tòa nhà, hiền, hay có mặt ở sảnh.",
+   "ngoai_hinh_en": "CHÚ BẢO VỆ, a kind Vietnamese apartment security guard about 45, light-blue uniform shirt with a badge, matching cap, dark trousers, a walkie-talkie on his belt. Friendly tired smile."}
+ },
+ "vong": {"ten": "chiếc vòng cổ AI",
+  "mo_ta": "Mẹ mua ở hiệu đồ cũ giá 30 nghìn; trên vòng có một viên đá tròn nhỏ phát sáng (xanh khi bình thường, đỏ khi báo động). Chỉ nói chuyện với Mít, người không nghe thấy. Điều khiển được điện thoại, loa, đèn và đồ điện quanh nhà nhưng hay vụng. Bị mất trí nhớ về chủ cũ, nhớ lại dần. Là công cụ cứu khi Mít bế tắc — Mít phải tự xoay xở trước, vòng chỉ vào cuộc khi Mít hết cách. Mỗi lần dùng vòng đều có rủi ro bị người phát hiện."},
+ "logic_tap": [
+  "1. Một người gặp bế tắc có thật trong đời sống (gắn với thời điểm trong năm).",
+  "2. Mít phát hiện ra trước người khác nhờ một năng lực có thật của loài chó (lấy từ kho năng lực, đúng khoa học).",
+  "3. Mít bị cản hoặc bị hiểu lầm (người ta tưởng Mít hư, phá, dữ).",
+  "4. Mít cùng vòng bí mật gỡ bế tắc, có rủi ro bị lộ.",
+  "5. Người ta tưởng là may mắn; quan hệ của một người với Mít đổi một nấc; mở một móc treo dẫn sang tập sau."
+ ],
+ "nhip": "Kiểu đoản kịch: 3 giây đầu là xung đột hoặc nghi vấn; giữa tập có một cú lật; kết tập lửng (người xem phải muốn xem tiếp). Mỗi tập 30–45 giây, khoảng 8–12 câu thoại. 3 tập liền thành 1 phần khoảng 2 phút, phần kết bằng 'Còn tiếp…'.",
+ "hinh_thuc": "Truyện tranh động chibi. Nét mặt cường điệu, đổi theo từng câu. Câu ngắn, đời thường, tiếng Việt Hà Nội. Lời kể (ke) ít và ngắn. Tiếng lòng Mít (ai=mit) và lời vòng (ai=vong) chỉ Mít nghe. Người trong truyện không bao giờ nghe thấy Mít hay vòng nói.",
+ "mach_mua": {"so": 1, "ten": "Lệnh cấm chó",
+  "mo_ta": "Ban quản trị tòa nhà định cấm nuôi chó từ mùng 1 Tết. Mỗi phần đẩy mạch này tiến một bước (người ủng hộ/phản đối thay đổi, chứng cứ, cuộc họp cư dân…). Mạch mùa kết thúc quanh Tết.",
+  "moc_ket": "mùng 1 Tết Âm lịch 2027"},
+ "thoi_gian": "Thời gian trong truyện trôi theo thời gian thật: mỗi phần lấy bối cảnh quanh ngày máy chạy (thời tiết, lễ tết, sự kiện đời sống Hà Nội đúng mùa). Mít già dần theo năm.",
+ "giong": {
+  "ke": {"giong": "Sulafat"}, "bo": {"giong": "Charon", "hz": 118}, "me": {"giong": "Kore"},
+  "bac_tu": {"giong": "Algenib"}, "mit": {"giong": "Leda", "toc_do": 1.03, "hz": 285}, "vong": {"giong": "Despina"},
+  "la": {"giong": "Rasalgethi"}, "khoi": {"giong": "Iapetus"}, "tun": {"giong": "Puck"}, "bao_ve": {"giong": "Alnilam"}
+ },
+ "giong_nguoi_moi": {"nam": ["Orus", "Umbriel", "Achird", "Fenrir"], "nu": ["Aoede", "Callirrhoe", "Erinome", "Vindemiatrix"]},
+ "kenh": {"ten": "Nhà Mít", "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"}
+}

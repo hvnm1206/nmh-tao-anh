@@ -7,9 +7,7 @@ FULL = "Full body, entire figure visible with a small margin, three-quarter view
 SAME = "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). "
 G = {"ke": {"giong": "Sulafat"}, "bo": {"giong": "Charon", "hz": 118}, "bac_tu": {"giong": "Algenib"}, "me": {"giong": "Kore"},
      "mit": {"giong": "Leda", "toc_do": 1.03, "hz": 285}, "vong": {"giong": "Despina"}, "la": {"giong": "Rasalgethi"}}
-NV = {"mit": {"thuong": "mit", "ngui": "mit_ngui", "lo": "mit_lo", "can": "mit_can", "vui": "mit_vui", "sua": "mit_sua"},
-      "bo": {"thuong": "bo", "hoang": "bo_hoang", "dt": "bo_dt"}, "bac_tu": {"thuong": "bac_tu", "met": "bac_tu_met", "diu": "bac_tu_diu"},
-      "me": {"thuong": "me", "lo": "me_lo"}}
+NV = json.load(open(f"{R}/nha_mit_chibi/kho.json"))["nhan_vat"]  # danh mục kho hình (trước đây ghi cứng ở đây)
 def L(ai, chu, **k): return {"ai": ai, "chu": chu, **k}
 def nv(i, x, h, dong=(), **k): return {"id": i, "x": x, "h": h, "huong": "phai", "dong": [{"luc": a, "kieu": b, "tre": c} for a, b, c in dong], **k}
 def tranh(anh, loi, may): return {"kieu": "tranh", "anh": anh, "loi": loi, "may": may, "hieu_ung": ["nang"]}

@@ -326,6 +326,23 @@ export async function chayTram3(ma: string, truyen: { ten: string; chu_de: strin
   }
 }
 
+// ---------------- Viết lại lời bình cho phim đã xong (09/12 anh Hải) ----------------
+// Máy viết lại lời bình theo luật hiện hành, thay thẻ cuối, đọc lại riêng câu lời bình rồi dựng lại; ảnh giữ nguyên (≈ 0,05 USD).
+export async function vietLaiLoiBinh(ma: string, baoTienDo: (s: string) => void) {
+  const tap = trangThai.tap.find((t) => t.ma === ma)
+  if (!tap?.truyen || !tap.thu_muc || !tap.phan_canh) throw new Error('Tập chưa có phim để viết lại lời bình')
+  baoTienDo('Đang gửi việc cho máy…')
+  const id = await guiViec({ loai: 'loi_binh_lai', truyen: kemMa(tap, tap.truyen), phieu: tap.phieu, luat: [], thu_muc: tap.thu_muc })
+  const kq = (await doiViec(id, baoTienDo)) as { dat: boolean; loi_binh: KetQuaPhanCanh['loi_binh']; the?: KetQuaPhanCanh['kich_ban']['the']; chi_phi_usd: number; ghi_chu?: string }
+  sua(ma, (t) => ({
+    ...t, chi_phi: { ...t.chi_phi, t3: (t.chi_phi?.t3 ?? 0) + kq.chi_phi_usd },
+    ...(kq.dat && t.phan_canh && kq.the ? { phan_canh: { ...t.phan_canh, loi_binh: kq.loi_binh, kich_ban: { ...t.phan_canh.kich_ban, the: kq.the } }, gh: 'dung' as const } : {}),
+    lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: t.tram,
+      ghi_chu: kq.dat ? `Viết lại lời bình: "${kq.the?.tieu_de}" — đã đọc lại và giao dựng lại phim. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : (kq.ghi_chu ?? 'Lời bình mới chưa đạt, phim giữ nguyên.') }],
+  }))
+  return kq
+}
+
 // ---------------- Trạm 4–6 trên GitHub Actions (workflow day_chuyen, repo nmh-tao-anh) ----------------
 import { NGAN_SACH_TAP, GIA_ANH, uocTram45 } from './du_lieu/gia'
 export { NGAN_SACH_TAP, GIA_ANH, uocTram45 }

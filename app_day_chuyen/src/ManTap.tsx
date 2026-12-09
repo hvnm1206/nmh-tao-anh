@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ANH_HO, GIONG, KICH_BAN_HO, TEN_AI, THE_TRI_THUC, THONG_SO_PHIM_HO, TRAM, TRUYEN_VO, anh, tieng, type Tap } from './du_lieu/mau'
 import { Nhan, NutPhu, Trong, the } from './chung'
-import { chamTruyen, useKho, uocTram45, NGAN_SACH_TAP, type KetQuaPhanCanh } from './kho'
+import { chamTruyen, useKho, uocTram45, NGAN_SACH_TAP, vietLaiLoiBinh, type KetQuaPhanCanh } from './kho'
 import type { Tap as TapT } from './du_lieu/mau'
 
 // Phim trong bản phát hành GitHub phát qua /xem-phim/<tên> của app (đúng nhãn video/mp4, tua được) — Safari iPhone mới phát được.
@@ -254,10 +254,29 @@ export function PhimXem({ tap }: { tap: TapT }) {
           <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
           {tap.phim.doc && <LuuVaoMay url={tap.phim.doc} ten={`${tap.ma}-doc.mp4`} />}
           <div><a className="underline" href={tap.phim.url}>Tải MP4 ngang</a>{tap.phim.doc && <> · <a className="underline" href={tap.phim.doc}>Tải MP4 dọc</a></>} · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
+          <VietLaiLoiBinh ma={tap.ma} />
           {lb?.ung_dung && <div className="border-t border-[var(--vien)] pt-2"><b>Gợi ý chú thích bài đăng:</b> {lb.ung_dung}</div>}
           <LoiDang tap={tap} />
         </div>
       </div>
+    </div>
+  )
+}
+
+// 09/12 anh Hải: phim đã xong vẫn nâng được lời bình theo luật mới, không vẽ lại ảnh.
+function VietLaiLoiBinh({ ma }: { ma: string }) {
+  const [tienDo, setTienDo] = useState(''), [kq, setKq] = useState('')
+  const chay = async () => {
+    if (!confirm('Viết lại lời bình theo luật hiện hành, đọc lại câu lời bình và dựng lại phim? Ảnh giữ nguyên. Chi phí khoảng 0,05 USD.')) return
+    setKq('')
+    try { const r = await vietLaiLoiBinh(ma, setTienDo); setKq(r.dat ? `Lời bình mới: "${r.the?.tieu_de}". Phim đang dựng lại, khoảng 5 phút nữa tải lại trang để xem.` : (r.ghi_chu ?? 'Lời bình mới chưa đạt, phim giữ nguyên.')) }
+    catch (e) { setKq(`Lỗi: ${(e as Error).message}`) } finally { setTienDo('') }
+  }
+  return (
+    <div className="border-t border-[var(--vien)] pt-2">
+      <NutPhu disabled={!!tienDo} onClick={chay}>{tienDo ? 'Đang viết lại lời bình…' : 'Viết lại lời bình (≈ 0,05 USD)'}</NutPhu>
+      {tienDo && <div className="mt-1 text-xs text-stone-500">{tienDo}</div>}
+      {kq && <div className="mt-1 text-xs">{kq}</div>}
     </div>
   )
 }

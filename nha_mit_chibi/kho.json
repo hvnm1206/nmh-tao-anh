@@ -12,7 +12,8 @@
   "bo": {
    "thuong": "bo",
    "hoang": "bo_hoang",
-   "dt": "bo_dt"
+   "dt": "bo_dt",
+   "gat": "bo_gat"
   },
   "bac_tu": {
    "thuong": "bac_tu",
@@ -47,7 +48,8 @@
    "c_dem_c",
    "c_vong_do_c",
    "c_khe_cua_c",
-   "c_bao_ve_c"
+   "c_bao_ve_c",
+   "tv_bang_tin_bong"
   ]
  },
  "mo_ta": {
@@ -80,6 +82,8 @@
   "khoi_cuong": "KHOI, a Vietnamese young man about 25 with slightly messy black hair, sleepy eyes now tense and wide, over-ear headphones around his neck, dark grey hoodie, black jeans, white sneakers, clutching a thin laptop while urgently looking around the living room, anxious rushed expression.",
   "khoi_gat": "KHOI, same character, leaning forward in frustration, brows sharply furrowed, mouth open mid-scold, one hand pointing down toward the sofa, irritated blaming expression.",
   "khoi_sung": "KHOI, same character, crouched and startled after spotting a phone edge under the sofa, eyes wide, lips parted, surprised relieved expression.",
-  "khoi_nghi": "KHOI, same character, lowering his voice with narrowed eyes, suspicious and thoughtful, glancing at Mit's faintly glowing collar stone while holding the phone, tense investigative expression."
+  "khoi_nghi": "KHOI, same character, lowering his voice with narrowed eyes, suspicious and thoughtful, glancing at Mit's faintly glowing collar stone while holding the phone, tense investigative expression.",
+  "bo_gat": "BO, a Vietnamese man around 52, stressed and irritated, frowning sharply while scolding, body leaning forward, one hand pointing down at a dog tugging his coat, clean indoor casual clothes, exaggerated chibi expression.",
+  "tv_bang_tin_bong": "Close-up of a living room TV screen showing transferred photos from an apartment lobby: Christmas lights, the residents' bulletin board, BAC TU standing beside it, and in the reflective glass a faint blurry silhouette of another adult man. Suspenseful chibi comic style."
  }
 }

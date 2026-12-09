@@ -1,0 +1,276 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "cut_chua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male rain quail, slightly larger than its flockmates, with a broad black throat patch, a compact streaked brown body and a short tail. It stands naturally on two avian feet in right-facing profile, with a steady attentive gaze and folded wings. Flat 2D shapes, natural bird anatomy, no clothing or objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cut_lo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male rain quail with a distinct pale buff brow stripe, a compact streaked brown body, a dark throat patch and a short tail. It stands naturally on two avian feet in right-facing profile, alert, with folded wings. Flat 2D shapes, natural bird anatomy, no clothing or objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cut_ban",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male rain quail with a small pale streak on a folded-wing feather, a compact streaked brown body, a dark throat patch and a short tail. It stands naturally on two avian feet in left-facing profile, alert, with folded wings. Flat 2D shapes, natural bird anatomy, no clothing or objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bay_chim",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One lean adult bird catcher from ancient northern India with dark hair tied low and a short beard, wearing a plain ochre cotton waist wrap. He stands barefoot facing screen right, with relaxed arms and a patient, self-assured expression. Flat 2D illustration., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "vo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult woman from ancient northern India with black hair in a low bun, wearing a muted indigo cotton drape over an unstitched waist wrap. She stands barefoot facing screen left, with attentive eyes and a warm closed-mouth smile. Flat 2D illustration., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bai_co_gai",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An ancient northern Indian scrub meadow seen from near quail height, with pale dry earth, sparse golden grasses at the edges, and a thorn thicket set back on the right. Leave a broad stretch of bare earth clear across the lower center for the birds. Soft daylight, flat 2D illustration, no characters or lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "san_nha",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An ancient northern Indian rural homestead with a low mud-plastered hut, a thatched roof, and a shaded doorway on screen right. An earthen path enters from screen left. Leave the packed-earth yard open across the lower center. Warm daylight, flat 2D illustration, no characters or lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bay_chim"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide, full-frame flat 2D illustration of an ancient northern Indian scrub meadow in warm morning light. At the far right, a lean bird catcher in an ochre cotton waist wrap crouches beside a thorn thicket, his lips still pursed from the imitated call. Across the middle ground a loose net is dropping over a cluster of natural brown male rain quail. The birds share the same compact shape, dark throat markings and alert expression, with only slight size differences and subtle variations in feather streaks. Dry grass frames the foreground. No text or lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "cut_chua",
+    "cut_lo",
+    "cut_ban"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single wide flat 2D scene in a sunlit northern Indian scrub meadow. The net sags empty across a thorn bush in the lower foreground while the flock clears it in a low, coordinated sweep toward the upper right. The slightly larger leader has a broad dark throat patch; the two recognizable flockmates have a pale buff brow stripe and a pale streak on a folded-wing feather respectively. All are natural brown male rain quail with the same compact build and alert eyes, differing only slightly in size or feather markings. Open sky above gives the birds room to fly. No text or lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c09",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bay_chim",
+    "cut_lo",
+    "cut_ban"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame flat 2D scene at ground level in the dry grass of an ancient northern Indian scrub meadow. The lean catcher in an ochre cotton waist wrap kneels in the middle ground, holding the loose edge of the lifted net above a large open wicker basket. At the rim, the quail with the pale brow stripe and the quail with the pale wing streak still turn their beaks toward each other as the last of the flock is lowered into the basket. All the birds have the same natural compact male rain quail build and alert expression, with only minor variations in feather markings and size. Filtered sunlight catches the wicker and the dry grass. No text or lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Xưa, người bẫy chim giả tiếng cút dụ đàn tới chụp lưới.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Cút Chúa dặn:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "cut_chua",
+   "text": "Mỗi con thò đầu qua một mắt lưới, cùng bay, bỏ lưới xuống bụi gai.",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.2,
+    "toc_do": 0.83,
+    "hz": 214
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Đàn cút thoát.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Người bẫy về tay không mấy hôm liền.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Vợ càu nhàu, ông bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "bay_chim",
+   "text": "Chờ chúng cãi nhau!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Một hôm, Cút lỡ giẫm đầu bạn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Nó xin lỗi, bạn vẫn giận.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Hai con móc nhau:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "cut_ban",
+   "text": "Chắc mình anh nâng cả lưới!",
+   "google": {
+    "giong": "Puck",
+    "cao_do": 1.4,
+    "toc_do": 0.71,
+    "hz": 253
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Cút Chúa thấy sắp có họa, dẫn những con theo mình đi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Mấy hôm sau, lưới lại chụp xuống.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "cut_ban",
+   "text": "Anh nâng đến trụi đầu, nâng đi!",
+   "google": {
+    "giong": "Puck",
+    "cao_do": 1.4,
+    "toc_do": 0.71,
+    "hz": 253
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "cut_lo",
+   "text": "Anh nâng đến rụng lông cánh, nâng đi!",
+   "google": {
+    "giong": "Zephyr",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l16",
+   "ai": "ke",
+   "text": "Chúng còn mải khích nhau, người bẫy đã nhấc lưới, nhét cả đàn vào giỏ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l17",
+   "ai": "ke",
+   "text": "Thấy ông mang giỏ về, vợ cười tươi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Sức mạnh mà đối thủ không phá nổi, một tập thể có thể tự đánh mất. Trong giải quyết xung đột, chuyện ai góp nhiều, ai góp ít dễ bị xem là chuyện nhỏ. Nhưng nếu chỉ chờ cho qua, đến lúc cần hợp sức, cả đội có thể không còn làm được việc vốn làm được.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Đội của mình có chuyện gì tưởng nhỏ mà đã bắt đầu cản việc chung?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,519 @@
+{
+ "ten": "Đàn chim cút cãi nhau",
+ "toc_do": 1,
+ "nv": {
+  "cut_chua": {
+   "thuong": [
+    "cut_chua",
+    null,
+    null
+   ]
+  },
+  "cut_lo": {
+   "thuong": [
+    "cut_lo",
+    null,
+    null
+   ]
+  },
+  "cut_ban": {
+   "thuong": [
+    "cut_ban",
+    null,
+    null
+   ]
+  },
+  "bay_chim": {
+   "thuong": [
+    "bay_chim",
+    null,
+    null
+   ]
+  },
+  "vo": {
+   "thuong": [
+    "vo",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Xưa, người bẫy chim giả tiếng cút dụ đàn tới chụp lưới."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Cút Chúa dặn:"
+  },
+  "l03": {
+   "ai": "cut_chua",
+   "chu": "Mỗi con thò đầu qua một mắt lưới, cùng bay, bỏ lưới xuống bụi gai."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Đàn cút thoát."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Người bẫy về tay không mấy hôm liền."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Vợ càu nhàu, ông bảo:"
+  },
+  "l07": {
+   "ai": "bay_chim",
+   "chu": "Chờ chúng cãi nhau!"
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Một hôm, Cút lỡ giẫm đầu bạn."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Nó xin lỗi, bạn vẫn giận."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Hai con móc nhau:"
+  },
+  "l11": {
+   "ai": "cut_ban",
+   "chu": "Chắc mình anh nâng cả lưới!"
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Cút Chúa thấy sắp có họa, dẫn những con theo mình đi."
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Mấy hôm sau, lưới lại chụp xuống."
+  },
+  "l14": {
+   "ai": "cut_ban",
+   "chu": "Anh nâng đến trụi đầu, nâng đi!"
+  },
+  "l15": {
+   "ai": "cut_lo",
+   "chu": "Anh nâng đến rụng lông cánh, nâng đi!"
+  },
+  "l16": {
+   "ai": "ke",
+   "chu": "Chúng còn mải khích nhau, người bẫy đã nhấc lưới, nhét cả đàn vào giỏ."
+  },
+  "l17": {
+   "ai": "ke",
+   "chu": "Thấy ông mang giỏ về, vợ cười tươi."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bai_co_gai",
+   "loi": [
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "cut_chua",
+     "x": 560,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "gat_dau",
+       "tre": 0.5
+      }
+     ]
+    },
+    {
+     "id": "cut_lo",
+     "x": 1000,
+     "h": 480,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "cut_ban",
+     "x": 1440,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "gat_dau",
+       "tre": 2.6
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l04"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_nha",
+   "loi": [
+    "l05",
+    "l06",
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "bay_chim",
+     "x": 640,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "vao_trai",
+       "tre": 0.4
+      },
+      {
+       "luc": "l07",
+       "kieu": "gat_dau",
+       "tre": 0.35
+      }
+     ]
+    },
+    {
+     "id": "vo",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "lac_dau",
+       "tre": 0.2
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bai_co_gai",
+   "loi": [
+    "l08",
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "cut_lo",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "buoc_toi",
+       "tre": 0.85
+      },
+      {
+       "luc": "l09",
+       "kieu": "cui",
+       "tre": 0.4
+      }
+     ]
+    },
+    {
+     "id": "cut_ban",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "giat_minh",
+       "tre": 1.05
+      },
+      {
+       "luc": "l09",
+       "kieu": "lac_dau",
+       "tre": 1.35
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bai_co_gai",
+   "loi": [
+    "l10",
+    "l11"
+   ],
+   "nv": [
+    {
+     "id": "cut_ban",
+     "x": 640,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l11",
+       "kieu": "buoc_toi",
+       "tre": 0.15
+      }
+     ]
+    },
+    {
+     "id": "cut_lo",
+     "x": 1280,
+     "h": 480,
+     "huong": "phai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bai_co_gai",
+   "loi": [
+    "l12"
+   ],
+   "nv": [
+    {
+     "id": "cut_chua",
+     "x": 960,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l12",
+       "kieu": "cui",
+       "tre": 0.6
+      },
+      {
+       "luc": "l12",
+       "kieu": "ra_phai",
+       "tre": 2.05
+      }
+     ]
+    }
+   ],
+   "hieu_ung": [
+    "la"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bai_co_gai",
+   "loi": [
+    "l13",
+    "l14",
+    "l15"
+   ],
+   "nv": [
+    {
+     "id": "cut_ban",
+     "x": 640,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l13",
+       "kieu": "giat_minh",
+       "tre": 1.5
+      },
+      {
+       "luc": "l14",
+       "kieu": "gat_dau",
+       "tre": 1
+      }
+     ]
+    },
+    {
+     "id": "cut_lo",
+     "x": 1280,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l13",
+       "kieu": "giat_minh",
+       "tre": 1.55
+      },
+      {
+       "luc": "l15",
+       "kieu": "lac_dau",
+       "tre": 0.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c09",
+   "loi": [
+    "l16"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_nha",
+   "loi": [
+    "l17"
+   ],
+   "nv": [
+    {
+     "id": "vo",
+     "x": 640,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l17",
+       "kieu": "buoc_toi",
+       "tre": 1.1
+      },
+      {
+       "luc": "l17",
+       "kieu": "gat_dau",
+       "tre": 1.8
+      }
+     ]
+    },
+    {
+     "id": "bay_chim",
+     "x": 1280,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l17",
+       "kieu": "vao_trai",
+       "tre": -0.15
+      }
+     ]
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l07"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Sức mạnh mà đối thủ không phá nổi, một tập thể có thể tự đánh mất.",
+  "doan": "Trong giải quyết xung đột, chuyện ai góp nhiều, ai góp ít dễ bị xem là chuyện nhỏ. Nhưng nếu chỉ chờ cho qua, đến lúc cần hợp sức, cả đội có thể không còn làm được việc vốn làm được.",
+  "lien_he": "Liên hệ quản trị: giải quyết xung đột — VTCC MC2 – Giao tiếp tốt và giải quyết xung đột",
+  "hoi": "Đội của mình có chuyện gì tưởng nhỏ mà đã bắt đầu cản việc chung?",
+  "khai_niem": "giải quyết xung đột",
+  "ban_do": {
+   "vi": "A",
+   "nhan": "Móng A · Tổ chức và đội ngũ",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

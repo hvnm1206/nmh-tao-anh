@@ -1,0 +1,27 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit_chibi",
+  "anh": [
+   "mit"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "mit_vui_medium",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "The SAME character as the reference (same design, colours, markings, collar and chibi art style). Now OVERJOYED: jumping with all four paws off the ground, eyes closed in a happy curve, mouth open in a big smile, tail wagging with motion lines, little sparkles. Full body, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow."
+  },
+  {
+   "ten": "mit_vui_low",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": "mit",
+   "quality": "low",
+   "prompt": "The SAME character as the reference (same design, colours, markings, collar and chibi art style). Now OVERJOYED: jumping with all four paws off the ground, eyes closed in a happy curve, mouth open in a big smile, tail wagging with motion lines, little sparkles. Full body, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow."
+  }
+ ],
+ "giong": []
+}

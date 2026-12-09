@@ -17,12 +17,12 @@ for (const a of S.anh) {
   if (thieu.length) { console.error(a.ten, 'thiếu ảnh gốc', thieu.join(',')); process.exitCode = 1; continue; }
   if (tu.length) {
     const fd = new FormData(); fd.append('model', MA); fd.append('prompt', prompt); fd.append('size', a.size);
-    fd.append('background', a.background); fd.append('quality', 'medium');
+    fd.append('background', a.background); fd.append('quality', a.quality || 'medium');
     for (const x of tu) fd.append(tu.length > 1 ? 'image[]' : 'image', new Blob([fs.readFileSync(path.join(OUT, x + '.png'))], { type: 'image/png' }), x + '.png');
     r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: H, body: fd });
   } else {
     r = await fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers: { ...H, 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MA, prompt, size: a.size, background: a.background, quality: 'medium', output_format: 'png' }) });
+      body: JSON.stringify({ model: MA, prompt, size: a.size, background: a.background, quality: a.quality || 'medium', output_format: 'png' }) });
   }
   const j = await r.json(); if (!r.ok) { console.error(a.ten, JSON.stringify(j).slice(0, 400)); process.exitCode = 1; continue; }
   fs.writeFileSync(f, Buffer.from(j.data[0].b64_json, 'base64'));

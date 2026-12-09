@@ -205,7 +205,7 @@ gm.onFrame(t => {
   const l = D.loi.find(l => t >= l.bd - .1 && t < l.kt + .35);
   $('pd').textContent = l && l.ai === 'ke' ? l.chu : '';
   const cc = l && D.canh[l.canh], n = cc && cc.nv && cc.nv.find(n => n.id === l.ai);
-  if (n && cc._M && t < cc.kt) {
+  if (n && cc._M && t < cc.kt && !(D.doc && D.khong_bong_doc)) {
     const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + ((n._x ?? n.x) - M.cx) * M.z, dsc = cc._doc ? cc._doc.sc[n.id] : 1, hy = 540 + (CY + (n._y || 0) - Math.min(n.h, b.h * 1000 / b.w) * dsc - 50 - M.cy) * M.z;
     bb.classList.toggle('long', !!l.long); bs.textContent = l.chu; const w = bb.offsetWidth, h = bb.offsetHeight;
     const x = D.doc ? cl(hx - w / 2, KD.l - 12, KD.r + 12 - w) : cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, 24, 1080 - h - 40);

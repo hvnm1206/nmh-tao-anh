@@ -58,9 +58,12 @@ def giong(ten):  # cắt lặng đầu/cuối, đổi cao độ theo vai (giữ 
     af = ['aresample=24000', cat] + ([f'asetrate={round(24000 * cd)}', 'aresample=24000'] if abs(cd - 1) > 0.01 else []) + ([f'atempo={tp:.3f}'] if abs(tp - 1) > 0.02 else [])
     chay('ffmpeg', '-loglevel', 'error', '-y', '-i', f'{TS}/{ten}.wav', '-af', ','.join(af + ['loudnorm=I=-16:TP=-2:LRA=7', 'aresample=48000']), '-ac', '1', w)
     with wave.open(w) as f: sr = f.getframerate(); x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(float)
+    if len(x) < sr * 0.3:  # câu rất ngắn/nhỏ (vd 'Hừm…') bị cắt lặng gần hết: làm lại không cắt lặng
+        chay('ffmpeg', '-loglevel', 'error', '-y', '-i', f'{TS}/{ten}.wav', '-af', ','.join([a for a in af if a != cat] + ['loudnorm=I=-16:TP=-2:LRA=7', 'aresample=48000']), '-ac', '1', w)
+        with wave.open(w) as f: sr = f.getframerate(); x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(float)
     n = int(len(x) / sr * FPS); hop = sr // FPS
     rms = np.array([np.sqrt(np.mean(x[i * hop:(i + 1) * hop] ** 2)) for i in range(n)])
-    mo = (rms > 0.22 * np.percentile(rms, 95)).astype(int)
+    mo = (rms > 0.22 * np.percentile(rms, 95)).astype(int) if n else np.zeros(0, int)
     for i in range(4, n):  # không mở liền quá 4 khung: chèn 1 khung đóng cho ra nhịp nói
         if mo[i] and mo[i - 1] and mo[i - 2] and mo[i - 3] and mo[i - 4]: mo[i] = 0
     return len(x) / sr, ''.join(map(str, mo))

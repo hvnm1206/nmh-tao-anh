@@ -67,9 +67,9 @@ def sinh_kich_ban(so):
     nv_ok = set(tg["nhan_vat"]); giong_ok = set(tg["giong"])
     ds_tap, ve_truoc, them_kho, tom_tat_truoc, cham_ds = [], [], [], [], []
     for i in (1, 2, 3):
-        ma = f"MIT-{so['tap_cuoi'] + i:03d}C"; gop_y = None
-        for lan in range(3):
-            kb = T.viet_tap(so, kh, i, tom_tat_truoc, gop_y)
+        ma = f"MIT-{so['tap_cuoi'] + i:03d}C"; gop_y = None; kb = None
+        for lan in range(5):  # viết → (luật máy, rẻ) → chấm; trượt thì sửa trên bản trước kèm lý do
+            kb = T.viet_tap(so, kh, i, tom_tat_truoc, gop_y, kb)
             hm_truoc = [h for x in them_kho for h in x["hinh"]]
             loi = T.kiem_luat(kb, nv_ok, giong_ok, kho, hm_truoc)
             if loi:
@@ -79,7 +79,7 @@ def sinh_kich_ban(so):
                 break
             gop_y = c.get("loi") or ["chưa đạt"]
         else:
-            raise T.DungLai(f"{ma}: viết 3 lần chưa đạt — {gop_y}")
+            raise T.DungLai(f"{ma}: viết 5 lần chưa đạt — {gop_y}")
         cham_ds.append(c.get("diem"))
         ve, tk = G.dong_goi(ma, kb, tg, ve_truoc)
         ve_truoc += ve; them_kho.append({"ma": ma, "kho": tk, "hinh": kb.get("hinh_moi") or []})

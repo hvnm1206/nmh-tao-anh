@@ -116,8 +116,9 @@ MAU_TAP = {
     "cau": [{"id": "c1", "ai": "id người nói: ke | mit | vong | la | id nhân vật", "chu": "câu thoại", "rung": False}],
     "canh": [
         {"kieu": "nv", "nen": "tên nền", "cau": ["c1", "c2"],
-         "nv": [{"id": "id nhân vật có mặt (tối đa 3)", "bieu": "nét mặt lúc vào cảnh", "doi": {"c2": "nét mặt đổi tại câu c2"},
-                 "dong": [{"cau": "c1", "kieu": "tên động tác"}]}]},
+         "nv": [{"id": "id nhân vật có mặt (tối đa 3)", "bieu": "KHÓA nét mặt lúc vào cảnh (một khóa trong net_mat_co_san của nhân vật, hoặc 'bieu' của hinh_moi; không phải tên file)",
+                 "doi": {"c2": "KHÓA nét mặt đổi sang tại câu c2"},
+                 "dong": [{"cau": "c1", "kieu": "một động tác THÂN NGƯỜI trong dong_tac_cho_phep (nét mặt không phải động tác)"}]}]},
         {"kieu": "tranh", "anh": "tên tranh", "cau": ["c3"]}],
     "hinh_moi": [
         {"ten": "tên file mới, chữ thường không dấu, nối bằng _", "loai": "net_mat | nen | tranh",
@@ -125,7 +126,7 @@ MAU_TAP = {
          "nen": "tên nền làm tham chiếu (tranh, không bắt buộc)", "mo_ta_en": "mô tả bằng tiếng Anh để vẽ"}]}
 
 
-def viet_tap(so, ke_hoach, so_tap, cac_tap_truoc, gop_y=None):
+def viet_tap(so, ke_hoach, so_tap, cac_tap_truoc, gop_y=None, ban_truoc=None):
     tg = the_gioi(so); kho = kho_hinh(); nl = {m["id"]: m for m in doc(GOC / "nang_luc.json")["muc"]}
     t = ke_hoach["tap"][so_tap - 1]
     he = (
@@ -147,7 +148,9 @@ def viet_tap(so, ke_hoach, so_tap, cac_tap_truoc, gop_y=None):
           "cac_tap_truoc_trong_phan": cac_tap_truoc, "kho_hinh": mo_ta_kho(tg, kho), "dong_tac_cho_phep": dong_tac_hop_le(),
           "mau_tra_ve": MAU_TAP}
     if gop_y:
+        nd["ban_truoc"] = ban_truoc
         nd["ban_truoc_bi_tra_lai_vi"] = gop_y
+        nd["yeu_cau_sua"] = "Sửa đúng các lỗi trên trong ban_truoc, giữ nguyên những phần đã ổn; trả lại TOÀN BỘ kịch bản theo mẫu."
     return goi(MO_HINH_VIET, he, json.dumps(nd, ensure_ascii=False), 0.85)
 
 

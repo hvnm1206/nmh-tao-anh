@@ -161,7 +161,8 @@ def ghep_phan(ma_phan, ten, ds_ma, tg):
                 if "doi" in v:
                     v["doi"] = {m[a]: b for a, b in v["doi"].items()}
             canh.append(c)
-    n += 1; loi[f"l{n:02d}"] = {"ai": "ke", "chu": "Còn tiếp…"}; canh[-1]["loi"].append(f"l{n:02d}")
+    if not loi[f"l{n:02d}"]["chu"].rstrip(" .…").endswith("Còn tiếp"):  # tập cuối chưa tự kết bằng câu chốt phần thì thêm
+        n += 1; loi[f"l{n:02d}"] = {"ai": "ke", "chu": "Còn tiếp…"}; canh[-1]["loi"].append(f"l{n:02d}")
     ghi(ma_phan, ten, loi, canh, nv_kb, tg, [])
     ts = REPO / "phim" / ma_phan / "tai_san"; ts.mkdir(exist_ok=True)
     for moi, (ma, old) in doi_ten.items():

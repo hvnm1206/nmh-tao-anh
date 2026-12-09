@@ -1,0 +1,673 @@
+{
+ "ngay": "2026-12-10",
+ "dat": false,
+ "ly_do_khong_dat": [
+  "diễn biến 7: lời người quá dài",
+  "tiếng lòng ở 5/8 diễn biến — lời nhiều hình ít; tối đa một nửa"
+ ],
+ "nguyen_lieu": {
+  "ngay": {
+   "duong": "2026-12-10",
+   "thu": "Thứ Năm",
+   "am": "2/11 năm Bính Ngọ",
+   "le_hom_nay": [],
+   "le_sap_toi_14_ngay": [
+    "đêm Noel (còn 14 ngày)"
+   ],
+   "con_ngay_toi_tet": 58,
+   "tet_toi": "2027-02-06",
+   "loai_ngay": "ngày thường",
+   "mua": "giữa đông",
+   "ghi_chu": "ngày này chưa tới: thời tiết là dự báo"
+  },
+  "thoi_tiet_ha_noi": {
+   "nguon": "Open-Meteo",
+   "hom_qua_nay_mai": [
+    {
+     "ngay": "2026-12-09",
+     "troi": "mưa phùn nhẹ",
+     "nhiet_thap": 20.5,
+     "nhiet_cao": 30.1,
+     "mua_mm": 0.4,
+     "gio_max_kmh": 20.1,
+     "mat_troi_moc": "06:21",
+     "mat_troi_lan": "17:15"
+    },
+    {
+     "ngay": "2026-12-10",
+     "troi": "mưa phùn",
+     "nhiet_thap": 16.8,
+     "nhiet_cao": 20.5,
+     "mua_mm": 2.9,
+     "gio_max_kmh": 17.4,
+     "mat_troi_moc": "06:22",
+     "mat_troi_lan": "17:15"
+    },
+    {
+     "ngay": "2026-12-11",
+     "troi": "mưa phùn nhẹ",
+     "nhiet_thap": 17.4,
+     "nhiet_cao": 21.6,
+     "mua_mm": 0.2,
+     "gio_max_kmh": 11.0,
+     "mat_troi_moc": "06:22",
+     "mat_troi_lan": "17:15"
+    }
+   ],
+   "hom_nay_theo_buoi": [
+    {
+     "gio": "06:00",
+     "nhiet": 18.4,
+     "cam_giac": 17.9,
+     "do_am": 81,
+     "troi": "nhiều mây, âm u"
+    },
+    {
+     "gio": "09:00",
+     "nhiet": 16.9,
+     "cam_giac": 15.8,
+     "do_am": 86,
+     "troi": "mưa phùn nhẹ"
+    },
+    {
+     "gio": "12:00",
+     "nhiet": 18.4,
+     "cam_giac": 17.7,
+     "do_am": 77,
+     "troi": "nhiều mây, âm u"
+    },
+    {
+     "gio": "15:00",
+     "nhiet": 18.7,
+     "cam_giac": 18.8,
+     "do_am": 79,
+     "troi": "nhiều mây, âm u"
+    },
+    {
+     "gio": "18:00",
+     "nhiet": 18.7,
+     "cam_giac": 19.2,
+     "do_am": 77,
+     "troi": "có mây"
+    },
+    {
+     "gio": "21:00",
+     "nhiet": 18.7,
+     "cam_giac": 18.6,
+     "do_am": 72,
+     "troi": "nhiều mây, âm u"
+    }
+   ],
+   "khong_khi": {
+    "aqi_us_cao_nhat": 87,
+    "aqi_us_thap_nhat": 65,
+    "pm2_5_tb": 17.8,
+    "ghi_chu": "AQI Mỹ: >100 không tốt cho nhóm nhạy cảm, >150 không tốt, >200 rất không tốt"
+   }
+  },
+  "mit": {
+   "tuoi": 8,
+   "suc_khoe": "",
+   "tam_trang_keo_dai": ""
+  },
+  "nguoi": {
+   "me": {
+    "ten": "Mẹ",
+    "da_xuat_hien": true,
+    "quan_he_voi_mit": "thương Mít; lo lệnh cấm; người mua vòng cổ",
+    "trang_thai": ""
+   },
+   "bo": {
+    "ten": "Bố",
+    "da_xuat_hien": true,
+    "quan_he_voi_mit": "nghiêm, hay quát Mít; ngơ ngác vì máy mình tự gọi điện",
+    "trang_thai": ""
+   },
+   "khoi": {
+    "ten": "Khôi",
+    "da_xuat_hien": false,
+    "quan_he_voi_mit": "chưa xuất hiện",
+    "trang_thai": ""
+   },
+   "tun": {
+    "ten": "Tũn",
+    "da_xuat_hien": false,
+    "quan_he_voi_mit": "chưa xuất hiện",
+    "trang_thai": ""
+   },
+   "bac_tu": {
+    "ten": "bác Tư",
+    "da_xuat_hien": true,
+    "quan_he_voi_mit": "ghét chó → dịu đi một nấc (không giơ chổi nữa) sau khi được cứu, nhưng không biết Mít cứu mình",
+    "trang_thai": ""
+   },
+   "bao_ve": {
+    "ten": "chú bảo vệ",
+    "da_xuat_hien": true,
+    "quan_he_voi_mit": "chưa tiếp xúc trực tiếp; là người đến cứu bác Tư",
+    "trang_thai": ""
+   }
+  },
+  "vong_da_lo_kha_nang": [
+   "nói chuyện riêng với Mít",
+   "viên đá đổi màu (xanh/đỏ)",
+   "gọi điện bằng điện thoại trong nhà, bật ra một giọng đàn ông lạ"
+  ],
+  "noi_chon_da_biet": [],
+  "nep_da_lap": [],
+  "chuyen_dang_treo": [
+   {
+    "tu_ngay": "2026-12-09",
+    "noi_dung": "Lệnh cấm nuôi chó từ mùng 1 Tết vẫn treo; chưa biết ai đứng sau tờ thông báo."
+   },
+   {
+    "tu_ngay": "2026-12-09",
+    "noi_dung": "Vòng nhận ra giọng đàn ông tự bật ra là giọng chủ cũ của nó."
+   },
+   {
+    "tu_ngay": "2026-12-09",
+    "noi_dung": "Bác Tư đã dịu một nấc nhưng vẫn là trưởng ban cư dân, chưa rõ thái độ với lệnh cấm."
+   },
+   {
+    "tu_ngay": "2026-12-09",
+    "noi_dung": "Bước 1: thông báo cấm chó vừa dán; một người phản đối nhiều nhất (bác Tư) bắt đầu dịu."
+   }
+  ],
+  "hat_da_gieo": [],
+  "chuyen_hom_truoc": [
+   {
+    "ngay": "2026-12-09",
+    "ten": "Phần 1 · Ba mươi nghìn",
+    "tom_tat": "Mẹ đọc thông báo ban quản trị định cấm nuôi chó từ mùng 1 Tết. Mít ngửi thấy mẹ toát mồ hôi lạnh. Mẹ mua cho Mít chiếc vòng cổ ở hiệu đồ cũ giá 30 nghìn. Đêm đó vòng khởi động, nói chuyện với Mít, bảo phải tìm ra ai viết tờ thông báo; viên đá lóe đỏ. Bác Tư tầng 12 dọa báo phường nếu còn thấy con chó. Mít ngửi thấy bác có mùi lạ, tay run. Trong thang máy Mít ngoạm gấu quần bác khi bác định ra, bị mắng là chó dữ. Cửa thang khép lại. Mít sủa không ngừng; vòng dùng điện thoại của bố gọi bảo vệ bằng một giọng đàn ông lạ. Bảo vệ đến kịp: bác Tư tụt đường huyết, uống cốc nước đường là tỉnh. Cả tòa bảo bác Tư số đỏ. Bác Tư không giơ chổi với Mít nữa. Vòng nhận ra giọng đàn ông vừa tự bật ra là giọng chủ cũ của nó.",
+    "dang": null,
+    "dung_vong": true
+   }
+  ],
+  "chuyen_gan_day": [
+   {
+    "ngay": "2026-12-09",
+    "ten": "Phần 1 · Ba mươi nghìn",
+    "tom_tat": "Mẹ đọc thông báo ban quản trị định cấm nuôi chó từ mùng 1 Tết. Mít ngửi thấy mẹ toát mồ hôi lạnh. Mẹ mua cho Mít chiếc vòng cổ ở hiệu đồ cũ giá 30 nghìn. Đêm đó vòng khởi động, nói chuyện với Mít, bảo phải tìm ra ai viết tờ thông báo; viên đá lóe đỏ. Bác Tư tầng 12 dọa báo phường nếu còn thấy con chó. Mít ngửi thấy bác có mùi lạ, tay run. Trong thang máy Mít ngoạm gấu quần bác khi bác định ra, bị mắng là chó dữ. Cửa thang khép lại. Mít sủa không ngừng; vòng dùng điện thoại của bố gọi bảo vệ bằng một giọng đàn ông lạ. Bảo vệ đến kịp: bác Tư tụt đường huyết, uống cốc nước đường là tỉnh. Cả tòa bảo bác Tư số đỏ. Bác Tư không giơ chổi với Mít nữa. Vòng nhận ra giọng đàn ông vừa tự bật ra là giọng chủ cũ của nó.",
+    "dang": null
+   }
+  ]
+ },
+ "tinh_tiet": {
+  "tinh_tiet": [
+   {
+    "id": "t1",
+    "nguon": "tu_nhien",
+    "ai": [
+     "me",
+     "bo"
+    ],
+    "noi": "trong căn hộ",
+    "gio": "06:10",
+    "dieu_doi_khac": "Sáng nay trời tối và ẩm hơn hôm qua, mưa phùn lấm tấm từ sớm nên cửa ban công được đóng kín lâu hơn thường lệ; dép đi trong nhà của bố để sát thảm cửa vì sàn gạch hơi rít ẩm.",
+    "dau_hieu_cho_bat_duoc": "Mùi không khí ướt lọt từ khe cửa, tiếng hạt mưa nhỏ chấm vào lan can, mùi dép cao su ẩm và vị gió lạnh yếu hơn hôm qua.",
+    "noi_voi": ""
+   },
+   {
+    "id": "t2",
+    "nguon": "suc_khoe",
+    "ai": [
+     "me"
+    ],
+    "noi": "bếp",
+    "gio": "06:35",
+    "dieu_doi_khac": "Mẹ pha một cốc nước ấm với vài lát gừng thay vì uống cà phê gói như mấy bữa gần đây; mẹ hắng giọng hai lần và lấy thêm khăn giấy đặt ngay bàn ăn.",
+    "dau_hieu_cho_bat_duoc": "Mùi gừng cay bốc lên mạnh, tiếng thìa chạm cốc thủy tinh lâu hơn thường ngày, nhịp thở của mẹ nặng mũi hơn.",
+    "noi_voi": "me"
+   },
+   {
+    "id": "t3",
+    "nguon": "tam_ly",
+    "ai": [
+     "bo"
+    ],
+    "noi": "bàn ăn rồi phòng khách",
+    "gio": "07:00",
+    "dieu_doi_khac": "Bố kiểm tra điện thoại kỹ hơn mọi sáng, tắt hẳn chế độ gọi rảnh tay và lật xem lịch sử cuộc gọi đêm qua khá lâu; trước khi đi làm còn thử tự gọi vào máy mình một lần rồi cau mặt vì không thấy gì bất thường.",
+    "dau_hieu_cho_bat_duoc": "Tiếng màn hình chạm liên tục, giọng thở ngắn khó chịu, điện thoại rung một nhịp rồi im, mùi căng thẳng mằn mặn ở tay cầm máy.",
+    "noi_voi": "Vòng nhận ra giọng đàn ông tự bật ra là giọng chủ cũ của nó."
+   },
+   {
+    "id": "t4",
+    "nguon": "sinh_hoat_nguoi",
+    "ai": [
+     "moi:cô lao công tầng 12",
+     "bac_tu"
+    ],
+    "noi": "hành lang tầng 12, gần bảng tin thang máy",
+    "gio": "08:20",
+    "dieu_doi_khac": "Tờ thông báo cấm nuôi chó không còn dán phẳng như tối qua: một góc dưới bị bong vì ẩm, phía ngoài được dán chèn thêm một lớp băng dính trong mới. Bác Tư đứng xem một lúc rồi bảo cô lao công lau khô bảng tin trước khi đi.",
+    "dau_hieu_cho_bat_duoc": "Mùi giấy ẩm và băng dính mới, tiếng miết tay lên mặt bảng mica, tiếng dép bác Tư đứng lại lâu bất thường ở chiếu nghỉ thang máy.",
+    "noi_voi": "Lệnh cấm nuôi chó từ mùng 1 Tết vẫn treo; chưa biết ai đứng sau tờ thông báo."
+   },
+   {
+    "id": "t5",
+    "nguon": "suc_khoe",
+    "ai": [
+     "bac_tu",
+     "moi:cô bán cháo dưới sảnh"
+    ],
+    "noi": "sảnh chung cư",
+    "gio": "08:45",
+    "dieu_doi_khac": "Bác Tư không đi bộ vòng sân như thường mà ngồi ghế sảnh ăn nửa bát cháo thịt nóng do cô bán cháo mang vào; trong túi áo bác lộ ra một vỉ kẹo ngọt và một chai nước nhỏ.",
+    "dau_hieu_cho_bat_duoc": "Mùi cháo nóng, thịt băm, gừng và thuốc sát người già; tiếng thìa chạm bát chậm, bước chân bác ngắn và dè hơn hôm qua.",
+    "noi_voi": "Bác Tư đã dịu một nấc nhưng vẫn là trưởng ban cư dân, chưa rõ thái độ với lệnh cấm."
+   },
+   {
+    "id": "t6",
+    "nguon": "moi_truong",
+    "ai": [
+     "bao_ve",
+     "moi:đơn vị bảo trì thang máy"
+    ],
+    "noi": "thang máy và sảnh tầng 1",
+    "gio": "10:15",
+    "dieu_doi_khac": "Một thang máy được kê biển 'bảo trì 30 phút' vì cửa đóng chậm và bị ẩm ray; chú bảo vệ đứng hướng cư dân sang thang còn lại nên sảnh buổi sáng đông tiếng người hơn thường lệ.",
+    "dau_hieu_cho_bat_duoc": "Mùi dầu máy, mùi giẻ lau kim loại ướt, tiếng chuông thang máy dồn dập hơn, tiếng bánh xe hộp dụng cụ lăn trên nền đá.",
+    "noi_voi": "chú bảo vệ"
+   },
+   {
+    "id": "t7",
+    "nguon": "sinh_hoat_nguoi",
+    "ai": [
+     "moi:nhân viên giao hàng Noel",
+     "moi:quán cà phê đầu ngõ"
+    ],
+    "noi": "sảnh và quán cà phê đầu ngõ tòa nhà",
+    "gio": "11:40",
+    "dieu_doi_khac": "Quán cà phê đầu ngõ bắt đầu treo vòng lá giả và dây chuông cho Noel sớm hơn mọi năm vì còn 14 ngày nữa; một kiện đồ trang trí lớn được ship tới, để tạm ở sảnh vài phút trước khi bê ra xe đẩy.",
+    "dau_hieu_cho_bat_duoc": "Mùi carton mới, nilon, lá thông giả, tiếng chuông leng keng mảnh và mùi cà phê rang theo gió lùa vào cửa chính.",
+    "noi_voi": ""
+   },
+   {
+    "id": "t8",
+    "nguon": "tam_ly",
+    "ai": [
+     "me",
+     "moi:hàng xóm cùng tầng"
+    ],
+    "noi": "nhóm chat cư dân và trước cửa căn hộ",
+    "gio": "14:30",
+    "dieu_doi_khac": "Mẹ nhận một túi hàng online nhỏ giao đến cửa nhưng không mở ngay, chỉ đặt lên kệ giày rồi nhắn tin hỏi hàng xóm cùng tầng rằng 'tờ thông báo kia nhà chị có đọc chưa'. Mẹ đi ra đi vào cửa chính hai lượt như đang chờ ai trả lời.",
+    "dau_hieu_cho_bat_duoc": "Tiếng chuông cửa giữa trưa, mùi bìa hộp và băng keo mới, bước chân mẹ ngập ngừng quanh kệ giày, hơi người hồi hộp ở cửa ra vào.",
+    "noi_voi": "Lệnh cấm nuôi chó từ mùng 1 Tết vẫn treo; chưa biết ai đứng sau tờ thông báo."
+   },
+   {
+    "id": "t9",
+    "nguon": "sinh_hoat_nguoi",
+    "ai": [
+     "bo",
+     "moi:đồng nghiệp của bố"
+    ],
+    "noi": "trong xe và điện thoại công việc",
+    "gio": "18:20",
+    "dieu_doi_khac": "Bố về muộn hơn nhịp thường ngày giữa tuần vì bị giữ ở một cuộc hẹn cuối năm; trên đường về bố nói điện thoại ngắn, gắt hơn thường lệ về chuyện 'chốt công nợ trước Noel'.",
+    "dau_hieu_cho_bat_duoc": "Tiếng chìa khóa đến cửa trễ hơn, mùi áo khoác dính mưa bụi và ngoài đường, giọng nói khô và ngắn, tiếng cửa đóng mạnh hơn một nấc.",
+    "noi_voi": "bo"
+   },
+   {
+    "id": "t10",
+    "nguon": "moi_truong",
+    "ai": [
+     "bao_ve",
+     "moi:trẻ con trong tòa",
+     "bac_tu"
+    ],
+    "noi": "sân chung cư",
+    "gio": "20:00",
+    "dieu_doi_khac": "Tối nay sân vắng trẻ hơn vì nền gạch ướt và lạnh, nhưng gần bảng thông báo ngoài sân lại có một nhóm ba người lớn đứng nói nhỏ chuyện nội quy nuôi chó; bác Tư chỉ đứng nghe, không gắt giọng như tối qua.",
+    "dau_hieu_cho_bat_duoc": "Mùi đất ẩm và cỏ ướt bốc lên rõ, tiếng trẻ chạy thưa hơn, tiếng người lớn hạ giọng nhưng đứng lâu một chỗ, mùi ô che mưa và quần áo ẩm tụ lại.",
+    "noi_voi": "Bác Tư đã dịu một nấc nhưng vẫn là trưởng ban cư dân, chưa rõ thái độ với lệnh cấm."
+   }
+  ]
+ },
+ "dan_chuyen": {
+  "moi": "t5",
+  "tinh_tiet_dung": [
+   "t1",
+   "t2",
+   "t4",
+   "t5",
+   "t8",
+   "t9",
+   "t10"
+  ],
+  "chuoi_nhan_qua": [
+   "Mưa phùn giữa đông từ sáng làm bảng tin và bảng ngoài sân ẩm lâu, nên tờ thông báo cấm nuôi chó bị bong góc và phải dán chèn thêm băng dính trong để khỏi rơi.",
+   "Sáng nay mẹ không uống cà phê mà uống nước gừng, hắng giọng và để khăn giấy ở bàn; mùi gừng cay và nhịp thở nặng mũi của mẹ thành một dấu lạ Mít nhớ suốt ngày.",
+   "Cũng trong buổi sáng, bác Tư không đi vòng sân như lệ thường mà ngồi sảnh ăn nửa bát cháo nóng, mang theo kẹo ngọt và nước; người bác có mùi gừng, đường và mệt.",
+   "Đầu giờ chiều, mẹ nhận một gói hàng nhỏ rồi lại đứng ra đứng vào hỏi hàng xóm về tờ thông báo, vì lệnh cấm ghi mốc mùng 1 Tết khiến mẹ sốt ruột ngay trong những ngày cuối năm đang dồn việc.",
+   "Tối Thứ Năm bố về muộn và gắt vì công việc chốt công nợ trước Noel, nên như nếp ngày thường chỉ còn mẹ dắt Mít xuống sân trong lúc người còn khàn giọng.",
+   "Sân tối nay vắng trẻ vì nền gạch ướt lạnh, nhưng gần bảng thông báo lại có mấy người lớn đứng nói nhỏ chuyện nuôi chó và chuyện nếu muốn áp từ mùng 1 Tết thì phải làm trước kỳ nghỉ Tết.",
+   "Trong cụm người ấy có bác Tư; Mít ngửi thấy ở bác mùi gừng-ngọt rất giống dấu mùi lạ của mẹ sáng nay, lại không còn cái mùi gắt muốn xua đuổi như hôm trước.",
+   "Vì tò mò và bị kéo bởi cái mùi ấm-ngọt quen mũi ấy, Mít bỏ chỗ cỏ, đi thẳng tới sát bác Tư, chúi mũi vào túi áo có vỉ kẹo rồi liếm lên mu bàn tay bác một cái.",
+   "Mẹ luống cuống xin lỗi, nhưng vì Mít không sủa, không chồm mà chỉ ngửi, bác Tư không quát; khoảng lặng đó đủ để mẹ hỏi thẳng về tờ cấm chó.",
+   "Bác Tư đáp rằng ông chưa ký gì cả, sáng chỉ bảo lau khô bảng rồi dán chèn lại cho khỏi bong vì trời ẩm; chuyện cấm từ mùng 1 Tết, nếu có, cũng phải đưa ra họp cư dân trước đã.",
+   "Nhờ vậy mẹ hiểu ra bác Tư có dính tới cái bảng vì việc giữ nó khỏi rơi, nhưng chưa chắc là người khởi xướng lệnh cấm; còn Mít, ngoài ý muốn, lại ngửi thấy mùi băng dính mới hăng hắc bám rõ hơn trên người đứng cạnh bảng chứ không phải trên bác Tư."
+  ],
+  "dieu_lech_di": "Điều lệch của ngày là bác Tư yếu người sau cơn tụt đường hôm trước nên đổi nếp: không đi bộ, có mùi cháo gừng và kẹo ngọt bám theo; đúng lúc ấy tờ cấm chó vì trời ẩm lại bị bong và phải dán chèn, khiến chuyện 'cấm từ mùng 1 Tết' nóng lên ngay trong một tối ngày thường.",
+  "mit_bat_duoc": "Mít bắt được trước người rằng ở bác Tư hôm nay mùi mệt và mùi gừng-ngọt át hẳn mùi căng cứng khó chịu thường làm nó né, nhờ cái mũi đọc thay đổi mùi cơ thể và mùi căng thẳng của người (mui_cang_thang).",
+  "mit_cam_nghi": "Mùi gừng sáng nay của mẹ đã làm mình để ý cả ngày. Xuống sân lại có một người già mang đúng cái mùi cay ấm ấy, còn kèm mùi ngọt ở túi áo. Người này hôm nay không xù mùi đuổi mình. Mình muốn lại gần ngửi cho rõ, biết đâu có thứ gì ngọt rơi ra, và đứng cạnh mẹ ở chỗ đỡ gắt hơn.",
+  "mit_trao_doi": "Mít đang đi thì đổi hướng, bước chậm mà thẳng tới bác Tư; nó hạ mũi ngửi mép túi áo, hít tay bác, liếm một cái rồi đứng áp sát ống quần mẹ chứ không sủa.",
+  "nguoi_hieu": "Mẹ ban đầu hiểu Mít là ham mùi đồ ăn hoặc 'thấy ai cầm kẹo cũng nịnh'. Bác Tư cũng chỉ nghĩ con chó đánh hơi thấy đường. Nhưng chính vì Mít lại gần theo cách hiền ấy, mẹ mới có dịp hỏi và hiểu ra bác Tư chưa ký tờ cấm; ông chỉ là người thấy bảng ẩm thì bảo dán chèn cho khỏi rơi.",
+  "dung_vong": {
+   "co": false,
+   "vi_sao_hanh_vi_khong_du": "",
+   "gia_phai_tra": ""
+  },
+  "ket_ngay": "Lên nhà, mẹ lau chân cho Mít lâu hơn mọi tối vì sân ướt. Mẹ kể lại cho bố rằng bác Tư chưa chắc là người đứng sau lệnh cấm, chỉ là chuyện muốn áp từ mùng 1 Tết thì ai đó đang sốt ruột giữ tờ giấy ấy ở lại. Mùi lo trong nhà chưa hết, nhưng đã đổi từ bực một người sang cảnh giác một chuyện.",
+  "hat_gieo": [
+   "Mẹ thôi dồn hết nghi ngờ vào bác Tư và sẽ để ý xem ai mới là người sốt sắng giữ tờ thông báo còn nguyên giữa những ngày mưa ẩm.",
+   "Trong mũi Mít còn giữ lại một mùi băng dính trong mới và áo mưa ẩm rất rõ ở người đứng cạnh bảng tối nay; mùi ấy không giống bác Tư."
+  ],
+  "dang": {
+   "nguoi_chinh": "bac_tu",
+   "nguon": "suc_khoe",
+   "hanh_vi_chinh": "ngui",
+   "tang_tam_tu": "khac",
+   "noi_chinh": "sân chung cư, cạnh bảng thông báo"
+  }
+ },
+ "chuyen": {
+  "ten": "Mùi gừng dưới bảng",
+  "tom_tat": "Một buổi sáng ẩm lạnh làm mùi gừng của mẹ thành dấu lạ bám trong mũi Mít suốt ngày. Tối xuống sân, Mít ngửi thấy đúng mùi cay ấm-ngọt ấy ở bác Tư, lại gần rất hiền, và chính cái khoảng lặng đó khiến mẹ hỏi thẳng được chuyện tờ cấm chó. Lúc đứng cạnh bảng, Mít còn giữ lại một mùi băng dính mới hăng hắc bám rõ hơn ở người khác chứ không phải bác Tư.",
+  "dien_bien": [
+   {
+    "gio": "06:10",
+    "noi": "trong căn hộ",
+    "co_mat": [
+     "mit",
+     "me",
+     "bo"
+    ],
+    "thay_duoc": "Cửa ban công đóng, rèm không mở hết. Bố để đôi dép sát thảm cửa. Mít đi một vòng ngắn quanh phòng khách rồi nằm xuống gần lối bếp.",
+    "mit_cam": "Mùi không khí ướt chui qua khe cửa trước, lạnh mỏng. Rồi đến tiếng mưa nhỏ chấm vào lan can, tiếng dép cao su kéo trên nền hơi dính. Nhà tối hơn mọi sáng, sàn mát hơn dưới bụng. Mình không muốn ra xa cửa bếp.",
+    "tam_trang_mit": "se lại",
+    "loi_nguoi": "",
+    "tieng_long": ""
+   },
+   {
+    "gio": "06:35",
+    "noi": "bếp",
+    "co_mat": [
+     "mit",
+     "me"
+    ],
+    "thay_duoc": "Mẹ đứng bên bàn, khuấy cốc nước ấm có lát gừng. Mẹ hắng giọng, rút khăn giấy đặt cạnh tay. Mít lại sát chân mẹ, ngẩng mũi lên rồi ngồi lì dưới ghế.",
+    "mit_cam": "Mùi gừng cay ấm bốc lên mạnh, lấn hết mùi quen của thứ đen đắng mẹ hay uống. Tiếng thìa chạm cốc lâu hơn, rồi tiếng mẹ khụt khịt qua mũi. Mình thấy vai mẹ không thả lỏng như mọi hôm. Cái mùi cay ấy lạ trong nhà; mình muốn ở gần chân mẹ và nhớ nó.",
+    "tam_trang_mit": "để ý",
+    "loi_nguoi": "Mẹ khàn giọng: \"Rát họng quá...\"",
+    "tieng_long": "Mùi này khác."
+   },
+   {
+    "gio": "08:20",
+    "noi": "cửa căn hộ, nhìn ra hành lang tầng 12",
+    "co_mat": [
+     "mit",
+     "me",
+     "bac_tu",
+     "moi:co_lao_cong_tang_12"
+    ],
+    "thay_duoc": "Mẹ hé cửa. Ngoài hành lang, cô lao công cúi lau mặt bảng tin gần thang máy. Một góc tờ giấy trên bảng vểnh ra, có thêm một dải băng dính trong mới. Bác Tư đứng đó một lúc rồi chỉ tay vào mặt bảng, cô lao công lại miết khăn.",
+    "mit_cam": "Mùi giấy ẩm và mùi nhựa hăng mới tạt vào ngay khi cửa mở. Tiếng khăn miết trên mặt bảng, tiếng dép dừng lì ở chiếu nghỉ. Mình thấy tờ giấy trắng bám trên bảng, một mép không yên. Mùi mới làm mũi mình chạm ra cửa, nhưng tay mẹ giữ ở cổ.",
+    "tam_trang_mit": "căng mũi",
+    "loi_nguoi": "Bác Tư nói: \"Lau khô đi đã, không lại bong.\"",
+    "tieng_long": ""
+   },
+   {
+    "gio": "08:45",
+    "noi": "sảnh chung cư",
+    "co_mat": [
+     "mit",
+     "me",
+     "bac_tu",
+     "moi:co_ban_chao_duoi_sanh"
+    ],
+    "thay_duoc": "Mẹ dắt Mít đi ngang sảnh. Bác Tư ngồi ghế, cúi trước nửa bát cháo nóng. Trong túi áo bác lộ ra một vỉ kẹo, bên chân có chai nước nhỏ. Mít đi chậm lại, đầu quay về phía bác, nhưng vẫn theo dây dắt của mẹ.",
+    "mit_cam": "Mùi cháo nóng, thịt băm và gừng quẩn thấp ngang mũi. Bên dưới còn có mùi người già mệt và vị ngọt đậm ở túi áo. Tiếng thìa chạm bát chậm, nhịp chân bác ngắn hơn hôm trước, gần như không có cái mùi gắt xua đuổi từng làm mình né. Mình muốn ghé sát hơn để ngửi, biết đâu có gì ngọt rơi xuống.",
+    "tam_trang_mit": "tò mò",
+    "loi_nguoi": "Cô bán cháo nói nhỏ: \"Bác ăn thêm mấy thìa nữa đi.\"",
+    "tieng_long": "Không gắt."
+   },
+   {
+    "gio": "14:30",
+    "noi": "trước cửa căn hộ",
+    "co_mat": [
+     "mit",
+     "me",
+     "moi:hang_xom_cung_tang",
+     "moi:nguoi_giao_hang"
+    ],
+    "thay_duoc": "Chuông cửa reo. Mẹ nhận một gói nhỏ, đặt lên kệ giày rồi không mở. Mẹ cầm điện thoại, đi ra đi vào cửa chính hai lượt, có lúc hé cửa nói vọng sang nhà bên. Mít đứng cạnh kệ giày, ngửi hộp rồi quay theo chân mẹ.",
+    "mit_cam": "Mùi bìa hộp và băng keo mới đập vào mũi trước. Sau đó là tiếng chuông cửa ngắn, tiếng dép mẹ đổi hướng liên tục, hơi thở mẹ đi nhanh hơn ở đoạn gần cửa. Mẹ cứ quay về phía ngoài hành lang, chỗ có cái mùi giấy ẩm ban sáng. Mình không thích mẹ đi đi lại lại thế; mình bám cạnh chân và nhìn cửa.",
+    "tam_trang_mit": "nhao theo",
+    "loi_nguoi": "Mẹ hỏi nhỏ qua cửa: \"Nhà chị có đọc cái thông báo ngoài bảng chưa?\"",
+    "tieng_long": "Mẹ lại lo."
+   },
+   {
+    "gio": "18:20",
+    "noi": "trong căn hộ",
+    "co_mat": [
+     "mit",
+     "bo",
+     "me"
+    ],
+    "thay_duoc": "Cửa mở muộn. Bố bước vào, tháo giày mạnh tay hơn mọi hôm, vừa đi vừa nói ngắn vào điện thoại rồi tắt máy. Mẹ đứng ở bàn ăn, giọng vẫn khàn. Dây dắt của Mít được mẹ lấy xuống chứ không phải bố.",
+    "mit_cam": "Mùi áo khoác ngoài đường ẩm bụi vào trước, rồi mùi gắt khô của người bực. Tiếng cửa khép mạnh hơn một nấc, giọng bố ngắn và sắc. Mình thấy vai bố cứng, mẹ thì không muốn nói to. Tối nay mình chỉ muốn đi sát mẹ thôi.",
+    "tam_trang_mit": "né bố, bám mẹ",
+    "loi_nguoi": "Bố cộc: \"Ừ, mai nói tiếp. Chốt cho xong trước mấy hôm nữa.\"",
+    "tieng_long": ""
+   },
+   {
+    "gio": "20:00",
+    "noi": "sân chung cư, cạnh bảng thông báo",
+    "co_mat": [
+     "mit",
+     "me",
+     "bac_tu",
+     "bao_ve",
+     "moi:nguoi_dung_canh_bang_1",
+     "moi:nguoi_dung_canh_bang_2"
+    ],
+    "thay_duoc": "Mẹ dắt Mít xuống sân. Nền gạch loang ướt, ít trẻ con chạy. Gần bảng thông báo ngoài sân có ba người lớn đứng thành cụm, bác Tư ở trong đó. Đang đi ở mép cỏ, Mít đổi hướng, bước chậm mà thẳng tới bác Tư, hạ mũi sát túi áo bác, ngửi bàn tay bác rồi liếm một cái. Mẹ giật dây, khom người xin lỗi. Bác Tư không lùi, chỉ nhìn xuống. Mẹ đứng lại nói chuyện với bác. Trong lúc ấy Mít áp vào ống quần mẹ, quay đầu hít về phía người đứng sát bảng.",
+    "mit_cam": "Mùi đất ẩm và cỏ lạnh đầy mũi trước. Giữa đám áo mưa ướt và mùi người đứng lâu, cái mùi gừng cay ấm buổi sáng bật lên lại, đi cùng mùi ngọt ở túi áo bác Tư. Tiếng người lớn nén thấp, không ai quát. Mình thấy tay bác thõng xuống, không cầm chổi, không xua. Cái mùi quen ấy kéo mình lại; mình muốn ngửi cho rõ và đứng ở chỗ bớt gắt cạnh mẹ. Khi đứng gần, mùi băng dính mới hăng hắc lại quệt sang mũi mình từ phía người sát bảng hơn là từ bác Tư.",
+    "tam_trang_mit": "tò mò rồi yên",
+    "loi_nguoi": "Mẹ luống cuống: \"Em xin lỗi bác, nó thấy mùi đồ ăn.\" Một người nói nhỏ: \"Muốn làm từ mùng Một thì cũng phải trước nghỉ chứ.\" Mẹ hỏi luôn: \"Bác ơi, cái giấy cấm chó ấy... bác ký à?\" Bác Tư đáp: \"Tôi chưa ký gì cả. Sáng thấy ẩm bong thì bảo lau khô, dán chèn cho khỏi rơi thôi. Có làm gì cũng phải họp cư dân đã.\"",
+    "tieng_long": "Ấm. Ngọt. Không đuổi."
+   },
+   {
+    "gio": "21:00",
+    "noi": "trong căn hộ",
+    "co_mat": [
+     "mit",
+     "me",
+     "bo"
+    ],
+    "thay_duoc": "Mẹ bế từng chân Mít lên lau kỹ bằng khăn khô lâu hơn mọi tối. Bố ngồi nghe ở bàn ăn. Mít nằm xuống thảm sau khi lau xong, đầu quay về phía cửa.",
+    "mit_cam": "Mùi khăn khô và chân ướt quyện vào nhau. Tiếng mẹ kể chậm hơn lúc nãy, tiếng bố đáp ngắn. Mùi lo trong nhà chưa tan, nhưng không còn chĩa thẳng vào một người như trước. Trong mũi mình vẫn còn vệt gừng ấm của mẹ, mùi ngọt ở túi áo bác Tư, và cái hăng mới dính đâu đó cạnh bảng. Mình nằm xuống nhưng chưa ngủ hẳn.",
+    "tam_trang_mit": "lắng mà chưa thôi ngửi",
+    "loi_nguoi": "Mẹ nói: \"Bác ấy bảo chưa ký gì. Chỉ là có người sốt ruột giữ cái giấy đấy khỏi rơi thôi.\"",
+    "tieng_long": "Mùi kia vẫn còn."
+   }
+  ],
+  "can_cu": [
+   {
+    "dien_bien": 2,
+    "dua_tren": [
+     "hieu_tu_va_giong",
+     "kho_hieu_cho/B - Mùi người thân và gắn bó"
+    ]
+   },
+   {
+    "dien_bien": 4,
+    "dua_tren": [
+     "mui_cang_thang"
+    ]
+   },
+   {
+    "dien_bien": 5,
+    "dua_tren": [
+     "mui_cang_thang",
+     "mui_do_thoi_gian"
+    ]
+   },
+   {
+    "dien_bien": 6,
+    "dua_tren": [
+     "mui_cang_thang",
+     "hieu_tu_va_giong"
+    ]
+   },
+   {
+    "dien_bien": 7,
+    "dua_tren": [
+     "mui_cang_thang",
+     "mui_hit_doc_dao",
+     "kho_hieu_cho/B - Gắn bó"
+    ]
+   },
+   {
+    "dien_bien": 8,
+    "dua_tren": [
+     "kho_hieu_cho/B - Mùi người thân và gắn bó",
+     "mui_do_thoi_gian"
+    ]
+   }
+  ],
+  "dung_vong": {
+   "co": false,
+   "vi_sao_hanh_vi_khong_du": "",
+   "gia_phai_tra": ""
+  },
+  "he_qua": {
+   "nguoi": {
+    "me": {
+     "trang_thai": "bớt dồn nghi ngờ vào bác Tư; chuyển sang để ý chuyện ai đang cố giữ tờ thông báo còn treo giữa ngày ẩm",
+     "quan_he_voi_mit": "thấy nhờ lúc Mít lại gần hiền mà mình hỏi thẳng được"
+    },
+    "bo": {
+     "trang_thai": "nghe mẹ kể lại, mối bực trong nhà đổi sang cảnh giác với chuyện tờ thông báo",
+     "quan_he_voi_mit": ""
+    },
+    "bac_tu": {
+     "trang_thai": "yếu người nên đổi nếp đi bộ; mang theo cháo nóng, kẹo ngọt và nước, tối đứng nói nhỏ chứ không gắt",
+     "quan_he_voi_mit": "dịu thêm một nấc; để Mít ngửi và liếm tay mà không quát"
+    }
+   },
+   "nguoi_moi": [],
+   "mit": {
+    "suc_khoe": "bình thường, chân được lau kỹ vì sân ướt",
+    "tam_trang_keo_dai": "còn giữ trong mũi mùi gừng của mẹ và mùi băng dính mới ở cạnh bảng"
+   },
+   "noi_moi": [],
+   "nep_moi": [
+    "Tối ngày thường khi bố về muộn hoặc đang gắt việc, thường chỉ mẹ dắt Mít xuống sân"
+   ],
+   "chuyen_treo_moi": [
+    "Bác Tư có dính tới cái bảng vì chuyện lau khô và dán chèn, nhưng chưa chắc là người khởi xướng lệnh cấm.",
+    "Có một người đứng cạnh bảng tối nay mang rất rõ mùi băng dính trong mới lẫn áo mưa ẩm; mùi ấy không giống mùi trên người bác Tư."
+   ],
+   "chuyen_treo_da_xong": [
+    "Bác Tư đã dịu một nấc nhưng vẫn là trưởng ban cư dân, chưa rõ thái độ với lệnh cấm."
+   ],
+   "hat_gieo": [
+    "Mẹ sẽ để ý xem ai là người sốt sắng giữ tờ thông báo còn nguyên giữa những ngày mưa ẩm.",
+    "Mít đã nhớ được mùi băng dính mới hăng hắc ở người đứng sát bảng tối nay."
+   ]
+  }
+ },
+ "bien_tap": {
+  "tieu_chi": [
+   {
+    "ma": "dong_co_cho",
+    "dat": true,
+    "vi_sao": "Động cơ của Mít giữ đúng là của chó: ghét ẩm, muốn về chỗ khô ấm, muốn áp vào mẹ khi ngửi ra mẹ mệt và căng. Ở đoạn 20:00-20:03, việc mẹ nghe được câu của bác Tư xảy ra do bị Mít kéo lướt qua, không phải vì Mít chủ đích giúp mẹ dò chuyện người.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "co_chuyen",
+    "dat": true,
+    "vi_sao": "Có lệch nếp rõ: ngày mưa phùn, nhà kín ẩm, mẹ nhặm họng, bố về muộn và gắt, dưới sân có nhóm người tụ gần bảng thông báo. Chuỗi nhân quả khép được: Mít bám mẹ suốt ngày -> kéo mẹ khỏi chỗ ướt và nhóm người -> mẹ nghe được câu 'chưa ký' của bác Tư -> cuối ngày hướng nghi ngờ của mẹ đổi đi một nấc.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "dinh_ngay_that",
+    "dat": false,
+    "vi_sao": "Chuyện dính thời tiết khá tốt nhưng dính lịch/ngày thật còn yếu. Sức ép rất quan trọng của ngày này là lệnh cấm chó gắn mốc 'từ mùng 1 Tết' và đây là ngày thường Thứ Năm, còn 58 ngày tới Tết, nhưng trong phần chuyện đang viết các mốc ấy hầu như không tham gia vào hành vi hay lời người; thay ngày này bằng nhiều ngày mưa ẩm khác, chuyện vẫn gần như giữ nguyên. Muốn đạt, ngay từ dàn phải cho cái mốc cận Tết và nếp ngày thường của nhà tác động trực tiếp lên cảnh hôm nay, không chỉ treo ngoài metadata.",
+    "goc_loi": "dan_chuyen"
+   },
+   {
+    "ma": "khe_hieu_lam",
+    "dat": false,
+    "vi_sao": "Khe 'chó hiểu người, người chưa hiểu chó' chưa hiện rõ trên chính phần truyện. Metadata nói mẹ lúc đầu tưởng Mít sợ ướt/sợ người rồi sau hiểu khác đi, nhưng trong diễn biến mẹ không hề bộc lộ cách hiểu sai đó, cũng chưa có một cử chỉ hay ánh nhìn nào cho thấy mẹ hiểu Mít hơn; cái đổi hiện lên chủ yếu là mẹ bớt nghi bác Tư. Cần viết ra bằng việc: cho mẹ phản ứng sai với hành vi kéo, rồi ở đoạn cuối có một nhận ra nhỏ nhưng nhìn thấy được về lý do Mít bám kéo mẹ.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "hap_dan",
+    "dat": false,
+    "vi_sao": "Hạt gieo cho ngày mai chưa nằm trong thân truyện đủ rõ. Ở metadata có nêu 'mùi rất riêng của một người đứng cạnh bảng' nhưng trong cảnh 20:00-20:03 lại không đóng đinh được một mùi riêng nào thành dấu móc; vì vậy người xem đọc xong chủ yếu thấy mẹ dịu bớt, chưa bị kéo mạnh sang ngày sau. Cần gieo ngay trong cảnh một chi tiết cảm giác bám dính hoặc một động tác tiếp theo của người để tạo lực chờ.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "mit_la_cho",
+    "dat": true,
+    "vi_sao": "Mít được giữ là chó thật: mùi đi trước hình, tiếng lòng ngắn, không hiểu chữ nghĩa hay luật lệ của người, không suy luận kiểu thám tử. Các nhận biết đều đi từ ẩm, gừng, hơi thở, nhịp chân, cụm mùi người lạ rồi mới tới ý muốn rất bản năng là bám mẹ và kéo về.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "can_cu",
+    "dat": true,
+    "vi_sao": "Các hành vi lớn của Mít có căn cứ trong kho hiểu chó: bám người khi ngửi ra căng thẳng, đọc thay đổi hơi thở/nhịp bước, và xu hướng chặn-dồn theo bản năng chó chăn. Chuyện không bắt Mít vượt giới hạn sang đọc suy nghĩ hay hiểu khái niệm người.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "hanh_vi_la_cach_chinh",
+    "dat": true,
+    "vi_sao": "Mít trao đổi hoàn toàn bằng hành vi: ép ống chân, nằm chặn mép cửa, áp mõm vào đầu gối, vòng ngang trước gối mẹ, kéo dây, ghì ở cửa thang máy. Không dùng vòng để gỡ nút, đúng trọng tâm dự án.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "tam_trang_ca_ngay",
+    "dat": true,
+    "vi_sao": "Tâm trạng Mít có đường chạy trong ngày: co lại vì nhà kín ẩm -> dính mẹ khi ngửi ra mẹ mệt -> nôn nao ở cửa lúc mẹ căng -> giữ mẹ khi bố về muộn và nhà chật mùi khó chịu -> sốt ruột kéo về ở sân -> yên lại khi được áp vào chân mẹ trong bếp. Có biến theo buổi và theo nếp sinh hoạt của ngày đó.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "ke_bang_hinh",
+    "dat": true,
+    "vi_sao": "Đa số diễn biến quay được thành hình rõ: cửa ban công đóng, lát gừng trong cốc, gói hàng trên kệ giày, áo khoác ẩm của bố, nền sân loang nước, Mít vòng ngang trước gối mẹ, đứng ghì ở cửa thang máy, mẹ ngồi lau bốn chân. Lời ít, hình và động tác gánh phần lớn câu chuyện.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "phong_phu",
+    "dat": true,
+    "vi_sao": "Có nhiều chi tiết đời thường cụ thể và không lặp một kiểu: thảm cửa, dép xê sát, gừng, khăn giấy, gói băng keo, áo khoác ẩm, ô gấp, bảng mica, khăn lau chân, nước ấm. Các giác quan cũng khá phong phú, không chỉ bám một mùi duy nhất.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "khop_so",
+    "dat": true,
+    "vi_sao": "Chuyện khớp với sổ đang có: lệnh cấm chó vẫn là chuyện treo, bác Tư đã dịu một nấc nhưng chưa rõ vai trò, vòng có khả năng đặc biệt nhưng hôm nay không dùng, và thời tiết mưa phùn/ẩm của ngày 10/12 phù hợp với nền sân ướt, nhà kín. Không thấy mâu thuẫn mới với quan hệ hay nếp đã lập.",
+    "goc_loi": "chuyen"
+   },
+   {
+    "ma": "khong_muon",
+    "dat": true,
+    "vi_sao": "Không thấy dấu hiệu mượn trực tiếp tình tiết, nhân vật hay câu chữ từ tác phẩm khác; chất liệu là đời sống chung cư và tâm lý chó trong bối cảnh truyện riêng.",
+    "goc_loi": "chuyen"
+   }
+  ],
+  "nhan_xet_nguoi_xem": "Đọc xong thấy không khí ngày mưa và cái quấn chân của Mít rất sống, nhưng phần 'người hiểu lầm chó rồi hiểu ra' chưa hiện trên màn hình mà chủ yếu nằm ở phần giải thích ngoài truyện. Vì thế đây giống một ngày nối nhịp hơn là một tập có cú chạm rõ; hiện tại tôi chưa bị kéo mạnh sang ngày mai."
+ },
+ "chi_phi": {
+  "usd": 0.7235,
+  "mo_hinh": [
+   "gpt-5.4"
+  ],
+  "so_vong_viet": 3
+ }
+}

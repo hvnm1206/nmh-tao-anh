@@ -1,0 +1,130 @@
+{
+ "phong_cach": "2D hand-drawn animation still in the style of a warm Japanese slice-of-life TV anime (original characters, not any existing franchise): clean confident line art, soft cel shading with one shadow tone, warm palette (peach, honey, soft green, sky blue), gentle afternoon light. Expressive faces and eyes, appealing but NOT babyish: normal head-to-body proportions, not chibi, not 3D, not photorealistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit",
+  "anh": [
+   "bo",
+   "bac_tu",
+   "mit",
+   "mit_buon",
+   "sanh",
+   "trong_thang_may"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "c_khe_cua",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "trong_thang_may"
+   ],
+   "prompt": "Single full-frame illustration, same art style, the SAME corgi and the SAME elevator as the references: seen from inside the elevator, the steel doors are almost closed with only a narrow vertical gap left; through the gap a dim apartment corridor; MÍT presses his nose against the gap, ears forward, alarmed. No people visible. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "bac_tu",
+   "text": "Con chó này còn ở đây thì tôi báo phường!",
+   "google": {
+    "giong": "Algenib",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "bo",
+   "text": "Bác thông cảm, nó hiền lắm.",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1,
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Mít không lùi. Mít đang ngửi. Bác Tư có mùi dầu gió, mùi thuốc lá, và một mùi nữa, rất lạ, khác hẳn mọi ngày.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Tối, cửa thang máy sắp đóng thì bác Tư lách vào. Mùi lạ bây giờ đậm gấp mấy lần. Tay bác run, trán vã mồ hôi dù trời lạnh.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "bac_tu",
+   "text": "Nhìn cái gì?",
+   "google": {
+    "giong": "Algenib",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Thang dừng tầng mười hai. Bác Tư bước ra, chân hơi loạng choạng. Mít lao theo, ngoạm chặt gấu quần bác.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "bo",
+   "text": "Mít! Bỏ ra!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1,
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "bac_tu",
+   "text": "Đấy, thấy chưa? Chó dữ!",
+   "google": {
+    "giong": "Algenib",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Cửa thang khép lại. Qua khe cửa cuối cùng, Mít nghe tiếng một vật nặng đổ xuống sàn hành lang.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Rồi im bặt.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

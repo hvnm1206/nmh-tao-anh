@@ -1,0 +1,140 @@
+{
+ "phong_cach": "2D hand-drawn animation still in the style of a warm Japanese slice-of-life TV anime (original characters, not any existing franchise): clean confident line art, soft cel shading with one shadow tone, warm palette (peach, honey, soft green, sky blue), gentle afternoon light. Expressive faces and eyes, appealing but NOT babyish: normal head-to-body proportions, not chibi, not 3D, not photorealistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit",
+  "anh": [
+   "bo",
+   "bac_tu",
+   "mit",
+   "mit_buon",
+   "sanh",
+   "trong_thang_may",
+   "c_dem"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "c_bao_ve",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bac_tu"
+   ],
+   "prompt": "Single full-frame illustration, same art style, the SAME old man as the reference: a quiet apartment corridor at night; BÁC TƯ sits slumped against his front door, pale and tired; a security guard in a light-blue uniform kneels beside him, holding a glass of water to his lips. Calm, caring mood, not frightening. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Thang máy vẫn đi xuống. Mít sủa. Lần đầu tiên trong tám năm, Mít sủa không ngừng.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "bo",
+   "text": "Mít, im nào!",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1,
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "vong",
+   "text": "Cậu muốn quay lại tầng mười hai? Mình không điều khiển được thang máy. Nhưng mình điều khiển được cái này.",
+   "google": {
+    "giong": "Despina",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Điện thoại trong túi bố tự gọi đi. Đầu dây bên kia là phòng bảo vệ.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "la",
+   "text": "Có người ngã ở hành lang tầng mười hai.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "bo",
+   "text": "Ơ… tôi đâu có gọi…",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 1,
+    "cao_do": 1,
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Năm phút sau, bảo vệ tìm thấy bác Tư ngồi gục bên cửa nhà, mặt tái xanh. Đường huyết tụt. Một cốc nước đường kịp thời, bác tỉnh lại.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Sáng hôm sau, cả tòa nhà xôn xao: ông Tư số đỏ thật, ai gọi mà đúng lúc thế.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Bác Tư đi ngang qua Mít ở sảnh. Bác không nói gì. Nhưng lần này, bác không giơ chổi lên.",
+   "google": {
+    "giong": "Sulafat",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "vong",
+   "text": "Mít ơi. Giọng đàn ông hôm qua… mình không cố tình chọn đâu. Nó tự bật ra.",
+   "google": {
+    "giong": "Despina",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "vong",
+   "text": "Mình nghĩ… đó là giọng của chủ cũ.",
+   "google": {
+    "giong": "Despina",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

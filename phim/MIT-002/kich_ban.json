@@ -1,0 +1,223 @@
+{
+ "ten": "Mùi lạ",
+ "toc_do": 1,
+ "kenh": {
+  "ten": "Nhà Mít",
+  "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
+ },
+ "nv": {
+  "bo": {
+   "thuong": [
+    "bo",
+    null,
+    null
+   ]
+  },
+  "me": {
+   "thuong": [
+    "me",
+    null,
+    null
+   ]
+  },
+  "bac_tu": {
+   "thuong": [
+    "bac_tu",
+    null,
+    null
+   ]
+  },
+  "mit": {
+   "thuong": [
+    "mit",
+    null,
+    null
+   ],
+   "buon": [
+    "mit_buon",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "bac_tu",
+   "chu": "Con chó này còn ở đây thì tôi báo phường!"
+  },
+  "l02": {
+   "ai": "bo",
+   "chu": "Bác thông cảm, nó hiền lắm."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Mít không lùi. Mít đang ngửi. Bác Tư có mùi dầu gió, mùi thuốc lá, và một mùi nữa, rất lạ, khác hẳn mọi ngày."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Tối, cửa thang máy sắp đóng thì bác Tư lách vào. Mùi lạ bây giờ đậm gấp mấy lần. Tay bác run, trán vã mồ hôi dù trời lạnh."
+  },
+  "l05": {
+   "ai": "bac_tu",
+   "chu": "Nhìn cái gì?"
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Thang dừng tầng mười hai. Bác Tư bước ra, chân hơi loạng choạng. Mít lao theo, ngoạm chặt gấu quần bác."
+  },
+  "l07": {
+   "ai": "bo",
+   "chu": "Mít! Bỏ ra!"
+  },
+  "l08": {
+   "ai": "bac_tu",
+   "chu": "Đấy, thấy chưa? Chó dữ!"
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Cửa thang khép lại. Qua khe cửa cuối cùng, Mít nghe tiếng một vật nặng đổ xuống sàn hành lang."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Rồi im bặt."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "sanh",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "bac_tu",
+     "x": 480,
+     "h": 670,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "buoc_toi",
+       "tre": 0.1
+      }
+     ]
+    },
+    {
+     "id": "bo",
+     "x": 1120,
+     "h": 690,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "cui",
+       "tre": 0.2
+      }
+     ]
+    },
+    {
+     "id": "mit",
+     "x": 1520,
+     "h": 300,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "buoc_toi",
+       "tre": 0.5
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "trong_thang_may",
+   "loi": [
+    "l04",
+    "l05",
+    "l06",
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 480,
+     "h": 690,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "buoc_toi",
+       "tre": 0.1
+      }
+     ]
+    },
+    {
+     "id": "bac_tu",
+     "x": 1000,
+     "h": 670,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "vao_phai",
+       "tre": 0.3
+      },
+      {
+       "luc": "l06",
+       "kieu": "ra_phai",
+       "tre": 1.5
+      },
+      {
+       "luc": "l08",
+       "kieu": "lac_dau",
+       "tre": 0.2
+      }
+     ]
+    },
+    {
+     "id": "mit",
+     "x": 1450,
+     "h": 300,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "nhay",
+       "tre": 3.0
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_khe_cua",
+   "loi": [
+    "l09",
+    "l10"
+   ],
+   "may": [
+    1,
+    1.18,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l01"
+ }
+}

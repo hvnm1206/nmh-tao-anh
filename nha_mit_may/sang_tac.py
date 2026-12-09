@@ -171,6 +171,7 @@ def nhap_vai(nl, tt, dan, gop_y=None, ban_truoc=None):
           "ĐỘNG CƠ CỦA MÍT LÀ CỦA CHÓ: Mít chỉ muốn điều cho chính nó (gần người thân, tránh cái làm nó sợ hay khó chịu, ăn, chơi, ngủ ấm, đợi người vắng…). Mít KHÔNG nhắm tới việc giúp người hiểu ra, biết thông tin, phát hiện hay giải quyết việc của người; người được lợi hay hiểu lầm chỉ là HỆ QUẢ ngoài ý Mít. "
           "'thay_duoc' phải quay được thành hình và khớp đúng với lời/tiếng lòng cùng diễn biến (không nói một đằng, hình một nẻo). "
           "Lời ít, hình nhiều. Không bình luận, không nói ra bài học. Mỗi cảm nghĩ/hành vi lớn của Mít ghi căn cứ vào 'can_cu'. "
+          "Trong lời kể, gọi người trong nhà đúng như tên trong 'nhan_vat' (Bố, Mẹ, Khôi, Tũn…), không gọi 'ông', 'bà', 'cậu ấy' thay tên. "
           "'he_qua' chỉ ghi điều thật sự đổi sau ngày hôm nay. Không mượn tình tiết, nhân vật, câu chữ của tác phẩm khác. "
           f"GIỚI HẠN CỨNG (máy đếm, vượt là trượt): {DB_MIN}–{DB_MAX} diễn biến; mỗi 'loi_nguoi' tối đa {LOI_MAX_CHU} chữ; "
           f"mỗi 'tieng_long' tối đa {TL_MAX_CHU} chữ; số diễn biến có tiếng lòng không quá một nửa; diễn biến đúng thứ tự giờ. "
@@ -251,9 +252,11 @@ def kiem_bien_tap(nl, dan, ch):
     he = (VAI + hien_chuong_cot_loi() + "\n\n"
           "VIỆC CỦA BẠN: BIÊN TẬP VIÊN KHẮT KHE. Đọc chuyện của ngày như người xem thật. Chấm TỪNG tiêu chí đạt hay không, nêu chỗ cụ thể "
           "vi phạm và cách sửa tận gốc. Một tiêu chí không đạt là cả chuyện không đạt. Không châm chước vì 'máy đã chạy'. "
-          "Với mỗi tiêu chí không đạt, chỉ rõ GỐC lỗi nằm ở đâu: 'dan_chuyen' nếu lỗi đã có từ dàn chuyện (động cơ, cảm nghĩ, "
+          "Với mỗi tiêu chí không đạt, chấm MỨC: 'nang' nếu làm hỏng cốt lõi (Mít thành người đội lốt chó, không có chuyện, động cơ "
+          "không phải của chó, lần manh mối, mâu thuẫn sổ, lời/hình lệch nhau rõ) — người xem thấy sai ngay; 'nhe' nếu chỉ là chỗ "
+          "có thể hay hơn. Không bới lỗi nhẹ thành nặng. Chỉ rõ GỐC lỗi nằm ở đâu: 'dan_chuyen' nếu lỗi đã có từ dàn chuyện (động cơ, cảm nghĩ, "
           "nhân quả, hạt gieo trong dàn) — viết lại chuyện mà giữ dàn thì không sửa được; 'chuyen' nếu dàn ổn và chỉ cách viết sai. "
-          "Trả JSON: {\"tieu_chi\": [{\"ma\": \"...\", \"dat\": true|false, \"vi_sao\": \"...\", \"goc_loi\": \"dan_chuyen|chuyen\"}], \"nhan_xet_nguoi_xem\": \"2-3 câu\"}")
+          "Trả JSON: {\"tieu_chi\": [{\"ma\": \"...\", \"dat\": true|false, \"vi_sao\": \"...\", \"goc_loi\": \"dan_chuyen|chuyen\", \"muc\": \"nang|nhe\"}], \"nhan_xet_nguoi_xem\": \"2-3 câu\"}")
     nd = {"tieu_chi": [{"ma": m, "noi_dung": n} for m, _, n in TIEU_CHI], "chuyen": ch, "dan_chuyen": dan,
           "nguyen_lieu_ngay": nl, "kho_hieu_cho": _md("kho-hieu-cho.md"), "kho_nang_luc": nang_luc(), "nhan_vat_va_vong": nhan_vat()}
     m, sl = MH["kiem"]
@@ -265,7 +268,9 @@ def kiem_bien_tap(nl, dan, ch):
     def goc(x):
         g = x.get("goc_loi")
         return g if g in ("dan_chuyen", "chuyen") else ("dan_chuyen" if nhom.get(x.get("ma")) == "dan" else "chuyen")
-    hong = [x for x in r.get("tieu_chi") or [] if not x.get("dat")]
+    # chỉ lỗi NẶNG mới trả viết lại; lỗi nhẹ ghi thành góp ý (LLM chấm luôn bới được chỗ nhỏ — trượt vì thế là đốt tiền vô ích)
+    hong = [x for x in r.get("tieu_chi") or [] if not x.get("dat") and x.get("muc") != "nhe"]
+    r["gop_y_nhe"] = [f"{x['ma']}: {x.get('vi_sao', '')}" for x in r.get("tieu_chi") or [] if not x.get("dat") and x.get("muc") == "nhe"]
     ld = [f"{x['ma']}: {x.get('vi_sao', '')}" for x in hong if goc(x) == "dan_chuyen"]
     lv = [f"{x['ma']}: {x.get('vi_sao', '')}" for x in hong if goc(x) == "chuyen"]
     if thieu:
@@ -327,7 +332,7 @@ def ban_doc(ngay, nl, tt, dan, ch, kq_kiem, chi, dat, ly_do):
           for x in tt.get("tinh_tiet") or []]
     if kq_kiem:
         L += ["", "## Biên tập chấm", kq_kiem.get("nhan_xet_nguoi_xem", "")]
-        L += [f"- {'✓' if x.get('dat') else '✗'} {x.get('ma')}: {x.get('vi_sao', '')}" for x in kq_kiem.get("tieu_chi") or []]
+        L += [f"- {'✓' if x.get('dat') else ('✗ nặng' if x.get('muc') != 'nhe' else '△ nhẹ')} {x.get('ma')}: {x.get('vi_sao', '')}" for x in kq_kiem.get("tieu_chi") or []]
     L += ["", f"## Chi phí thật lượt này: {chi['usd']} USD (model: {', '.join(chi['mo_hinh'])}; {chi['so_vong_viet']} vòng viết)"]
     return "\n".join(L) + "\n"
 

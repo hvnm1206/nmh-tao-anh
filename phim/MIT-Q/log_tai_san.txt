@@ -1,0 +1,4 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/MIT-Q/tai_san/mit_vui_medium.png 19.1s {"input_tokens":1742,"input_tokens_details":{"image_tokens":1536,"text_tokens":206},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2874}
+tạo phim/MIT-Q/tai_san/mit_vui_low.png 17.4s {"input_tokens":1742,"input_tokens_details":{"image_tokens":1536,"text_tokens":206},"output_tokens":664,"output_tokens_details":{"image_tokens":664,"text_tokens":0},"total_tokens":2406}

@@ -1,0 +1,38 @@
+[
+ {
+  "loai": "anh",
+  "ten": "mit_vui_medium",
+  "giay": 19.087,
+  "usage": {
+   "input_tokens": 1742,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 206
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 2874
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "mit_vui_low",
+  "giay": 17.371,
+  "usage": {
+   "input_tokens": 1742,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 206
+   },
+   "output_tokens": 664,
+   "output_tokens_details": {
+    "image_tokens": 664,
+    "text_tokens": 0
+   },
+   "total_tokens": 2406
+  }
+ }
+]

@@ -100,7 +100,7 @@ MAU_DAN = {
     "chuoi_nhan_qua": ["các mắt xích nhân quả theo giờ trong ngày, mỗi mắt một câu"],
     "dieu_lech_di": "điều gì lệch khỏi nếp hôm nay",
     "mit_bat_duoc": "Mít bắt được điều đó trước người bằng giác quan / năng lực nào (id kho năng lực nếu có)",
-    "mit_cam_nghi": "Mít cảm, nghĩ theo kiểu chó — điều nó muốn",
+    "mit_cam_nghi": "Mít cảm, nghĩ theo kiểu chó — điều nó muốn CHO CHÍNH NÓ",
     "mit_trao_doi": "Mít trao đổi bằng những hành vi nào",
     "nguoi_hieu": "người hiểu ra hay hiểu lầm, ai, vì sao",
     "dung_vong": {"co": False, "vi_sao_hanh_vi_khong_du": "", "gia_phai_tra": ""},
@@ -116,6 +116,7 @@ def logic_sinh_chuyen(nl, tt, gop_y=None, ban_truoc=None):
           "và chuyện đang treo bằng NHÂN QUẢ để thành MỘT chuyện trong ngày: điều gì lệch đi → Mít bắt được trước người → Mít cảm, nghĩ "
           "theo kiểu chó → Mít trao đổi bằng hành vi → người hiểu ra hoặc hiểu lầm → kết của ngày + hạt gieo cho ngày sau. "
           "Chuyện phải là chuyện THẬT (có thay đổi, có nhân quả), không phải một ngày trôi qua. "
+          "ĐỘNG CƠ CỦA MÍT LÀ CỦA CHÓ: Mít chỉ muốn điều cho chính nó (gần người thân, tránh cái làm nó sợ hay khó chịu, ăn, chơi, ngủ ấm, đợi người vắng…). Mít KHÔNG nhắm tới việc giúp người hiểu ra, biết thông tin, phát hiện hay giải quyết việc của người; người được lợi hay hiểu lầm chỉ là HỆ QUẢ ngoài ý Mít. "
           "Bám nếp của ngày (thứ, ngày thường/cuối tuần/lễ, ai đi vắng, giờ xuống sân) theo hiến chương mục 5 và nếp đã lập trong sổ. "
           "Mọi điều về chó phải có căn cứ trong kho hiểu chó / kho năng lực và không vượt 'gioi_han'. "
           "Vòng cổ chỉ được dùng khi hành vi của Mít thật sự không gỡ được, và phải có giá. "
@@ -161,6 +162,7 @@ def nhap_vai(nl, tt, dan, gop_y=None, ban_truoc=None):
           "chữ, luật, chức tước, máy móc); Mít chỉ thấy ai tử tế, ai sợ, ai mệt, ai buồn, ai vắng. Không suy luận kiểu thám tử. "
           "Tiếng lòng ngắn, cảm giác trước ý nghĩ, không triết lý; nhiều diễn biến không cần tiếng lòng. "
           "Mít trao đổi bằng HÀNH VI chó thật, bằng nhiều cách; người không nghe thấy Mít. "
+          "ĐỘNG CƠ CỦA MÍT LÀ CỦA CHÓ: Mít chỉ muốn điều cho chính nó (gần người thân, tránh cái làm nó sợ hay khó chịu, ăn, chơi, ngủ ấm, đợi người vắng…). Mít KHÔNG nhắm tới việc giúp người hiểu ra, biết thông tin, phát hiện hay giải quyết việc của người; người được lợi hay hiểu lầm chỉ là HỆ QUẢ ngoài ý Mít. "
           "'thay_duoc' phải quay được thành hình và khớp đúng với lời/tiếng lòng cùng diễn biến (không nói một đằng, hình một nẻo). "
           "Lời ít, hình nhiều. Không bình luận, không nói ra bài học. Mỗi cảm nghĩ/hành vi lớn của Mít ghi căn cứ vào 'can_cu'. "
           "'he_qua' chỉ ghi điều thật sự đổi sau ngày hôm nay. Không mượn tình tiết, nhân vật, câu chữ của tác phẩm khác. "
@@ -220,6 +222,7 @@ def kiem_luat(dan, ch, so):
 
 
 TIEU_CHI = [  # (mã, nhóm, nội dung) — nhóm 'dan' trượt thì dựng lại dàn; 'vai' trượt thì viết lại nhập vai
+    ("dong_co_cho", "dan", "Động cơ của Mít là của chó, cho chính nó; Mít không nhắm giúp người hiểu ra, biết tin, phát hiện hay giải quyết việc của người — lợi cho người chỉ là hệ quả ngoài ý Mít."),
     ("co_chuyen", "dan", "Có chuyện thật: có điều lệch khỏi nếp, có nhân quả, cuối ngày có gì đó đã đổi — không phải một ngày trôi qua."),
     ("dinh_ngay_that", "dan", "Chuyện dính với ngày thật (thời tiết, lịch, mùa, khoảng cách tới Tết) và đời thật của người trong nhà; cụ thể, không chung chung."),
     ("khe_hieu_lam", "dan", "Khe 'chó hiểu người, người chưa hiểu chó' hiện rõ qua việc, rồi người hiểu ra hoặc hiểu lầm — không giảng."),

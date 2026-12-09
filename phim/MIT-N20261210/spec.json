@@ -1,0 +1,235 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit_chibi",
+  "anh": [
+   "bo",
+   "me",
+   "mit",
+   "phong_khach_c",
+   "tun"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "sang_lanh_ban_cong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me",
+    "bo",
+    "phong_khach_c"
+   ],
+   "prompt": "Single full-frame illustration of ONE frozen moment in ONE single panel (NOT a comic page, no panels, no grid, no split screen), in the SAME chibi art style, the SAME characters (same faces, hair, glasses, outfits) and places as the references: Wide chibi illustration in the living room by the balcony door on a damp cold morning. MIT, a blue merle Cardigan Corgi with a long tail, has just pulled one front paw up from the cold tile, ears lowered, uneasy wet eyes, body pressed tightly against MẸ's trouser leg. MẸ, a Vietnamese woman around 50 in simple home clothes, stands tired and slightly hunched, looking down with a strained face. BỐ stands a little behind them with stiff shoulders and a tense irritated expression. The balcony glass is fogged, and tiny water droplets line the railing outside. No one is smiling. Facial expressions exactly as described. No text."
+  },
+  {
+   "ten": "bep_gung_sang",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me"
+   ],
+   "prompt": "Single full-frame illustration of ONE frozen moment in ONE single panel (NOT a comic page, no panels, no grid, no split screen), in the SAME chibi art style, the SAME characters (same faces, hair, glasses, outfits) and places as the references: Wide chibi kitchen scene in the morning. An unfinished cup of coffee sits pushed aside on the counter. MẸ stands by the stove dropping sliced ginger into a pot, her face tired, throat uncomfortable, movements slow. MIT sits pressed against her calf, head tilted up, ears attentive, watching her closely. The mood is quiet and heavy, not cheerful. Facial expressions exactly as described. No text."
+  },
+  {
+   "ten": "bo_kho_o_dien_thoai",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "bo",
+    "me",
+    "phong_khach_c"
+   ],
+   "prompt": "Single full-frame illustration of ONE frozen moment in ONE single panel (NOT a comic page, no panels, no grid, no split screen), in the SAME chibi art style, the SAME characters (same faces, hair, glasses, outfits) and places as the references: Wide chibi scene at the dining table beside the work area. BỐ leans over a smartphone lying face up on the table, one finger on the call log, frowning sharply as he questions MẸ. MẸ sits nearby with a tired guarded face, shoulders slightly tight. MIT is half-hidden under a chair, head lifted, ears first alert then lowered, avoiding the bright phone. The room feels stiff and uncomfortable. Facial expressions exactly as described. No text."
+  },
+  {
+   "ten": "chieu_goi_bai_muon",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me"
+   ],
+   "prompt": "Single full-frame illustration of ONE frozen moment in ONE single panel (NOT a comic page, no panels, no grid, no split screen), in the SAME chibi art style, the SAME characters (same faces, hair, glasses, outfits) and places as the references: Wide chibi kitchen scene in late afternoon. MẸ has just come home and still wears her coat. She holds a phone to her ear, back straight with sudden tension, serious face and tight mouth. A basket of washed vegetables sits on the counter under her other hand, pressed down a bit too hard. MIT stands glued behind her heel, ears back, anxious eyes lifted toward her. The air feels unsettled. Facial expressions exactly as described. No text."
+  },
+  {
+   "ten": "bua_toi_thieu_khoi",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "bo",
+    "me",
+    "phong_khach_c"
+   ],
+   "prompt": "Single full-frame illustration of ONE frozen moment in ONE single panel (NOT a comic page, no panels, no grid, no split screen), in the SAME chibi art style, the SAME characters (same faces, hair, glasses, outfits) and places as the references: Wide chibi dinner table scene at night. There are fewer bowls than usual and one place is clearly empty. MẸ glances at a lit message on her phone beside her bowl, face tired and flat. BỐ eats while looking at his own screen, expression distracted and tense. MIT is walking around the table legs with a troubled face, not looking at his own untouched food bowl nearby. The room feels quieter than a normal family dinner. Facial expressions exactly as described. No text."
+  },
+  {
+   "ten": "tun_vua_ve_doi_vao_phong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me",
+    "tun"
+   ],
+   "prompt": "Single full-frame illustration of ONE frozen moment in ONE single panel (NOT a comic page, no panels, no grid, no split screen), in the SAME chibi art style, the SAME characters (same faces, hair, glasses, outfits) and places as the references: Wide chibi scene between the entryway and TŨN's room door. TŨN has just come in, backpack hugged to his chest, body already angled toward his room, face closed and avoiding eye contact. MẸ stands in the kitchen doorway without fully turning out, calling toward him with a restrained stern face. MIT has run to TŨN and stays tight behind his calf, alert and tense. Shoes are by the door, and the mood is brittle. Facial expressions exactly as described. No text."
+  },
+  {
+   "ten": "mit_ep_tun_ra_ngoai",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me",
+    "tun",
+    "bo",
+    "phong_khach_c"
+   ],
+   "prompt": "Single full-frame illustration of ONE frozen moment in ONE single panel (NOT a comic page, no panels, no grid, no split screen), in the SAME chibi art style, the SAME characters (same faces, hair, glasses, outfits) and places as the references: Wide chibi scene between the kitchen and TŨN's room. TŨN has stopped mid-step, shoulders half-turned back toward his room, uneasy and defensive. MẸ stands at the kitchen side with a firm, hurt, questioning expression. MIT curves his small body hard against the backs of TŨN's legs, pushing him outward, ears pinned back and eyes intense with urgency. BỐ sits at the table looking up, surprised and watchful. Nobody smiles. Facial expressions exactly as described. No text."
+  },
+  {
+   "ten": "ca_nha_ngoi_lai_ban_an",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me",
+    "tun",
+    "bo",
+    "phong_khach_c"
+   ],
+   "prompt": "Single full-frame illustration of ONE frozen moment in ONE single panel (NOT a comic page, no panels, no grid, no split screen), in the SAME chibi art style, the SAME characters (same faces, hair, glasses, outfits) and places as the references: Wide chibi dinner table scene after the tension eases. TŨN is finally seated at the table, shoulders still a little stiff but no longer retreating. MẸ gently pushes a bowl toward him, her expression softer and voice clearly lower than before. BỐ looks down under the table with a realizing expression. MIT lies flat under the table, body finally relaxed, chin resting on MẸ's foot, eyes half-closed in relief. The family is together in one pool of warm light. Facial expressions exactly as described. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Sáng lạnh ẩm.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "mit",
+   "text": "Lạnh chui vào kẽ chân.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Mẹ bỏ cà phê, đun nước gừng.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "bo",
+   "text": "Đêm qua có ai động vào máy anh không?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Chiều về, điện thoại reo.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "me",
+   "text": "Vâng, bài nộp muộn ạ? Em biết rồi.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "mit",
+   "text": "Mẹ mệt quá.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "me",
+   "text": "Khôi nhắn về muộn đấy.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "me",
+   "text": "Cất đồ đi rồi ra ăn.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "me",
+   "text": "Bài nộp muộn là sao?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "mit",
+   "text": "Ra đây, đừng lùi.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "bo",
+   "text": "Nó có ngó miếng nào đâu.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  }
+ ]
+}

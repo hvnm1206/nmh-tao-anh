@@ -1,0 +1,10 @@
+giọng ke: Sulafat gốc 240 Hz → 240 Hz (mục tiêu -), cao độ ×1.00
+giọng vong: Despina gốc 231 Hz → 231 Hz (mục tiêu -), cao độ ×1.00
+giọng la: Rasalgethi gốc 138 Hz → 138 Hz (mục tiêu -), cao độ ×1.00
+giọng bac_tu: Algenib gốc 0 Hz → 0 Hz (mục tiêu -), cao độ ×1.00
+giọng bo: Charon gốc 146 Hz → 137 Hz (mục tiêu 118), cao độ ×0.94
+Traceback (most recent call last):
+  File "/home/runner/work/nmh-tao-anh/nmh-tao-anh/may_2d/dung_2d.py", line 52, in <module>
+    gan = [(a, b, round(hb / ha, 2)) for (a, ha), (b, hb) in zip(h, h[1:]) if a != 'loi_binh' and b != 'loi_binh' and hb / ha < CACH - 0.01]
+                                                                                                                      ~~~^~~~
+ZeroDivisionError: division by zero

@@ -1,0 +1,217 @@
+{
+ "ten": "Ba mươi nghìn",
+ "toc_do": 1,
+ "kenh": {
+  "ten": "Nhà Mít",
+  "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
+ },
+ "nv": {
+  "bo": {
+   "thuong": [
+    "bo",
+    null,
+    null
+   ]
+  },
+  "me": {
+   "thuong": [
+    "me",
+    null,
+    null
+   ]
+  },
+  "bac_tu": {
+   "thuong": [
+    "bac_tu",
+    null,
+    null
+   ]
+  },
+  "mit": {
+   "thuong": [
+    "mit",
+    null,
+    null
+   ],
+   "buon": [
+    "mit_buon",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Tờ giấy dán trong thang máy có mùi hồ mới, và mùi bàn tay bác Tư tầng mười hai."
+  },
+  "l02": {
+   "ai": "me",
+   "chu": "Từ mùng một Tết, cấm nuôi chó trong tòa nhà…"
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Mít không biết chữ. Nhưng Mít ngửi thấy bàn tay mẹ đang cầm dây xích bỗng ướt lạnh."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Chiều đó, mẹ ghé hiệu đồ cũ đầu ngõ, mua cho Mít một cái vòng cổ xanh, giá ba mươi nghìn."
+  },
+  "l05": {
+   "ai": "me",
+   "chu": "Đeo cho đẹp. Biết đâu người ta thương."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Đêm, cả nhà ngủ say. Một giọng rất khẽ vang lên sát tai Mít."
+  },
+  "l07": {
+   "ai": "vong",
+   "chu": "Đang khởi động… Xin chào. Mình là ai nhỉ?",
+   "long": true
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Mít không sủa. Mít chỉ dỏng tai. Thứ gì trên đời cũng có mùi. Giọng nói này thì không."
+  },
+  "l09": {
+   "ai": "vong",
+   "chu": "Cậu đang lo. Tim cậu đập nhanh lắm.",
+   "long": true
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Đàn của Mít đang ngủ sau những cánh cửa kia, đủ bốn người. Mít muốn sáng nào cũng đủ bốn người như thế."
+  },
+  "l11": {
+   "ai": "vong",
+   "chu": "Hiểu rồi. Vậy ta phải biết ai viết tờ giấy kia.",
+   "long": true
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Mười hai tầng phía trên, đèn nhà bác Tư vẫn sáng. Còn viên đá giữa vòng cổ vừa lóe lên một màu đỏ, mà chính nó cũng chưa từng thấy."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "trong_thang_may",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "me",
+     "x": 620,
+     "h": 660,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "cui",
+       "tre": 0.3
+      }
+     ]
+    },
+    {
+     "id": "mit",
+     "x": 1180,
+     "h": 300,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "buoc_toi",
+       "tre": 0.4
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "me",
+     "x": 700,
+     "h": 660,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "vao_trai",
+       "tre": 0.2
+      }
+     ]
+    },
+    {
+     "id": "mit",
+     "x": 1250,
+     "h": 300,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "nhay",
+       "tre": 0.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_dem",
+   "loi": [
+    "l06",
+    "l07",
+    "l08",
+    "l09",
+    "l10",
+    "l11"
+   ],
+   "may": [
+    1,
+    1.12,
+    -0.2,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_vong_do",
+   "loi": [
+    "l12"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.1
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l02"
+ }
+}

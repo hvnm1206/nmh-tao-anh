@@ -1,0 +1,201 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "anh": [
+  {
+   "ten": "mit",
+   "size": "1536x1024",
+   "background": "transparent",
+   "prompt": "Character: MÍT, a chibi Cardigan Welsh Corgi: long low body, short legs, very large upright rounded ears, LONG fluffy tail, BLUE MERLE coat (soft blue-grey fur with irregular black patches), white blaze on the face, white chest, white paws, a thin blue-green collar with a small round stone. A real dog on four legs, no clothes. Happy bright eyes, mouth closed, tail up. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "mit_ngui",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now SNIFFING: nose lifted high, eyes half-closed in concentration, little sniff lines near the nose, ears forward. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "mit_lo",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now WORRIED: ears pulled back, eyebrows raised, big shiny anxious eyes, one sweat drop, tail low. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "mit_can",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now DETERMINED: leaning back on his short legs, tugging hard with a scrap of faded brown trouser cloth held in his mouth, eyes fierce but not angry, ears forward. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "bo",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "Use the reference ONLY for art style. Draw a DIFFERENT character, a chibi HUMAN: BỐ, a Vietnamese dad about 52, neat short black hair greying at the temples, rectangular glasses, light-blue button shirt, grey trousers, a camera strap over one shoulder. Awkward polite smile, one hand scratching the back of his head. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "bo_hoang",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now SHOCKED: eyes popping wide, mouth open in a big 'O', glasses slipping, both hands up, sweat drops flying. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "bac_tu",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "Use the reference ONLY for art style. Draw a DIFFERENT character, a chibi HUMAN: BÁC TƯ, a grumpy Vietnamese old man about 68, thin, short grey hair, very bushy grey eyebrows, faded brown cardigan over a white undershirt, old olive trousers, plastic sandals, holding up a straw broom threateningly. Furious face with an anger vein mark, mouth closed tight. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "bac_tu_met",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bac_tu",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now UNWELL: face pale and slightly greenish, cold sweat drops on his forehead, eyes tired and unfocused, hands trembling (small shake lines), leaning on the broom for support, still trying to look stern. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "sanh_c",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "mit",
+   "prompt": "Use the reference ONLY for art style. EMPTY background plate, absolutely NO people and NO animals: the ground-floor lobby of a Hanoi apartment tower drawn in simple flat chibi-cartoon style: two steel elevator doors on the left, a notice board with a white paper notice, light tiled floor, a security desk at the back, a potted plant. The lower-middle is open floor. Eye-level, wide shot."
+  },
+  {
+   "ten": "thang_c",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": "mit",
+   "prompt": "Use the reference ONLY for art style. EMPTY background plate, absolutely NO people and NO animals: the inside of an apartment elevator drawn in simple flat chibi-cartoon style: steel walls, a floor-number panel showing 12, a white paper notice taped on the wall, warm ceiling light. The lower-middle is open floor. Eye-level, wide shot."
+  },
+  {
+   "ten": "c_khe_cua_c",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit_lo",
+    "thang_c"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME dog and the SAME elevator as the references: seen from inside the elevator, the steel doors are almost closed leaving only a narrow vertical gap; through the gap a dim corridor; MÍT presses his face to the gap, eyes huge and teary with worry, ears flat, sweat drops. Dramatic. No people visible. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "bac_tu",
+   "text": "Con chó này còn ở đây là tôi báo phường!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Algenib"
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "bo",
+   "text": "Dạ… nó hiền lắm bác ạ…",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "mit",
+   "text": "Khịt khịt… Bác này có mùi lạ. Không phải mùi dầu gió.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Tối hôm ấy, trong thang máy.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "bac_tu",
+   "text": "Nhìn… nhìn cái gì?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Algenib"
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "mit",
+   "text": "Mùi lạ đậm hơn rồi. Tay bác run kìa!",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Thang dừng tầng mười hai. Mít lao theo, ngoạm chặt gấu quần bác.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "bac_tu",
+   "text": "Đấy! Thấy chưa? Chó dữ!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Algenib"
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "bo",
+   "text": "Mít! Bỏ ra!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "mit",
+   "text": "Không được… Bác ấy sắp ngã mất!",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Cửa thang khép lại. Rầm!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  }
+ ]
+}

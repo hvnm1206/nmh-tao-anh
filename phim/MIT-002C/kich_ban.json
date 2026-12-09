@@ -1,0 +1,290 @@
+{
+ "ten": "Mùi lạ",
+ "toc_do": 1,
+ "kenh": {
+  "ten": "Nhà Mít",
+  "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
+ },
+ "nv": {
+  "mit": {
+   "thuong": [
+    "mit",
+    null,
+    null
+   ],
+   "ngui": [
+    "mit_ngui",
+    null,
+    null
+   ],
+   "lo": [
+    "mit_lo",
+    null,
+    null
+   ],
+   "can": [
+    "mit_can",
+    null,
+    null
+   ]
+  },
+  "bo": {
+   "thuong": [
+    "bo",
+    null,
+    null
+   ],
+   "hoang": [
+    "bo_hoang",
+    null,
+    null
+   ]
+  },
+  "bac_tu": {
+   "thuong": [
+    "bac_tu",
+    null,
+    null
+   ],
+   "met": [
+    "bac_tu_met",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "bac_tu",
+   "chu": "Con chó này còn ở đây là tôi báo phường!",
+   "rung": true
+  },
+  "l02": {
+   "ai": "bo",
+   "chu": "Dạ… nó hiền lắm bác ạ…"
+  },
+  "l03": {
+   "ai": "mit",
+   "chu": "Khịt khịt… Bác này có mùi lạ. Không phải mùi dầu gió.",
+   "long": true
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Tối hôm ấy, trong thang máy."
+  },
+  "l05": {
+   "ai": "bac_tu",
+   "chu": "Nhìn… nhìn cái gì?"
+  },
+  "l06": {
+   "ai": "mit",
+   "chu": "Mùi lạ đậm hơn rồi. Tay bác run kìa!",
+   "long": true
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Thang dừng tầng mười hai. Mít lao theo, ngoạm chặt gấu quần bác."
+  },
+  "l08": {
+   "ai": "bac_tu",
+   "chu": "Đấy! Thấy chưa? Chó dữ!",
+   "rung": true
+  },
+  "l09": {
+   "ai": "bo",
+   "chu": "Mít! Bỏ ra!"
+  },
+  "l10": {
+   "ai": "mit",
+   "chu": "Không được… Bác ấy sắp ngã mất!",
+   "long": true
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Cửa thang khép lại. Rầm!"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "sanh_c",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "bac_tu",
+     "x": 520,
+     "h": 620,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "buoc_toi",
+       "tre": 0.05
+      }
+     ]
+    },
+    {
+     "id": "bo",
+     "x": 1080,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "cui",
+       "tre": 0.2
+      }
+     ]
+    },
+    {
+     "id": "mit",
+     "x": 1500,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "buoc_toi",
+       "tre": 0.3
+      }
+     ],
+     "doi": {
+      "l03": "ngui"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "thang_c",
+   "loi": [
+    "l04",
+    "l05",
+    "l06",
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 450,
+     "h": 640,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "bac_tu",
+     "x": 950,
+     "h": 620,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "run",
+       "tre": 0.1
+      },
+      {
+       "luc": "l07",
+       "kieu": "ra_phai",
+       "tre": 1.2
+      }
+     ],
+     "bieu": "met"
+    },
+    {
+     "id": "mit",
+     "x": 1450,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "nhay",
+       "tre": 2.0
+      }
+     ],
+     "doi": {
+      "l06": "lo",
+      "l07": "can"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "thang_c",
+   "loi": [
+    "l08",
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 450,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "giat_minh",
+       "tre": 0.05
+      }
+     ],
+     "doi": {
+      "l09": "hoang"
+     }
+    },
+    {
+     "id": "bac_tu",
+     "x": 950,
+     "h": 620,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "lac_dau",
+       "tre": 0.3
+      }
+     ],
+     "bieu": "met"
+    },
+    {
+     "id": "mit",
+     "x": 1420,
+     "h": 330,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "can"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_khe_cua_c",
+   "loi": [
+    "l10",
+    "l11"
+   ],
+   "may": [
+    1,
+    1.2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l01"
+ }
+}

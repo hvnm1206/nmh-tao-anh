@@ -1,0 +1,164 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit_chibi",
+  "anh": [
+   "bo",
+   "mit",
+   "mit_can",
+   "mit_lo",
+   "mit_ngui",
+   "mit_vui",
+   "sanh_c",
+   "thang_c"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "me",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "Use the reference ONLY for art style. Draw a DIFFERENT character, a chibi HUMAN: MẸ, a cheerful Vietnamese mum about 50, shoulder-length wavy dark hair, sunglasses pushed up on her head, loose flowery blouse, linen trousers, small travel crossbody bag. Warm happy smile, holding a thin blue-green dog collar in one hand. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "me_lo",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "me",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now SHOCKED and WORRIED: reading a small paper notice held in both trembling hands, eyes wide, mouth open, cold sweat drops, a shocked comic mark above her head. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "phong_khach_c",
+   "size": "1536x1024",
+   "background": "opaque",
+   "quality": "low",
+   "tu": "sanh_c",
+   "prompt": "Use the reference ONLY for art style. EMPTY background plate, absolutely NO people and NO animals: the living room of a Hanoi apartment in simple flat chibi-cartoon style: grey sofa, low wooden coffee table, TV shelf, balcony glass door with apartment towers outside, potted plants, a guitar on the wall, late afternoon light. The lower-middle is open floor. Eye-level, wide shot."
+  },
+  {
+   "ten": "c_dem_c",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "phong_khach_c"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME dog and the SAME living room as the references, now at NIGHT lit by soft blue moonlight: MÍT lies in a round dog bed on the floor, wide awake, ears up, eyes big and curious; the small round stone on his blue-green collar glows soft green with a few tiny sparkles. Closed bedroom doors in the background. No people. No text."
+  },
+  {
+   "ten": "c_vong_do_c",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit"
+   ],
+   "prompt": "Single full-frame close-up illustration in the SAME chibi art style and the SAME dog as the reference, at night: MÍT's face and chest, eyes huge and surprised, ears straight up; the small round stone on his blue-green collar glows BRIGHT RED with dramatic red light rays and sparkles on his white chest fur. Dark moonlit background. No people. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "me",
+   "text": "Từ mùng một Tết… cấm nuôi chó trong tòa nhà?!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "mit",
+   "text": "Khịt… Tay mẹ đang toát mồ hôi lạnh. Có chuyện rồi.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Chiều đó, mẹ ghé hiệu đồ cũ, mua cho Mít một chiếc vòng cổ. Ba mươi nghìn.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "me",
+   "text": "Đeo cho đẹp. Biết đâu người ta thương.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "vong",
+   "text": "Đang khởi động… Xin chào. Mình là ai nhỉ?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "mit",
+   "text": "Ơ… giọng nói này không có mùi!",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "vong",
+   "text": "Cậu đang lo. Tim cậu đập nhanh lắm.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "mit",
+   "text": "Người ta muốn đuổi tớ khỏi nhà…",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "vong",
+   "text": "Vậy ta phải biết ai viết tờ giấy kia.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Và viên đá trên vòng cổ… lóe lên màu đỏ.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  }
+ ]
+}

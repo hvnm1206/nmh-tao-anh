@@ -1,0 +1,205 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "nong_dan",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult male farmer from traditional rural northern Vietnam, standing barefoot in a natural three-quarter profile facing screen right, with his right side visible. He has sun-browned skin and wears a faded indigo cotton tunic and loose dark trousers. A pale hand-stitched patch on his visible right elbow identifies him., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nong_dan_tu_dac",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "nong_dan",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: tu_dac. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "vo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult woman from traditional rural northern Vietnam, standing barefoot in a natural three-quarter profile facing screen left, with her left side visible. She wears a plain earth-brown cotton tunic and loose black trousers. A single loose wisp of black hair at her left temple distinguishes her low bun., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "vo_hoai_nghi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "vo",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: hoai_nghi. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "con",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One little girl from traditional rural northern Vietnam, standing barefoot in a natural three-quarter profile facing screen left, with her left side visible. She wears a muted ochre cotton tunic and loose brown trousers, with a short black fringe that curves down over her left eyebrow., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "san_nha",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An empty packed-earth courtyard in a traditional northern Vietnamese village. At the left edge, a narrow path from the rice fields enters beside a bamboo fence. At the upper right, the shaded eaves of a thatched mud-walled cottage frame the yard. Warm dry-season daylight. Leave a broad, unobstructed stretch of bare ground across the lower center for the characters. No people, animals or lettering. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nong_dan"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide flat 2D view of a traditional northern Vietnamese farming village in soft morning light. The farmer, in a faded indigo tunic with a pale stitched elbow patch, walks barefoot toward screen right along an earthen path from a thatched cottage toward the rice fields. His right side is visible. A bamboo hedge and low field embankments lead the eye across the frame. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nong_dan"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide flat 2D view across two adjoining rice plots in traditional northern Vietnam under harsh dry-season sunlight. Short, sparse rice pokes through cracked soil in the foreground on the left; beyond a low earthen ridge, the neighboring rice on the right side of the background is taller, denser and greener. The farmer in a faded indigo tunic with a pale stitched elbow patch stands on the ridge, facing screen right with his right side visible. The low camera angle makes the difference in crop height clear. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nong_dan"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A ground-level flat 2D view of the same parched rice field in traditional northern Vietnam. In the left foreground, the barefoot farmer leans forward facing screen right, his right side and pale stitched elbow patch visible, and grips one rice plant low on its stalks to tug it upward. Loose dry soil crumbles away at its base. A few plants beside his hand already stand higher than the untouched short rice, their leaf tips nearly level in the composition with the taller green rice beyond the ridge in the right background. Hard sunlight picks out the disturbed earth. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "vo",
+    "con"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide flat 2D view of the rice fields in traditional northern Vietnam under dry afternoon light. The family's entire plot fills the left foreground and middle distance with withered straw-colored rice, its curled leaves and limp stalks drooping over cracked soil. The wife in a brown tunic and the child in a muted ochre tunic have just reached the earthen ridge at the right edge, facing screen left toward the ruined crop with their left sides visible. The neighboring plot remains green and upright in the right background beyond the ridge. Keep the wilted rice dominant in the frame. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Xưa có một người làm ruộng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Gặp năm hạn nặng, anh ra đồng,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "thấy lúa nhà người ta tốt mà lúa nhà mình thấp lè tè.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Anh bèn lấy tay kéo từng cây lúa lên cho cao bằng lúa ruộng bên.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Về đến nhà, anh khoe với vợ con:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "nong_dan",
+   "text": "Lúa nhà ta bây giờ nom còn tốt hơn lúa nhà người ta ấy chứ!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Vợ con không tin.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Anh bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "nong_dan",
+   "text": "Không tin thì ra mà xem!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Đến khi vợ con ra đồng, cả ruộng lúa đã khô héo, rũ cả xuống.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Ít đơn, chủ còn tự xoay để giao đúng hẹn. Đơn tăng nhanh hơn sức đội ngũ, khách cũ cũng phải chờ rồi không quay lại. Đó là chỗ dễ hụt của tăng trưởng bền vững: doanh số đi trước, còn khả năng giữ lời với khách không theo kịp.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Nếu đơn tăng gấp đôi, lời hẹn nào với khách dễ vỡ trước?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

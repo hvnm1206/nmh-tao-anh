@@ -1,0 +1,308 @@
+{
+ "ten": "Kéo cây lúa lên",
+ "toc_do": 1,
+ "nv": {
+  "nong_dan": {
+   "thuong": [
+    "nong_dan",
+    null,
+    null
+   ],
+   "tu_dac": [
+    "nong_dan_tu_dac",
+    null,
+    null
+   ]
+  },
+  "vo": {
+   "thuong": [
+    "vo",
+    null,
+    null
+   ],
+   "hoai_nghi": [
+    "vo_hoai_nghi",
+    null,
+    null
+   ]
+  },
+  "con": {
+   "thuong": [
+    "con",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Xưa có một người làm ruộng."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Gặp năm hạn nặng, anh ra đồng,"
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "thấy lúa nhà người ta tốt mà lúa nhà mình thấp lè tè."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Anh bèn lấy tay kéo từng cây lúa lên cho cao bằng lúa ruộng bên."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Về đến nhà, anh khoe với vợ con:"
+  },
+  "l06": {
+   "ai": "nong_dan",
+   "chu": "Lúa nhà ta bây giờ nom còn tốt hơn lúa nhà người ta ấy chứ!"
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Vợ con không tin."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Anh bảo:"
+  },
+  "l09": {
+   "ai": "nong_dan",
+   "chu": "Không tin thì ra mà xem!"
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Đến khi vợ con ra đồng, cả ruộng lúa đã khô héo, rũ cả xuống."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l02",
+    "l03"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nong"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l04"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "bui",
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_nha",
+   "loi": [
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "nong_dan",
+     "x": 560,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "vao_trai",
+       "tre": 0.2
+      }
+     ],
+     "bieu": "tu_dac"
+    },
+    {
+     "id": "vo",
+     "x": 1000,
+     "h": 600,
+     "huong": "trai",
+     "dong": []
+    },
+    {
+     "id": "con",
+     "x": 1440,
+     "h": 480,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_nha",
+   "loi": [
+    "l07",
+    "l08",
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "nong_dan",
+     "x": 560,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "buoc_toi",
+       "tre": 0.1
+      }
+     ]
+    },
+    {
+     "id": "vo",
+     "x": 1000,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "lac_dau",
+       "tre": 0.3
+      }
+     ],
+     "bieu": "hoai_nghi"
+    },
+    {
+     "id": "con",
+     "x": 1440,
+     "h": 480,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nong"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l09"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Ít đơn, chủ còn tự xoay để giao đúng hẹn.",
+  "doan": "Đơn tăng nhanh hơn sức đội ngũ, khách cũ cũng phải chờ rồi không quay lại. Đó là chỗ dễ hụt của tăng trưởng bền vững: doanh số đi trước, còn khả năng giữ lời với khách không theo kịp.",
+  "lien_he": "Liên hệ quản trị: tăng trưởng bền vững — Sustainable growth: quy mô lớn lên cùng năng lực tổ chức",
+  "hoi": "Nếu đơn tăng gấp đôi, lời hẹn nào với khách dễ vỡ trước?",
+  "khai_niem": "tăng trưởng bền vững",
+  "ban_do": {
+   "vi": "M",
+   "nhan": "Mái · Khách hàng và kết quả bền vững",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

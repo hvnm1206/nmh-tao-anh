@@ -1,0 +1,254 @@
+{
+ "ten": "Cuộc gọi lạ",
+ "toc_do": 1,
+ "kenh": {
+  "ten": "Nhà Mít",
+  "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
+ },
+ "nv": {
+  "bo": {
+   "thuong": [
+    "bo",
+    null,
+    null
+   ],
+   "hoang": [
+    "bo_hoang",
+    null,
+    null
+   ],
+   "dt": [
+    "bo_dt",
+    null,
+    null
+   ]
+  },
+  "bac_tu": {
+   "thuong": [
+    "bac_tu",
+    null,
+    null
+   ],
+   "met": [
+    "bac_tu_met",
+    null,
+    null
+   ],
+   "diu": [
+    "bac_tu_diu",
+    null,
+    null
+   ]
+  },
+  "mit": {
+   "thuong": [
+    "mit",
+    null,
+    null
+   ],
+   "ngui": [
+    "mit_ngui",
+    null,
+    null
+   ],
+   "lo": [
+    "mit_lo",
+    null,
+    null
+   ],
+   "can": [
+    "mit_can",
+    null,
+    null
+   ],
+   "vui": [
+    "mit_vui",
+    null,
+    null
+   ],
+   "sua": [
+    "mit_sua",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Thang máy vẫn đi xuống. Lần đầu tiên trong tám năm, Mít sủa không ngừng."
+  },
+  "l02": {
+   "ai": "bo",
+   "chu": "Mít! Im nào!"
+  },
+  "l03": {
+   "ai": "vong",
+   "chu": "Mình không điều khiển được thang máy. Nhưng điện thoại của bố cậu thì được.",
+   "long": true
+  },
+  "l04": {
+   "ai": "la",
+   "chu": "A lô, bảo vệ à? Có người ngã ở tầng mười hai!"
+  },
+  "l05": {
+   "ai": "bo",
+   "chu": "Ơ… ai gọi bằng máy tôi thế này?"
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Bảo vệ đến kịp. Bác Tư bị tụt đường huyết. Một cốc nước đường, bác tỉnh lại."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Sáng hôm sau, cả tòa nhà bảo ông Tư số đỏ."
+  },
+  "l08": {
+   "ai": "bac_tu",
+   "chu": "Hừm…"
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Lần này, bác không giơ chổi lên."
+  },
+  "l10": {
+   "ai": "vong",
+   "chu": "Mít ơi… giọng đàn ông hôm qua tự bật ra. Mình nghĩ… đó là giọng chủ cũ của mình.",
+   "long": true
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "thang_c",
+   "loi": [
+    "l01",
+    "l02",
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 650,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "giat_minh",
+       "tre": 0.05
+      }
+     ],
+     "doi": {
+      "l02": "hoang",
+      "l04": "dt",
+      "l05": "dt"
+     }
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "nhay",
+       "tre": 0.3
+      }
+     ],
+     "bieu": "sua",
+     "doi": {
+      "l03": "lo",
+      "l05": "thuong"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_bao_ve_c",
+   "loi": [
+    "l06"
+   ],
+   "may": [
+    1.1,
+    1,
+    0,
+    0,
+    0.2,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "sanh_c",
+   "loi": [
+    "l07",
+    "l08",
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "bac_tu",
+     "x": 650,
+     "h": 620,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "lac_dau",
+       "tre": 0.2
+      }
+     ],
+     "bieu": "diu"
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "nhay",
+       "tre": 0.3
+      }
+     ],
+     "doi": {
+      "l09": "vui"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_dem_c",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.2,
+    -0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l01"
+ },
+ "khong_bong_doc": true
+}

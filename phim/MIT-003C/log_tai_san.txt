@@ -1,0 +1,16 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/MIT-003C/tai_san/mit_sua.png 20.6s {"input_tokens":1751,"input_tokens_details":{"image_tokens":1536,"text_tokens":215},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2883}
+tạo phim/MIT-003C/tai_san/bo_dt.png 19.0s {"input_tokens":1748,"input_tokens_details":{"image_tokens":1536,"text_tokens":212},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2880}
+tạo phim/MIT-003C/tai_san/bac_tu_diu.png 21.0s {"input_tokens":1757,"input_tokens_details":{"image_tokens":1536,"text_tokens":221},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2889}
+tạo phim/MIT-003C/tai_san/c_bao_ve_c.png 24.3s {"input_tokens":1740,"input_tokens_details":{"image_tokens":1536,"text_tokens":204},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2872}
+giọng phim/MIT-003C/tai_san/l01.wav Sulafat
+giọng phim/MIT-003C/tai_san/l02.wav Charon
+giọng phim/MIT-003C/tai_san/l03.wav Despina
+giọng phim/MIT-003C/tai_san/l04.wav Rasalgethi
+giọng phim/MIT-003C/tai_san/l05.wav Charon
+giọng phim/MIT-003C/tai_san/l06.wav Sulafat
+giọng phim/MIT-003C/tai_san/l07.wav Sulafat
+giọng phim/MIT-003C/tai_san/l08.wav Algenib
+giọng phim/MIT-003C/tai_san/l09.wav Sulafat
+giọng phim/MIT-003C/tai_san/l10.wav Despina

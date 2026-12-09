@@ -1,0 +1,65 @@
+{
+ "phong_cach": "2D hand-drawn animation still in the style of a warm Japanese slice-of-life TV anime (original characters, not any existing franchise): clean confident line art, soft cel shading with one shadow tone, warm palette (peach, honey, soft green, sky blue), gentle afternoon light. Expressive faces and eyes, appealing but NOT babyish: normal head-to-body proportions, not chibi, not 3D, not photorealistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "bo_nha_mit",
+  "anh": [
+   "mit",
+   "mit_buon"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "bo",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "Use the reference ONLY for art style, line weight, colouring and proportions. Draw a DIFFERENT character, a HUMAN: BỐ, a Vietnamese man about 52, engineer and company director, tidy and serious, short neat black hair greying at the temples, rectangular glasses, clean-shaven, wearing a crisp light-blue button shirt tucked into grey trousers, a camera strap over one shoulder. Calm, slightly stern face, mouth closed. Full body, the ENTIRE figure visible from head to feet with a small margin, standing, three-quarter view with the body and face turned toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "me",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "Use the reference ONLY for art style, line weight, colouring and proportions. Draw a DIFFERENT character, a HUMAN: MẸ, a Vietnamese woman about 50, easy-going and sociable, loves going out, shoulder-length wavy dark hair, wearing a loose flowery blouse, linen trousers and a small travel crossbody bag, sunglasses pushed up on her head. Warm cheerful smile, mouth closed. Full body, the ENTIRE figure visible from head to feet with a small margin, standing, three-quarter view with the body and face turned toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "khoi",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "Use the reference ONLY for art style, line weight, colouring and proportions. Draw a DIFFERENT character, a HUMAN: KHÔI, the elder son, a Vietnamese young man about 25, quiet and thoughtful office worker, slim, straight black hair, wireless earbuds, wearing a plain dark navy sweater and chinos, holding a laptop under one arm. Calm reserved face, mouth closed. Full body, the ENTIRE figure visible from head to feet with a small margin, standing, three-quarter view with the body and face turned toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "tun",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "Use the reference ONLY for art style, line weight, colouring and proportions. Draw a DIFFERENT character, a HUMAN: TŨN, the younger son, a Vietnamese teenage boy about 16, relaxed and mature for his age, messy black hair, wearing an oversized grey T-shirt and shorts, an acoustic guitar slung on his back. Easy-going half-smile, mouth closed. Full body, the ENTIRE figure visible from head to feet with a small margin, standing, three-quarter view with the body and face turned toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "bac_tu",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "Use the reference ONLY for art style, line weight, colouring and proportions. Draw a DIFFERENT character, a HUMAN: BÁC TƯ, a Vietnamese man about 68 who lives alone on the 12th floor, head of the building residents' committee, thin, short grey hair, bushy eyebrows, wearing a faded brown cardigan over a white undershirt, old trousers and plastic sandals, holding a straw broom. Grumpy suspicious frown, mouth closed. Full body, the ENTIRE figure visible from head to feet with a small margin, standing, three-quarter view with the body and face turned toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "phong_khach_doc",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "EMPTY background plate: absolutely NO people, NO animals, NO characters anywhere. A vertical (portrait) view of the living room of a modern Hanoi apartment in a high-rise building, late afternoon: a grey sofa, a low wooden coffee table, a TV shelf, a balcony glass door on the far side showing other apartment towers outside, potted plants, a guitar leaning on the wall, tidy and clean. The lower half of the picture is open wooden floor where characters will stand. Eye-level camera."
+  },
+  {
+   "ten": "c_thu",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "phong_khach_doc",
+    "bo",
+    "mit"
+   ],
+   "prompt": "Single full-frame vertical illustration of one continuous scene, same art style and same character designs as the references. In this living room, BỐ (the man from the reference) sits on the sofa looking at his phone with a worried frown; the corgi MÍT (exactly the same blue-merle dog as the reference, same markings, long fluffy tail) sits on the floor in front of him, head tilted, nose lifted, sniffing toward him with concern. Warm late-afternoon light. No text, no lettering."
+  }
+ ],
+ "giong": []
+}

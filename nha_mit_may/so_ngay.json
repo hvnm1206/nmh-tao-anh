@@ -1,36 +1,36 @@
 {
  "_ghi_chu": "Sổ đời Mít cho máy sáng tác chuyện thường ngày (sang_tac.py). Chỉ chuyện ĐẠT kiểm mới được ghi. Máy đọc trước mỗi ngày.",
  "khoi_tao": "bo_phan2 — từ so_sau_phan1.json",
- "ngay_cuoi": "2026-12-09",
+ "ngay_cuoi": "2026-12-10",
  "mit": {
   "tuoi": 8,
   "suc_khoe": "",
-  "tam_trang_keo_dai": ""
+  "tam_trang_keo_dai": "bớt bồn chồn vì tối nay nhà không vỡ thành nhiều cánh cửa đóng."
  },
  "nguoi": {
   "me": {
    "ten": "Mẹ",
    "da_xuat_hien": true,
-   "quan_he_voi_mit": "thương Mít; lo lệnh cấm; người mua vòng cổ",
-   "trang_thai": ""
+   "quan_he_voi_mit": "hiểu lờ mờ rằng Mít khó chịu vì nhà căng, không chỉ quấn chân xin ăn.",
+   "trang_thai": "rát họng nên nhịp sinh hoạt chậm hơn; buổi tối để Tũn ăn xong mới nói tiếp và bắt đầu để ý Mít chỉ yên khi mọi người không tách nhau ra."
   },
   "bo": {
    "ten": "Bố",
    "da_xuat_hien": true,
-   "quan_he_voi_mit": "nghiêm, hay quát Mít; ngơ ngác vì máy mình tự gọi điện",
-   "trang_thai": ""
+   "quan_he_voi_mit": "bớt nghĩ Mít chỉ quấy đúng bữa.",
+   "trang_thai": "vẫn còn để bụng chuyện điện thoại tự gọi, nhưng cuối tối đã thôi cầm điện thoại một lúc."
   },
   "khoi": {
    "ten": "Khôi",
    "da_xuat_hien": false,
    "quan_he_voi_mit": "chưa xuất hiện",
-   "trang_thai": ""
+   "trang_thai": "về muộn, vắng mặt trong bữa cơm tối."
   },
   "tun": {
    "ten": "Tũn",
    "da_xuat_hien": false,
-   "quan_he_voi_mit": "chưa xuất hiện",
-   "trang_thai": ""
+   "quan_he_voi_mit": "thấy Mít cứ bám và chặn lối mình mỗi khi không khí trong nhà gắt lên.",
+   "trang_thai": "không đóng cửa phòng ngay lúc bị mẹ nhắc chuyện học."
   },
   "bac_tu": {
    "ten": "bác Tư",
@@ -70,7 +70,20 @@
    "noi_dung": "Bước 1: thông báo cấm chó vừa dán; một người phản đối nhiều nhất (bác Tư) bắt đầu dịu."
   }
  ],
- "hat_gieo": [],
+ "hat_gieo": [
+  {
+   "ngay": "2026-12-10",
+   "noi_dung": "Mẹ bắt đầu để ý: cứ lúc trong nhà có người cáu nhau là Mít chặn cửa hoặc đi gom từng người về một chỗ."
+  },
+  {
+   "ngay": "2026-12-10",
+   "noi_dung": "Lịch kiểm tra dồn cuối tuần của Tũn đã báo trước vài bữa tối còn căng nữa, nhất là những hôm Khôi về muộn."
+  },
+  {
+   "ngay": "2026-12-10",
+   "noi_dung": "Cái rát họng của mẹ trong đợt lạnh ẩm đầu mùa có thể nặng thêm, kéo theo nếp sinh hoạt của cả nhà lại lệch."
+  }
+ ],
  "nhat_ky_chuyen": [
   {
    "ngay": "2026-12-09",
@@ -78,6 +91,19 @@
    "tom_tat": "Mẹ đọc thông báo ban quản trị định cấm nuôi chó từ mùng 1 Tết. Mít ngửi thấy mẹ toát mồ hôi lạnh. Mẹ mua cho Mít chiếc vòng cổ ở hiệu đồ cũ giá 30 nghìn. Đêm đó vòng khởi động, nói chuyện với Mít, bảo phải tìm ra ai viết tờ thông báo; viên đá lóe đỏ. Bác Tư tầng 12 dọa báo phường nếu còn thấy con chó. Mít ngửi thấy bác có mùi lạ, tay run. Trong thang máy Mít ngoạm gấu quần bác khi bác định ra, bị mắng là chó dữ. Cửa thang khép lại. Mít sủa không ngừng; vòng dùng điện thoại của bố gọi bảo vệ bằng một giọng đàn ông lạ. Bảo vệ đến kịp: bác Tư tụt đường huyết, uống cốc nước đường là tỉnh. Cả tòa bảo bác Tư số đỏ. Bác Tư không giơ chổi với Mít nữa. Vòng nhận ra giọng đàn ông vừa tự bật ra là giọng chủ cũ của nó.",
    "dang": null,
    "dung_vong": true
+  },
+  {
+   "ngay": "2026-12-10",
+   "ten": "Đừng đóng cửa",
+   "tom_tat": "Một ngày lạnh ẩm làm nhịp nhà chậm và cộc đi từ sáng: mẹ bỏ cà phê để đun nước gừng, bố còn khó ở vì cái điện thoại tự gọi tối qua. Đến tối, đúng lúc chuyện bài nộp muộn của Tũn bật ra và Khôi lại vắng bữa cơm, Mít cứ chạy gom từng người và chặn lối, chỉ để không ai tách vào sau cánh cửa.",
+   "dang": {
+    "nguoi_chinh": "me",
+    "nguon": "tam_ly",
+    "hanh_vi_chinh": "chan_loi",
+    "tang_tam_tu": "gan_bo_thuong_ngay",
+    "noi_chinh": "trong nhà, giữa cửa phòng Tũn, bếp và bàn ăn"
+   },
+   "dung_vong": false
   }
  ]
 }

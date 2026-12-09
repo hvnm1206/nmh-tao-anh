@@ -1,6 +1,6 @@
 {
  "ngay": "2026-12-10",
- "dat": false,
+ "dat": true,
  "ly_do_khong_dat": [
   "khe_hieu_lam: Nửa 'người chưa hiểu chó' đã có: mẹ quát vì tưởng Mít quấn chân, bố nghĩ nó quấy bữa. Nhưng nửa 'người hiểu ra' chưa thành một khoảnh khắc nhìn thấy được trong chính diễn biến: câu 'Nó có ngó miếng nào đâu' mới chỉ gỡ hiểu lầm xin ăn, chưa chạm đúng điều Mít đang làm là giữ nhà đừng tách; việc mẹ hạ giọng và mang nước gừng cho Tũn vẫn có thể được hiểu đơn thuần là xử lý chuyện con. Cần thêm một beat rất cụ thể để người xem thấy mẹ hoặc bố đổi cách vì nhận ra Mít chỉ yên khi không ai rút sau cửa.",
   "ke_bang_hinh: Phần lớn cảnh quay được, nhưng ngay cảnh trung tâm 19:48-19:51 lại chưa đủ rõ hình. 'Giữa cửa phòng Tũn và bếp' rồi 'nằm phịch ngang ngạch bếp' trong khi Tũn đang lùi vào phòng làm người xem khó hình dung Mít đang chặn ai, chặn đúng cửa nào, nhờ đó lực của hành vi chính bị hụt. Cần viết lại blocking thật rành: mẹ đứng ở đâu, Tũn ở đâu, Mít chắn đúng ngạch nào từng lượt."
@@ -751,5 +751,6 @@
    "gpt-5.4"
   ],
   "so_vong_viet": 3
- }
+ },
+ "nhan_boi_anh": "Tóm lại làm ra phim đi (anh Hải, 09/12 19:33)"
 }

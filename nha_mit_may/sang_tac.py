@@ -25,6 +25,9 @@ MH = {  # (model, mức suy luận) từng trạm — đổi bằng biến môi 
     "kiem": (os.environ.get("MH_KIEM", "gpt-5.4"), os.environ.get("SL_KIEM", "medium")),
 }
 SO_VONG_TOI_DA = 3
+DB_MIN, DB_MAX = 5, 14          # số diễn biến
+TL_MAX_CHU = 16                 # chữ / câu tiếng lòng
+LOI_MAX_CHU = 25                # chữ / lời người mỗi diễn biến
 
 # Nhãn phân loại để MÁY kiểm lặp dạng (là thang đo, không phải nội dung truyện)
 NGUON = ["sinh_hoat_nguoi", "moi_truong", "suc_khoe", "tam_ly", "tu_nhien"]
@@ -82,12 +85,13 @@ def sinh_tinh_tiet(nl):
           "tình trạng từng người trong sổ, nếp đã lập, chuyện đang treo, hạt đã gieo. Được bịa cho đúng đời: lấy chất liệu ở kho đời thường "
           "nhưng không chép nguyên; được thêm người mới (hàng xóm, người quanh tòa nhà…) nếu tình tiết cần. "
           "Mỗi tình tiết phải có DẤU HIỆU mà một con chó trong nhà có thể bắt được (mùi, tiếng, hình, nhịp giờ giấc, đồ vật đổi chỗ…). "
-          "Không lặp lại tình tiết đã dùng ở các chuyện gần đây. Không mượn tình tiết, nhân vật, câu chữ của tác phẩm khác. "
+          "Thế giới rộng hơn các chuyện đang treo: phần lớn tình tiết là đời sống MỚI của hôm nay, không dính chuyện treo; "
+          "chỉ một vài tình tiết nối vào chuyện treo khi thật tự nhiên. Không lặp lại tình tiết đã dùng ở các chuyện gần đây. Không mượn tình tiết, nhân vật, câu chữ của tác phẩm khác. "
           "Chỉ trả JSON đúng mẫu.")
     mau = {"tinh_tiet": [{"id": "t1", "nguon": "một trong " + "|".join(NGUON), "ai": ["id người có sẵn, hoặc 'moi:<mô tả ngắn>'"],
                           "noi": "...", "gio": "HH:MM hoặc buổi", "dieu_doi_khac": "điều gì khác thường ngày, cụ thể",
                           "dau_hieu_cho_bat_duoc": "Mít có thể cảm được gì, bằng giác quan nào",
-                          "noi_voi": "chuyện treo / hạt gieo / người trong sổ mà tình tiết này nối vào, hoặc rỗng"}]}
+                          "noi_voi": "chuyện treo / hạt gieo mà tình tiết này nối vào — để rỗng nếu là đời sống mới"}]}
     nd = {"nguyen_lieu_ngay": nl, "nhan_vat": nhan_vat()["nhan_vat"], "kho_doi_thuong": _md("kho-doi-thuong.md"), "mau_tra_ve": mau}
     m, sl = MH["tinh_tiet"]
     return T.goi(m, he, j(nd), suy_luan=sl)
@@ -120,6 +124,7 @@ def logic_sinh_chuyen(nl, tt, gop_y=None, ban_truoc=None):
           "Bám nếp của ngày (thứ, ngày thường/cuối tuần/lễ, ai đi vắng, giờ xuống sân) theo hiến chương mục 5 và nếp đã lập trong sổ. "
           "Mọi điều về chó phải có căn cứ trong kho hiểu chó / kho năng lực và không vượt 'gioi_han'. "
           "Vòng cổ chỉ được dùng khi hành vi của Mít thật sự không gỡ được, và phải có giá. "
+          "Chuyện đang treo chỉ là MỘT nguồn, không phải ngày nào cũng xoay quanh nó; Mít không lần manh mối. "
           "Không lặp dạng các chuyện gần đây (xem 'dang' của chúng: người chính + nguồn, hành vi chính, tầng tâm tư). "
           "Không mượn tình tiết, nhân vật, câu chữ của tác phẩm khác. Chỉ trả JSON đúng mẫu.")
     nd = {"nguyen_lieu_ngay": nl, "tinh_tiet": tt, "nhan_vat_va_vong": nhan_vat(), "kho_hieu_cho": _md("kho-hieu-cho.md"),
@@ -137,7 +142,7 @@ MAU_CHUYEN = {
     "tom_tat": "2–3 câu",
     "dien_bien": [{"gio": "HH:MM", "noi": "...", "co_mat": ["id"],
                    "thay_duoc": "điều quay được thành hình: ai làm gì, Mít làm gì — chỉ việc mắt thấy",
-                   "mit_cam": "từ bên trong Mít: mùi → tiếng → hình → cảm xúc → muốn gì",
+                   "mit_cam": "từ bên trong Mít: điều NỔI NHẤT nó cảm lúc đó (giác quan nào nổi thì kể giác quan đó, hoặc cảm giác trong người: lạnh, đói, buồn ngủ, nhớ…) → cảm xúc → muốn gì; 1–2 câu",
                    "tam_trang_mit": "một cụm ngắn",
                    "loi_nguoi": "lời người nói thành tiếng (ngắn, tự nhiên kiểu Hà Nội) hoặc rỗng",
                    "tieng_long": "0–1 câu rất ngắn Mít tự nói trong đầu, hoặc rỗng"}],
@@ -158,7 +163,8 @@ def nhap_vai(nl, tt, dan, gop_y=None, ban_truoc=None):
     he = (VAI + hien_chuong_cot_loi() + "\n\n"
           "VIỆC CỦA BẠN: NHẬP VAI MÍT, viết chuyện của ngày theo dàn chuyện được giao, từ bên trong một con chó thật. "
           "Đi theo giờ trong ngày; tâm trạng Mít chạy cả ngày theo buổi (sáng – một mình ban ngày – chiều chờ – tối đông đủ, hoặc theo nếp "
-          "của ngày nghỉ). Cảm nhận theo thứ tự chó: mùi trước, rồi tiếng, rồi hình. Mít không hiểu khái niệm của người (tiền, giờ đồng hồ, "
+          "của ngày nghỉ). Chó cảm mùi trước hình, nhưng KHÔNG kể diễn biến nào cũng bắt đầu bằng mùi: "
+          "mỗi lúc chỉ kể điều nổi nhất — có lúc là tiếng, hơi ấm, cái bụng đói, cơn buồn ngủ, một người vắng. Không loanh quanh ngửi. Mít không hiểu khái niệm của người (tiền, giờ đồng hồ, "
           "chữ, luật, chức tước, máy móc); Mít chỉ thấy ai tử tế, ai sợ, ai mệt, ai buồn, ai vắng. Không suy luận kiểu thám tử. "
           "Tiếng lòng ngắn, cảm giác trước ý nghĩ, không triết lý; nhiều diễn biến không cần tiếng lòng. "
           "Mít trao đổi bằng HÀNH VI chó thật, bằng nhiều cách; người không nghe thấy Mít. "
@@ -166,6 +172,8 @@ def nhap_vai(nl, tt, dan, gop_y=None, ban_truoc=None):
           "'thay_duoc' phải quay được thành hình và khớp đúng với lời/tiếng lòng cùng diễn biến (không nói một đằng, hình một nẻo). "
           "Lời ít, hình nhiều. Không bình luận, không nói ra bài học. Mỗi cảm nghĩ/hành vi lớn của Mít ghi căn cứ vào 'can_cu'. "
           "'he_qua' chỉ ghi điều thật sự đổi sau ngày hôm nay. Không mượn tình tiết, nhân vật, câu chữ của tác phẩm khác. "
+          f"GIỚI HẠN CỨNG (máy đếm, vượt là trượt): {DB_MIN}–{DB_MAX} diễn biến; mỗi 'loi_nguoi' tối đa {LOI_MAX_CHU} chữ; "
+          f"mỗi 'tieng_long' tối đa {TL_MAX_CHU} chữ; số diễn biến có tiếng lòng không quá một nửa; diễn biến đúng thứ tự giờ. "
           "Chỉ trả JSON đúng mẫu.")
     nd = {"dan_chuyen": dan, "tinh_tiet_ngay": tt, "nguyen_lieu_ngay": nl, "nhan_vat_va_vong": nhan_vat(),
           "kho_hieu_cho": _md("kho-hieu-cho.md"), "kho_nang_luc": nang_luc(), "mau_tra_ve": MAU_CHUYEN}
@@ -201,14 +209,14 @@ def kiem_luat(dan, ch, so):
         if not (v.get("vi_sao_hanh_vi_khong_du") and v.get("gia_phai_tra")):
             lv.append("dùng vòng nhưng không nói rõ vì sao hành vi không đủ và giá phải trả")
     db = ch.get("dien_bien") or []
-    if not 5 <= len(db) <= 14:
-        lv.append(f"có {len(db)} diễn biến, cần 5–14")
+    if not DB_MIN <= len(db) <= DB_MAX:
+        lv.append(f"có {len(db)} diễn biến, cần {DB_MIN}–{DB_MAX}")
     for i, x in enumerate(db, 1):
         if not (x.get("thay_duoc") or "").strip():
             lv.append(f"diễn biến {i}: thiếu 'thay_duoc' (phải quay được thành hình)")
-        if len((x.get("tieng_long") or "").split()) > 16:
+        if len((x.get("tieng_long") or "").split()) > TL_MAX_CHU:
             lv.append(f"diễn biến {i}: tiếng lòng quá dài ({len(x['tieng_long'].split())} chữ)")
-        if len((x.get("loi_nguoi") or "").split()) > 25:
+        if len((x.get("loi_nguoi") or "").split()) > LOI_MAX_CHU:
             lv.append(f"diễn biến {i}: lời người quá dài")
     co_tl = sum(1 for x in db if (x.get("tieng_long") or "").strip())
     if db and co_tl > (len(db) + 1) // 2:
@@ -224,7 +232,7 @@ def kiem_luat(dan, ch, so):
 TIEU_CHI = [  # (mã, nhóm, nội dung) — nhóm 'dan' trượt thì dựng lại dàn; 'vai' trượt thì viết lại nhập vai
     ("dong_co_cho", "dan", "Động cơ của Mít là của chó, cho chính nó; Mít không nhắm giúp người hiểu ra, biết tin, phát hiện hay giải quyết việc của người — lợi cho người chỉ là hệ quả ngoài ý Mít."),
     ("co_chuyen", "dan", "Có chuyện thật: có điều lệch khỏi nếp, có nhân quả, cuối ngày có gì đó đã đổi — không phải một ngày trôi qua."),
-    ("dinh_ngay_that", "dan", "Chuyện dính với ngày thật (thời tiết, lịch, mùa, khoảng cách tới Tết) và đời thật của người trong nhà; cụ thể, không chung chung."),
+    ("dinh_ngay_that", "dan", "Ít nhất một điều thật của ngày (thời tiết, lịch, mùa, nếp ngày thường/cuối tuần) tác động trực tiếp lên chuyện, và chuyện dính đời thật của người trong nhà; cụ thể, không chung chung. Không đòi chuyện phải dính mọi mốc."),
     ("khe_hieu_lam", "dan", "Khe 'chó hiểu người, người chưa hiểu chó' hiện rõ qua việc, rồi người hiểu ra hoặc hiểu lầm — không giảng."),
     ("hap_dan", "dan", "Đọc xong muốn biết ngày mai; có hạt gieo tự nhiên."),
     ("mit_la_cho", "vai", "Mít là chó thật, không phải người đội lốt chó: không suy luận kiểu thám tử, không hiểu khái niệm người (tiền, giờ, chữ, luật, chức tước, máy móc); cảm mùi trước hình; tiếng lòng ngắn, cảm giác trước ý nghĩ."),
@@ -232,7 +240,8 @@ TIEU_CHI = [  # (mã, nhóm, nội dung) — nhóm 'dan' trượt thì dựng l�
     ("hanh_vi_la_cach_chinh", "vai", "Mít trao đổi bằng hành vi chó, nhiều cách; vòng (nếu có) chỉ vào khi hành vi không gỡ được và có giá."),
     ("tam_trang_ca_ngay", "vai", "Tâm trạng Mít chạy cả ngày theo buổi và theo nếp của ngày đó (ai vắng, ai ở nhà, giờ xuống sân)."),
     ("ke_bang_hinh", "vai", "Mỗi diễn biến quay được thành hình; lời/tiếng lòng khớp đúng với hình cùng diễn biến; lời ít, hình nhiều; không kể lể, không nói ra bài học."),
-    ("phong_phu", "vai", "Giàu chi tiết đời thường cụ thể; không loanh quanh lặp một kiểu hành vi hay một giác quan."),
+    ("phong_phu", "vai", "Giàu chi tiết đời thường cụ thể; không loanh quanh lặp một kiểu hành vi hay một giác quan (không phải diễn biến nào cũng là ngửi)."),
+    ("khong_lan_manh_moi", "dan", "Chuyện không thành lần manh mối / phá án: Mít không theo dấu ai, không 'ghi nhớ để sau này phát hiện'."),
     ("khop_so", "vai", "Không mâu thuẫn với sổ (người, quan hệ, nếp đã lập, chuyện treo) và với nguyên liệu thật của ngày."),
     ("khong_muon", "vai", "Không mượn tình tiết, nhân vật, câu chữ của tác phẩm khác."),
 ]

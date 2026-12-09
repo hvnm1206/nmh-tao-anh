@@ -1,0 +1,15 @@
+giọng ke: Sulafat gốc 247 Hz → 247 Hz (mục tiêu -), cao độ ×1.00
+giọng me: Kore gốc 226 Hz → 226 Hz (mục tiêu -), cao độ ×1.00
+giọng vong: Despina gốc 238 Hz → 238 Hz (mục tiêu -), cao độ ×1.00
+KIỂM PHÂN BIỆT GIỌNG: CẢNH BÁO các vai gần nhau [('me', 'vong', 1.05), ('vong', 'ke', 1.04)]
+Traceback (most recent call last):
+  File "/home/runner/work/nmh-tao-anh/nmh-tao-anh/may_2d/dung_2d.py", line 116, in <module>
+    for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 489, in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/nmh-tao-anh/nmh-tao-anh/phim/MIT-001/tai_san/bac_tu.png'

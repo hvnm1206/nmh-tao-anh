@@ -95,6 +95,15 @@
     "khoi_sung",
     "khoi_nghi"
    ]
+  },
+  {
+   "ma": "MIT-006C",
+   "ten": "Trong lớp lót",
+   "tom_tat": "Bố cuống lên vì không thấy túi đựng thẻ nhớ bé xíu để chuyển ảnh trước giờ đi làm. Mít bị quát oan khi kéo áo khoác, nhưng chính nó lần đúng mùi chiếc túi mắc trong lớp lót. Vừa cắm thẻ, TV tự bật nhận ảnh; trên ảnh bảng tin sảnh hiện ra một bóng phản chiếu lạ, kèm giọng nam quen rợn người.",
+   "ve": [
+    "bo_gat",
+    "tv_bang_tin_bong"
+   ]
   }
  ],
  "them_kho": [
@@ -136,6 +145,21 @@
     "khoi_gat": "KHOI, same character, leaning forward in frustration, brows sharply furrowed, mouth open mid-scold, one hand pointing down toward the sofa, irritated blaming expression.",
     "khoi_sung": "KHOI, same character, crouched and startled after spotting a phone edge under the sofa, eyes wide, lips parted, surprised relieved expression.",
     "khoi_nghi": "KHOI, same character, lowering his voice with narrowed eyes, suspicious and thoughtful, glancing at Mit's faintly glowing collar stone while holding the phone, tense investigative expression."
+   }
+  },
+  {
+   "nhan_vat": {
+    "bo": {
+     "gat": "bo_gat"
+    }
+   },
+   "nen": [],
+   "tranh": [
+    "tv_bang_tin_bong"
+   ],
+   "mo_ta": {
+    "bo_gat": "BO, a Vietnamese man around 52, stressed and irritated, frowning sharply while scolding, body leaning forward, one hand pointing down at a dog tugging his coat, clean indoor casual clothes, exaggerated chibi expression.",
+    "tv_bang_tin_bong": "Close-up of a living room TV screen showing transferred photos from an apartment lobby: Christmas lights, the residents' bulletin board, BAC TU standing beside it, and in the reflective glass a faint blurry silhouette of another adult man. Suspenseful chibi comic style."
    }
   }
  ],
@@ -594,13 +618,238 @@
      "mo_ta_en": "KHOI, same character, lowering his voice with narrowed eyes, suspicious and thoughtful, glancing at Mit's faintly glowing collar stone while holding the phone, tense investigative expression."
     }
    ]
+  },
+  {
+   "ten": "Trong lớp lót",
+   "tom_tat": "Bố cuống lên vì không thấy túi đựng thẻ nhớ bé xíu để chuyển ảnh trước giờ đi làm. Mít bị quát oan khi kéo áo khoác, nhưng chính nó lần đúng mùi chiếc túi mắc trong lớp lót. Vừa cắm thẻ, TV tự bật nhận ảnh; trên ảnh bảng tin sảnh hiện ra một bóng phản chiếu lạ, kèm giọng nam quen rợn người.",
+   "cau": [
+    {
+     "id": "c1",
+     "ai": "bo",
+     "chu": "Cái túi thẻ nhớ bé xíu đâu mất rồi nhỉ?",
+     "rung": false
+    },
+    {
+     "id": "c2",
+     "ai": "bo",
+     "chu": "Mít, nhả áo ra. Áo mới giặt đấy!",
+     "rung": false
+    },
+    {
+     "id": "c3",
+     "ai": "mit",
+     "chu": "Hít nữa. Mùi da bé tí lẫn áo, máy ảnh, khăn mà vẫn dính.",
+     "rung": false
+    },
+    {
+     "id": "c4",
+     "ai": "ke",
+     "chu": "Mít kéo đúng chiếc áo, chọc mũi liên tục vào túi trong.",
+     "rung": false
+    },
+    {
+     "id": "c5",
+     "ai": "bo",
+     "chu": "Ơ, mắc ở lớp lót thật. Tìm nát mắt không ra.",
+     "rung": false
+    },
+    {
+     "id": "c6",
+     "ai": "vong",
+     "chu": "Mít, xong việc rồi. Tao bật TV nhận ảnh nhé.",
+     "rung": false
+    },
+    {
+     "id": "c7",
+     "ai": "la",
+     "chu": "Đã kết nối.",
+     "rung": false
+    },
+    {
+     "id": "c8",
+     "ai": "me",
+     "chu": "Ơ, ai bật TV đấy? Vừa cắm thẻ thôi mà.",
+     "rung": false
+    },
+    {
+     "id": "c9",
+     "ai": "khoi",
+     "chu": "Khoan... cạnh bác Tư có bóng ai trong kính thế?",
+     "rung": false
+    },
+    {
+     "id": "c10",
+     "ai": "khoi",
+     "chu": "Giọng này giống cuộc gọi một giờ ba bảy.",
+     "rung": false
+    },
+    {
+     "id": "c11",
+     "ai": "ke",
+     "chu": "Khôi đứng sững. Mít nhìn viên đá trên cổ. Còn tiếp…",
+     "rung": false
+    }
+   ],
+   "canh": [
+    {
+     "kieu": "nv",
+     "nen": "phong_khach_c",
+     "cau": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "nv": [
+      {
+       "id": "bo",
+       "bieu": "hoang",
+       "doi": {
+        "c2": "gat"
+       },
+       "dong": [
+        {
+         "cau": "c1",
+         "kieu": "ra_trai"
+        },
+        {
+         "cau": "c2",
+         "kieu": "giat_minh"
+        }
+       ]
+      },
+      {
+       "id": "mit",
+       "bieu": "ngui",
+       "doi": {
+        "c4": "can"
+       },
+       "dong": [
+        {
+         "cau": "c3",
+         "kieu": "cui"
+        },
+        {
+         "cau": "c4",
+         "kieu": "dung_len"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kieu": "nv",
+     "nen": "phong_khach_c",
+     "cau": [
+      "c5",
+      "c6"
+     ],
+     "nv": [
+      {
+       "id": "bo",
+       "bieu": "hoang",
+       "dong": [
+        {
+         "cau": "c5",
+         "kieu": "cui"
+        }
+       ]
+      },
+      {
+       "id": "mit",
+       "bieu": "vui",
+       "dong": [
+        {
+         "cau": "c5",
+         "kieu": "nhay"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kieu": "tranh",
+     "anh": "tv_bang_tin_bong",
+     "cau": [
+      "c7",
+      "c8",
+      "c9"
+     ]
+    },
+    {
+     "kieu": "nv",
+     "nen": "phong_khach_c",
+     "cau": [
+      "c10",
+      "c11"
+     ],
+     "nv": [
+      {
+       "id": "khoi",
+       "bieu": "sung",
+       "dong": [
+        {
+         "cau": "c10",
+         "kieu": "cui"
+        }
+       ]
+      },
+      {
+       "id": "me",
+       "bieu": "lo",
+       "dong": [
+        {
+         "cau": "c10",
+         "kieu": "giat_minh"
+        }
+       ]
+      },
+      {
+       "id": "mit",
+       "bieu": "lo",
+       "dong": [
+        {
+         "cau": "c11",
+         "kieu": "cui"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "hinh_moi": [
+    {
+     "ten": "bo_gat",
+     "loai": "net_mat",
+     "nv": "bo",
+     "bieu": "gat",
+     "mo_ta_en": "BO, a Vietnamese man around 52, stressed and irritated, frowning sharply while scolding, body leaning forward, one hand pointing down at a dog tugging his coat, clean indoor casual clothes, exaggerated chibi expression."
+    },
+    {
+     "ten": "khoi_sung",
+     "loai": "net_mat",
+     "nv": "khoi",
+     "bieu": "sung",
+     "mo_ta_en": "KHOI, a quiet Vietnamese young man about 25 with slightly messy black hair and headphones around his neck, suddenly frozen in shock, eyes widened and focused at a TV screen, mouth slightly open, exaggerated chibi suspense expression."
+    },
+    {
+     "ten": "tv_bang_tin_bong",
+     "loai": "tranh",
+     "nv": [
+      "bac_tu"
+     ],
+     "nen": "phong_khach_c",
+     "mo_ta_en": "Close-up of a living room TV screen showing transferred photos from an apartment lobby: Christmas lights, the residents' bulletin board, BAC TU standing beside it, and in the reflective glass a faint blurry silhouette of another adult man. Suspenseful chibi comic style."
+    }
+   ]
   }
  ],
  "diem_cham": [
   10,
+  10,
   10
  ],
  "xong_kich_ban": false,
- "usd_kich_ban": 0.6154,
- "_da_tinh": 0.6154
+ "usd_kich_ban": 0.7312,
+ "_da_tinh": 0.7312
 }

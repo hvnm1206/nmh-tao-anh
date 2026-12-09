@@ -3,53 +3,67 @@
  "kho": {
   "thu_muc": "nha_mit_chibi",
   "anh": [
+   "bac_tu",
    "bo",
-   "c_bao_ve_c",
+   "bo_hoang",
+   "khoi",
+   "khoi_sung",
+   "me",
+   "me_lo",
    "mit",
    "mit_can",
    "mit_lo",
    "mit_ngui",
-   "sanh_c"
+   "mit_vui",
+   "phong_khach_c"
   ]
  },
  "anh": [
   {
-   "ten": "bao_ve",
+   "ten": "bo_gat",
    "size": "1024x1536",
    "background": "transparent",
    "tu": "bo",
-   "prompt": "Use the reference ONLY for art style. Draw a DIFFERENT character, a chibi HUMAN: CHÚ BẢO VỆ, a kind Vietnamese apartment security guard about 45, light-blue uniform shirt with a badge, matching cap, dark trousers, a walkie-talkie on his belt. Friendly tired smile. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now BO, a Vietnamese man around 52, stressed and irritated, frowning sharply while scolding, body leaning forward, one hand pointing down at a dog tugging his coat, clean indoor casual clothes, exaggerated chibi expression. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
   },
   {
-   "ten": "bao_ve_hoang",
-   "size": "1024x1536",
-   "background": "transparent",
-   "tu": "bao_ve",
-   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now BAO VE (the apartment security guard) with a startled face: wide eyes, mouth slightly open, eyebrows raised. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
-  },
-  {
-   "ten": "bao_ve_vui",
-   "size": "1024x1536",
-   "background": "transparent",
-   "tu": "bao_ve",
-   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now BAO VE with a relieved happy face: big smile, eyes half-moon, relaxed eyebrows. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+   "ten": "tv_bang_tin_bong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bac_tu",
+    "phong_khach_c"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: Close-up of a living room TV screen showing transferred photos from an apartment lobby: Christmas lights, the residents' bulletin board, BAC TU standing beside it, and in the reflective glass a faint blurry silhouette of another adult man. Suspenseful chibi comic style. No text."
   }
  ],
  "giong": [
   {
    "ten": "l01",
-   "ai": "bao_ve",
-   "text": "Ôi trời... Sao đến lượt mình phải ghi hết số phòng nuôi chó thế này?",
+   "ai": "bo",
+   "text": "Cái túi thẻ nhớ bé xíu đâu mất rồi nhỉ?",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Alnilam"
+    "giong": "Charon",
+    "hz": 118
    }
   },
   {
    "ten": "l02",
+   "ai": "bo",
+   "text": "Mít, nhả áo ra. Áo mới giặt đấy!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l03",
    "ai": "mit",
-   "text": "Sao mùi chú hôm nay nồng thế nhỉ? Mồ hôi lạ ghê...",
+   "text": "Hít nữa. Mùi da bé tí lẫn áo, máy ảnh, khăn mà vẫn dính.",
    "google": {
     "toc_do": 1.03,
     "cao_do": 1,
@@ -58,9 +72,9 @@
    }
   },
   {
-   "ten": "l03",
+   "ten": "l04",
    "ai": "ke",
-   "text": "Chú bảo vệ run bắn khi cúi vào sổ.",
+   "text": "Mít kéo đúng chiếc áo, chọc mũi liên tục vào túi trong.",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
@@ -68,41 +82,20 @@
    }
   },
   {
-   "ten": "l04",
-   "ai": "mit",
-   "text": "Chú run thật! Định chạy trốn à?",
-   "google": {
-    "toc_do": 1.03,
-    "cao_do": 1,
-    "giong": "Leda",
-    "hz": 285
-   }
-  },
-  {
    "ten": "l05",
-   "ai": "bao_ve",
-   "text": "Mít! Đừng lại gần, chạy ra chỗ khác đi!",
+   "ai": "bo",
+   "text": "Ơ, mắc ở lớp lót thật. Tìm nát mắt không ra.",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Alnilam"
+    "giong": "Charon",
+    "hz": 118
    }
   },
   {
    "ten": "l06",
-   "ai": "mit",
-   "text": "Ơ, chú sợ mình thật à? Mình chỉ muốn ngửi thôi mà...",
-   "google": {
-    "toc_do": 1.03,
-    "cao_do": 1,
-    "giong": "Leda",
-    "hz": 285
-   }
-  },
-  {
-   "ten": "l07",
    "ai": "vong",
-   "text": "Yên tâm Mít, chuẩn bị có trò hay!",
+   "text": "Mít, xong việc rồi. Tao bật TV nhận ảnh nhé.",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
@@ -110,49 +103,49 @@
    }
   },
   {
-   "ten": "l08",
-   "ai": "ke",
-   "text": "Đèn ở quầy bảo vệ phụt tắt, người đi qua nháo nhác.",
+   "ten": "l07",
+   "ai": "la",
+   "text": "Đã kết nối.",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Sulafat"
+    "giong": "Rasalgethi"
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "me",
+   "text": "Ơ, ai bật TV đấy? Vừa cắm thẻ thôi mà.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
    }
   },
   {
    "ten": "l09",
-   "ai": "bao_ve",
-   "text": "Á! Cúp điện à? May quá, tranh thủ đi rửa mặt cái...",
+   "ai": "khoi",
+   "text": "Khoan... cạnh bác Tư có bóng ai trong kính thế?",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Alnilam"
+    "giong": "Iapetus"
    }
   },
   {
    "ten": "l10",
-   "ai": "ke",
-   "text": "Một phút sau, đèn bật sáng. Chú bảo vệ quay lại, nhìn Mít cười.",
+   "ai": "khoi",
+   "text": "Giọng này giống cuộc gọi một giờ ba bảy.",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Sulafat"
+    "giong": "Iapetus"
    }
   },
   {
    "ten": "l11",
-   "ai": "bao_ve",
-   "text": "Nhờ mày mà chú đỡ căng thẳng nhé! Giỏi thật đấy!",
-   "google": {
-    "toc_do": 1,
-    "cao_do": 1,
-    "giong": "Alnilam"
-   }
-  },
-  {
-   "ten": "l12",
    "ai": "ke",
-   "text": "Đèn vòng cổ Mít lóe đỏ khi Khôi ôm đàn bước vào cửa.",
+   "text": "Khôi đứng sững. Mít nhìn viên đá trên cổ. Còn tiếp…",
    "google": {
     "toc_do": 1,
     "cao_do": 1,

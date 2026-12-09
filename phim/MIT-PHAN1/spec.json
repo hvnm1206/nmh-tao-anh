@@ -1,0 +1,362 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit_chibi",
+  "anh": [
+   "bac_tu",
+   "bac_tu_diu",
+   "bac_tu_met",
+   "bo",
+   "bo_dt",
+   "bo_hoang",
+   "c_bao_ve_c",
+   "c_dem_c",
+   "c_khe_cua_c",
+   "c_vong_do_c",
+   "me",
+   "me_lo",
+   "mit",
+   "mit_can",
+   "mit_lo",
+   "mit_ngui",
+   "mit_sua",
+   "mit_vui",
+   "phong_khach_c",
+   "sanh_c",
+   "thang_c"
+  ]
+ },
+ "anh": [],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "me",
+   "text": "Từ mùng một Tết… cấm nuôi chó trong tòa nhà?!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "mit",
+   "text": "Khịt… Tay mẹ đang toát mồ hôi lạnh. Có chuyện rồi.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Chiều đó, mẹ ghé hiệu đồ cũ, mua cho Mít một chiếc vòng cổ. Ba mươi nghìn.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "me",
+   "text": "Đeo cho đẹp. Biết đâu người ta thương.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "vong",
+   "text": "Đang khởi động… Xin chào. Mình là ai nhỉ?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "mit",
+   "text": "Ơ… giọng nói này không có mùi!",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "vong",
+   "text": "Cậu đang lo. Tim cậu đập nhanh lắm.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "mit",
+   "text": "Người ta muốn đuổi tớ khỏi nhà…",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "vong",
+   "text": "Vậy ta phải biết ai viết tờ giấy kia.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Và viên đá trên vòng cổ… lóe lên màu đỏ.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "bac_tu",
+   "text": "Con chó này còn ở đây là tôi báo phường!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Algenib"
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "bo",
+   "text": "Dạ… nó hiền lắm bác ạ…",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "mit",
+   "text": "Khịt khịt… Bác này có mùi lạ. Không phải mùi dầu gió.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Tối hôm ấy, trong thang máy.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "bac_tu",
+   "text": "Nhìn… nhìn cái gì?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Algenib"
+   }
+  },
+  {
+   "ten": "l16",
+   "ai": "mit",
+   "text": "Mùi lạ đậm hơn rồi. Tay bác run kìa!",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l17",
+   "ai": "ke",
+   "text": "Thang dừng tầng mười hai. Mít lao theo, ngoạm chặt gấu quần bác.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l18",
+   "ai": "bac_tu",
+   "text": "Đấy! Thấy chưa? Chó dữ!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Algenib"
+   }
+  },
+  {
+   "ten": "l19",
+   "ai": "bo",
+   "text": "Mít! Bỏ ra!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l20",
+   "ai": "mit",
+   "text": "Không được… Bác ấy sắp ngã mất!",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l21",
+   "ai": "ke",
+   "text": "Cửa thang khép lại. Rầm!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l22",
+   "ai": "ke",
+   "text": "Thang máy vẫn đi xuống. Lần đầu tiên trong tám năm, Mít sủa không ngừng.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l23",
+   "ai": "bo",
+   "text": "Mít! Im nào!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l24",
+   "ai": "vong",
+   "text": "Mình không điều khiển được thang máy. Nhưng điện thoại của bố cậu thì được.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l25",
+   "ai": "la",
+   "text": "A lô, bảo vệ à? Có người ngã ở tầng mười hai!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Rasalgethi"
+   }
+  },
+  {
+   "ten": "l26",
+   "ai": "bo",
+   "text": "Ơ… ai gọi bằng máy tôi thế này?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l27",
+   "ai": "ke",
+   "text": "Bảo vệ đến kịp. Bác Tư bị tụt đường huyết. Một cốc nước đường, bác tỉnh lại.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l28",
+   "ai": "ke",
+   "text": "Sáng hôm sau, cả tòa nhà bảo ông Tư số đỏ.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l29",
+   "ai": "bac_tu",
+   "text": "Hừm…",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Algenib"
+   }
+  },
+  {
+   "ten": "l30",
+   "ai": "ke",
+   "text": "Lần này, bác không giơ chổi lên.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l31",
+   "ai": "vong",
+   "text": "Mít ơi… giọng đàn ông hôm qua tự bật ra. Mình nghĩ… đó là giọng chủ cũ của mình.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l32",
+   "ai": "ke",
+   "text": "Còn tiếp…",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  }
+ ]
+}

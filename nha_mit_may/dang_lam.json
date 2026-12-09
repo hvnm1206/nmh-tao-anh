@@ -84,6 +84,17 @@
     "bao_ve_sung",
     "khoi_khung"
    ]
+  },
+  {
+   "ma": "MIT-005C",
+   "ten": "Khe ghế",
+   "tom_tat": "Khôi cuống lên vì mất điện thoại đúng lúc cần nhận mã vào họp. Mít ngửi ra mùi căng thẳng lạ hẳn của Khôi, dí đúng khe sofa nhưng bị tưởng đang quậy. Chính Mít thọc chân móc lộ mép điện thoại ra, rồi Khôi thấy cuộc gọi lúc 1:37 sáng từ máy bố tới chú bảo vệ.",
+   "ve": [
+    "khoi_cuong",
+    "khoi_gat",
+    "khoi_sung",
+    "khoi_nghi"
+   ]
   }
  ],
  "them_kho": [
@@ -107,6 +118,24 @@
     "bao_ve_roi": "CHU BAO VE, chibi anxious flustered expression, sweaty forehead, raised eyebrows, worried open mouth, slightly hunched in light-blue security uniform with cap and walkie-talkie.",
     "bao_ve_sung": "CHU BAO VE, chibi relieved and surprised expression, eyes widened with joy, open smile, holding a recovered brown envelope in his hand, light-blue security uniform and cap.",
     "khoi_khung": "KHOI, chibi sudden frozen surprise, sleepy eyes widened, lips slightly parted, stiff posture, black messy hair, dark grey hoodie, headphones around neck, thin laptop under one arm."
+   }
+  },
+  {
+   "nhan_vat": {
+    "khoi": {
+     "cuong": "khoi_cuong",
+     "gat": "khoi_gat",
+     "sung": "khoi_sung",
+     "nghi": "khoi_nghi"
+    }
+   },
+   "nen": [],
+   "tranh": [],
+   "mo_ta": {
+    "khoi_cuong": "KHOI, a Vietnamese young man about 25 with slightly messy black hair, sleepy eyes now tense and wide, over-ear headphones around his neck, dark grey hoodie, black jeans, white sneakers, clutching a thin laptop while urgently looking around the living room, anxious rushed expression.",
+    "khoi_gat": "KHOI, same character, leaning forward in frustration, brows sharply furrowed, mouth open mid-scold, one hand pointing down toward the sofa, irritated blaming expression.",
+    "khoi_sung": "KHOI, same character, crouched and startled after spotting a phone edge under the sofa, eyes wide, lips parted, surprised relieved expression.",
+    "khoi_nghi": "KHOI, same character, lowering his voice with narrowed eyes, suspicious and thoughtful, glancing at Mit's faintly glowing collar stone while holding the phone, tense investigative expression."
    }
   }
  ],
@@ -321,12 +350,257 @@
      "mo_ta_en": "KHOI, chibi sudden frozen surprise, sleepy eyes widened, lips slightly parted, stiff posture, black messy hair, dark grey hoodie, headphones around neck, thin laptop under one arm."
     }
    ]
+  },
+  {
+   "ten": "Khe ghế",
+   "tom_tat": "Khôi cuống lên vì mất điện thoại đúng lúc cần nhận mã vào họp. Mít ngửi ra mùi căng thẳng lạ hẳn của Khôi, dí đúng khe sofa nhưng bị tưởng đang quậy. Chính Mít thọc chân móc lộ mép điện thoại ra, rồi Khôi thấy cuộc gọi lúc 1:37 sáng từ máy bố tới chú bảo vệ.",
+   "cau": [
+    {
+     "id": "c1",
+     "ai": "khoi",
+     "chu": "Điện thoại đâu rồi, chết thật, còn mỗi hai phút!",
+     "rung": true
+    },
+    {
+     "id": "c2",
+     "ai": "mit",
+     "chu": "Mùi Khôi gắt thế... thở dồn, mồ hôi khác hẳn.",
+     "rung": false
+    },
+    {
+     "id": "c3",
+     "ai": "khoi",
+     "chu": "Mít, tránh ra tí. Anh cần máy lấy mã.",
+     "rung": false
+    },
+    {
+     "id": "c4",
+     "ai": "mit",
+     "chu": "Không có mùi bị tha. Nó mắc ở ghế.",
+     "rung": false
+    },
+    {
+     "id": "c5",
+     "ai": "khoi",
+     "chu": "Ơ, mày làm rơi thêm à? Đừng cào nữa!",
+     "rung": true
+    },
+    {
+     "id": "c6",
+     "ai": "ke",
+     "chu": "Mít chặn ngang, dí mõm đúng một góc khe.",
+     "rung": false
+    },
+    {
+     "id": "c7",
+     "ai": "mit",
+     "chu": "Đúng đây. Mùi tay Khôi đậm nhất ở đây.",
+     "rung": false
+    },
+    {
+     "id": "c8",
+     "ai": "vong",
+     "chu": "Mít, nó hiểu chưa? Không thì kéo nó quay lại.",
+     "rung": false
+    },
+    {
+     "id": "c9",
+     "ai": "ke",
+     "chu": "Mít thọc chân sâu hơn, móc bật ra mép ốp đen.",
+     "rung": false
+    },
+    {
+     "id": "c10",
+     "ai": "khoi",
+     "chu": "Ơ kìa... lộ máy rồi. Đây rồi!",
+     "rung": true
+    },
+    {
+     "id": "c11",
+     "ai": "khoi",
+     "chu": "Kịp rồi... khoan, một giờ ba bảy gọi chú bảo vệ?",
+     "rung": false
+    },
+    {
+     "id": "c12",
+     "ai": "khoi",
+     "chu": "Đêm hôm trước... ai dùng máy bố?",
+     "rung": true
+    }
+   ],
+   "canh": [
+    {
+     "kieu": "nv",
+     "nen": "phong_khach_c",
+     "cau": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "nv": [
+      {
+       "id": "khoi",
+       "bieu": "cuong",
+       "dong": [
+        {
+         "cau": "c1",
+         "kieu": "vao_trai"
+        },
+        {
+         "cau": "c3",
+         "kieu": "ra_phai"
+        }
+       ]
+      },
+      {
+       "id": "mit",
+       "bieu": "ngui",
+       "dong": [
+        {
+         "cau": "c2",
+         "kieu": "buoc_toi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kieu": "nv",
+     "nen": "phong_khach_c",
+     "cau": [
+      "c4",
+      "c5",
+      "c6"
+     ],
+     "nv": [
+      {
+       "id": "khoi",
+       "bieu": "gat",
+       "dong": [
+        {
+         "cau": "c5",
+         "kieu": "giat_minh"
+        }
+       ]
+      },
+      {
+       "id": "mit",
+       "bieu": "ngui",
+       "dong": [
+        {
+         "cau": "c4",
+         "kieu": "nhay"
+        },
+        {
+         "cau": "c6",
+         "kieu": "cui"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kieu": "nv",
+     "nen": "phong_khach_c",
+     "cau": [
+      "c7",
+      "c8",
+      "c9"
+     ],
+     "nv": [
+      {
+       "id": "khoi",
+       "bieu": "gat"
+      },
+      {
+       "id": "mit",
+       "bieu": "lo",
+       "doi": {
+        "c9": "ngui"
+       },
+       "dong": [
+        {
+         "cau": "c7",
+         "kieu": "cui"
+        },
+        {
+         "cau": "c9",
+         "kieu": "cui"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kieu": "nv",
+     "nen": "phong_khach_c",
+     "cau": [
+      "c10",
+      "c11",
+      "c12"
+     ],
+     "nv": [
+      {
+       "id": "khoi",
+       "bieu": "sung",
+       "doi": {
+        "c12": "nghi"
+       },
+       "dong": [
+        {
+         "cau": "c10",
+         "kieu": "cui"
+        },
+        {
+         "cau": "c12",
+         "kieu": "buoc_toi"
+        }
+       ]
+      },
+      {
+       "id": "mit",
+       "bieu": "lo"
+      }
+     ]
+    }
+   ],
+   "hinh_moi": [
+    {
+     "ten": "khoi_cuong",
+     "loai": "net_mat",
+     "nv": "khoi",
+     "bieu": "cuong",
+     "mo_ta_en": "KHOI, a Vietnamese young man about 25 with slightly messy black hair, sleepy eyes now tense and wide, over-ear headphones around his neck, dark grey hoodie, black jeans, white sneakers, clutching a thin laptop while urgently looking around the living room, anxious rushed expression."
+    },
+    {
+     "ten": "khoi_gat",
+     "loai": "net_mat",
+     "nv": "khoi",
+     "bieu": "gat",
+     "mo_ta_en": "KHOI, same character, leaning forward in frustration, brows sharply furrowed, mouth open mid-scold, one hand pointing down toward the sofa, irritated blaming expression."
+    },
+    {
+     "ten": "khoi_sung",
+     "loai": "net_mat",
+     "nv": "khoi",
+     "bieu": "sung",
+     "mo_ta_en": "KHOI, same character, crouched and startled after spotting a phone edge under the sofa, eyes wide, lips parted, surprised relieved expression."
+    },
+    {
+     "ten": "khoi_nghi",
+     "loai": "net_mat",
+     "nv": "khoi",
+     "bieu": "nghi",
+     "mo_ta_en": "KHOI, same character, lowering his voice with narrowed eyes, suspicious and thoughtful, glancing at Mit's faintly glowing collar stone while holding the phone, tense investigative expression."
+    }
+   ]
   }
  ],
  "diem_cham": [
+  10,
   10
  ],
  "xong_kich_ban": false,
- "usd_kich_ban": 0.3423,
- "_da_tinh": 0.3423
+ "usd_kich_ban": 0.6154,
+ "_da_tinh": 0.6154
 }

@@ -3,53 +3,58 @@
  "kho": {
   "thu_muc": "nha_mit_chibi",
   "anh": [
-   "me",
-   "me_lo",
+   "khoi",
    "mit",
-   "mit_can",
-   "phong_khach_c",
-   "sanh_c"
+   "mit_lo",
+   "mit_ngui",
+   "phong_khach_c"
   ]
  },
  "anh": [
   {
-   "ten": "me_khoc",
+   "ten": "khoi_cuong",
    "size": "1024x1536",
    "background": "transparent",
-   "tu": "me",
-   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now ME, a Vietnamese woman about 50, teary eyes, looking sad and stressed, for a crying scene Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+   "tu": "khoi",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now KHOI, a Vietnamese young man about 25 with slightly messy black hair, sleepy eyes now tense and wide, over-ear headphones around his neck, dark grey hoodie, black jeans, white sneakers, clutching a thin laptop while urgently looking around the living room, anxious rushed expression. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
   },
   {
-   "ten": "mit_cup_tai",
-   "size": "1536x1024",
+   "ten": "khoi_gat",
+   "size": "1024x1536",
    "background": "transparent",
-   "tu": "mit",
-   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now MIT, a male blue merle Cardigan Corgi, ears drooping, big round eyes, looking up sadly to show 'guilty' face Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+   "tu": "khoi",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now KHOI, same character, leaning forward in frustration, brows sharply furrowed, mouth open mid-scold, one hand pointing down toward the sofa, irritated blaming expression. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
   },
   {
-   "ten": "phong_khach_dem",
-   "size": "1536x1024",
-   "background": "opaque",
-   "quality": "low",
-   "tu": "sanh_c",
-   "prompt": "Use the reference ONLY for art style. EMPTY background plate, absolutely NO people and NO animals: The living room in a Vietnamese apartment, at night, dimly lit, with a couch, a phone on the table and a small glowing blue collar stone visible The lower-middle is open floor. Eye-level, wide shot."
+   "ten": "khoi_sung",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "khoi",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now KHOI, same character, crouched and startled after spotting a phone edge under the sofa, eyes wide, lips parted, surprised relieved expression. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "khoi_nghi",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "khoi",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now KHOI, same character, lowering his voice with narrowed eyes, suspicious and thoughtful, glancing at Mit's faintly glowing collar stone while holding the phone, tense investigative expression. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
   }
  ],
  "giong": [
   {
    "ten": "l01",
-   "ai": "me",
-   "text": "Mít! Sao lại lôi hết rau ra thế này hả?",
+   "ai": "khoi",
+   "text": "Điện thoại đâu rồi, chết thật, còn mỗi hai phút!",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Kore"
+    "giong": "Iapetus"
    }
   },
   {
    "ten": "l02",
    "ai": "mit",
-   "text": "Ơ, mình đứng đây nãy giờ mà...",
+   "text": "Mùi Khôi gắt thế... thở dồn, mồ hôi khác hẳn.",
    "google": {
     "toc_do": 1.03,
     "cao_do": 1,
@@ -59,18 +64,39 @@
   },
   {
    "ten": "l03",
-   "ai": "me",
-   "text": "Ôi trời, group cư dân lại bàn chuyện cấm chó rồi!",
+   "ai": "khoi",
+   "text": "Mít, tránh ra tí. Anh cần máy lấy mã.",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Kore"
+    "giong": "Iapetus"
    }
   },
   {
    "ten": "l04",
+   "ai": "mit",
+   "text": "Không có mùi bị tha. Nó mắc ở ghế.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "khoi",
+   "text": "Ơ, mày làm rơi thêm à? Đừng cào nữa!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Iapetus"
+   }
+  },
+  {
+   "ten": "l06",
    "ai": "ke",
-   "text": "Mẹ mắng to, nhưng mắt mẹ đỏ hoe.",
+   "text": "Mít chặn ngang, dí mõm đúng một góc khe.",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
@@ -78,41 +104,20 @@
    }
   },
   {
-   "ten": "l05",
-   "ai": "mit",
-   "text": "Mẹ buồn thật, chứ đâu có giận mình.",
-   "google": {
-    "toc_do": 1.03,
-    "cao_do": 1,
-    "giong": "Leda",
-    "hz": 285
-   }
-  },
-  {
-   "ten": "l06",
-   "ai": "mit",
-   "text": "(Cụp tai, nhìn lên, thở dài)",
-   "google": {
-    "toc_do": 1.03,
-    "cao_do": 1,
-    "giong": "Leda",
-    "hz": 285
-   }
-  },
-  {
    "ten": "l07",
-   "ai": "me",
-   "text": "Nhìn cái mặt tội nghiệp kìa... Biết lỗi rồi à?",
+   "ai": "mit",
+   "text": "Đúng đây. Mùi tay Khôi đậm nhất ở đây.",
    "google": {
-    "toc_do": 1,
+    "toc_do": 1.03,
     "cao_do": 1,
-    "giong": "Kore"
+    "giong": "Leda",
+    "hz": 285
    }
   },
   {
    "ten": "l08",
    "ai": "vong",
-   "text": "Nhạc ru sắp bật nhé, bình tĩnh lại đi mẹ ạ...",
+   "text": "Mít, nó hiểu chưa? Không thì kéo nó quay lại.",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
@@ -122,7 +127,7 @@
   {
    "ten": "l09",
    "ai": "ke",
-   "text": "Vòng lặng lẽ bật nhạc ru nhẹ. Mẹ ôm Mít, viên đá trên vòng chuyển sang xanh.",
+   "text": "Mít thọc chân sâu hơn, móc bật ra mép ốp đen.",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
@@ -131,32 +136,32 @@
   },
   {
    "ten": "l10",
-   "ai": "me",
-   "text": "Ơ... sao viên đá lại xanh thế này?",
+   "ai": "khoi",
+   "text": "Ơ kìa... lộ máy rồi. Đây rồi!",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Kore"
+    "giong": "Iapetus"
    }
   },
   {
    "ten": "l11",
-   "ai": "ke",
-   "text": "Mẹ mở máy, group cư dân báo sắp kiểm tra nhà nuôi chó.",
+   "ai": "khoi",
+   "text": "Kịp rồi... khoan, một giờ ba bảy gọi chú bảo vệ?",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Sulafat"
+    "giong": "Iapetus"
    }
   },
   {
    "ten": "l12",
-   "ai": "vong",
-   "text": "Có ai đó đang muốn kiểm tra từng nhà đấy, Mít ạ...",
+   "ai": "khoi",
+   "text": "Đêm hôm trước... ai dùng máy bố?",
    "google": {
     "toc_do": 1,
     "cao_do": 1,
-    "giong": "Despina"
+    "giong": "Iapetus"
    }
   }
  ]

@@ -1,36 +1,51 @@
 {
- "ten": "Mẹ khóc, Mít làm mặt tội",
+ "ten": "Khe ghế",
  "toc_do": 1,
  "kenh": {
   "ten": "Nhà Mít",
   "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
  },
  "nv": {
-  "me": {
+  "khoi": {
    "thuong": [
-    "me_khoc",
+    "khoi",
     null,
     null
    ],
-   "lo": [
-    "me_lo",
+   "cuong": [
+    "khoi_cuong",
+    null,
+    null
+   ],
+   "gat": [
+    "khoi_gat",
+    null,
+    null
+   ],
+   "nghi": [
+    "khoi_nghi",
+    null,
+    null
+   ],
+   "sung": [
+    "khoi_sung",
     null,
     null
    ]
   },
   "mit": {
+   "ngui": [
+    "mit_ngui",
+    null,
+    null
+   ],
    "thuong": [
     "mit",
     null,
     null
    ],
    "lo": [
-    "mit_cup_tai",
-    null,
-    null
-   ],
-   "can": [
-    "mit_can",
+    "mit_lo",
     null,
     null
    ]
@@ -38,57 +53,60 @@
  },
  "loi": {
   "l01": {
-   "ai": "me",
-   "chu": "Mít! Sao lại lôi hết rau ra thế này hả?"
+   "ai": "khoi",
+   "chu": "Điện thoại đâu rồi, chết thật, còn mỗi hai phút!",
+   "rung": true
   },
   "l02": {
    "ai": "mit",
-   "chu": "Ơ, mình đứng đây nãy giờ mà...",
+   "chu": "Mùi Khôi gắt thế... thở dồn, mồ hôi khác hẳn.",
    "long": true
   },
   "l03": {
-   "ai": "me",
-   "chu": "Ôi trời, group cư dân lại bàn chuyện cấm chó rồi!"
+   "ai": "khoi",
+   "chu": "Mít, tránh ra tí. Anh cần máy lấy mã."
   },
   "l04": {
-   "ai": "ke",
-   "chu": "Mẹ mắng to, nhưng mắt mẹ đỏ hoe."
+   "ai": "mit",
+   "chu": "Không có mùi bị tha. Nó mắc ở ghế.",
+   "long": true
   },
   "l05": {
-   "ai": "mit",
-   "chu": "Mẹ buồn thật, chứ đâu có giận mình.",
-   "long": true
+   "ai": "khoi",
+   "chu": "Ơ, mày làm rơi thêm à? Đừng cào nữa!",
+   "rung": true
   },
   "l06": {
-   "ai": "mit",
-   "chu": "(Cụp tai, nhìn lên, thở dài)",
-   "long": true
+   "ai": "ke",
+   "chu": "Mít chặn ngang, dí mõm đúng một góc khe."
   },
   "l07": {
-   "ai": "me",
-   "chu": "Nhìn cái mặt tội nghiệp kìa... Biết lỗi rồi à?"
+   "ai": "mit",
+   "chu": "Đúng đây. Mùi tay Khôi đậm nhất ở đây.",
+   "long": true
   },
   "l08": {
    "ai": "vong",
-   "chu": "Nhạc ru sắp bật nhé, bình tĩnh lại đi mẹ ạ...",
+   "chu": "Mít, nó hiểu chưa? Không thì kéo nó quay lại.",
    "long": true
   },
   "l09": {
    "ai": "ke",
-   "chu": "Vòng lặng lẽ bật nhạc ru nhẹ. Mẹ ôm Mít, viên đá trên vòng chuyển sang xanh."
+   "chu": "Mít thọc chân sâu hơn, móc bật ra mép ốp đen."
   },
   "l10": {
-   "ai": "me",
-   "chu": "Ơ... sao viên đá lại xanh thế này?"
+   "ai": "khoi",
+   "chu": "Ơ kìa... lộ máy rồi. Đây rồi!",
+   "rung": true
   },
   "l11": {
-   "ai": "ke",
-   "chu": "Mẹ mở máy, group cư dân báo sắp kiểm tra nhà nuôi chó."
+   "ai": "khoi",
+   "chu": "Kịp rồi... khoan, một giờ ba bảy gọi chú bảo vệ?"
   },
   "l12": {
-   "ai": "vong",
-   "chu": "Có ai đó đang muốn kiểm tra từng nhà đấy, Mít ạ...",
-   "long": true
+   "ai": "khoi",
+   "chu": "Đêm hôm trước... ai dùng máy bố?",
+   "rung": true
   }
  },
  "canh": [
@@ -98,33 +116,27 @@
    "loi": [
     "l01",
     "l02",
-    "l03",
-    "l04",
-    "l05",
-    "l06"
+    "l03"
    ],
    "nv": [
     {
-     "id": "me",
+     "id": "khoi",
      "x": 700,
-     "h": 640,
+     "h": 650,
      "huong": "phai",
      "dong": [
       {
        "luc": "l01",
-       "kieu": "dung_len",
+       "kieu": "vao_trai",
        "tre": 0.15
       },
       {
        "luc": "l03",
-       "kieu": "giat_minh",
+       "kieu": "ra_phai",
        "tre": 0.15
       }
      ],
-     "bieu": "lo",
-     "doi": {
-      "l04": "thuong"
-     }
+     "bieu": "cuong"
     },
     {
      "id": "mit",
@@ -134,7 +146,47 @@
      "dong": [
       {
        "luc": "l02",
-       "kieu": "cui",
+       "kieu": "buoc_toi",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "ngui"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l04",
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "khoi",
+     "x": 700,
+     "h": 650,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "giat_minh",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "gat"
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "nhay",
        "tre": 0.15
       },
       {
@@ -143,10 +195,7 @@
        "tre": 0.15
       }
      ],
-     "bieu": "can",
-     "doi": {
-      "l06": "lo"
-     }
+     "bieu": "ngui"
     }
    ],
    "hieu_ung": []
@@ -161,21 +210,12 @@
    ],
    "nv": [
     {
-     "id": "me",
+     "id": "khoi",
      "x": 700,
-     "h": 640,
+     "h": 650,
      "huong": "phai",
-     "dong": [
-      {
-       "luc": "l07",
-       "kieu": "gat_dau",
-       "tre": 0.15
-      }
-     ],
-     "bieu": "lo",
-     "doi": {
-      "l09": "thuong"
-     }
+     "dong": [],
+     "bieu": "gat"
     },
     {
      "id": "mit",
@@ -184,14 +224,19 @@
      "huong": "phai",
      "dong": [
       {
-       "luc": "l08",
+       "luc": "l07",
+       "kieu": "cui",
+       "tre": 0.15
+      },
+      {
+       "luc": "l09",
        "kieu": "cui",
        "tre": 0.15
       }
      ],
      "bieu": "lo",
      "doi": {
-      "l09": "thuong"
+      "l09": "ngui"
      }
     }
    ],
@@ -207,24 +252,34 @@
    ],
    "nv": [
     {
-     "id": "me",
+     "id": "khoi",
      "x": 700,
-     "h": 640,
+     "h": 650,
      "huong": "phai",
      "dong": [
       {
        "luc": "l10",
-       "kieu": "giat_minh",
+       "kieu": "cui",
+       "tre": 0.15
+      },
+      {
+       "luc": "l12",
+       "kieu": "buoc_toi",
        "tre": 0.15
       }
-     ]
+     ],
+     "bieu": "sung",
+     "doi": {
+      "l12": "nghi"
+     }
     },
     {
      "id": "mit",
      "x": 1300,
      "h": 330,
      "huong": "phai",
-     "dong": []
+     "dong": [],
+     "bieu": "lo"
     }
    ],
    "hieu_ung": []

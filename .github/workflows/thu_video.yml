@@ -1,0 +1,25 @@
+# Thử tạo video từ ảnh bằng Veo cho NHÀ MÍT. Chạy tay. Không đụng dây chuyền Ngụ ngôn.
+name: thu_video
+on:
+  workflow_dispatch:
+    inputs:
+      anh: { description: 'đường dẫn ảnh gốc trong repo', required: true }
+      prompt: { description: 'mô tả chuyển động', required: true }
+      ten: { description: 'tên file kết quả (không đuôi)', required: true }
+permissions:
+  contents: write
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tạo video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 thu_video/thu_veo.py "${{ inputs.anh }}" "${{ inputs.prompt }}" "thu_video/${{ inputs.ten }}.mp4" || true
+      - name: Lưu kết quả
+        run: |
+          git config user.name nmh-bot; git config user.email nmh-bot@users.noreply.github.com
+          git add thu_video/; git commit -qm "thu_video: ${{ inputs.ten }}" || true
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done

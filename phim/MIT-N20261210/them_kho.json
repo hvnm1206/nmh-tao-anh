@@ -1,0 +1,29 @@
+{
+ "nhan_vat": {
+  "tun": {
+   "thuong": "tun"
+  }
+ },
+ "nen": [],
+ "tranh": [
+  "tranh_sang_lanh_ban_cong",
+  "tranh_me_dun_gung",
+  "tranh_bo_xem_dien_thoai",
+  "tranh_chieu_dien_thoai_giao_vien",
+  "tranh_tun_ve_va_huong_vao_phong",
+  "tranh_bua_toi_thieu_khoi",
+  "tranh_mit_gom_tun_ra_ngoai",
+  "tranh_mit_chan_loi_roi_nam_duoi_ban"
+ ],
+ "mo_ta": {
+  "tun": "Tũn dáng bình thường",
+  "tranh_sang_lanh_ban_cong": "Wide chibi illustration at the apartment balcony door on a cold humid dawn. MIT, a blue merle Cardigan corgi with a long tail, steps onto the cold tile near the balcony door and instantly pulls one paw back. The living room glass is fogged, and tiny droplets line the balcony railing outside. MIT has turned back and presses tightly against MOTHER's pant leg for warmth. FATHER is also in the room. Damp grey morning atmosphere.",
+  "tranh_me_dun_gung": "Wide chibi kitchen illustration. MOTHER has put aside a half-made cup of coffee, slices fresh ginger, and drops it into a pot of water on the stove. She moves slower than usual and looks like her throat hurts. MIT sits pressed close to her calf, looking up and following every movement. Quiet chilly morning kitchen.",
+  "tranh_bo_xem_dien_thoai": "Wide chibi illustration at the dining table beside the work room. FATHER places his phone face-up on the table, tapping a row of call history on the bright screen and turning to ask MOTHER with a curt irritated look. MIT, startled by the tense tone, has ducked lower under the chair with ears partly flattened. Breakfast area, tense silence.",
+  "tranh_chieu_dien_thoai_giao_vien": "Wide chibi illustration in the kitchen-living area in late afternoon. MOTHER has just come home and still has her coat partly on while washing vegetables. Her phone lights up; she answers, her back straightening. She ends the call and sets the basket of vegetables down harder on the counter. MIT immediately follows close behind her heels, anxious and alert.",
+  "tranh_tun_ve_va_huong_vao_phong": "Wide chibi illustration at the apartment entrance and the path toward TUN's bedroom. The front door is open. TUN, a Vietnamese teenage boy with a backpack, has just stepped in, taken off his shoes, and is heading straight toward his room with his school bag. From the kitchen, MOTHER calls out without fully turning around. MIT runs to greet him, staying tight behind his calves, then pauses at the bedroom threshold looking inside.",
+  "tranh_bua_toi_thieu_khoi": "Wide chibi night illustration of the dining area. A shoe rack nearby is missing one pair of slippers. MOTHER glances at a lit text message on her phone beside her bowl, then lowers the phone. FATHER keeps eating while looking at his own screen. There are fewer bowls on the table than usual, leaving one place absent. MIT circles under the table and ignores his own food bowl. The mood is quiet and uncomfortable.",
+  "tranh_mit_gom_tun_ra_ngoai": "Wide chibi illustration between the kitchen and TUN's bedroom door. MOTHER calls out from the kitchen. TUN has come out a few steps but stops short, shoulders twisting halfway back toward his room as if about to retreat. MIT rushes from the kitchen, gently bumping MOTHER's knee with his nose, then weaving tightly behind TUN's calves to push him farther out toward the dining table. Tense family moment.",
+  "tranh_mit_chan_loi_roi_nam_duoi_ban": "Wide chibi illustration showing the final turn of the dinner argument. TUN has stopped retreating and now sits down at the dining table, pulling his chair in. MOTHER pushes a bowl toward him and speaks more quietly. FATHER looks up at MIT. Under the table, MIT finally drops down with a long relieved posture, chin resting on MOTHER's foot. The room still feels damp and cold, but no one is disappearing behind a closed door."
+ }
+}

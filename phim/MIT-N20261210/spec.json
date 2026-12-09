@@ -1,0 +1,255 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit_chibi",
+  "anh": [
+   "bo",
+   "me",
+   "mit",
+   "phong_khach_c"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "tun",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "Use the reference ONLY for art style. Draw a DIFFERENT character, a chibi HUMAN: TŨN, a Vietnamese teenage boy about 16, short spiky black hair, oversized faded orange t-shirt, knee-length shorts, slip-on sandals, an acoustic guitar slung on his back, a handheld game console in one hand. Easy-going relaxed grin. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "tranh_sang_lanh_ban_cong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me",
+    "bo",
+    "phong_khach_c"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: Wide chibi illustration at the apartment balcony door on a cold humid dawn. MIT, a blue merle Cardigan corgi with a long tail, steps onto the cold tile near the balcony door and instantly pulls one paw back. The living room glass is fogged, and tiny droplets line the balcony railing outside. MIT has turned back and presses tightly against MOTHER's pant leg for warmth. FATHER is also in the room. Damp grey morning atmosphere. No text."
+  },
+  {
+   "ten": "tranh_me_dun_gung",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: Wide chibi kitchen illustration. MOTHER has put aside a half-made cup of coffee, slices fresh ginger, and drops it into a pot of water on the stove. She moves slower than usual and looks like her throat hurts. MIT sits pressed close to her calf, looking up and following every movement. Quiet chilly morning kitchen. No text."
+  },
+  {
+   "ten": "tranh_bo_xem_dien_thoai",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "bo",
+    "me"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: Wide chibi illustration at the dining table beside the work room. FATHER places his phone face-up on the table, tapping a row of call history on the bright screen and turning to ask MOTHER with a curt irritated look. MIT, startled by the tense tone, has ducked lower under the chair with ears partly flattened. Breakfast area, tense silence. No text."
+  },
+  {
+   "ten": "tranh_chieu_dien_thoai_giao_vien",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: Wide chibi illustration in the kitchen-living area in late afternoon. MOTHER has just come home and still has her coat partly on while washing vegetables. Her phone lights up; she answers, her back straightening. She ends the call and sets the basket of vegetables down harder on the counter. MIT immediately follows close behind her heels, anxious and alert. No text."
+  },
+  {
+   "ten": "tranh_tun_ve_va_huong_vao_phong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me",
+    "tun"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: Wide chibi illustration at the apartment entrance and the path toward TUN's bedroom. The front door is open. TUN, a Vietnamese teenage boy with a backpack, has just stepped in, taken off his shoes, and is heading straight toward his room with his school bag. From the kitchen, MOTHER calls out without fully turning around. MIT runs to greet him, staying tight behind his calves, then pauses at the bedroom threshold looking inside. No text."
+  },
+  {
+   "ten": "tranh_bua_toi_thieu_khoi",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me",
+    "bo"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: Wide chibi night illustration of the dining area. A shoe rack nearby is missing one pair of slippers. MOTHER glances at a lit text message on her phone beside her bowl, then lowers the phone. FATHER keeps eating while looking at his own screen. There are fewer bowls on the table than usual, leaving one place absent. MIT circles under the table and ignores his own food bowl. The mood is quiet and uncomfortable. No text."
+  },
+  {
+   "ten": "tranh_mit_gom_tun_ra_ngoai",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me",
+    "tun"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: Wide chibi illustration between the kitchen and TUN's bedroom door. MOTHER calls out from the kitchen. TUN has come out a few steps but stops short, shoulders twisting halfway back toward his room as if about to retreat. MIT rushes from the kitchen, gently bumping MOTHER's knee with his nose, then weaving tightly behind TUN's calves to push him farther out toward the dining table. Tense family moment. No text."
+  },
+  {
+   "ten": "tranh_mit_chan_loi_roi_nam_duoi_ban",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mit",
+    "me",
+    "tun"
+   ],
+   "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: Wide chibi illustration showing the final turn of the dinner argument. TUN has stopped retreating and now sits down at the dining table, pulling his chair in. MOTHER pushes a bowl toward him and speaks more quietly. FATHER looks up at MIT. Under the table, MIT finally drops down with a long relieved posture, chin resting on MOTHER's foot. The room still feels damp and cold, but no one is disappearing behind a closed door. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Sáng lạnh ẩm.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "mit",
+   "text": "Lạnh chui vào kẽ chân.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Mẹ bỏ cà phê, đun nước gừng.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "bo",
+   "text": "Đêm qua có ai động vào máy anh không?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Chiều, mùi căng lại lên.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "me",
+   "text": "Vâng, bài nộp muộn ạ? Em biết rồi.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "me",
+   "text": "Cất đồ đi rồi ra ăn.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "me",
+   "text": "Khôi nhắn về muộn đấy.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "me",
+   "text": "Bài nộp muộn là sao?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "mit",
+   "text": "Ra đây, đừng lùi.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "me",
+   "text": "Mít, ra chỗ khác. Đừng quấn chân nữa.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Mít vẫn chặn lối.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "bo",
+   "text": "Nó có ngó miếng nào đâu.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "mit",
+   "text": "Ngồi đây hết.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  }
+ ]
+}

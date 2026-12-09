@@ -1,0 +1,226 @@
+{
+ "ten": "Đừng đóng cửa",
+ "toc_do": 1,
+ "kenh": {
+  "ten": "Nhà Mít",
+  "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
+ },
+ "nv": {},
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Sáng lạnh ẩm."
+  },
+  "l02": {
+   "ai": "mit",
+   "chu": "Lạnh chui vào kẽ chân.",
+   "long": true
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Mẹ bỏ cà phê, đun nước gừng."
+  },
+  "l04": {
+   "ai": "bo",
+   "chu": "Đêm qua có ai động vào máy anh không?"
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Chiều, mùi căng lại lên."
+  },
+  "l06": {
+   "ai": "me",
+   "chu": "Vâng, bài nộp muộn ạ? Em biết rồi."
+  },
+  "l07": {
+   "ai": "me",
+   "chu": "Cất đồ đi rồi ra ăn."
+  },
+  "l08": {
+   "ai": "me",
+   "chu": "Khôi nhắn về muộn đấy."
+  },
+  "l09": {
+   "ai": "me",
+   "chu": "Bài nộp muộn là sao?"
+  },
+  "l10": {
+   "ai": "mit",
+   "chu": "Ra đây, đừng lùi.",
+   "long": true
+  },
+  "l11": {
+   "ai": "me",
+   "chu": "Mít, ra chỗ khác. Đừng quấn chân nữa."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Mít vẫn chặn lối."
+  },
+  "l13": {
+   "ai": "bo",
+   "chu": "Nó có ngó miếng nào đâu."
+  },
+  "l14": {
+   "ai": "mit",
+   "chu": "Ngồi đây hết.",
+   "long": true
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "tranh_sang_lanh_ban_cong",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.12,
+    -0.2,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "tranh_me_dun_gung",
+   "loi": [
+    "l03"
+   ],
+   "may": [
+    1,
+    1.18,
+    0,
+    0,
+    0,
+    0.1
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "tranh_bo_xem_dien_thoai",
+   "loi": [
+    "l04"
+   ],
+   "may": [
+    1,
+    1.2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "tranh_chieu_dien_thoai_giao_vien",
+   "loi": [
+    "l05",
+    "l06"
+   ],
+   "may": [
+    1,
+    1.1,
+    0.2,
+    -0.1,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "tranh_tun_ve_va_huong_vao_phong",
+   "loi": [
+    "l07"
+   ],
+   "may": [
+    1,
+    1.12,
+    -0.2,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "tranh_bua_toi_thieu_khoi",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.18,
+    0,
+    0,
+    0,
+    0.1
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "tranh_mit_gom_tun_ra_ngoai",
+   "loi": [
+    "l09",
+    "l10"
+   ],
+   "may": [
+    1,
+    1.2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "tranh_mit_chan_loi_roi_nam_duoi_ban",
+   "loi": [
+    "l11",
+    "l12",
+    "l13",
+    "l14"
+   ],
+   "may": [
+    1,
+    1.1,
+    0.2,
+    -0.1,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l01"
+ },
+ "khong_bong_doc": true
+}

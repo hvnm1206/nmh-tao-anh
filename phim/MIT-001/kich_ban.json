@@ -6,13 +6,6 @@
   "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
  },
  "nv": {
-  "bo": {
-   "thuong": [
-    "bo",
-    null,
-    null
-   ]
-  },
   "me": {
    "thuong": [
     "me",
@@ -20,21 +13,9 @@
     null
    ]
   },
-  "bac_tu": {
-   "thuong": [
-    "bac_tu",
-    null,
-    null
-   ]
-  },
   "mit": {
    "thuong": [
     "mit",
-    null,
-    null
-   ],
-   "buon": [
-    "mit_buon",
     null,
     null
    ]

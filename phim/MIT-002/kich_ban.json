@@ -13,13 +13,6 @@
     null
    ]
   },
-  "me": {
-   "thuong": [
-    "me",
-    null,
-    null
-   ]
-  },
   "bac_tu": {
    "thuong": [
     "bac_tu",
@@ -30,11 +23,6 @@
   "mit": {
    "thuong": [
     "mit",
-    null,
-    null
-   ],
-   "buon": [
-    "mit_buon",
     null,
     null
    ]

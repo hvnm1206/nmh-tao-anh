@@ -30,7 +30,11 @@
   },
   "khoi": {
    "thuong": "khoi",
-   "khung": "khoi_khung"
+   "khung": "khoi_khung",
+   "cuong": "khoi_cuong",
+   "gat": "khoi_gat",
+   "sung": "khoi_sung",
+   "nghi": "khoi_nghi"
   }
  },
  "canh": {
@@ -72,6 +76,10 @@
   "khoi": "Khôi dáng bình thường",
   "bao_ve_roi": "CHU BAO VE, chibi anxious flustered expression, sweaty forehead, raised eyebrows, worried open mouth, slightly hunched in light-blue security uniform with cap and walkie-talkie.",
   "bao_ve_sung": "CHU BAO VE, chibi relieved and surprised expression, eyes widened with joy, open smile, holding a recovered brown envelope in his hand, light-blue security uniform and cap.",
-  "khoi_khung": "KHOI, chibi sudden frozen surprise, sleepy eyes widened, lips slightly parted, stiff posture, black messy hair, dark grey hoodie, headphones around neck, thin laptop under one arm."
+  "khoi_khung": "KHOI, chibi sudden frozen surprise, sleepy eyes widened, lips slightly parted, stiff posture, black messy hair, dark grey hoodie, headphones around neck, thin laptop under one arm.",
+  "khoi_cuong": "KHOI, a Vietnamese young man about 25 with slightly messy black hair, sleepy eyes now tense and wide, over-ear headphones around his neck, dark grey hoodie, black jeans, white sneakers, clutching a thin laptop while urgently looking around the living room, anxious rushed expression.",
+  "khoi_gat": "KHOI, same character, leaning forward in frustration, brows sharply furrowed, mouth open mid-scold, one hand pointing down toward the sofa, irritated blaming expression.",
+  "khoi_sung": "KHOI, same character, crouched and startled after spotting a phone edge under the sofa, eyes wide, lips parted, surprised relieved expression.",
+  "khoi_nghi": "KHOI, same character, lowering his voice with narrowed eyes, suspicious and thoughtful, glancing at Mit's faintly glowing collar stone while holding the phone, tense investigative expression."
  }
 }

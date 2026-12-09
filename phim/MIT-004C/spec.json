@@ -1,0 +1,137 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit_chibi",
+  "anh": [
+   "bo",
+   "bo_dt",
+   "me",
+   "mit",
+   "mit_can",
+   "mit_vui",
+   "phong_khach_c"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "mit_lo_cup_tai",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now MÍT, a blue merle corgi, ears drooped low, big eyes looking down, guilty but sad. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "bo_hoang_mat_nghi",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "bo",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now BỐ, Vietnamese man about 52, engineer, face sharp with suspicion, eyebrows furrowed, mouth tight. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "me_lo_me_gap",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "me",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now MẸ, Vietnamese woman about 50, face surprised and worried, mouth open, one brow raised. Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "bo",
+   "text": "Cái áo mới của bố xước thế này là sao?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "bo",
+   "text": "Mít! Lại mày đúng không?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "mit",
+   "text": "Ơ... bố nhìn hằm hằm nhưng mắt vẫn hiền, mùi người nhà thôi mà.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "mit",
+   "text": "(Cụp tai, cúi đầu) Đừng quát nha, mình có làm gì đâu...",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "bo",
+   "text": "Nhìn cái mặt biết tội kìa! Lần này bố phạt đấy.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "me",
+   "text": "Ơ khoan! Nhìn này, lông mèo dính đầy áo. Bố bị cào trong phòng gửi đồ siêu thị rồi!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "bo",
+   "text": "Ờ... xin lỗi, Mít nhé... (nói nhỏ, ngượng)",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "mit",
+   "text": "Ơn trời, mình vẫn là chó ngoan!",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "me",
+   "text": "Ôi, group cư dân vừa vote mạnh lệnh cấm chó này...",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit_chibi",
+  "anh": [
+   "me",
+   "me_lo",
+   "mit",
+   "mit_can",
+   "phong_khach_c",
+   "sanh_c"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "me_khoc",
+   "size": "1024x1536",
+   "background": "transparent",
+   "tu": "me",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now ME, a Vietnamese woman about 50, teary eyes, looking sad and stressed, for a crying scene Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "mit_cup_tai",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). Now MIT, a male blue merle Cardigan Corgi, ears drooping, big round eyes, looking up sadly to show 'guilty' face Full body, entire figure visible with a small margin, three-quarter view facing toward the RIGHT side of the image. Isolated on a transparent background: no ground, no shadow, no background, no other characters."
+  },
+  {
+   "ten": "phong_khach_dem",
+   "size": "1536x1024",
+   "background": "opaque",
+   "quality": "low",
+   "tu": "sanh_c",
+   "prompt": "Use the reference ONLY for art style. EMPTY background plate, absolutely NO people and NO animals: The living room in a Vietnamese apartment, at night, dimly lit, with a couch, a phone on the table and a small glowing blue collar stone visible The lower-middle is open floor. Eye-level, wide shot."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "me",
+   "text": "Mít! Sao lại lôi hết rau ra thế này hả?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "mit",
+   "text": "Ơ, mình đứng đây nãy giờ mà...",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "me",
+   "text": "Ôi trời, group cư dân lại bàn chuyện cấm chó rồi!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Mẹ mắng to, nhưng mắt mẹ đỏ hoe.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "mit",
+   "text": "Mẹ buồn thật, chứ đâu có giận mình.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "mit",
+   "text": "(Cụp tai, nhìn lên, thở dài)",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "me",
+   "text": "Nhìn cái mặt tội nghiệp kìa... Biết lỗi rồi à?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "vong",
+   "text": "Nhạc ru sắp bật nhé, bình tĩnh lại đi mẹ ạ...",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Vòng lặng lẽ bật nhạc ru nhẹ. Mẹ ôm Mít, viên đá trên vòng chuyển sang xanh.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "me",
+   "text": "Ơ... sao viên đá lại xanh thế này?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Mẹ mở máy, group cư dân báo sắp kiểm tra nhà nuôi chó.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "vong",
+   "text": "Có ai đó đang muốn kiểm tra từng nhà đấy, Mít ạ...",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  }
+ ]
+}

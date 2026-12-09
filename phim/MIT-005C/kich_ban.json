@@ -1,0 +1,237 @@
+{
+ "ten": "Mẹ khóc, Mít làm mặt tội",
+ "toc_do": 1,
+ "kenh": {
+  "ten": "Nhà Mít",
+  "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
+ },
+ "nv": {
+  "me": {
+   "thuong": [
+    "me_khoc",
+    null,
+    null
+   ],
+   "lo": [
+    "me_lo",
+    null,
+    null
+   ]
+  },
+  "mit": {
+   "thuong": [
+    "mit",
+    null,
+    null
+   ],
+   "lo": [
+    "mit_cup_tai",
+    null,
+    null
+   ],
+   "can": [
+    "mit_can",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "me",
+   "chu": "Mít! Sao lại lôi hết rau ra thế này hả?"
+  },
+  "l02": {
+   "ai": "mit",
+   "chu": "Ơ, mình đứng đây nãy giờ mà...",
+   "long": true
+  },
+  "l03": {
+   "ai": "me",
+   "chu": "Ôi trời, group cư dân lại bàn chuyện cấm chó rồi!"
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Mẹ mắng to, nhưng mắt mẹ đỏ hoe."
+  },
+  "l05": {
+   "ai": "mit",
+   "chu": "Mẹ buồn thật, chứ đâu có giận mình.",
+   "long": true
+  },
+  "l06": {
+   "ai": "mit",
+   "chu": "(Cụp tai, nhìn lên, thở dài)",
+   "long": true
+  },
+  "l07": {
+   "ai": "me",
+   "chu": "Nhìn cái mặt tội nghiệp kìa... Biết lỗi rồi à?"
+  },
+  "l08": {
+   "ai": "vong",
+   "chu": "Nhạc ru sắp bật nhé, bình tĩnh lại đi mẹ ạ...",
+   "long": true
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Vòng lặng lẽ bật nhạc ru nhẹ. Mẹ ôm Mít, viên đá trên vòng chuyển sang xanh."
+  },
+  "l10": {
+   "ai": "me",
+   "chu": "Ơ... sao viên đá lại xanh thế này?"
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Mẹ mở máy, group cư dân báo sắp kiểm tra nhà nuôi chó."
+  },
+  "l12": {
+   "ai": "vong",
+   "chu": "Có ai đó đang muốn kiểm tra từng nhà đấy, Mít ạ...",
+   "long": true
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l01",
+    "l02",
+    "l03",
+    "l04",
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "me",
+     "x": 700,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "dung_len",
+       "tre": 0.15
+      },
+      {
+       "luc": "l03",
+       "kieu": "giat_minh",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "lo",
+     "doi": {
+      "l04": "thuong"
+     }
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "cui",
+       "tre": 0.15
+      },
+      {
+       "luc": "l06",
+       "kieu": "cui",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "can",
+     "doi": {
+      "l06": "lo"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l07",
+    "l08",
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "me",
+     "x": 700,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "gat_dau",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "lo",
+     "doi": {
+      "l09": "thuong"
+     }
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "cui",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "lo",
+     "doi": {
+      "l09": "thuong"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "nv": [
+    {
+     "id": "me",
+     "x": 700,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "giat_minh",
+       "tre": 0.15
+      }
+     ]
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "mo_dau": {
+  "loi": "l01"
+ },
+ "khong_bong_doc": true
+}

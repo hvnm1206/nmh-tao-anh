@@ -1,0 +1,278 @@
+{
+ "ten": "Điện tắt ở quầy bảo vệ",
+ "toc_do": 1,
+ "kenh": {
+  "ten": "Nhà Mít",
+  "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
+ },
+ "nv": {
+  "bao_ve": {
+   "thuong": [
+    "bao_ve",
+    null,
+    null
+   ],
+   "hoang": [
+    "bao_ve_hoang",
+    null,
+    null
+   ],
+   "vui": [
+    "bao_ve_vui",
+    null,
+    null
+   ]
+  },
+  "mit": {
+   "ngui": [
+    "mit_ngui",
+    null,
+    null
+   ],
+   "thuong": [
+    "mit",
+    null,
+    null
+   ],
+   "can": [
+    "mit_can",
+    null,
+    null
+   ],
+   "lo": [
+    "mit_lo",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "bao_ve",
+   "chu": "Ôi trời... Sao đến lượt mình phải ghi hết số phòng nuôi chó thế này?"
+  },
+  "l02": {
+   "ai": "mit",
+   "chu": "Sao mùi chú hôm nay nồng thế nhỉ? Mồ hôi lạ ghê...",
+   "long": true
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Chú bảo vệ run bắn khi cúi vào sổ."
+  },
+  "l04": {
+   "ai": "mit",
+   "chu": "Chú run thật! Định chạy trốn à?",
+   "long": true
+  },
+  "l05": {
+   "ai": "bao_ve",
+   "chu": "Mít! Đừng lại gần, chạy ra chỗ khác đi!"
+  },
+  "l06": {
+   "ai": "mit",
+   "chu": "Ơ, chú sợ mình thật à? Mình chỉ muốn ngửi thôi mà...",
+   "long": true
+  },
+  "l07": {
+   "ai": "vong",
+   "chu": "Yên tâm Mít, chuẩn bị có trò hay!",
+   "long": true
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Đèn ở quầy bảo vệ phụt tắt, người đi qua nháo nhác."
+  },
+  "l09": {
+   "ai": "bao_ve",
+   "chu": "Á! Cúp điện à? May quá, tranh thủ đi rửa mặt cái..."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Một phút sau, đèn bật sáng. Chú bảo vệ quay lại, nhìn Mít cười."
+  },
+  "l11": {
+   "ai": "bao_ve",
+   "chu": "Nhờ mày mà chú đỡ căng thẳng nhé! Giỏi thật đấy!"
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Đèn vòng cổ Mít lóe đỏ khi Khôi ôm đàn bước vào cửa."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "sanh_c",
+   "loi": [
+    "l01",
+    "l02",
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "bao_ve",
+     "x": 700,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "cui",
+       "tre": 0.15
+      },
+      {
+       "luc": "l03",
+       "kieu": "run",
+       "tre": 0.15
+      },
+      {
+       "luc": "l05",
+       "kieu": "giat_minh",
+       "tre": 0.15
+      }
+     ],
+     "doi": {
+      "l05": "hoang"
+     }
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "buoc_toi",
+       "tre": 0.15
+      },
+      {
+       "luc": "l04",
+       "kieu": "dung_len",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "ngui",
+     "doi": {
+      "l04": "can"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "sanh_c",
+   "loi": [
+    "l06",
+    "l07",
+    "l08",
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "bao_ve",
+     "x": 700,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "ra_trai",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "hoang",
+     "doi": {
+      "l09": "thuong"
+     }
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "gat_dau",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "lo",
+     "doi": {
+      "l08": "can"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_bao_ve_c",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1,
+    1.12,
+    -0.2,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "sanh_c",
+   "loi": [
+    "l11",
+    "l12"
+   ],
+   "nv": [
+    {
+     "id": "bao_ve",
+     "x": 700,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l11",
+       "kieu": "gat_dau",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "vui"
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l12",
+       "kieu": "nhay",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "can",
+     "doi": {
+      "l12": "lo"
+     }
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "mo_dau": {
+  "loi": "l01"
+ },
+ "khong_bong_doc": true
+}

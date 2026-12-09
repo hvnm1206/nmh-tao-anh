@@ -1,0 +1,221 @@
+{
+ "phan": 2,
+ "ma_phan": "MIT-PHAN2",
+ "ngay": "2026-12-09",
+ "ke_hoach": {
+  "ten_phan": "Chó không biết tội",
+  "y_tuong": "Phần này hé mở một sự thật về chó: vẻ mặt 'biết lỗi' chỉ là phản ứng với việc bị la mắng, không phải là thật sự biết mình làm sai. Người xem sẽ thương chó hơn khi hiểu chúng không cố ý bị oan, giúp giảm định kiến 'chó hư là biết tội'. Đồng thời, không khí cận Tết dồn dập, lệnh cấm chó dần hiện rõ căng thẳng giữa các cư dân.",
+  "tap": [
+   {
+    "so": 1,
+    "nguoi_be_tac": "bo",
+    "be_tac": "Áo khoác mới của bố bị cào xước, bố nghi Mít, định quát. Bối cảnh: cuối năm, lạnh, bố mới mua áo giảm giá săn dịp Noel.",
+    "nang_luc_id": "doc_net_mat",
+    "mit_phat_hien": "Mít thấy bố mặt hằm hằm nhưng mắt vẫn dịu, ngửi mùi quen của người nhà chứ không lo sợ thật sự.",
+    "mit_bi_hieu_lam": "Bố nhìn Mít, Mít cụp tai, cúi mặt; bố càng chắc chắn Mít biết tội.",
+    "cong_cu_vong": "chưa dùng",
+    "cu_lat": "Mẹ về phát hiện lông mèo bám trên áo, hóa ra áo bố bị cào ở phòng gửi đồ siêu thị.",
+    "ket_lung": "Bố ậm ừ xin lỗi Mít nhỏ, nhưng vẫn là chuyện kín. Mẹ lại lướt group cư dân: thêm người ủng hộ lệnh cấm nuôi chó."
+   },
+   {
+    "so": 2,
+    "nguoi_be_tac": "me",
+    "be_tac": "Mẹ vô tình làm rơi đồ trong bếp, tưởng Mít nghịch, mắng to tiếng rồi lại sốt ruột vì group cư dân bàn chuyện cấm chó quá sôi.",
+    "nang_luc_id": "mat_biet_loi",
+    "mit_phat_hien": "Mít thấy mẹ giọng la nhưng mắt ngấn nước, không hề giận thật; chỉ buồn và stress.",
+    "mit_bi_hieu_lam": "Sau khi mẹ mắng, Mít lại làm 'mặt tội nghiệp' muốn xoa dịu mẹ, mẹ càng tủi thân nghĩ Mít biết lỗi.",
+    "cong_cu_vong": "Vòng lặng lẽ bật nhạc ru nhẹ từ loa Bluetooth, nhạc giúp mẹ dịu lại.",
+    "cu_lat": "Mẹ ngừng khóc, thơm Mít, rồi chợt nhìn viên đá trên vòng đổi sang xanh.",
+    "ket_lung": "Mẹ mở máy, thấy group xuất hiện bài hóng danh sách các hộ nuôi chó. Vòng nói nhỏ chỉ Mít nghe: \"Có ai đó đang muốn kiểm tra từng nhà.\""
+   },
+   {
+    "so": 3,
+    "nguoi_be_tac": "bao_ve",
+    "be_tac": "Chú bảo vệ bị ép ngồi ghi lại số phòng có chó sau giờ làm, mỏi nhừ; không dám ghi thiếu, sợ cư dân than phiền dịp cận Tết.",
+    "nang_luc_id": "mui_cang_thang",
+    "mit_phat_hien": "Mít ngửi thấy mùi mồ hôi chú bảo vệ nồng khác ngày thường, người chú run lên khi đầu cúi xuống tờ giấy.",
+    "mit_bi_hieu_lam": "Khi Mít tới gần, chú hoảng tưởng Mít chạy tới đòi cắn, định xua khỏi sảnh.",
+    "cong_cu_vong": "Vòng làm trú cúp điện tạm 1 phút ở ghế bảo vệ, mọi người nháo nhác đi qua; chú bảo vệ tranh thủ đứng dậy đi rửa mặt, không phải ghi nữa.",
+    "cu_lat": "Khi điện sáng lại, chú bảo vệ cười cảm ơn Mít (tưởng Mít chỉ quanh quẩn chứ không biết giúp).",
+    "ket_lung": "Anh Khôi về đến cửa, ôm đàn ghita trong túi. Đèn trên vòng cổ Mít lóe đỏ khi Khôi bước vào."
+   }
+  ],
+  "nhan_vat_moi": [],
+  "thay_doi_quan_he": [
+   {
+    "nguoi": "bo",
+    "quan_he_moi": "Bố dịu hơn với Mít, bắt đầu nghi ngờ chuyện 'chó biết tội', nhưng vẫn giữ trong lòng."
+   },
+   {
+    "nguoi": "me",
+    "quan_he_moi": "Mẹ thương Mít nhiều hơn, thấy Mít là chỗ dựa tinh thần khi stress vụ group cấm chó."
+   },
+   {
+    "nguoi": "bao_ve",
+    "quan_he_moi": "Chú bảo vệ bắt đầu có thiện cảm hơn với Mít, thầm cảm ơn vì thấy mình may mắn."
+   }
+  ],
+  "cong_cu_vong_moi": [
+   "Vòng có thể điều khiển loa Bluetooth và điện trong không gian chung một cách lén lút."
+  ],
+  "moc_mo_sau": [
+   "Lệnh cấm chó sắp có danh sách các nhà nuôi chó, khả năng có người ép bảo vệ đi ghi từng phòng.",
+   "Viên đá vòng cổ chuyển màu đỏ khi Khôi về, hé mở điều gì đó về Khôi hoặc người từng là chủ vòng.",
+   "Mẹ đã bắt đầu nghi ngờ có người âm thầm điều tra các hộ nuôi chó.",
+   "Chú bảo vệ tạm thời không cần ghi danh sách, nhưng áp lực vẫn còn."
+  ],
+  "mach_mua_sau": "Bước 2: Cộng đồng cư dân chia phe rõ hơn về lệnh cấm chó; các động thái âm thầm điều tra, thu thập danh sách bắt đầu tăng cường. Một nhân vật mới (Khôi) vừa về nhà, hé mở nút thắt xoay quanh vòng cổ."
+ },
+ "tap": [
+  {
+   "ma": "MIT-004C",
+   "ten": "Ai cào áo bố?",
+   "tom_tat": "Bố phát hiện áo khoác mới bị cào xước, cho rằng Mít là thủ phạm. Mít bị hiểu lầm vì vẻ mặt 'biết tội', nhưng sự thật hóa ra không phải vậy. Lời xin lỗi của bố chỉ là chuyện kín, còn mẹ lại xem group cư dân bàn về lệnh cấm chó.",
+   "ve": [
+    "mit_lo_cup_tai",
+    "bo_hoang_mat_nghi",
+    "me_lo_me_gap"
+   ]
+  },
+  {
+   "ma": "MIT-005C",
+   "ten": "Mẹ khóc, Mít làm mặt tội",
+   "tom_tat": "Mẹ làm rơi đồ, mắng Mít oan. Mít làm mặt buồn, mẹ lại càng nghĩ Mít biết lỗi. Vòng bật nhạc ru cho mẹ dịu lại.",
+   "ve": [
+    "me_khoc",
+    "mit_cup_tai",
+    "phong_khach_dem"
+   ]
+  },
+  {
+   "ma": "MIT-006C",
+   "ten": "Điện tắt ở quầy bảo vệ",
+   "tom_tat": "Chú bảo vệ vừa ghi chép vừa run sợ, Mít phát hiện chú đang rất căng thẳng. Khi Mít lại gần, chú lại hiểu lầm. Vòng bất ngờ cúp điện giúp chú thoát việc. Đèn sáng lại, chú cảm ơn Mít mà không biết Mít thực sự đã giúp.",
+   "ve": [
+    "bao_ve",
+    "bao_ve_hoang",
+    "bao_ve_vui"
+   ]
+  }
+ ],
+ "them_kho": [
+  {
+   "ma": "MIT-004C",
+   "kho": {
+    "nhan_vat": {
+     "mit": {
+      "lo": "mit_lo_cup_tai"
+     },
+     "bo": {
+      "hoang": "bo_hoang_mat_nghi"
+     },
+     "me": {
+      "lo": "me_lo_me_gap"
+     }
+    },
+    "nen": [],
+    "tranh": []
+   },
+   "hinh": [
+    {
+     "ten": "mit_lo_cup_tai",
+     "loai": "net_mat",
+     "nv": "mit",
+     "bieu": "lo",
+     "mo_ta_en": "MÍT, a blue merle corgi, ears drooped low, big eyes looking down, guilty but sad."
+    },
+    {
+     "ten": "bo_hoang_mat_nghi",
+     "loai": "net_mat",
+     "nv": "bo",
+     "bieu": "hoang",
+     "mo_ta_en": "BỐ, Vietnamese man about 52, engineer, face sharp with suspicion, eyebrows furrowed, mouth tight."
+    },
+    {
+     "ten": "me_lo_me_gap",
+     "loai": "net_mat",
+     "nv": "me",
+     "bieu": "lo",
+     "mo_ta_en": "MẸ, Vietnamese woman about 50, face surprised and worried, mouth open, one brow raised."
+    }
+   ]
+  },
+  {
+   "ma": "MIT-005C",
+   "kho": {
+    "nhan_vat": {
+     "me": {
+      "thuong": "me_khoc"
+     },
+     "mit": {
+      "lo": "mit_cup_tai"
+     }
+    },
+    "nen": [
+     "phong_khach_dem"
+    ],
+    "tranh": []
+   },
+   "hinh": [
+    {
+     "ten": "me_khoc",
+     "loai": "net_mat",
+     "nv": "me",
+     "bieu": "thuong",
+     "mo_ta_en": "ME, a Vietnamese woman about 50, teary eyes, looking sad and stressed, for a crying scene"
+    },
+    {
+     "ten": "mit_cup_tai",
+     "loai": "net_mat",
+     "nv": "mit",
+     "bieu": "lo",
+     "mo_ta_en": "MIT, a male blue merle Cardigan Corgi, ears drooping, big round eyes, looking up sadly to show 'guilty' face"
+    },
+    {
+     "ten": "phong_khach_dem",
+     "loai": "nen",
+     "nv": [],
+     "nen": "phong_khach_c",
+     "mo_ta_en": "The living room in a Vietnamese apartment, at night, dimly lit, with a couch, a phone on the table and a small glowing blue collar stone visible"
+    }
+   ]
+  },
+  {
+   "ma": "MIT-006C",
+   "kho": {
+    "nhan_vat": {
+     "bao_ve": {
+      "thuong": "bao_ve",
+      "hoang": "bao_ve_hoang",
+      "vui": "bao_ve_vui"
+     }
+    },
+    "nen": [],
+    "tranh": []
+   },
+   "hinh": [
+    {
+     "ten": "bao_ve_hoang",
+     "loai": "net_mat",
+     "nv": "bao_ve",
+     "bieu": "hoang",
+     "mo_ta_en": "BAO VE (the apartment security guard) with a startled face: wide eyes, mouth slightly open, eyebrows raised."
+    },
+    {
+     "ten": "bao_ve_vui",
+     "loai": "net_mat",
+     "nv": "bao_ve",
+     "bieu": "vui",
+     "mo_ta_en": "BAO VE with a relieved happy face: big smile, eyes half-moon, relaxed eyebrows."
+    }
+   ]
+  }
+ ],
+ "nhan_vat_moi": {},
+ "diem_cham": [
+  9,
+  9,
+  9
+ ],
+ "usd_kich_ban": 0.138
+}

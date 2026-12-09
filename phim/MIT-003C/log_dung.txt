@@ -1,34 +1,112 @@
+givemotion: 1920x1080 24fps 46.58s (1118 frames) → /tmp/goc.mp4.dung/hinh.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    2%  19/1118 frames  18.9 fps  eta 58s
+    4%  44/1118 frames  21.0 fps  eta 51s
+    6%  64/1118 frames  20.6 fps  eta 51s
+    8%  86/1118 frames  20.3 fps  eta 51s
+   10%  109/1118 frames  20.8 fps  eta 48s
+   12%  133/1118 frames  21.3 fps  eta 46s
+   14%  158/1118 frames  21.7 fps  eta 44s
+   16%  183/1118 frames  21.9 fps  eta 43s
+   18%  202/1118 frames  21.6 fps  eta 42s
+   21%  232/1118 frames  22.3 fps  eta 40s
+   23%  256/1118 frames  22.4 fps  eta 38s
+   25%  282/1118 frames  22.6 fps  eta 37s
+   27%  307/1118 frames  22.8 fps  eta 36s
+   30%  331/1118 frames  22.8 fps  eta 34s
+   32%  356/1118 frames  23.0 fps  eta 33s
+   34%  378/1118 frames  22.9 fps  eta 32s
+   36%  397/1118 frames  22.6 fps  eta 32s
+   38%  422/1118 frames  22.7 fps  eta 31s
+   40%  448/1118 frames  22.9 fps  eta 29s
+   42%  474/1118 frames  23.0 fps  eta 28s
+   45%  499/1118 frames  23.0 fps  eta 27s
+   47%  525/1118 frames  23.1 fps  eta 26s
+   49%  550/1118 frames  23.2 fps  eta 25s
+   51%  575/1118 frames  23.2 fps  eta 23s
+   53%  593/1118 frames  23.0 fps  eta 23s
+   55%  620/1118 frames  23.1 fps  eta 22s
+   58%  647/1118 frames  23.3 fps  eta 20s
+   60%  669/1118 frames  23.1 fps  eta 19s
+   62%  693/1118 frames  23.2 fps  eta 18s
+   64%  717/1118 frames  23.2 fps  eta 17s
+   66%  739/1118 frames  23.1 fps  eta 16s
+   68%  761/1118 frames  23.1 fps  eta 15s
+   70%  782/1118 frames  23.0 fps  eta 15s
+   72%  803/1118 frames  22.9 fps  eta 14s
+   74%  832/1118 frames  23.1 fps  eta 12s
+   77%  860/1118 frames  23.1 fps  eta 11s
+   79%  888/1118 frames  23.2 fps  eta 10s
+   82%  915/1118 frames  23.3 fps  eta 9s
+   84%  939/1118 frames  23.3 fps  eta 8s
+   86%  967/1118 frames  23.4 fps  eta 6s
+   88%  984/1118 frames  23.3 fps  eta 6s
+   91%  1015/1118 frames  23.4 fps  eta 4s
+   93%  1040/1118 frames  23.4 fps  eta 3s
+   95%  1065/1118 frames  23.4 fps  eta 2s
+   98%  1091/1118 frames  23.5 fps  eta 1s
+   99%  1111/1118 frames  23.3 fps  eta 0s
+  100%  1118/1118 frames  23.2 fps  eta 0s
+done in 60.8s (18.4 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh.mp4
+givemotion: 1920x1080 24fps 46.58s (1118 frames) → /tmp/goc.mp4.dung/hinh_doc.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    2%  20/1118 frames  19.3 fps  eta 57s
+    4%  43/1118 frames  20.8 fps  eta 52s
+    6%  63/1118 frames  20.5 fps  eta 52s
+    8%  84/1118 frames  20.6 fps  eta 50s
+   10%  109/1118 frames  21.4 fps  eta 47s
+   12%  131/1118 frames  21.5 fps  eta 46s
+   14%  154/1118 frames  21.7 fps  eta 44s
+   16%  176/1118 frames  21.3 fps  eta 44s
+   18%  204/1118 frames  22.0 fps  eta 42s
+   20%  226/1118 frames  22.0 fps  eta 41s
+   22%  250/1118 frames  22.0 fps  eta 39s
+   24%  271/1118 frames  21.9 fps  eta 39s
+   26%  292/1118 frames  21.8 fps  eta 38s
+   28%  317/1118 frames  21.9 fps  eta 37s
+   30%  338/1118 frames  21.8 fps  eta 36s
+   32%  360/1118 frames  21.8 fps  eta 35s
+   34%  381/1118 frames  21.7 fps  eta 34s
+   36%  404/1118 frames  21.7 fps  eta 33s
+   38%  424/1118 frames  21.5 fps  eta 32s
+   40%  449/1118 frames  21.7 fps  eta 31s
+   42%  473/1118 frames  21.7 fps  eta 30s
+   44%  491/1118 frames  21.5 fps  eta 29s
+   46%  516/1118 frames  21.6 fps  eta 28s
+   48%  534/1118 frames  21.4 fps  eta 27s
+   50%  557/1118 frames  21.4 fps  eta 26s
+   52%  581/1118 frames  21.5 fps  eta 25s
+   54%  603/1118 frames  21.5 fps  eta 24s
+   56%  624/1118 frames  21.5 fps  eta 23s
+   58%  643/1118 frames  21.4 fps  eta 22s
+   59%  663/1118 frames  21.3 fps  eta 21s
+   61%  687/1118 frames  21.4 fps  eta 20s
+   63%  709/1118 frames  21.4 fps  eta 19s
+   65%  731/1118 frames  21.4 fps  eta 18s
+   68%  755/1118 frames  21.4 fps  eta 17s
+   69%  776/1118 frames  21.4 fps  eta 16s
+   71%  798/1118 frames  21.4 fps  eta 15s
+   74%  822/1118 frames  21.4 fps  eta 14s
+   76%  845/1118 frames  21.4 fps  eta 13s
+   77%  862/1118 frames  21.3 fps  eta 12s
+   79%  882/1118 frames  21.3 fps  eta 11s
+   81%  904/1118 frames  21.3 fps  eta 10s
+   83%  923/1118 frames  21.2 fps  eta 9s
+   85%  945/1118 frames  21.2 fps  eta 8s
+   86%  967/1118 frames  21.2 fps  eta 7s
+   88%  988/1118 frames  21.2 fps  eta 6s
+   91%  1012/1118 frames  21.3 fps  eta 5s
+   92%  1030/1118 frames  21.2 fps  eta 4s
+   94%  1053/1118 frames  21.2 fps  eta 3s
+   96%  1077/1118 frames  21.3 fps  eta 2s
+   98%  1098/1118 frames  21.2 fps  eta 1s
+   99%  1110/1118 frames  21.0 fps  eta 0s
+  100%  1118/1118 frames  20.8 fps  eta 0s
+done in 57.9s (19.3 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh_doc.mp4
 giọng ke: Sulafat gốc 240 Hz → 240 Hz (mục tiêu -), cao độ ×1.00
 giọng vong: Despina gốc 231 Hz → 231 Hz (mục tiêu -), cao độ ×1.00
 giọng la: Rasalgethi gốc 138 Hz → 138 Hz (mục tiêu -), cao độ ×1.00
 giọng bac_tu: Algenib gốc 0 Hz → 0 Hz (mục tiêu -), cao độ ×1.00
 giọng bo: Charon gốc 146 Hz → 137 Hz (mục tiêu 118), cao độ ×0.94
 KIỂM PHÂN BIỆT GIỌNG: CẢNH BÁO các vai gần nhau [('bo', 'la', 1.01), ('vong', 'ke', 1.04)]
-Traceback (most recent call last):
-  File "/home/runner/work/nmh-tao-anh/nmh-tao-anh/may_2d/dung_2d.py", line 80, in <module>
-    L = K['loi'][ma]; d, mo = giong(ma)
-                              ~~~~~^^^^
-  File "/home/runner/work/nmh-tao-anh/nmh-tao-anh/may_2d/dung_2d.py", line 63, in giong
-    mo = (rms > 0.22 * np.percentile(rms, 95)).astype(int)
-                       ~~~~~~~~~~~~~^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4259, in percentile
-    return _quantile_unchecked(
-        a, q, axis, out, overwrite_input, method, keepdims, weights, weak_q)
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4523, in _quantile_unchecked
-    return _ureduce(a,
-                    func=_quantile_ureduce_func,
-    ...<6 lines>...
-                    method=method,
-                    weak_q=weak_q)
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 3893, in _ureduce
-    r = func(a, **kwargs)
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4682, in _quantile_ureduce_func
-    result = _quantile(arr,
-                       quantiles=q,
-    ...<3 lines>...
-                       weights=wgt,
-                       weak_q=weak_q)
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4806, in _quantile
-    slices_having_nans = np.isnan(arr[-1, ...])
-                                  ~~~^^^^^^^^^
-IndexError: index -1 is out of bounds for axis 0 with size 0
+tong 46.6s, 5 cảnh, 11 câu
+xong /tmp/goc.mp4
+xong bản dọc /tmp/MIT-003C-doc.mp4 12 khung chữ

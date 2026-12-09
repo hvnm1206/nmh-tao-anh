@@ -338,9 +338,14 @@ BẮT BUỘC:
 (e) NGÔI NHÀ QUẢN TRỊ (anh Hải 05/12). Người xem là chủ, quản lý doanh nghiệp Việt. Chẩn đoán của anh Hải: họ thiếu nền tảng quản trị, vận hành theo thói quen và kinh nghiệm; có hiệu quả nhưng có giới hạn, vỡ trận khi tăng trưởng nóng; coi nhẹ nguyên tắc, nguyên lý nên thiếu chiến lược dài hạn bền vững; không thấy lãng phí chìm; khó hình thành văn hóa. Thông điệp xuyên suốt cả bộ phim: từ quản lý bằng kinh nghiệm sang quản trị bằng nguyên lý và hệ thống.
   Cả bộ phim dựng nên một NGÔI NHÀ QUẢN TRỊ: mái là khách hàng và kết quả bền vững; thân là vòng vận hành định hướng → triển khai → thực thi → kiểm soát kết quả → cải tiến; móng là tổ chức và đội ngũ, con người và động lực, lãnh đạo, văn hóa và tư duy. Mỗi phim là một viên gạch. Đầu vào cho biết VỊ TRÍ của khái niệm (và HỆ THỐNG MẸ nếu có). Phần đọc phải:
   - nói tên khái niệm; nếu có hệ thống mẹ thì nói tên hệ thống (ví dụ "TQM, quản lý chất lượng toàn diện"), cho thấy khái niệm chỉ là MỘT PHẦN, để người xem tò mò về cả hệ thống;
-  - cho thấy khoảng cách giữa làm theo kinh nghiệm, thói quen và làm theo nguyên lý ở đúng chỗ này: kinh nghiệm được việc lúc nhỏ, đến khi lớn lên, đông người, biến động thì lộ ra chỗ hở (chọn một dấu hiệu yếu cụ thể ở đầu vào, nói bằng chuyện người đi làm gặp hằng ngày). Linh hoạt, không phải phim nào cũng dùng chữ "kinh nghiệm";
+  - cho thấy khoảng cách giữa làm theo kinh nghiệm, thói quen và làm theo nguyên lý ở đúng chỗ này: kinh nghiệm được việc lúc nhỏ, đến khi lớn lên, đông người, biến động thì lộ ra chỗ hở. Nói bằng lời đời thường nhưng giữ tầm khái quát theo quy tắc (f). Linh hoạt, không phải phim nào cũng dùng chữ "kinh nghiệm";
   - gợi rằng chỗ hở không vá lẻ được: viên gạch này yếu thì cả nhà lung lay (móng yếu thì vòng vận hành không quay nổi; một bước kẹt thì cả vòng dừng). Chỉ gợi, không giảng hết, không quảng cáo, không mời học.
   Không cần đọc tên vị trí: phim tự hiện hình ngôi nhà với chỗ đang nói.
+(f) GIỮ TẦM Ý NGHĨA CỦA TRUYỆN (anh Hải 09/12: "ý nghĩa một câu chuyện là tổng quát"; phim P-020 về tăng trưởng bền vững bị bó vào chuyện một đơn hàng, giảm quá nhiều giá trị). Thứ tự trong phần đọc:
+  1. Câu đầu tiên nói QUY LUẬT CHUNG mà truyện cho thấy, ở tầm khái quát đúng như truyện (đúng cho cả doanh nghiệp, đội ngũ, con người), KHÔNG mở bằng một tình huống vụ việc. Câu đầu này hiện thành tiêu đề thẻ cuối phim.
+  2. Gọi tên khái niệm và hệ thống mẹ như tên khoa học của quy luật ấy.
+  3. Nếu cần chạm vào doanh nghiệp: chỉ điểm qua NHIỀU chỗ quy luật ấy hiện ra (ví dụ doanh số, con người, mở rộng, hệ thống), để người xem tự ứng vào việc của mình. KHÔNG thu cả lời bình vào một tình huống đơn lẻ (một đơn hàng, một ca làm, một khách).
+  Dấu hiệu yếu ở đầu vào chỉ là gợi ý để chọn chỗ chạm, không phải đề tài của lời bình. Trọng tâm cho biết khái niệm nhìn truyện từ góc nào, không thu hẹp ý nghĩa của truyện.
 Lời bình đọc trên nền hình ở cuối phim, cả phim không quá 60 giây: van_ban khoảng 25–60 chữ, câu ngắn, nhịp nói tự nhiên.
 hoi: một câu hỏi ngắn để người xem tự soi việc của mình — chỉ viết khi thật sự đáng hỏi; không cần thì để chuỗi rỗng.
 lien_he: để chuỗi rỗng (máy tự ghi tên khái niệm và tên gốc để người xem tra cứu).
@@ -375,7 +380,7 @@ export function theTuLoiBinh(lb: LoiBinh) {
 
 // 07/12 (P-016 trượt 3 lần): lời bình chỉ giải nghĩa phần của khái niệm mà truyện thật sự thể hiện — lấy từ danh sách vàng anh đã duyệt.
 export const trongTamCua = (truyen: Truyen) => vangCua(truyen.kho_id)?.vi_sao
-const dongTrongTam = (tt?: string) => tt ? `TRỌNG TÂM — phần của khái niệm mà truyện thể hiện (danh sách vàng anh Hải duyệt): ${tt}\nChỉ giải nghĩa phần này. Nếu khái niệm gồm nhiều phần (nhiều chữ, nhiều bước, nhiều nguyên tắc, nhiều loại) thì nói rõ truyện ứng với phần nào; KHÔNG liệt kê hay giải nghĩa các phần truyện không có. Không đưa thêm khái niệm thứ hai.` : ''
+const dongTrongTam = (tt?: string) => tt ? `TRỌNG TÂM — phần của khái niệm mà truyện thể hiện (danh sách vàng anh Hải duyệt): ${tt}\nChỉ giải nghĩa phần này của khái niệm (đây là góc nhìn, không thu hẹp ý nghĩa của truyện: vẫn giữ tầm khái quát theo quy tắc f). Nếu khái niệm gồm nhiều phần (nhiều chữ, nhiều bước, nhiều nguyên tắc, nhiều loại) thì nói rõ truyện ứng với phần nào; KHÔNG liệt kê hay giải nghĩa các phần truyện không có. Không đưa thêm khái niệm thứ hai.` : ''
 
 export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string, khaiNiemId?: string) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
@@ -399,8 +404,9 @@ Tiêu chí (phần đọc trong phim = van_ban + hoi):
 3 NÓI TÊN ĐÚNG MỘT KHÁI NIỆM: phần đọc nói rõ tên khái niệm (thiếu tên trong phần đọc là trượt), dùng đúng bản chất, khớp với diễn biến chính của truyện (không gán ghép), giải thích bằng lời thường đủ để người chưa học quản trị hiểu. Nếu đầu vào có TRỌNG TÂM: phần đọc chỉ giải nghĩa đúng phần đó; liệt kê hay giải nghĩa các phần khác của khái niệm mà truyện không có, hoặc kéo thêm khái niệm thứ hai, là trượt.
 4 KHÔNG GIÁO ĐIỀU: không "hãy…", không khẩu hiệu, không lên lớp; điềm đạm, sắc, có chiều sâu.
 5 ỨNG DỤNG (ung_dung, không đọc trong phim): đúng bản chất, có việc làm được ngay.
+6 GIỮ TẦM Ý NGHĨA (anh Hải 09/12): câu đầu của phần đọc phải nói quy luật chung của truyện, đúng tầm khái quát như truyện; lời bình mở bằng hoặc thu gọn vào một tình huống đơn lẻ (một đơn hàng, một ca làm, một khách, một vụ việc) khiến người xem chỉ thấy một trường hợp hẹp là trượt. Ví dụ doanh nghiệp nếu có chỉ được điểm qua, không thay cho quy luật.
 ${TRUYEN_MAU}
-Trả dat (true chỉ khi đạt cả 5 tiêu chí), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa và sửa thế nào).`
+Trả dat (true chỉ khi đạt cả 6 tiêu chí), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa và sửa thế nào).`
 
 export async function chamLoiBinh(truyen: Truyen, lb: LoiBinh, nhuCau?: string) {
   const tt = trongTamCua(truyen)

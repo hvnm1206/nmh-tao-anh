@@ -1,0 +1,36 @@
+giọng me: Kore gốc 231 Hz → 231 Hz (mục tiêu -), cao độ ×1.00
+giọng ke: Sulafat gốc 245 Hz → 245 Hz (mục tiêu -), cao độ ×1.00
+giọng vong: Despina gốc 235 Hz → 235 Hz (mục tiêu -), cao độ ×1.00
+giọng bac_tu: Algenib gốc 128 Hz → 128 Hz (mục tiêu -), cao độ ×1.00
+giọng la: Rasalgethi gốc 138 Hz → 138 Hz (mục tiêu -), cao độ ×1.00
+giọng mit: Leda gốc 231 Hz → 285 Hz (mục tiêu 285), cao độ ×1.23
+giọng bo: Charon gốc 122 Hz → 109 Hz (mục tiêu 118), cao độ ×0.90
+KIỂM PHÂN BIỆT GIỌNG: CẢNH BÁO các vai gần nhau [('bac_tu', 'la', 1.08), ('me', 'vong', 1.02), ('vong', 'ke', 1.04)]
+Traceback (most recent call last):
+  File "/home/runner/work/nmh-tao-anh/nmh-tao-anh/may_2d/dung_2d.py", line 80, in <module>
+    L = K['loi'][ma]; d, mo = giong(ma)
+                              ~~~~~^^^^
+  File "/home/runner/work/nmh-tao-anh/nmh-tao-anh/may_2d/dung_2d.py", line 63, in giong
+    mo = (rms > 0.22 * np.percentile(rms, 95)).astype(int)
+                       ~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4259, in percentile
+    return _quantile_unchecked(
+        a, q, axis, out, overwrite_input, method, keepdims, weights, weak_q)
+  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4523, in _quantile_unchecked
+    return _ureduce(a,
+                    func=_quantile_ureduce_func,
+    ...<6 lines>...
+                    method=method,
+                    weak_q=weak_q)
+  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 3893, in _ureduce
+    r = func(a, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4682, in _quantile_ureduce_func
+    result = _quantile(arr,
+                       quantiles=q,
+    ...<3 lines>...
+                       weights=wgt,
+                       weak_q=weak_q)
+  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4806, in _quantile
+    slices_having_nans = np.isnan(arr[-1, ...])
+                                  ~~~^^^^^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0

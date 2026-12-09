@@ -1,3 +1,177 @@
+givemotion: 1920x1080 24fps 110.00s (2640 frames) → /tmp/goc.mp4.dung/hinh.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    1%  29/2640 frames  28.4 fps  eta 92s
+    2%  58/2640 frames  28.7 fps  eta 90s
+    4%  94/2640 frames  31.0 fps  eta 82s
+    5%  128/2640 frames  31.7 fps  eta 79s
+    6%  165/2640 frames  32.5 fps  eta 76s
+    7%  194/2640 frames  31.7 fps  eta 77s
+    9%  229/2640 frames  32.1 fps  eta 75s
+   10%  263/2640 frames  32.2 fps  eta 74s
+   11%  299/2640 frames  32.5 fps  eta 72s
+   13%  334/2640 frames  32.7 fps  eta 71s
+   14%  366/2640 frames  32.5 fps  eta 70s
+   15%  391/2640 frames  31.8 fps  eta 71s
+   16%  428/2640 frames  32.1 fps  eta 69s
+   17%  461/2640 frames  32.2 fps  eta 68s
+   19%  496/2640 frames  32.3 fps  eta 66s
+   20%  533/2640 frames  32.5 fps  eta 65s
+   21%  564/2640 frames  32.4 fps  eta 64s
+   23%  595/2640 frames  32.3 fps  eta 63s
+   24%  630/2640 frames  32.4 fps  eta 62s
+   25%  664/2640 frames  32.4 fps  eta 61s
+   26%  697/2640 frames  32.4 fps  eta 60s
+   28%  730/2640 frames  32.4 fps  eta 59s
+   29%  759/2640 frames  32.2 fps  eta 58s
+   30%  792/2640 frames  32.2 fps  eta 57s
+   31%  827/2640 frames  32.3 fps  eta 56s
+   33%  861/2640 frames  32.3 fps  eta 55s
+   34%  895/2640 frames  32.4 fps  eta 54s
+   35%  927/2640 frames  32.3 fps  eta 53s
+   36%  954/2640 frames  32.1 fps  eta 52s
+   37%  978/2640 frames  31.9 fps  eta 52s
+   38%  1016/2640 frames  32.0 fps  eta 51s
+   40%  1049/2640 frames  32.0 fps  eta 50s
+   41%  1085/2640 frames  32.1 fps  eta 48s
+   42%  1121/2640 frames  32.2 fps  eta 47s
+   44%  1152/2640 frames  32.1 fps  eta 46s
+   45%  1188/2640 frames  32.2 fps  eta 45s
+   46%  1222/2640 frames  32.2 fps  eta 44s
+   48%  1255/2640 frames  32.2 fps  eta 43s
+   49%  1290/2640 frames  32.3 fps  eta 42s
+   50%  1327/2640 frames  32.4 fps  eta 41s
+   51%  1354/2640 frames  32.3 fps  eta 40s
+   53%  1389/2640 frames  32.3 fps  eta 39s
+   54%  1425/2640 frames  32.4 fps  eta 38s
+   55%  1458/2640 frames  32.4 fps  eta 36s
+   57%  1492/2640 frames  32.4 fps  eta 35s
+   58%  1525/2640 frames  32.4 fps  eta 34s
+   59%  1559/2640 frames  32.4 fps  eta 33s
+   60%  1594/2640 frames  32.5 fps  eta 32s
+   62%  1629/2640 frames  32.5 fps  eta 31s
+   63%  1665/2640 frames  32.5 fps  eta 30s
+   64%  1698/2640 frames  32.5 fps  eta 29s
+   65%  1726/2640 frames  32.5 fps  eta 28s
+   67%  1758/2640 frames  32.4 fps  eta 27s
+   68%  1792/2640 frames  32.5 fps  eta 26s
+   69%  1826/2640 frames  32.5 fps  eta 25s
+   70%  1858/2640 frames  32.5 fps  eta 24s
+   72%  1893/2640 frames  32.5 fps  eta 23s
+   73%  1929/2640 frames  32.5 fps  eta 22s
+   74%  1960/2640 frames  32.5 fps  eta 21s
+   75%  1992/2640 frames  32.5 fps  eta 20s
+   77%  2025/2640 frames  32.5 fps  eta 19s
+   78%  2061/2640 frames  32.5 fps  eta 18s
+   79%  2093/2640 frames  32.5 fps  eta 17s
+   81%  2126/2640 frames  32.5 fps  eta 16s
+   82%  2158/2640 frames  32.5 fps  eta 15s
+   83%  2195/2640 frames  32.5 fps  eta 14s
+   85%  2231/2640 frames  32.6 fps  eta 13s
+   86%  2265/2640 frames  32.6 fps  eta 12s
+   87%  2301/2640 frames  32.6 fps  eta 10s
+   88%  2334/2640 frames  32.6 fps  eta 9s
+   90%  2371/2640 frames  32.7 fps  eta 8s
+   91%  2406/2640 frames  32.7 fps  eta 7s
+   92%  2441/2640 frames  32.7 fps  eta 6s
+   94%  2476/2640 frames  32.7 fps  eta 5s
+   95%  2510/2640 frames  32.7 fps  eta 4s
+   96%  2539/2640 frames  32.7 fps  eta 3s
+   98%  2574/2640 frames  32.7 fps  eta 2s
+   99%  2607/2640 frames  32.7 fps  eta 1s
+  100%  2629/2640 frames  32.5 fps  eta 0s
+  100%  2640/2640 frames  32.4 fps  eta 0s
+done in 93.0s (28.4 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh.mp4
+givemotion: 1920x1080 24fps 110.00s (2640 frames) → /tmp/goc.mp4.dung/hinh_doc.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    1%  27/2640 frames  26.9 fps  eta 97s
+    2%  54/2640 frames  26.9 fps  eta 96s
+    3%  88/2640 frames  29.0 fps  eta 88s
+    5%  120/2640 frames  29.6 fps  eta 85s
+    6%  153/2640 frames  30.2 fps  eta 82s
+    7%  180/2640 frames  29.3 fps  eta 84s
+    8%  218/2640 frames  30.5 fps  eta 79s
+   10%  251/2640 frames  30.6 fps  eta 78s
+   11%  280/2640 frames  30.4 fps  eta 78s
+   12%  313/2640 frames  30.6 fps  eta 76s
+   13%  341/2640 frames  30.4 fps  eta 76s
+   14%  369/2640 frames  30.1 fps  eta 75s
+   15%  394/2640 frames  29.7 fps  eta 76s
+   16%  424/2640 frames  29.7 fps  eta 75s
+   17%  453/2640 frames  29.6 fps  eta 74s
+   18%  484/2640 frames  29.6 fps  eta 73s
+   19%  511/2640 frames  29.4 fps  eta 72s
+   21%  542/2640 frames  29.5 fps  eta 71s
+   22%  568/2640 frames  29.3 fps  eta 71s
+   23%  595/2640 frames  29.1 fps  eta 70s
+   23%  620/2640 frames  28.9 fps  eta 70s
+   24%  645/2640 frames  28.7 fps  eta 70s
+   25%  668/2640 frames  28.4 fps  eta 69s
+   26%  697/2640 frames  28.3 fps  eta 69s
+   27%  722/2640 frames  28.1 fps  eta 68s
+   28%  747/2640 frames  28.0 fps  eta 68s
+   29%  776/2640 frames  28.0 fps  eta 67s
+   30%  800/2640 frames  27.9 fps  eta 66s
+   31%  819/2640 frames  27.5 fps  eta 66s
+   32%  847/2640 frames  27.5 fps  eta 65s
+   33%  874/2640 frames  27.5 fps  eta 64s
+   34%  898/2640 frames  27.4 fps  eta 64s
+   35%  923/2640 frames  27.2 fps  eta 63s
+   36%  950/2640 frames  27.2 fps  eta 62s
+   37%  979/2640 frames  27.2 fps  eta 61s
+   38%  1007/2640 frames  27.2 fps  eta 60s
+   39%  1030/2640 frames  27.1 fps  eta 59s
+   40%  1055/2640 frames  27.0 fps  eta 59s
+   41%  1085/2640 frames  27.0 fps  eta 57s
+   42%  1113/2640 frames  27.1 fps  eta 56s
+   43%  1143/2640 frames  27.1 fps  eta 55s
+   45%  1176/2640 frames  27.3 fps  eta 54s
+   46%  1208/2640 frames  27.4 fps  eta 52s
+   47%  1243/2640 frames  27.5 fps  eta 51s
+   48%  1279/2640 frames  27.7 fps  eta 49s
+   50%  1315/2640 frames  27.9 fps  eta 48s
+   51%  1349/2640 frames  28.0 fps  eta 46s
+   53%  1388/2640 frames  28.2 fps  eta 44s
+   54%  1424/2640 frames  28.3 fps  eta 43s
+   55%  1461/2640 frames  28.5 fps  eta 41s
+   57%  1496/2640 frames  28.6 fps  eta 40s
+   58%  1533/2640 frames  28.8 fps  eta 38s
+   59%  1569/2640 frames  28.9 fps  eta 37s
+   61%  1601/2640 frames  29.0 fps  eta 36s
+   62%  1634/2640 frames  29.0 fps  eta 35s
+   63%  1669/2640 frames  29.1 fps  eta 33s
+   64%  1702/2640 frames  29.1 fps  eta 32s
+   65%  1727/2640 frames  29.1 fps  eta 31s
+   66%  1755/2640 frames  29.0 fps  eta 30s
+   68%  1784/2640 frames  29.0 fps  eta 30s
+   69%  1816/2640 frames  29.0 fps  eta 28s
+   70%  1846/2640 frames  29.0 fps  eta 27s
+   71%  1873/2640 frames  29.0 fps  eta 26s
+   72%  1902/2640 frames  29.0 fps  eta 25s
+   73%  1932/2640 frames  29.0 fps  eta 24s
+   74%  1959/2640 frames  29.0 fps  eta 24s
+   76%  1994/2640 frames  29.0 fps  eta 22s
+   77%  2021/2640 frames  29.0 fps  eta 21s
+   78%  2055/2640 frames  29.1 fps  eta 20s
+   79%  2085/2640 frames  29.1 fps  eta 19s
+   80%  2117/2640 frames  29.1 fps  eta 18s
+   81%  2148/2640 frames  29.1 fps  eta 17s
+   83%  2178/2640 frames  29.1 fps  eta 16s
+   84%  2208/2640 frames  29.1 fps  eta 15s
+   85%  2237/2640 frames  29.1 fps  eta 14s
+   86%  2267/2640 frames  29.1 fps  eta 13s
+   87%  2300/2640 frames  29.2 fps  eta 12s
+   88%  2331/2640 frames  29.2 fps  eta 11s
+   89%  2362/2640 frames  29.2 fps  eta 10s
+   91%  2393/2640 frames  29.2 fps  eta 8s
+   92%  2426/2640 frames  29.2 fps  eta 7s
+   93%  2456/2640 frames  29.2 fps  eta 6s
+   94%  2485/2640 frames  29.2 fps  eta 5s
+   95%  2514/2640 frames  29.2 fps  eta 4s
+   96%  2547/2640 frames  29.2 fps  eta 3s
+   97%  2572/2640 frames  29.2 fps  eta 2s
+   98%  2597/2640 frames  29.1 fps  eta 1s
+   99%  2617/2640 frames  29.0 fps  eta 1s
+  100%  2633/2640 frames  28.9 fps  eta 0s
+  100%  2640/2640 frames  28.8 fps  eta 0s
+done in 95.8s (27.6 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh_doc.mp4
 giọng me: Kore gốc 231 Hz → 231 Hz (mục tiêu -), cao độ ×1.00
 giọng ke: Sulafat gốc 245 Hz → 245 Hz (mục tiêu -), cao độ ×1.00
 giọng vong: Despina gốc 235 Hz → 235 Hz (mục tiêu -), cao độ ×1.00
@@ -6,31 +180,6 @@ giọng la: Rasalgethi gốc 138 Hz → 138 Hz (mục tiêu -), cao độ ×1.00
 giọng mit: Leda gốc 231 Hz → 285 Hz (mục tiêu 285), cao độ ×1.23
 giọng bo: Charon gốc 122 Hz → 109 Hz (mục tiêu 118), cao độ ×0.90
 KIỂM PHÂN BIỆT GIỌNG: CẢNH BÁO các vai gần nhau [('bac_tu', 'la', 1.08), ('me', 'vong', 1.02), ('vong', 'ke', 1.04)]
-Traceback (most recent call last):
-  File "/home/runner/work/nmh-tao-anh/nmh-tao-anh/may_2d/dung_2d.py", line 80, in <module>
-    L = K['loi'][ma]; d, mo = giong(ma)
-                              ~~~~~^^^^
-  File "/home/runner/work/nmh-tao-anh/nmh-tao-anh/may_2d/dung_2d.py", line 63, in giong
-    mo = (rms > 0.22 * np.percentile(rms, 95)).astype(int)
-                       ~~~~~~~~~~~~~^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4259, in percentile
-    return _quantile_unchecked(
-        a, q, axis, out, overwrite_input, method, keepdims, weights, weak_q)
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4523, in _quantile_unchecked
-    return _ureduce(a,
-                    func=_quantile_ureduce_func,
-    ...<6 lines>...
-                    method=method,
-                    weak_q=weak_q)
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 3893, in _ureduce
-    r = func(a, **kwargs)
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4682, in _quantile_ureduce_func
-    result = _quantile(arr,
-                       quantiles=q,
-    ...<3 lines>...
-                       weights=wgt,
-                       weak_q=weak_q)
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4806, in _quantile
-    slices_having_nans = np.isnan(arr[-1, ...])
-                                  ~~~^^^^^^^^^
-IndexError: index -1 is out of bounds for axis 0 with size 0
+tong 110.0s, 13 cảnh, 33 câu
+xong /tmp/goc.mp4
+xong bản dọc /tmp/MIT-PHAN1-doc.mp4 34 khung chữ

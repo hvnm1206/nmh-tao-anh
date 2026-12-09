@@ -182,12 +182,12 @@ def viet_tap(so, ke_hoach, so_tap, cac_tap_truoc, gop_y=None, ban_truoc=None):
 
 
 # ---------- Trạm Kiểm ----------
-def kiem_luat(kb, nv_hop_le, giong_hop_le, kho, hinh_moi_truoc):
+def kiem_luat(kb, nv_hop_le, giong_hop_le, kho, hinh_moi_truoc, max_hinh=4, so_cau=(7, 14)):
     """Kiểm bằng luật máy: những lỗi làm hỏng dựng phim hoặc sai định dạng."""
     loi = []; dt = set(dong_tac_hop_le())
     cau = kb.get("cau") or []; ids = [c.get("id") for c in cau]
-    if not 7 <= len(cau) <= 14:
-        loi.append(f"tập có {len(cau)} câu, cần 8–12")
+    if not so_cau[0] <= len(cau) <= so_cau[1]:
+        loi.append(f"tập có {len(cau)} câu, cần {so_cau[0]}–{so_cau[1]}")
     for c in cau:
         if c.get("ai") not in giong_hop_le:
             loi.append(f"{c.get('id')}: người nói '{c.get('ai')}' không hợp lệ")
@@ -201,8 +201,8 @@ def kiem_luat(kb, nv_hop_le, giong_hop_le, kho, hinh_moi_truoc):
     if thu_tu != ids:
         loi.append("các cảnh phải chứa đủ mọi câu, mỗi câu một lần, đúng thứ tự")
     hm = {h.get("ten"): h for h in kb.get("hinh_moi") or []}
-    if len(hm) > 4:
-        loi.append("quá 4 hình mới")
+    if len(hm) > max_hinh:
+        loi.append(f"quá {max_hinh} hình mới")
     net = {i: set(d) for i, d in kho["nhan_vat"].items()}
     for h in list(hinh_moi_truoc) + list(hm.values()):
         if h.get("loai") == "net_mat":

@@ -25,6 +25,19 @@ export function themGiong(kb: KichBan, nhanVat: NhanVat[]) {
   return { kb: { ...kb, toc_do: 1, the: { ...kb.the, loi: coHoi ? ['t01', 't02'] : ['t01'] } }, giong }
 }
 
+// Thư mục đã vẽ đúng bộ ảnh này: đọc từ khóa vẽ; khóa cũ (chưa ghi thư mục) thì dò thư mục của tập có spec.anh trùng dấu băm.
+async function thuMucDaVe(ma: string, bamAnh: string, s: ReturnType<typeof getStore>): Promise<string | null> {
+  const khoa = (await s.get(`ve/${ma}/${bamAnh}`, { type: 'json' })) as { thu_muc?: string } | null
+  if (khoa?.thu_muc) return khoa.thu_muc
+  for (const tm of (await dsThuMucPhim()).filter((x) => x.startsWith(`${ma}-`)).reverse()) {
+    const raw = await docTep(`phim/${tm}/spec.json`)
+    if (!raw) continue
+    const anh = (JSON.parse(raw) as { anh?: unknown[] }).anh
+    if (createHash('sha256').update(JSON.stringify(anh)).digest('hex').slice(0, 16) === bamAnh) return tm
+  }
+  return null
+}
+
 export default async (req: Request) => {
   try {
     if (req.method === 'GET') {
@@ -44,7 +57,12 @@ export default async (req: Request) => {
       const s = getStore({ name: 'du_lieu', consistency: 'strong' })
       const bamAnh = createHash('sha256').update(JSON.stringify(spec.anh)).digest('hex').slice(0, 16)
       const daGui = (await s.list({ prefix: `ve/${ma}/` })).blobs.map((b) => b.key.split('/').pop())
-      if (daGui.includes(bamAnh)) return Response.json({ loi: 'Bộ ảnh này của tập đã gửi vẽ rồi. Muốn vẽ nốt ảnh còn thiếu thì dùng "Chạy lại trạm 4–5".', ma_loi: 'da_gui' }, { status: 409 })
+      if (daGui.includes(bamAnh)) {
+        // 09/12 (P-020): bộ ảnh đã gửi vẽ nhưng tập mất dấu thư mục → nối lại đúng thư mục đã vẽ, không vẽ lại, không tốn tiền.
+        const tm = await thuMucDaVe(ma, bamAnh, s)
+        if (tm) return Response.json({ thu_muc: tm, noi_lai: true })
+        return Response.json({ loi: 'Bộ ảnh này của tập đã gửi vẽ nhưng chưa thấy thư mục trên GitHub — đợi 1–2 phút rồi bấm lại.', ma_loi: 'da_gui' }, { status: 409 })
+      }
       const thuMucCu = (await dsThuMucPhim()).filter((x) => x.startsWith(`${ma}-`))
       const uoc = uocTram45(spec.anh.length, Object.keys(kich_ban.loi).length + 2)
       if ((thuMucCu.length || daGui.length) && body.ve_lai !== true)
@@ -54,6 +72,7 @@ export default async (req: Request) => {
       const khoa = await s.setJSON(`ve/${ma}/${bamAnh}`, { luc: new Date().toISOString(), so_anh: spec.anh.length, uoc }, { onlyIfNew: true })
       if (!khoa.modified) return Response.json({ loi: 'Bộ ảnh này vừa được gửi vẽ.', ma_loi: 'da_gui' }, { status: 409 })
       const thuMuc = `${ma}-${crypto.randomUUID().slice(0, 6)}`
+      await s.setJSON(`ve/${ma}/${bamAnh}`, { luc: new Date().toISOString(), so_anh: spec.anh.length, uoc, thu_muc: thuMuc }) // ghi kèm thư mục để nối lại được
       const { kb, giong } = themGiong(kich_ban, nhan_vat ?? [])
       const tep: Record<string, string> = {
         [`phim/${thuMuc}/kich_ban.json`]: JSON.stringify(kb, null, 1),

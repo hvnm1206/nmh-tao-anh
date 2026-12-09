@@ -1,5 +1,6 @@
 // Trạng thái dây chuyền: nguồn chính trên máy chủ (/api/du-lieu, Netlify Blobs); trình duyệt giữ bản sao để mở nhanh.
 import { useEffect, useState } from 'react'
+import { viecConHieuLuc } from './du_lieu/viec'
 import { LUAT, PHIEN_LUAT, TAP_MAU, TRAM, type KetCham, type Luat, type Phieu, type Tap, type TruyenMay } from './du_lieu/mau'
 
 const KHOA = 'nmh-day-chuyen-v2' // v2: luật TR-04/05/07 sửa theo anh Hải 03/12
@@ -26,6 +27,9 @@ if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { i
 const nghe = new Set<() => void>()
 export const dongBo = { loi: '', daTai: false }
 let dangGui = 0
+// Thao tác đã áp trong trình duyệt nhưng máy chủ chưa nhận: giữ lại để làm lại trên bản mới nhất nếu bị từ chối vì ghi chéo.
+const choLuu = new Map<string, ((t: Tap) => Tap)[]>()
+const lamLai = new Map<string, number>()
 let hang: Promise<void> = Promise.resolve() // gửi lần lượt, tránh hai lần ghi cùng tập chạy chéo nhau
 function guiMayChu(body: { tap?: Tap[]; luat?: Luat[]; luat_phien?: string }) {
   dangGui++
@@ -35,15 +39,28 @@ function guiMayChu(body: { tap?: Tap[]; luat?: Luat[]; luat_phien?: string }) {
 async function guiMayChuThat(body: { tap?: Tap[]; luat?: Luat[]; luat_phien?: string }) {
   // Lấy bản mới nhất của từng tập ngay lúc gửi (kèm số phiên bản vừa được máy chủ cấp)
   const tap = body.tap?.map((t) => trangThai.tap.find((x) => x.ma === t.ma) ?? t)
+  const daGom = Object.fromEntries((tap ?? []).map((t) => [t.ma, choLuu.get(t.ma)?.length ?? 0])) // số thao tác đã nằm trong lần gửi này
   for (let thu = 0; thu < 3; thu++) {
     try {
       const r = await fetch('/api/du-lieu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, tap }) })
       if (r.ok) {
         const kq = await r.json().catch(() => ({})) as { ban?: Record<string, number>; xung_dot?: string[] }
         if (kq.ban && Object.keys(kq.ban).length) datBan(kq.ban)
+        for (const ma of Object.keys(kq.ban ?? {})) { const ds = choLuu.get(ma); if (ds) { ds.splice(0, daGom[ma] ?? 0); if (!ds.length) { choLuu.delete(ma); lamLai.delete(ma) } } }
         if (kq.xung_dot?.length) {
-          dongBo.loi = `Tập ${kq.xung_dot.join(', ')} vừa được cập nhật ở tab/máy khác — đã tải bản mới nhất, thao tác vừa rồi ở đây chưa lưu, anh làm lại nếu cần.`
-          void taiMayChu(); return
+          // 09/12 (P-020): trước đây thao tác bị từ chối thì mất luôn, thao tác sau lại chồng lên bản cũ của máy chủ.
+          // Nay: tải bản mới nhất rồi làm lại đúng các thao tác chưa lưu, theo thứ tự, trên bản đó (mỗi thao tác tự kiểm điều kiện).
+          const lam = kq.xung_dot.map((ma) => [ma, choLuu.get(ma) ?? []] as const)
+          kq.xung_dot.forEach((ma) => choLuu.delete(ma))
+          await taiMayChu()
+          for (const [ma, ds] of lam) {
+            const lan = (lamLai.get(ma) ?? 0) + 1
+            if (!ds.length) continue
+            if (lan > 3) { lamLai.delete(ma); dongBo.loi = `Tập ${ma} bị cập nhật chéo nhiều lần — đã tải bản mới nhất, thao tác vừa rồi chưa lưu, anh làm lại.`; nghe.forEach((f) => f()); continue }
+            lamLai.set(ma, lan)
+            sua(ma, (t) => ds.reduce((x, f) => f(x), t))
+          }
+          return
         }
         if (dongBo.loi) { dongBo.loi = ''; nghe.forEach((f) => f()) }
         return
@@ -149,6 +166,7 @@ export function datPhim(p: Phieu): string {
 
 function sua(ma: string, f: (t: Tap) => Tap) {
   lamMoi()
+  choLuu.set(ma, [...(choLuu.get(ma) ?? []), f])
   ghi({ ...trangThai, tap: trangThai.tap.map((t) => (t.ma === ma ? f(t) : t)) })
 }
 
@@ -223,8 +241,8 @@ export async function chamTruyen(truyen: { ten: string; chu_de: string; co_che?:
   return (await doiViec(id, baoTienDo)) as { cham: KetCham[]; ket_luan: 'dat' | 'truot'; nhan_xet: string; chi_phi_usd: number }
 }
 
-function luuKetQua(ma: string, kq: TruyenMay) {
-  sua(ma, (t) => ({
+function luuKetQua(ma: string, kq: TruyenMay, id?: string) {
+  sua(ma, (t) => !viecConHieuLuc(t, 'tram2', id) ? { ...t, viec: t.viec === id ? undefined : t.viec } : ({
     ...t, ten: kq.ten, chu_de: kq.chu_de, truyen: kq, tram: 2, viec: undefined, chi_phi: { ...t.chi_phi, t12: (t.chi_phi?.t12 ?? 0) + kq.chi_phi_usd },
     trang_thai: kq.ket_luan === 'dat' ? 'cho_duyet' : 'dang_lam',
     lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: 2,
@@ -235,11 +253,11 @@ function luuKetQua(ma: string, kq: TruyenMay) {
 async function theoDoi(ma: string, id: string, baoTienDo: (s: string) => void) {
   try {
     const kq = (await doiViec(id, baoTienDo)) as TruyenMay
-    luuKetQua(ma, { ...kq, luc: bayGio() })
+    luuKetQua(ma, { ...kq, luc: bayGio() }, id)
   } catch (e) {
     const loi = String((e as Error).message ?? e)
     // Không lưu nửa sản phẩm: giữ nguyên tập, chỉ ghi lịch sử.
-    sua(ma, (t) => ({ ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 1–2, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: t.tram, den: t.tram }] }))
+    sua(ma, (t) => ({ ...t, viec: t.viec === id ? undefined : t.viec, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 1–2, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: t.tram, den: t.tram }] }))
     throw e
   }
 }
@@ -294,7 +312,7 @@ export async function chayTram3(ma: string, truyen: { ten: string; chu_de: strin
   try {
     const kq = (await doiViec(id, baoTienDo)) as KetQuaPhanCanh
     const tuDong = kq.dat && uocTram45(kq.spec.anh.length, Object.keys(kq.kich_ban.loi).length + 2) <= NGAN_SACH_TAP
-    sua(ma, (t) => ({
+    sua(ma, (t) => !viecConHieuLuc(t, 'tram3', id) ? { ...t, viec: t.viec === id ? undefined : t.viec } : ({
       ...t, viec: undefined, phan_canh: { ...kq, luc: bayGio() }, tram: kq.dat ? 4 : 3, trang_thai: 'dang_lam', thu_muc: undefined, gh: undefined, tai_san: undefined, phim: undefined,
       chi_phi: { ...t.chi_phi, t3: (t.chi_phi?.t3 ?? 0) + kq.chi_phi_usd },
       lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 3, den: kq.dat ? 4 : 3,
@@ -303,7 +321,7 @@ export async function chayTram3(ma: string, truyen: { ten: string; chu_de: strin
     void tuDong // 04/12 anh Hải: bước tốn tiền (vẽ ảnh, đọc tiếng) KHÔNG tự chạy — chờ anh bấm
   } catch (e) {
     const loi = String((e as Error).message ?? e)
-    sua(ma, (t) => ({ ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 3, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: 3, den: 3 }] }))
+    sua(ma, (t) => ({ ...t, viec: t.viec === id ? undefined : t.viec, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 3, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: 3, den: 3 }] }))
     throw e
   }
 }
@@ -328,8 +346,8 @@ export async function guiTram45(ma: string) {
     sua(ma, (t) => ({ ...t, gh: 'tai_san', lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 4, ghi_chu: 'Chạy lại trạm 4–5 (ảnh/tiếng đã có giữ nguyên).' }] }))
     return
   }
-  const gui = (ve_lai?: boolean) => gh<{ thu_muc: string }>({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hanh_dong: 'tai_san', ma, kich_ban: pc.kich_ban, spec: pc.spec, nhan_vat: pc.nhan_vat, ve_lai }) })
-  let kq: { thu_muc: string }
+  const gui = (ve_lai?: boolean) => gh<{ thu_muc: string; noi_lai?: boolean }>({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hanh_dong: 'tai_san', ma, kich_ban: pc.kich_ban, spec: pc.spec, nhan_vat: pc.nhan_vat, ve_lai }) })
+  let kq: { thu_muc: string; noi_lai?: boolean }
   try { kq = await gui() } catch (e) {
     // Máy chủ chặn vẽ lặp: tập đã từng vẽ thì chỉ gửi khi anh xác nhận rõ số tiền
     const loi = String((e as Error).message ?? e)
@@ -337,7 +355,7 @@ export async function guiTram45(ma: string) {
     kq = await gui(true)
   }
   const { thu_muc } = kq
-  sua(ma, (t) => ({ ...t, thu_muc, gh: 'tai_san', lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 4, ghi_chu: `Đã giao trạm 4–5 cho GitHub (phim/${thu_muc}): vẽ ${pc.spec.anh.length} ảnh, đọc ${Object.keys(pc.kich_ban.loi).length + 2} câu.` }] }))
+  sua(ma, (t) => ({ ...t, thu_muc, gh: 'tai_san', lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 4, den: 4, ghi_chu: kq.noi_lai ? `Nối lại trạm 4–5 với thư mục đã vẽ (phim/${thu_muc}), không vẽ lại.` : `Đã giao trạm 4–5 cho GitHub (phim/${thu_muc}): vẽ ${pc.spec.anh.length} ảnh, đọc ${Object.keys(pc.kich_ban.loi).length + 2} câu.` }] }))
 }
 
 export async function guiTram6(ma: string) {
@@ -398,12 +416,12 @@ export async function chayTram1(ma: string, baoTienDo: (s: string) => void) {
   }
   try {
     const kq = (await doiViec(id, baoTienDo)) as { y: import('./du_lieu/mau').YTruyen[]; chi_phi_usd: number }
-    sua(ma, (t) => ({ ...t, viec: undefined, y_truyen: { ds: kq.y, chi_phi_usd: kq.chi_phi_usd }, tram: 1, trang_thai: 'cho_duyet',
+    sua(ma, (t) => !viecConHieuLuc(t, 'y_truyen', id) ? { ...t, viec: t.viec === id ? undefined : t.viec } : ({ ...t, viec: undefined, y_truyen: { ds: kq.y, chi_phi_usd: kq.chi_phi_usd }, tram: 1, trang_thai: 'cho_duyet',
       chi_phi: { ...t.chi_phi, t1: (t.chi_phi?.t1 ?? 0) + kq.chi_phi_usd },
       lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 1, den: 1, ghi_chu: `Trạm 1 xong: 3 ý truyện (${kq.y.map((x) => x.ten_tam).join(' · ')}). Chờ C0. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }] }))
   } catch (e) {
     const loi = String((e as Error).message ?? e)
-    sua(ma, (t) => ({ ...t, viec: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 1, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: 1, den: 1 }] }))
+    sua(ma, (t) => ({ ...t, viec: t.viec === id ? undefined : t.viec, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', ghi_chu: `Lỗi trạm 1, chưa lưu gì: ${loi}. Bấm chạy lại.`, tu: 1, den: 1 }] }))
     throw e
   }
 }

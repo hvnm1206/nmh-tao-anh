@@ -7,6 +7,7 @@
 import { getStore } from '@netlify/blobs'
 import { NGAN_SACH_TAP, uocTram45 } from '../../src/du_lieu/gia.ts'
 import { chayWorkflow, docTep, ghiTep } from './gh.mts'
+import { viecConHieuLuc } from '../../src/du_lieu/viec.ts'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Tap = any
@@ -18,6 +19,7 @@ const tuoi = (iso?: string) => (iso ? Date.now() - Date.parse(iso) : 0)
 
 function apKetQuaViec(t: Tap, v: any): { tap: Tap } {
   const kq = v.ket_qua, luc = bayGio(), ls = (x: object) => [...t.lich_su, { luc, hanh_dong: 'tram_xong', ...x }]
+  if (!viecConHieuLuc(t, v.loai)) return { tap: { ...t, viec: undefined, lich_su: ls({ tu: t.tram, den: t.tram, ghi_chu: `Bỏ kết quả ${v.loai} đến muộn: tập đã ở trạm ${t.tram}, giữ nguyên.` }) } }
   if (v.loai === 'y_truyen') return { tap: { ...t, viec: undefined, y_truyen: { ds: kq.y, chi_phi_usd: kq.chi_phi_usd }, tram: 1, trang_thai: 'cho_duyet',
     chi_phi: { ...t.chi_phi, t1: (t.chi_phi?.t1 ?? 0) + kq.chi_phi_usd },
     lich_su: ls({ tu: 1, den: 1, ghi_chu: `Trạm 1 xong (máy tự ghi): 3 ý truyện (${kq.y.map((x: any) => x.ten_tam).join(' · ')}). Chờ C0.` }) } }

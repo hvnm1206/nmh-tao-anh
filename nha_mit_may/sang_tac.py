@@ -239,7 +239,9 @@ def kiem_bien_tap(nl, dan, ch):
     he = (VAI + hien_chuong_cot_loi() + "\n\n"
           "VIỆC CỦA BẠN: BIÊN TẬP VIÊN KHẮT KHE. Đọc chuyện của ngày như người xem thật. Chấm TỪNG tiêu chí đạt hay không, nêu chỗ cụ thể "
           "vi phạm và cách sửa tận gốc. Một tiêu chí không đạt là cả chuyện không đạt. Không châm chước vì 'máy đã chạy'. "
-          "Trả JSON: {\"tieu_chi\": [{\"ma\": \"...\", \"dat\": true|false, \"vi_sao\": \"...\"}], \"nhan_xet_nguoi_xem\": \"2-3 câu\"}")
+          "Với mỗi tiêu chí không đạt, chỉ rõ GỐC lỗi nằm ở đâu: 'dan_chuyen' nếu lỗi đã có từ dàn chuyện (động cơ, cảm nghĩ, "
+          "nhân quả, hạt gieo trong dàn) — viết lại chuyện mà giữ dàn thì không sửa được; 'chuyen' nếu dàn ổn và chỉ cách viết sai. "
+          "Trả JSON: {\"tieu_chi\": [{\"ma\": \"...\", \"dat\": true|false, \"vi_sao\": \"...\", \"goc_loi\": \"dan_chuyen|chuyen\"}], \"nhan_xet_nguoi_xem\": \"2-3 câu\"}")
     nd = {"tieu_chi": [{"ma": m, "noi_dung": n} for m, _, n in TIEU_CHI], "chuyen": ch, "dan_chuyen": dan,
           "nguyen_lieu_ngay": nl, "kho_hieu_cho": _md("kho-hieu-cho.md"), "kho_nang_luc": nang_luc(), "nhan_vat_va_vong": nhan_vat()}
     m, sl = MH["kiem"]
@@ -247,8 +249,13 @@ def kiem_bien_tap(nl, dan, ch):
     nhom = {m: g for m, g, _ in TIEU_CHI}
     da_cham = {x.get("ma") for x in r.get("tieu_chi") or []}
     thieu = [m for m in nhom if m not in da_cham]
-    ld = [f"{x['ma']}: {x.get('vi_sao', '')}" for x in r.get("tieu_chi") or [] if not x.get("dat") and nhom.get(x.get("ma")) == "dan"]
-    lv = [f"{x['ma']}: {x.get('vi_sao', '')}" for x in r.get("tieu_chi") or [] if not x.get("dat") and nhom.get(x.get("ma")) != "dan"]
+    # lỗi được trả về đúng trạm sinh ra nó: gốc ở dàn thì dựng lại dàn (sửa chuyện mà giữ dàn lỗi thì không bao giờ đạt)
+    def goc(x):
+        g = x.get("goc_loi")
+        return g if g in ("dan_chuyen", "chuyen") else ("dan_chuyen" if nhom.get(x.get("ma")) == "dan" else "chuyen")
+    hong = [x for x in r.get("tieu_chi") or [] if not x.get("dat")]
+    ld = [f"{x['ma']}: {x.get('vi_sao', '')}" for x in hong if goc(x) == "dan_chuyen"]
+    lv = [f"{x['ma']}: {x.get('vi_sao', '')}" for x in hong if goc(x) == "chuyen"]
     if thieu:
         lv.append("biên tập bỏ sót tiêu chí: " + ", ".join(thieu))
     return r, ld, lv
@@ -319,8 +326,13 @@ def viet(ngay):
     if ngay <= so.get("ngay_cuoi", ""):
         raise T.DungLai(f"Ngày {ngay} không sau ngày cuối trong sổ ({so.get('ngay_cuoi')}) — đời Mít chỉ đi tới.")
     out = THU_MUC_NGAY / f"{ngay}.json"
-    if out.exists() and not os.environ.get("CHO_VIET_LAI"):
-        raise T.DungLai(f"Ngày {ngay} đã có chuyện ({out.name}). Muốn viết lại phải đặt CHO_VIET_LAI=1.")
+    if out.exists() and json.loads(out.read_text()).get("dat") and not os.environ.get("CHO_VIET_LAI"):
+        raise T.DungLai(f"Ngày {ngay} đã có chuyện ĐẠT ({out.name}). Muốn viết lại phải đặt CHO_VIET_LAI=1.")
+    if out.exists():  # bản không đạt (sổ chưa ghi): giữ lại để đối chiếu, rồi viết lại ngày này
+        out.rename(out.with_name(f"{ngay}_khong_dat_{len(list(THU_MUC_NGAY.glob(ngay + '_khong_dat_*.json'))) + 1}.json"))
+        md = THU_MUC_NGAY / f"{ngay}.md"
+        if md.exists():
+            md.rename(md.with_name(out.stem + f"_khong_dat_{len(list(THU_MUC_NGAY.glob(ngay + '_khong_dat_*.md'))) + 1}.md"))
     nl = NL.gom(datetime.date.fromisoformat(ngay), so)
     if ngay > hom_nay():
         nl["ngay"]["ghi_chu"] = "ngày này chưa tới: thời tiết là dự báo"

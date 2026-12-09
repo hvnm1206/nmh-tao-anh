@@ -47,13 +47,13 @@ def chon_mo_hinh(ten):
     return chon
 
 
-def goi(model, he_thong, nguoi_dung, nhiet=0.8):
+def goi(model, he_thong, nguoi_dung, nhiet=0.8, suy_luan=None):
     kiem_chot()
     model = chon_mo_hinh(model)
     body = {"model": model, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": he_thong}, {"role": "user", "content": nguoi_dung}]}
     if model.startswith("gpt-5"):
-        body["reasoning_effort"] = os.environ.get("MUC_SUY_LUAN", "medium")  # model suy luận không nhận temperature
+        body["reasoning_effort"] = suy_luan or os.environ.get("MUC_SUY_LUAN", "medium")  # model suy luận không nhận temperature
     else:
         body["temperature"] = nhiet
     for lan in range(3):

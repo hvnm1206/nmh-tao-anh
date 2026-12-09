@@ -1,0 +1,37 @@
+# Máy SÁNG TÁC CHUYỆN THƯỜNG NGÀY của Mít (nha_mit_may/sang_tac.py) — đầu ra là CHỮ, không dựng phim.
+#   che_do=nguyen_lieu : chỉ gom nguyên liệu của ngày (lịch, thời tiết Hà Nội thật, sổ) — KHÔNG gọi GPT, không tốn tiền
+#   che_do=viet        : sáng tác chuyện của 1 ngày → kiểm → ghi sổ → nha_mit_may/ngay/<ngày>.md (tốn tiền GPT — chỉ chạy khi anh Hải cho phép)
+# Chưa đặt lịch chạy tự động: chờ anh duyệt chất lượng chữ. Không đụng dây chuyền Ngụ ngôn, không đụng workflow nha_mit cũ.
+name: nha_mit_ngay
+on:
+  workflow_dispatch:
+    inputs:
+      che_do: { description: 'nguyen_lieu | viet', required: true, default: 'nguyen_lieu' }
+      ngay: { description: 'YYYY-MM-DD (bỏ trống = hôm nay theo giờ Hà Nội, hoặc ngày kế sau sổ)', required: false, default: '' }
+permissions:
+  contents: write
+concurrency:
+  group: nha_mit_ngay
+  cancel-in-progress: false
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Máy sáng tác
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CHE_DO: ${{ inputs.che_do }}
+          NGAY: ${{ inputs.ngay }}
+        run: |
+          [[ "$CHE_DO" == nguyen_lieu || "$CHE_DO" == viet ]] || { echo "chế độ không hợp lệ"; exit 1; }
+          [[ -z "$NGAY" || "$NGAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "ngày không hợp lệ"; exit 1; }
+          cd nha_mit_may && set +e && python3 sang_tac.py "$CHE_DO" "$NGAY"; KQ=$?; set -e
+          cd .. && git config user.name "nmh-nha-mit"; git config user.email "nmh-bot@users.noreply.github.com"
+          git add nha_mit_may
+          if [[ -n "$(git status --porcelain nha_mit_may)" ]]; then
+            git commit -q -m "NHÀ MÍT: chuyện ngày ${NGAY:-hôm nay} ($CHE_DO)"
+            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          fi
+          exit $KQ

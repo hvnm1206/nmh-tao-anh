@@ -241,12 +241,20 @@ export async function chamTruyen(truyen: { ten: string; chu_de: string; co_che?:
   return (await doiViec(id, baoTienDo)) as { cham: KetCham[]; ket_luan: 'dat' | 'truot'; nhan_xet: string; chi_phi_usd: number }
 }
 
+// 09/12 (P-021 bấm viết lại 3 lần mất 0,13 USD): cổng trọng tâm đã kết luận truyện này không mang trọng tâm,
+// viết lại truyện sưu tầm không đổi được kết quả → chặn, không cho tốn tiền, buộc chọn truyện khác.
+function chanVietLaiVoIch(ma: string) {
+  const t = trangThai.tap.find((x) => x.ma === ma)
+  const kho = t?.y_truyen?.ds[t.y_truyen.chon ?? -1]?.kho_id
+  if (t?.truyen?.dung && kho && t.truyen.kho_id === kho) throw new Error('Truyện này đã bị cổng trọng tâm dừng; viết lại không chữa được. Bấm "Chọn truyện khác".')
+}
+
 function luuKetQua(ma: string, kq: TruyenMay, id?: string) {
   sua(ma, (t) => !viecConHieuLuc(t, 'tram2', id) ? { ...t, viec: t.viec === id ? undefined : t.viec } : ({
     ...t, ten: kq.ten, chu_de: kq.chu_de, truyen: kq, tram: 2, viec: undefined, chi_phi: { ...t.chi_phi, t12: (t.chi_phi?.t12 ?? 0) + kq.chi_phi_usd },
     trang_thai: kq.ket_luan === 'dat' ? 'cho_duyet' : 'dang_lam',
     lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: 2,
-      ghi_chu: kq.ket_luan === 'dat' ? `Trạm 1–2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan}, chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${kq.lan ?? SO_LAN_VIET} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }],
+      ghi_chu: kq.ket_luan === 'dat' ? `Trạm 1–2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan}, chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : kq.dung ? `Dừng: truyện không thể hiện trọng tâm đã duyệt; viết lại không chữa được, phải chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${kq.lan ?? SO_LAN_VIET} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }],
   }))
 }
 
@@ -263,6 +271,7 @@ async function theoDoi(ma: string, id: string, baoTienDo: (s: string) => void) {
 }
 
 export async function chayTram2(ma: string, baoTienDo: (s: string) => void) {
+  chanVietLaiVoIch(ma)
   const tap = trangThai.tap.find((t) => t.ma === ma)
   if (!tap) return
   if (tap.viec && tap.tram <= 2) return theoDoi(ma, tap.viec, baoTienDo) // đang có việc chạy dở: hỏi tiếp, không gửi trùng
@@ -445,6 +454,7 @@ export async function chayTram1(ma: string, baoTienDo: (s: string) => void) {
 
 // Gửi việc viết + chấm (không chờ): trang tập tự hỏi tiến độ
 export async function guiTram2(ma: string) {
+  chanVietLaiVoIch(ma)
   const tap = trangThai.tap.find((t) => t.ma === ma)
   if (!tap || tap.viec) return
   const luat = trangThai.luat.filter((l) => l.tram === 2).map(({ ma, noi_dung }) => ({ ma, noi_dung }))

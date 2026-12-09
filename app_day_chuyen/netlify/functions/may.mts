@@ -128,7 +128,7 @@ export default async (req: Request) => {
       if (body.y_chon?.kho_id) v.truyen.kho_id = body.y_chon.kho_id // lưu mã truyện vàng vào tập (07/12)
       const c = await chamTruyen(v.truyen, body.luat, body.y_chon?.kho_id, body.y_chon?.loai)
       chiPhi += tien(c.usage)
-      cuoi = { ...v.truyen, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }
+      cuoi = { ...v.truyen, dung: !!(c as { dung?: boolean }).dung, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }
       if (c.ket_luan === 'dat' || (c as { dung?: boolean }).dung) break // cổng trọng tâm: không viết lại truyện sưu tầm vô ích
       gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`), c.diem_hay < 7 ? `Độ hay ${c.diem_hay}/10 (cần ≥ 7): ${c.nhan_xet_hay}` : ''].filter(Boolean).join('\n')
       banTruoc = v.truyen.ban_chu

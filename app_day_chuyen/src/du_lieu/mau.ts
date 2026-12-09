@@ -168,6 +168,7 @@ export type TruyenMay = {
   ten: string; chu_de: string; co_che: string; nguon: string; vai: string; ban_chu: string; ly_do_hop_chu_de: string
   cham: KetCham[]; diem_hay?: number; nhan_xet_hay?: string; ket_luan: 'dat' | 'truot'; nhan_xet: string; so_chu: number
   lan: number; chi_phi_usd: number; luc: string; mo_hinh: string
+  kho_id?: string; dung?: boolean // dung: cổng trọng tâm kết luận viết lại không chữa được (09/12)
 }
 export type Tap = {
   ban?: number // số phiên bản trên máy chủ (chống ghi đè bản mới bằng bản cũ)

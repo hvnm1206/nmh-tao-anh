@@ -1,0 +1,775 @@
+{
+ "ten": "Phần 2 · Giọng trong ảnh",
+ "toc_do": 1,
+ "kenh": {
+  "ten": "Nhà Mít",
+  "ban_quyen": "© 2026 Phạm Hải · NHÀ MÍT"
+ },
+ "nv": {
+  "bao_ve": {
+   "roi": [
+    "bao_ve_roi",
+    null,
+    null
+   ],
+   "thuong": [
+    "bao_ve",
+    null,
+    null
+   ],
+   "sung": [
+    "bao_ve_sung",
+    null,
+    null
+   ]
+  },
+  "me": {
+   "thuong": [
+    "me",
+    null,
+    null
+   ],
+   "lo": [
+    "me_lo",
+    null,
+    null
+   ]
+  },
+  "mit": {
+   "ngui": [
+    "mit_ngui",
+    null,
+    null
+   ],
+   "thuong": [
+    "mit",
+    null,
+    null
+   ],
+   "sua": [
+    "mit_sua",
+    null,
+    null
+   ],
+   "lo": [
+    "mit_lo",
+    null,
+    null
+   ],
+   "can": [
+    "mit_can",
+    null,
+    null
+   ],
+   "vui": [
+    "mit_vui",
+    null,
+    null
+   ]
+  },
+  "khoi": {
+   "thuong": [
+    "khoi",
+    null,
+    null
+   ],
+   "khung": [
+    "khoi_khung",
+    null,
+    null
+   ],
+   "cuong": [
+    "khoi_cuong",
+    null,
+    null
+   ],
+   "gat": [
+    "khoi_gat",
+    null,
+    null
+   ],
+   "nghi": [
+    "khoi_nghi",
+    null,
+    null
+   ],
+   "sung": [
+    "khoi_sung",
+    null,
+    null
+   ]
+  },
+  "bo": {
+   "gat": [
+    "bo_gat",
+    null,
+    null
+   ],
+   "thuong": [
+    "bo",
+    null,
+    null
+   ],
+   "hoang": [
+    "bo_hoang",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "bao_ve",
+   "chu": "Ơ, phong bì ban cư dân đâu rồi nhỉ?"
+  },
+  "l02": {
+   "ai": "me",
+   "chu": "Chú vừa cầm ở quầy mà, rơi đâu được?"
+  },
+  "l03": {
+   "ai": "mit",
+   "chu": "Mùi giấy... chỗ xe đẩy vừa quệt. Mình nhớ mà.",
+   "long": true
+  },
+  "l04": {
+   "ai": "me",
+   "chu": "Mít, thôi nào! Đừng bới hàng người ta."
+  },
+  "l05": {
+   "ai": "mit",
+   "chu": "Đúng chỗ này. Mùi giấy cũ còn đây. Mình vừa thấy mà.",
+   "long": true
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Mít ép bụng xuống sàn, húc mép thùng rồi chặn lì trước khe."
+  },
+  "l07": {
+   "ai": "vong",
+   "chu": "Mít, giữ nguyên đi. Tao liều bật đèn nhé.",
+   "long": true
+  },
+  "l08": {
+   "ai": "me",
+   "chu": "Ơ, máy tự sáng à... khoan, dưới kia có góc phong bì!"
+  },
+  "l09": {
+   "ai": "bao_ve",
+   "chu": "Tìm thấy rồi! Giấy mời họp nuôi thú cưng tối Chủ nhật cơ à?"
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Cửa thang máy mở. Khôi ôm laptop bước ra, ngẩng lên rồi khựng lại."
+  },
+  "l11": {
+   "ai": "khoi",
+   "chu": "Điện thoại đâu rồi, chết thật, còn mỗi hai phút!",
+   "rung": true
+  },
+  "l12": {
+   "ai": "mit",
+   "chu": "Mùi Khôi gắt thế... thở dồn, mồ hôi khác hẳn.",
+   "long": true
+  },
+  "l13": {
+   "ai": "khoi",
+   "chu": "Mít, tránh ra tí. Anh cần máy lấy mã."
+  },
+  "l14": {
+   "ai": "mit",
+   "chu": "Không có mùi bị tha. Nó mắc ở ghế.",
+   "long": true
+  },
+  "l15": {
+   "ai": "khoi",
+   "chu": "Ơ, mày làm rơi thêm à? Đừng cào nữa!",
+   "rung": true
+  },
+  "l16": {
+   "ai": "ke",
+   "chu": "Mít chặn ngang, dí mõm đúng một góc khe."
+  },
+  "l17": {
+   "ai": "mit",
+   "chu": "Đúng đây. Mùi tay Khôi đậm nhất ở đây.",
+   "long": true
+  },
+  "l18": {
+   "ai": "vong",
+   "chu": "Mít, nó hiểu chưa? Không thì kéo nó quay lại.",
+   "long": true
+  },
+  "l19": {
+   "ai": "ke",
+   "chu": "Mít thọc chân sâu hơn, móc bật ra mép ốp đen."
+  },
+  "l20": {
+   "ai": "khoi",
+   "chu": "Ơ kìa... lộ máy rồi. Đây rồi!",
+   "rung": true
+  },
+  "l21": {
+   "ai": "khoi",
+   "chu": "Kịp rồi... khoan, một giờ ba bảy gọi chú bảo vệ?"
+  },
+  "l22": {
+   "ai": "khoi",
+   "chu": "Đêm hôm trước... ai dùng máy bố?",
+   "rung": true
+  },
+  "l23": {
+   "ai": "bo",
+   "chu": "Cái túi thẻ nhớ bé xíu đâu mất rồi nhỉ?"
+  },
+  "l24": {
+   "ai": "bo",
+   "chu": "Mít, nhả áo ra. Áo mới giặt đấy!"
+  },
+  "l25": {
+   "ai": "mit",
+   "chu": "Hít nữa. Mùi da bé tí lẫn áo, máy ảnh, khăn mà vẫn dính.",
+   "long": true
+  },
+  "l26": {
+   "ai": "ke",
+   "chu": "Mít kéo đúng chiếc áo, chọc mũi liên tục vào túi trong."
+  },
+  "l27": {
+   "ai": "bo",
+   "chu": "Ơ, mắc ở lớp lót thật. Tìm nát mắt không ra."
+  },
+  "l28": {
+   "ai": "vong",
+   "chu": "Mít, xong việc rồi. Tao bật TV nhận ảnh nhé.",
+   "long": true
+  },
+  "l29": {
+   "ai": "la",
+   "chu": "Đã kết nối."
+  },
+  "l30": {
+   "ai": "me",
+   "chu": "Ơ, ai bật TV đấy? Vừa cắm thẻ thôi mà."
+  },
+  "l31": {
+   "ai": "khoi",
+   "chu": "Khoan... cạnh bác Tư có bóng ai trong kính thế?"
+  },
+  "l32": {
+   "ai": "khoi",
+   "chu": "Giọng này giống cuộc gọi một giờ ba bảy."
+  },
+  "l33": {
+   "ai": "ke",
+   "chu": "Khôi đứng sững. Mít nhìn viên đá trên cổ. Còn tiếp…"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "sanh_c",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "bao_ve",
+     "x": 520,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "giat_minh",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "roi"
+    },
+    {
+     "id": "me",
+     "x": 1080,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "lac_dau",
+       "tre": 0.15
+      }
+     ]
+    },
+    {
+     "id": "mit",
+     "x": 1500,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "buoc_toi",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "ngui"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "sanh_c",
+   "loi": [
+    "l04",
+    "l05",
+    "l06",
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "me",
+     "x": 520,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "buoc_toi",
+       "tre": 0.15
+      },
+      {
+       "luc": "l08",
+       "kieu": "cui",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "lo"
+    },
+    {
+     "id": "mit",
+     "x": 1080,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "ra_trai",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "sua",
+     "doi": {
+      "l05": "ngui",
+      "l06": "lo"
+     }
+    },
+    {
+     "id": "bao_ve",
+     "x": 1500,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "cui",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "roi"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "sanh_c",
+   "loi": [
+    "l09",
+    "l10"
+   ],
+   "nv": [
+    {
+     "id": "bao_ve",
+     "x": 520,
+     "h": 640,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "sung"
+    },
+    {
+     "id": "mit",
+     "x": 1080,
+     "h": 330,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "lo"
+    },
+    {
+     "id": "khoi",
+     "x": 1500,
+     "h": 650,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "vao_trai",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "khung"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l11",
+    "l12",
+    "l13"
+   ],
+   "nv": [
+    {
+     "id": "khoi",
+     "x": 700,
+     "h": 650,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l11",
+       "kieu": "vao_trai",
+       "tre": 0.15
+      },
+      {
+       "luc": "l13",
+       "kieu": "ra_phai",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "cuong"
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l12",
+       "kieu": "buoc_toi",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "ngui"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l14",
+    "l15",
+    "l16"
+   ],
+   "nv": [
+    {
+     "id": "khoi",
+     "x": 700,
+     "h": 650,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l15",
+       "kieu": "giat_minh",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "gat"
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l14",
+       "kieu": "nhay",
+       "tre": 0.15
+      },
+      {
+       "luc": "l16",
+       "kieu": "cui",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "ngui"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l17",
+    "l18",
+    "l19"
+   ],
+   "nv": [
+    {
+     "id": "khoi",
+     "x": 700,
+     "h": 650,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "gat"
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l17",
+       "kieu": "cui",
+       "tre": 0.15
+      },
+      {
+       "luc": "l19",
+       "kieu": "cui",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "lo",
+     "doi": {
+      "l19": "ngui"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l20",
+    "l21",
+    "l22"
+   ],
+   "nv": [
+    {
+     "id": "khoi",
+     "x": 700,
+     "h": 650,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l20",
+       "kieu": "cui",
+       "tre": 0.15
+      },
+      {
+       "luc": "l22",
+       "kieu": "buoc_toi",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "sung",
+     "doi": {
+      "l22": "nghi"
+     }
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "lo"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l23",
+    "l24",
+    "l25",
+    "l26"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 700,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l23",
+       "kieu": "ra_trai",
+       "tre": 0.15
+      },
+      {
+       "luc": "l24",
+       "kieu": "giat_minh",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "hoang",
+     "doi": {
+      "l24": "gat"
+     }
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l25",
+       "kieu": "cui",
+       "tre": 0.15
+      },
+      {
+       "luc": "l26",
+       "kieu": "dung_len",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "ngui",
+     "doi": {
+      "l26": "can"
+     }
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l27",
+    "l28"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 700,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l27",
+       "kieu": "cui",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "hoang"
+    },
+    {
+     "id": "mit",
+     "x": 1300,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l27",
+       "kieu": "nhay",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "vui"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "tv_bang_tin_bong",
+   "loi": [
+    "l29",
+    "l30",
+    "l31"
+   ],
+   "may": [
+    1,
+    1.12,
+    -0.2,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "phong_khach_c",
+   "loi": [
+    "l32",
+    "l33"
+   ],
+   "nv": [
+    {
+     "id": "khoi",
+     "x": 520,
+     "h": 650,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l32",
+       "kieu": "cui",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "sung"
+    },
+    {
+     "id": "me",
+     "x": 1080,
+     "h": 640,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l32",
+       "kieu": "giat_minh",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "lo"
+    },
+    {
+     "id": "mit",
+     "x": 1500,
+     "h": 330,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l33",
+       "kieu": "cui",
+       "tre": 0.15
+      }
+     ],
+     "bieu": "lo"
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "mo_dau": {
+  "loi": "l01"
+ },
+ "khong_bong_doc": true
+}

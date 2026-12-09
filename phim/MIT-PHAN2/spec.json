@@ -1,0 +1,373 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit_chibi",
+  "anh": [
+   "bao_ve",
+   "bao_ve_roi",
+   "bao_ve_sung",
+   "bo",
+   "bo_gat",
+   "bo_hoang",
+   "khoi",
+   "khoi_cuong",
+   "khoi_gat",
+   "khoi_khung",
+   "khoi_nghi",
+   "khoi_sung",
+   "me",
+   "me_lo",
+   "mit",
+   "mit_can",
+   "mit_lo",
+   "mit_ngui",
+   "mit_sua",
+   "mit_vui",
+   "phong_khach_c",
+   "sanh_c",
+   "tv_bang_tin_bong"
+  ]
+ },
+ "anh": [],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "bao_ve",
+   "text": "Ơ, phong bì ban cư dân đâu rồi nhỉ?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Alnilam"
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "me",
+   "text": "Chú vừa cầm ở quầy mà, rơi đâu được?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "mit",
+   "text": "Mùi giấy... chỗ xe đẩy vừa quệt. Mình nhớ mà.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "me",
+   "text": "Mít, thôi nào! Đừng bới hàng người ta.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "mit",
+   "text": "Đúng chỗ này. Mùi giấy cũ còn đây. Mình vừa thấy mà.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Mít ép bụng xuống sàn, húc mép thùng rồi chặn lì trước khe.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "vong",
+   "text": "Mít, giữ nguyên đi. Tao liều bật đèn nhé.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "me",
+   "text": "Ơ, máy tự sáng à... khoan, dưới kia có góc phong bì!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "bao_ve",
+   "text": "Tìm thấy rồi! Giấy mời họp nuôi thú cưng tối Chủ nhật cơ à?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Alnilam"
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Cửa thang máy mở. Khôi ôm laptop bước ra, ngẩng lên rồi khựng lại.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "khoi",
+   "text": "Điện thoại đâu rồi, chết thật, còn mỗi hai phút!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Iapetus"
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "mit",
+   "text": "Mùi Khôi gắt thế... thở dồn, mồ hôi khác hẳn.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "khoi",
+   "text": "Mít, tránh ra tí. Anh cần máy lấy mã.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Iapetus"
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "mit",
+   "text": "Không có mùi bị tha. Nó mắc ở ghế.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "khoi",
+   "text": "Ơ, mày làm rơi thêm à? Đừng cào nữa!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Iapetus"
+   }
+  },
+  {
+   "ten": "l16",
+   "ai": "ke",
+   "text": "Mít chặn ngang, dí mõm đúng một góc khe.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l17",
+   "ai": "mit",
+   "text": "Đúng đây. Mùi tay Khôi đậm nhất ở đây.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l18",
+   "ai": "vong",
+   "text": "Mít, nó hiểu chưa? Không thì kéo nó quay lại.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l19",
+   "ai": "ke",
+   "text": "Mít thọc chân sâu hơn, móc bật ra mép ốp đen.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l20",
+   "ai": "khoi",
+   "text": "Ơ kìa... lộ máy rồi. Đây rồi!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Iapetus"
+   }
+  },
+  {
+   "ten": "l21",
+   "ai": "khoi",
+   "text": "Kịp rồi... khoan, một giờ ba bảy gọi chú bảo vệ?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Iapetus"
+   }
+  },
+  {
+   "ten": "l22",
+   "ai": "khoi",
+   "text": "Đêm hôm trước... ai dùng máy bố?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Iapetus"
+   }
+  },
+  {
+   "ten": "l23",
+   "ai": "bo",
+   "text": "Cái túi thẻ nhớ bé xíu đâu mất rồi nhỉ?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l24",
+   "ai": "bo",
+   "text": "Mít, nhả áo ra. Áo mới giặt đấy!",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l25",
+   "ai": "mit",
+   "text": "Hít nữa. Mùi da bé tí lẫn áo, máy ảnh, khăn mà vẫn dính.",
+   "google": {
+    "toc_do": 1.03,
+    "cao_do": 1,
+    "giong": "Leda",
+    "hz": 285
+   }
+  },
+  {
+   "ten": "l26",
+   "ai": "ke",
+   "text": "Mít kéo đúng chiếc áo, chọc mũi liên tục vào túi trong.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  },
+  {
+   "ten": "l27",
+   "ai": "bo",
+   "text": "Ơ, mắc ở lớp lót thật. Tìm nát mắt không ra.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Charon",
+    "hz": 118
+   }
+  },
+  {
+   "ten": "l28",
+   "ai": "vong",
+   "text": "Mít, xong việc rồi. Tao bật TV nhận ảnh nhé.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Despina"
+   }
+  },
+  {
+   "ten": "l29",
+   "ai": "la",
+   "text": "Đã kết nối.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Rasalgethi"
+   }
+  },
+  {
+   "ten": "l30",
+   "ai": "me",
+   "text": "Ơ, ai bật TV đấy? Vừa cắm thẻ thôi mà.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Kore"
+   }
+  },
+  {
+   "ten": "l31",
+   "ai": "khoi",
+   "text": "Khoan... cạnh bác Tư có bóng ai trong kính thế?",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Iapetus"
+   }
+  },
+  {
+   "ten": "l32",
+   "ai": "khoi",
+   "text": "Giọng này giống cuộc gọi một giờ ba bảy.",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Iapetus"
+   }
+  },
+  {
+   "ten": "l33",
+   "ai": "ke",
+   "text": "Khôi đứng sững. Mít nhìn viên đá trên cổ. Còn tiếp…",
+   "google": {
+    "toc_do": 1,
+    "cao_do": 1,
+    "giong": "Sulafat"
+   }
+  }
+ ]
+}

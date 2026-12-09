@@ -1,0 +1,15 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/MIT-006C/tai_san/bo_gat.png 23.8s {"input_tokens":1765,"input_tokens_details":{"image_tokens":1536,"text_tokens":229},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2897}
+tạo phim/MIT-006C/tai_san/tv_bang_tin_bong.png 48.1s {"input_tokens":3277,"input_tokens_details":{"image_tokens":3072,"text_tokens":205},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4409}
+giọng phim/MIT-006C/tai_san/l01.wav Charon
+giọng phim/MIT-006C/tai_san/l02.wav Charon
+giọng phim/MIT-006C/tai_san/l03.wav Leda
+giọng phim/MIT-006C/tai_san/l04.wav Sulafat
+giọng phim/MIT-006C/tai_san/l05.wav Charon
+giọng phim/MIT-006C/tai_san/l06.wav Despina
+giọng phim/MIT-006C/tai_san/l07.wav Rasalgethi
+giọng phim/MIT-006C/tai_san/l08.wav Kore
+giọng phim/MIT-006C/tai_san/l09.wav Iapetus
+giọng phim/MIT-006C/tai_san/l10.wav Iapetus
+giọng phim/MIT-006C/tai_san/l11.wav Sulafat

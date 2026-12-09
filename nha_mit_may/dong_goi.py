@@ -12,6 +12,7 @@ FULL = "Full body, entire figure visible with a small margin, three-quarter view
 SAME = "The SAME character as the reference (same design, colours, markings, outfit and chibi art style). "
 MAY_TRANH = [[1, 1.12, -0.2, 0.2, 0, 0], [1, 1.18, 0, 0, 0, 0.1], [1, 1.2, 0, 0, 0, 0], [1, 1.1, 0.2, -0.1, 0, 0]]
 X = {1: [960], 2: [700, 1300], 3: [520, 1080, 1500]}
+MAX_NV_TRANH = 5  # tranh có tối đa 5 nhân vật, ai cũng kèm hình mẫu (cắt bớt mẫu = nhân vật bị vẽ thành người khác)
 
 
 def kho():
@@ -40,10 +41,11 @@ def yeu_cau_ve(h, tg, da_co):
                 "prompt": "Use the reference ONLY for art style. EMPTY background plate, absolutely NO people and NO animals: " + h["mo_ta_en"]
                           + " The lower-middle is open floor. Eye-level, wide shot."}
     nv = [h["nv"]] if isinstance(h.get("nv"), str) else (h.get("nv") or [])
-    tu = [anh_goc(i) for i in nv][:3] + ([h["nen"]] if h.get("nen") and h["nen"] in da_co else [])
+    tu = [anh_goc(i) for i in nv][:MAX_NV_TRANH] + ([h["nen"]] if h.get("nen") and h["nen"] in da_co else [])  # mọi nhân vật có mặt đều kèm hình mẫu
     return {"ten": h["ten"], "size": "1536x1024", "background": "opaque", "tu": tu or ["mit"],
-            "prompt": "Single full-frame illustration in the SAME chibi art style, the SAME characters and places as the references: "
-                      + h["mo_ta_en"] + " No text."}
+            "prompt": "Single full-frame illustration of ONE frozen moment in ONE single panel (NOT a comic page, no panels, no grid, no split "
+                      "screen), in the SAME chibi art style, the SAME characters (same faces, hair, glasses, outfits) and places as the references: "
+                      + h["mo_ta_en"] + " Facial expressions exactly as described. No text."}
 
 
 def dong_goi(ma, kb, tg, ve_truoc, bang_truoc=None):

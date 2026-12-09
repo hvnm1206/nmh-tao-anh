@@ -1,33 +1,132 @@
 {
  "_ghi_chu": "Sổ nhân quả NHÀ MÍT: trạng thái thế giới sau phần mới nhất. Máy đọc trước mỗi lượt và ghi lại sau mỗi phần. Khởi tạo từ Phần 1 (dựng tay, 09/12/2026).",
- "phan_cuoi": 1,
- "tap_cuoi": 3,
+ "phan_cuoi": 2,
+ "tap_cuoi": 6,
  "ngay_phan_cuoi": "2026-12-09",
  "tom_tat_phan": [
-  {"phan": 1, "ten": "Ba mươi nghìn", "ngay": "2026-12-09", "tap": [
-   {"ma": "MIT-001C", "tom_tat": "Mẹ đọc thông báo ban quản trị định cấm nuôi chó từ mùng 1 Tết. Mít ngửi thấy mẹ toát mồ hôi lạnh. Mẹ mua cho Mít chiếc vòng cổ ở hiệu đồ cũ giá 30 nghìn. Đêm đó vòng khởi động, nói chuyện với Mít, bảo phải tìm ra ai viết tờ thông báo; viên đá lóe đỏ."},
-   {"ma": "MIT-002C", "tom_tat": "Bác Tư tầng 12 dọa báo phường nếu còn thấy con chó. Mít ngửi thấy bác có mùi lạ, tay run. Trong thang máy Mít ngoạm gấu quần bác khi bác định ra, bị mắng là chó dữ. Cửa thang khép lại."},
-   {"ma": "MIT-003C", "tom_tat": "Mít sủa không ngừng; vòng dùng điện thoại của bố gọi bảo vệ bằng một giọng đàn ông lạ. Bảo vệ đến kịp: bác Tư tụt đường huyết, uống cốc nước đường là tỉnh. Cả tòa bảo bác Tư số đỏ. Bác Tư không giơ chổi với Mít nữa. Vòng nhận ra giọng đàn ông vừa tự bật ra là giọng chủ cũ của nó."}
-  ]}
+  {
+   "phan": 1,
+   "ten": "Ba mươi nghìn",
+   "ngay": "2026-12-09",
+   "tap": [
+    {
+     "ma": "MIT-001C",
+     "tom_tat": "Mẹ đọc thông báo ban quản trị định cấm nuôi chó từ mùng 1 Tết. Mít ngửi thấy mẹ toát mồ hôi lạnh. Mẹ mua cho Mít chiếc vòng cổ ở hiệu đồ cũ giá 30 nghìn. Đêm đó vòng khởi động, nói chuyện với Mít, bảo phải tìm ra ai viết tờ thông báo; viên đá lóe đỏ."
+    },
+    {
+     "ma": "MIT-002C",
+     "tom_tat": "Bác Tư tầng 12 dọa báo phường nếu còn thấy con chó. Mít ngửi thấy bác có mùi lạ, tay run. Trong thang máy Mít ngoạm gấu quần bác khi bác định ra, bị mắng là chó dữ. Cửa thang khép lại."
+    },
+    {
+     "ma": "MIT-003C",
+     "tom_tat": "Mít sủa không ngừng; vòng dùng điện thoại của bố gọi bảo vệ bằng một giọng đàn ông lạ. Bảo vệ đến kịp: bác Tư tụt đường huyết, uống cốc nước đường là tỉnh. Cả tòa bảo bác Tư số đỏ. Bác Tư không giơ chổi với Mít nữa. Vòng nhận ra giọng đàn ông vừa tự bật ra là giọng chủ cũ của nó."
+    }
+   ]
+  },
+  {
+   "phan": 2,
+   "ten": "Giọng trong ảnh",
+   "ngay": "2026-12-09",
+   "tap": [
+    {
+     "ma": "MIT-004C",
+     "tom_tat": "Ở sảnh chung cư, chú bảo vệ cuống lên vì làm thất lạc phong bì của ban cư dân. Mít nhớ rõ mình vừa thấy phong bì bị xe đẩy quệt lọt dưới thùng nước, nhưng lao vào chỉ chỗ lại bị tưởng đang phá hàng. Khi Vòng liều làm điện thoại của Mẹ tự bật đèn pin, góc phong bì lộ ra — và bên trong là giấy mời họp về quy định nuôi thú cưng."
+    },
+    {
+     "ma": "MIT-005C",
+     "tom_tat": "Khôi cuống lên vì mất điện thoại đúng lúc cần nhận mã vào họp. Mít ngửi ra mùi căng thẳng lạ hẳn của Khôi, dí đúng khe sofa nhưng bị tưởng đang quậy. Chính Mít thọc chân móc lộ mép điện thoại ra, rồi Khôi thấy cuộc gọi lúc 1:37 sáng từ máy bố tới chú bảo vệ."
+    },
+    {
+     "ma": "MIT-006C",
+     "tom_tat": "Bố cuống lên vì không thấy túi đựng thẻ nhớ bé xíu để chuyển ảnh trước giờ đi làm. Mít bị quát oan khi kéo áo khoác, nhưng chính nó lần đúng mùi chiếc túi mắc trong lớp lót. Vừa cắm thẻ, TV tự bật nhận ảnh; trên ảnh bảng tin sảnh hiện ra một bóng phản chiếu lạ, kèm giọng nam quen rợn người."
+    }
+   ]
+  }
  ],
  "nguoi": {
-  "me": {"xuat_hien": true, "quan_he_voi_mit": "thương Mít; lo lệnh cấm; người mua vòng cổ"},
-  "bo": {"xuat_hien": true, "quan_he_voi_mit": "nghiêm, hay quát Mít; ngơ ngác vì máy mình tự gọi điện"},
-  "khoi": {"xuat_hien": false, "quan_he_voi_mit": "chưa xuất hiện"},
-  "tun": {"xuat_hien": false, "quan_he_voi_mit": "chưa xuất hiện"},
-  "bac_tu": {"xuat_hien": true, "quan_he_voi_mit": "ghét chó → dịu đi một nấc (không giơ chổi nữa) sau khi được cứu, nhưng không biết Mít cứu mình"},
-  "bao_ve": {"xuat_hien": true, "quan_he_voi_mit": "chưa tiếp xúc trực tiếp; là người đến cứu bác Tư"}
+  "me": {
+   "xuat_hien": true,
+   "quan_he_voi_mit": "thương Mít; lo lệnh cấm; người mua vòng cổ"
+  },
+  "bo": {
+   "xuat_hien": true,
+   "quan_he_voi_mit": "vẫn nghiêm nhưng bớt mặc định Mít là nghịch; bắt đầu có thói quen kiểm tra chỗ Mít chỉ trước khi quát"
+  },
+  "khoi": {
+   "xuat_hien": true,
+   "quan_he_voi_mit": "từ chưa xuất hiện thành người để ý Mít rất kỹ; vừa thấy Mít hữu ích, vừa bắt đầu nghi chiếc vòng cổ có điều bất thường"
+  },
+  "tun": {
+   "xuat_hien": false,
+   "quan_he_voi_mit": "chưa xuất hiện"
+  },
+  "bac_tu": {
+   "xuat_hien": true,
+   "quan_he_voi_mit": "ghét chó → dịu đi một nấc (không giơ chổi nữa) sau khi được cứu, nhưng không biết Mít cứu mình"
+  },
+  "bao_ve": {
+   "xuat_hien": true,
+   "quan_he_voi_mit": "bắt đầu tin Mít không phải chó phá; gặp Mít ở sảnh sẽ bớt xua, có thiện cảm rõ hơn một nấc"
+  }
  },
  "da_dung": [
-  {"tap": "MIT-001C", "nguoi": "me", "be_tac": "thông báo cấm nuôi chó", "nang_luc": "mui_cang_thang", "cong_cu_vong": "chưa dùng"},
-  {"tap": "MIT-002C", "nguoi": "bac_tu", "be_tac": "tụt đường huyết trong thang máy", "nang_luc": "mui_tut_duong_huyet", "cong_cu_vong": "chưa dùng"},
-  {"tap": "MIT-003C", "nguoi": "bac_tu", "be_tac": "ngã ở hành lang tầng 12", "nang_luc": "mui_tut_duong_huyet", "cong_cu_vong": "gọi điện bằng điện thoại của bố, giọng lạ"}
+  {
+   "tap": "MIT-001C",
+   "nguoi": "me",
+   "be_tac": "thông báo cấm nuôi chó",
+   "nang_luc": "mui_cang_thang",
+   "cong_cu_vong": "chưa dùng"
+  },
+  {
+   "tap": "MIT-002C",
+   "nguoi": "bac_tu",
+   "be_tac": "tụt đường huyết trong thang máy",
+   "nang_luc": "mui_tut_duong_huyet",
+   "cong_cu_vong": "chưa dùng"
+  },
+  {
+   "tap": "MIT-003C",
+   "nguoi": "bac_tu",
+   "be_tac": "ngã ở hành lang tầng 12",
+   "nang_luc": "mui_tut_duong_huyet",
+   "cong_cu_vong": "gọi điện bằng điện thoại của bố, giọng lạ"
+  },
+  {
+   "tap": "MIT-004C",
+   "nguoi": "bao_ve",
+   "be_tac": "Sát đợt sale 12.12, sảnh chung cư chất kín hàng giao. Chú bảo vệ làm thất lạc một phong bì của ban cư dân cần dán ngay trong ca chiều, bị cư dân giục liên tục.",
+   "nang_luc": "nho_viec_da_thay",
+   "cong_cu_vong": "Vòng bí mật làm điện thoại trong túi Mẹ tự bật đèn pin đúng lúc Mẹ cúi xuống giữ Mít, luồng sáng lia vào khe sàn làm lộ góc phong bì. Rủi ro là Mẹ thấy máy tự sáng mà không chạm vào."
+  },
+  {
+   "tap": "MIT-005C",
+   "nguoi": "khoi",
+   "be_tac": "Khôi vừa về nhà đã phải vào ngay một buổi họp online cuối năm với khách, nhưng mất điện thoại nhận mã xác thực nên không đăng nhập được.",
+   "nang_luc": "mui_cang_thang",
+   "cong_cu_vong": "Khi Mít hết cách, vòng làm chiếc điện thoại đang mắc dưới gầm sofa rung lên dù đang để im lặng. Rủi ro là Khôi nghe máy tự rung khi không ai gọi."
+  },
+  {
+   "tap": "MIT-006C",
+   "nguoi": "bo",
+   "be_tac": "Bố cần gấp thẻ nhớ máy ảnh để chuyển mấy tấm sảnh có đèn Noel và bảng tin cư dân trước khi đi làm, nhưng lục mãi không thấy chiếc túi đựng thẻ nhớ bé xíu.",
+   "nang_luc": "mui_hit_doc_dao",
+   "cong_cu_vong": "Vòng tranh thủ bật TV trong phòng khách sang chế độ nhận ảnh ngay khi Bố cắm thẻ, giúp cả nhà xem to trên màn hình. Rủi ro là TV tự bật trước mặt mọi người."
+  }
  ],
- "cong_cu_vong_da_mo": ["nói chuyện riêng với Mít", "viên đá đổi màu (xanh/đỏ)", "gọi điện bằng điện thoại trong nhà, bật ra một giọng đàn ông lạ"],
+ "cong_cu_vong_da_mo": [
+  "nói chuyện riêng với Mít",
+  "viên đá đổi màu (xanh/đỏ)",
+  "gọi điện bằng điện thoại trong nhà, bật ra một giọng đàn ông lạ",
+  "bật đèn pin điện thoại để soi một điểm rất cụ thể",
+  "làm điện thoại rung dù đang để im lặng",
+  "bật TV để hiện ảnh từ thiết bị cắm vào và phát giọng hệ thống ra loa"
+ ],
  "moc_mo": [
-  "Lệnh cấm nuôi chó từ mùng 1 Tết vẫn treo; chưa biết ai đứng sau tờ thông báo.",
-  "Vòng nhận ra giọng đàn ông tự bật ra là giọng chủ cũ của nó.",
-  "Bác Tư đã dịu một nấc nhưng vẫn là trưởng ban cư dân, chưa rõ thái độ với lệnh cấm."
+  "Cuộc họp cư dân về quy định nuôi thú cưng đã chốt lịch tối Chủ nhật.",
+  "Khôi phát hiện cuộc gọi đêm muộn tới chú bảo vệ từ máy của Bố và bắt đầu nghi chiếc vòng cổ.",
+  "Giọng nam lạ lại bật ra qua TV, trùng với giọng từng xuất hiện trong cuộc gọi trước đó.",
+  "Trong một bức ảnh ở sảnh có bóng phản chiếu mờ của một người đàn ông đứng cạnh bác Tư lúc gần bảng tin; vẫn chưa rõ người đứng sau tờ thông báo là ai."
  ],
- "mach_mua": "Bước 1: thông báo cấm chó vừa dán; một người phản đối nhiều nhất (bác Tư) bắt đầu dịu."
+ "mach_mua": "Bước 2: lệnh cấm chó không còn chỉ là tờ giấy dọa nữa; ban cư dân đã chốt lịch họp lấy ý kiến tối Chủ nhật, nghĩa là việc cấm nuôi chó đang bước vào quy trình thật.",
+ "nhan_vat_moi": {}
 }

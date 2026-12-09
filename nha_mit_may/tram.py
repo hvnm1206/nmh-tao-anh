@@ -7,7 +7,7 @@ GOC = Path(__file__).parent
 REPO = GOC.parent
 MO_HINH_LAP = os.environ.get("MO_HINH_LAP", "gpt-4.1")
 MO_HINH_VIET = os.environ.get("MO_HINH_VIET", "gpt-4.1")
-MO_HINH_CHAM = os.environ.get("MO_HINH_CHAM", "gpt-4.1-mini")
+MO_HINH_CHAM = os.environ.get("MO_HINH_CHAM", "gpt-4.1")
 GIA = {"gpt-4.1": (2.0, 8.0), "gpt-4.1-mini": (0.4, 1.6), "gpt-5": (1.25, 10.0), "gpt-5-mini": (0.25, 2.0)}  # USD / 1 triệu token (vào, ra)
 CHOT_AN_TOAN_USD = float(os.environ.get("CHOT_AN_TOAN_USD", "3"))  # chống lỗi lặp: 1 lượt vượt mức này thì dừng (không phải ngân sách)
 CHI = {"gpt": 0.0, "anh_giong": 0.0}
@@ -69,8 +69,11 @@ def dong_tac_hop_le():
 
 
 def mo_ta_kho(tg, kho):
-    nv = {i: {"ten": tg["nhan_vat"][i]["ten"], "net_mat_co_san": sorted(kho["nhan_vat"].get(i, {}))} for i in tg["nhan_vat"]}
-    return {"nhan_vat": nv, "nen_co_san": kho["canh"]["nen"], "tranh_co_san": kho["canh"]["tranh"]}
+    mt = kho.get("mo_ta", {})
+    nv = {i: {"ten": tg["nhan_vat"][i]["ten"], "net_mat_co_san": {b: mt.get(f, "") for b, f in kho["nhan_vat"].get(i, {}).items()}} for i in tg["nhan_vat"]}
+    return {"nhan_vat": nv, "nen_co_san": {f: mt.get(f, "") for f in kho["canh"]["nen"]},
+            "tranh_co_san": {f: mt.get(f, "") for f in kho["canh"]["tranh"]},
+            "ghi_chu": "Mỗi hình vẽ đúng một tư thế/khoảnh khắc như mô tả; chỉ dùng hình khi cảnh khớp mô tả. 'thuong' là dáng mặc định."}
 
 
 # ---------- Trạm Lập phần ----------
@@ -87,7 +90,7 @@ def lap_phan(so, ngay):
         "Chỉ trả JSON đúng mẫu.")
     mau = {"ten_phan": "tên ngắn, gợi tò mò", "y_tuong": "2-3 câu: phần này nói điều gì thật về chó, người xem sẽ thương chó hơn ở điểm nào",
            "tap": [{"so": 1, "nguoi_be_tac": "id nhân vật", "be_tac": "...", "nang_luc_id": "id trong kho năng lực",
-                    "mit_phat_hien": "Mít nhận ra bằng giác quan/bản năng nào, cụ thể", "mit_bi_hieu_lam": "...",
+                    "mit_phat_hien": "Mít nhận ra bằng giác quan/bản năng nào, cụ thể", "mit_bi_hieu_lam": "...", "mit_ra_tay": "Mít (và vòng nếu cần) chủ động làm gì để gỡ bế tắc — bế tắc không được tự hết nhờ người khác hay ngẫu nhiên",
                     "cong_cu_vong": "vòng giúp thế nào (hoặc 'chưa dùng')", "cu_lat": "...", "ket_lung": "..."}],
            "nhan_vat_moi": [{"id": "chữ thường không dấu", "ten": "...", "gioi": "nam|nu", "tuoi": 0, "mo_ta": "...", "ngoai_hinh_en": "..."}],
            "thay_doi_quan_he": [{"nguoi": "id", "quan_he_moi": "..."}],
@@ -133,6 +136,8 @@ def viet_tap(so, ke_hoach, so_tap, cac_tap_truoc, gop_y=None):
         "Mít không bao giờ nói với người; người không bao giờ nghe thấy Mít hay vòng. "
         "Cảnh: dùng nền/tranh/nét mặt có sẵn trong kho; chỉ khi thật cần mới thêm vào 'hinh_moi' (tối đa 4 hình mỗi tập; nét mặt mới chỉ cho nhân vật). "
         "Cảnh 'nv' là cảnh nhân vật đứng trên nền; cảnh 'tranh' là một khung minh họa toàn cảnh (dùng cho khoảnh khắc đặc biệt, cận cảnh, ban đêm…). "
+        "Trường 'chu' là đúng lời được đọc thành tiếng: tuyệt đối không viết lời dẫn, hành động hay chú thích trong ngoặc; hành động thể hiện bằng nét mặt (bieu/doi), động tác (dong) hoặc một câu kể ngắn của ke. "
+        "Vòng chỉ nói với Mít (xưng hô với Mít), không bao giờ nói với người. Bước 4 bắt buộc: chính Mít chủ động ra tay gỡ bế tắc. "
         "Mọi câu phải nằm trong đúng một cảnh, theo đúng thứ tự. Động tác chỉ chọn trong danh sách cho phép. "
         "Nhân vật chưa có hình vẫn được dùng: máy sẽ tự vẽ hình gốc 'thuong'; nét mặt khác 'thuong' của họ thì phải khai trong hinh_moi. "
         "Chỉ trả JSON đúng mẫu.")
@@ -158,6 +163,8 @@ def kiem_luat(kb, nv_hop_le, giong_hop_le, kho, hinh_moi_truoc):
             loi.append(f"{c.get('id')}: người nói '{c.get('ai')}' không hợp lệ")
         if len((c.get("chu") or "").split()) > 22:
             loi.append(f"{c.get('id')}: câu quá dài ({len(c['chu'].split())} chữ)")
+        if re.search(r"[()\[\]*]", c.get("chu") or ""):
+            loi.append(f"{c.get('id')}: có lời dẫn/chú thích trong ngoặc — máy đọc sẽ đọc thành tiếng; bỏ ra, thể hiện bằng nét mặt/động tác/câu kể")
         if not (c.get("chu") or "").strip():
             loi.append(f"{c.get('id')}: câu rỗng")
     thu_tu = [x for cn in kb.get("canh") or [] for x in cn.get("cau") or []]
@@ -216,11 +223,20 @@ def kiem_luat(kb, nv_hop_le, giong_hop_le, kho, hinh_moi_truoc):
 def cham(so, ke_hoach, so_tap, kb):
     tg = the_gioi(so); nl = {m["id"]: m for m in doc(GOC / "nang_luc.json")["muc"]}
     t = ke_hoach["tap"][so_tap - 1]
-    he = ("Bạn là người duyệt kịch bản khó tính cho series '" + tg["ten"] + "'. Chấm kịch bản theo các tiêu chí: "
-          "(1) đi đủ logic 5 bước của tập; (2) câu đầu vào thẳng xung đột/nghi vấn; (3) có cú lật giữa tập; (4) kết lửng, muốn xem tiếp; "
-          "(5) điều về chó đúng 'su_that', không vượt 'gioi_han', hiện qua hành động chứ không giảng; (6) Mít và vòng không nói với người, người không nghe thấy họ; "
-          "(7) thoại tự nhiên, ngắn, đúng tính cách nhân vật; (8) khớp kế hoạch tập và nối được với các tập trước; (9) không có lời bình/bài học nói thẳng. "
-          "Chỉ đánh trượt khi có lỗi thật. Trả JSON: {\"dat\": true|false, \"diem\": 1-10, \"loi\": [\"lỗi cụ thể, chỉ rõ câu nào\"]}")
+    tc = ["đi đủ 5 bước của logic_tap, đặc biệt bước 4: chính Mít chủ động ra tay gỡ bế tắc (không phải người khác hay ngẫu nhiên gỡ hộ)",
+          "câu đầu vào thẳng xung đột/nghi vấn", "có cú lật giữa tập", "kết lửng, khiến người xem muốn xem tiếp",
+          "điều về chó đúng 'su_that', không vượt 'gioi_han', hiện qua hành động/tiếng lòng của Mít, không giảng",
+          "Mít không nói với người; vòng chỉ nói với Mít; người không nghe thấy hai bên",
+          "thoại tự nhiên, ngắn, đúng tính cách; không có câu vô nghĩa hay mâu thuẫn tình huống",
+          "hình/nét mặt chọn khớp với mô tả hình trong kho và với tình huống câu đó",
+          "khớp kế hoạch tập, nối được các tập trước", "không có lời bình/bài học nói thẳng"]
+    he = ("Bạn là biên tập viên khắt khe của series '" + tg["ten"] + "', bảo vệ chất lượng như phim chiếu thật. "
+          "Chấm TỪNG tiêu chí là đạt hay không, nêu câu cụ thể vi phạm. Một tiêu chí không đạt là cả kịch bản không đạt. "
+          "Trả JSON: {\"tieu_chi\": [{\"tieu_chi\": \"...\", \"dat\": true|false, \"vi_sao\": \"...\"}], \"diem\": 1-10, \"loi\": [\"lỗi cụ thể để sửa\"]}")
     nd = {"the_gioi": {k: tg[k] for k in ("muc_dich", "logic_tap", "nhip", "hinh_thuc")}, "nhan_vat": tg["nhan_vat"],
-          "ke_hoach_tap": t, "nang_luc": nl.get(t.get("nang_luc_id")), "kich_ban": kb}
-    return goi(MO_HINH_CHAM, he, json.dumps(nd, ensure_ascii=False), 0.2)
+          "ke_hoach_tap": t, "nang_luc": nl.get(t.get("nang_luc_id")), "kho_hinh": mo_ta_kho(tg, kho_hinh()), "tieu_chi": tc, "kich_ban": kb}
+    r = goi(MO_HINH_CHAM, he, json.dumps(nd, ensure_ascii=False), 0.2)
+    r["dat"] = bool(r.get("tieu_chi")) and all(x.get("dat") for x in r["tieu_chi"])
+    if not r["dat"] and not r.get("loi"):
+        r["loi"] = [x.get("tieu_chi", "") + ": " + x.get("vi_sao", "") for x in r.get("tieu_chi", []) if not x.get("dat")]
+    return r

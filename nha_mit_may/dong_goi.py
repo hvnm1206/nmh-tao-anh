@@ -58,7 +58,7 @@ def dong_goi(ma, kb, tg, ve_truoc):
         if c.get("rung"):
             d["rung"] = True
         loi[m[c["id"]]] = d
-    can_ve, them_kho = [], {"nhan_vat": {}, "nen": [], "tranh": []}
+    can_ve, them_kho = [], {"nhan_vat": {}, "nen": [], "tranh": [], "mo_ta": {}}
     co = lambda t: co_trong_kho(t) or t in ve_truoc
     # nhân vật xuất hiện trong cảnh nhân vật hoặc trong tranh mới
     dung_nv = {n["id"] for cn in kb["canh"] if cn["kieu"] == "nv" for n in cn["nv"]}
@@ -71,11 +71,12 @@ def dong_goi(ma, kb, tg, ve_truoc):
         if not co(anh_goc(i)):
             can_ve.append({"ten": anh_goc(i), "loai": "goc", "mo_ta_en": tg["nhan_vat"][i]["ngoai_hinh_en"]})
             them_kho["nhan_vat"].setdefault(i, {})["thuong"] = anh_goc(i)
+            them_kho["mo_ta"][anh_goc(i)] = tg["nhan_vat"][i]["ten"] + " dáng bình thường"
     thu_tu = {"net_mat": 1, "nen": 2, "tranh": 3}
     for h in sorted(kb.get("hinh_moi") or [], key=lambda h: thu_tu[h["loai"]]):
         if co(h["ten"]):
             continue
-        can_ve.append(h)
+        can_ve.append(h); them_kho["mo_ta"][h["ten"]] = h.get("mo_ta_en", "")
         if h["loai"] == "net_mat":
             them_kho["nhan_vat"].setdefault(h["nv"], {})[h["bieu"]] = h["ten"]
         else:
@@ -138,6 +139,7 @@ def cat_kho(ma, them_kho):
         for t in them_kho[loai]:
             if chep(t) and t not in K["canh"][loai]:
                 K["canh"][loai].append(t)
+    K.setdefault("mo_ta", {}).update({t: m for t, m in them_kho.get("mo_ta", {}).items() if t in da})
     (KHO_DIR / "kho.json").write_text(json.dumps(K, ensure_ascii=False, indent=1))
     return da
 

@@ -36,5 +36,28 @@
    "c_khe_cua_c",
    "c_bao_ve_c"
   ]
+ },
+ "mo_ta": {
+  "mit": "Mít dáng bình thường, đứng, vẻ hiền",
+  "mit_ngui": "Mít ngẩng mũi đánh hơi, mắt lim dim tập trung",
+  "mit_lo": "Mít lo lắng: tai cụp, mắt long lanh, đuôi hạ",
+  "mit_can": "Mít ngả người kéo mạnh một mẩu vải gấu quần trong miệng (chỉ dùng khi Mít đang ngoạm/kéo)",
+  "mit_vui": "Mít nhảy cẫng vui sướng, mắt híp cười, lấp lánh",
+  "mit_sua": "Mít sủa gấp, chân trụ, miệng há to",
+  "bo": "Bố dáng bình thường, cười gượng gãi đầu, đeo máy ảnh",
+  "bo_hoang": "Bố hoảng hốt, mắt trợn, hai tay giơ lên, kính tuột",
+  "bo_dt": "Bố ngơ ngác cầm điện thoại xa, dấu hỏi trên đầu",
+  "me": "Mẹ vui vẻ, kính râm trên đầu, cầm vòng cổ xanh",
+  "me_lo": "Mẹ sốc và lo, run run cầm tờ giấy thông báo",
+  "bac_tu": "Bác Tư cau có giơ chổi dọa",
+  "bac_tu_met": "Bác Tư mệt lả, mặt tái, run, chống chổi",
+  "bac_tu_diu": "Bác Tư dịu lại, hạ chổi, ngượng ngùng",
+  "sanh_c": "Nền sảnh tầng trệt chung cư: cửa thang máy, bảng thông báo, quầy bảo vệ",
+  "thang_c": "Nền trong thang máy, bảng số tầng, tờ thông báo dán tường",
+  "phong_khach_c": "Nền phòng khách căn hộ Hà Nội: sofa xám, bàn gỗ, cửa ban công, ghi-ta trên tường",
+  "c_dem_c": "Tranh: ban đêm, Mít nằm ổ trong phòng khách, đá vòng cổ sáng xanh",
+  "c_vong_do_c": "Tranh: cận mặt Mít ban đêm, đá vòng cổ lóe đỏ rực",
+  "c_khe_cua_c": "Tranh: Mít áp mặt vào khe cửa thang máy sắp đóng, mắt ngấn nước",
+  "c_bao_ve_c": "Tranh: hành lang đêm, chú bảo vệ đỡ bác Tư ngồi tựa cửa, đưa cốc nước"
  }
 }

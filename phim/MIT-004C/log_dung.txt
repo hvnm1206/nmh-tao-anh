@@ -1,0 +1,90 @@
+givemotion: 1920x1080 24fps 43.21s (1037 frames) → /tmp/goc.mp4.dung/hinh.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    1%  8/1037 frames  8.0 fps  eta 129s
+    4%  41/1037 frames  19.8 fps  eta 50s
+    7%  69/1037 frames  22.4 fps  eta 43s
+    9%  97/1037 frames  23.4 fps  eta 40s
+   12%  128/1037 frames  24.5 fps  eta 37s
+   15%  157/1037 frames  25.2 fps  eta 35s
+   18%  187/1037 frames  25.4 fps  eta 33s
+   20%  212/1037 frames  25.3 fps  eta 33s
+   23%  243/1037 frames  25.9 fps  eta 31s
+   26%  271/1037 frames  26.0 fps  eta 29s
+   29%  297/1037 frames  26.0 fps  eta 28s
+   31%  323/1037 frames  25.9 fps  eta 28s
+   34%  351/1037 frames  26.0 fps  eta 26s
+   36%  377/1037 frames  25.9 fps  eta 25s
+   38%  395/1037 frames  25.3 fps  eta 25s
+   41%  428/1037 frames  25.8 fps  eta 24s
+   44%  456/1037 frames  25.9 fps  eta 22s
+   47%  484/1037 frames  25.9 fps  eta 21s
+   49%  512/1037 frames  26.0 fps  eta 20s
+   52%  541/1037 frames  26.1 fps  eta 19s
+   55%  569/1037 frames  26.1 fps  eta 18s
+   57%  589/1037 frames  25.8 fps  eta 17s
+   60%  622/1037 frames  26.1 fps  eta 16s
+   63%  652/1037 frames  26.2 fps  eta 15s
+   66%  681/1037 frames  26.3 fps  eta 14s
+   68%  709/1037 frames  26.3 fps  eta 12s
+   71%  738/1037 frames  26.4 fps  eta 11s
+   73%  762/1037 frames  26.3 fps  eta 10s
+   76%  787/1037 frames  26.2 fps  eta 10s
+   79%  816/1037 frames  26.3 fps  eta 8s
+   81%  844/1037 frames  26.3 fps  eta 7s
+   84%  871/1037 frames  26.3 fps  eta 6s
+   86%  894/1037 frames  26.2 fps  eta 5s
+   89%  921/1037 frames  26.2 fps  eta 4s
+   91%  948/1037 frames  26.2 fps  eta 3s
+   93%  969/1037 frames  26.1 fps  eta 3s
+   96%  991/1037 frames  26.0 fps  eta 2s
+   98%  1013/1037 frames  25.9 fps  eta 1s
+   99%  1028/1037 frames  25.6 fps  eta 0s
+  100%  1037/1037 frames  25.3 fps  eta 0s
+done in 47.6s (21.8 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh.mp4
+givemotion: 1920x1080 24fps 43.21s (1037 frames) → /tmp/goc.mp4.dung/hinh_doc.mp4 [mp4, 4 workers, screenshot, no motion blur: the page uses requestAnimationFrame]
+    3%  27/1037 frames  26.3 fps  eta 38s
+    5%  52/1037 frames  25.6 fps  eta 38s
+    8%  78/1037 frames  25.7 fps  eta 37s
+   10%  107/1037 frames  26.2 fps  eta 36s
+   13%  138/1037 frames  27.0 fps  eta 33s
+   16%  169/1037 frames  27.5 fps  eta 32s
+   19%  194/1037 frames  27.0 fps  eta 31s
+   22%  226/1037 frames  27.6 fps  eta 29s
+   25%  255/1037 frames  27.7 fps  eta 28s
+   27%  284/1037 frames  27.8 fps  eta 27s
+   30%  315/1037 frames  27.9 fps  eta 26s
+   33%  346/1037 frames  28.2 fps  eta 25s
+   36%  373/1037 frames  28.0 fps  eta 24s
+   39%  401/1037 frames  27.9 fps  eta 23s
+   42%  434/1037 frames  28.2 fps  eta 21s
+   45%  463/1037 frames  28.2 fps  eta 20s
+   48%  493/1037 frames  28.3 fps  eta 19s
+   50%  523/1037 frames  28.4 fps  eta 18s
+   53%  552/1037 frames  28.4 fps  eta 17s
+   56%  583/1037 frames  28.5 fps  eta 16s
+   59%  609/1037 frames  28.4 fps  eta 15s
+   62%  642/1037 frames  28.5 fps  eta 14s
+   65%  674/1037 frames  28.6 fps  eta 13s
+   68%  704/1037 frames  28.6 fps  eta 12s
+   71%  736/1037 frames  28.8 fps  eta 10s
+   74%  765/1037 frames  28.8 fps  eta 9s
+   76%  792/1037 frames  28.6 fps  eta 9s
+   79%  824/1037 frames  28.7 fps  eta 7s
+   82%  854/1037 frames  28.7 fps  eta 6s
+   85%  884/1037 frames  28.8 fps  eta 5s
+   88%  913/1037 frames  28.8 fps  eta 4s
+   91%  944/1037 frames  28.8 fps  eta 3s
+   94%  974/1037 frames  28.8 fps  eta 2s
+   96%  995/1037 frames  28.5 fps  eta 1s
+   98%  1018/1037 frames  28.3 fps  eta 1s
+   99%  1030/1037 frames  27.9 fps  eta 0s
+  100%  1037/1037 frames  27.6 fps  eta 0s
+done in 41.2s (25.2 fps, 0 static frames reused) → /tmp/goc.mp4.dung/hinh_doc.mp4
+giọng bao_ve: Alnilam gốc 157 Hz → 157 Hz (mục tiêu -), cao độ ×1.00
+giọng me: Kore gốc 229 Hz → 229 Hz (mục tiêu -), cao độ ×1.00
+giọng ke: Sulafat gốc 253 Hz → 253 Hz (mục tiêu -), cao độ ×1.00
+giọng vong: Despina gốc 258 Hz → 258 Hz (mục tiêu -), cao độ ×1.00
+giọng mit: Leda gốc 229 Hz → 308 Hz (mục tiêu 285), cao độ ×1.35
+KIỂM PHÂN BIỆT GIỌNG: CẢNH BÁO các vai gần nhau [('me', 'ke', 1.1), ('ke', 'vong', 1.02)]
+tong 43.2s, 4 cảnh, 11 câu
+xong /tmp/goc.mp4
+xong bản dọc /tmp/MIT-004C-doc.mp4 12 khung chữ

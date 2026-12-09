@@ -22,6 +22,15 @@
   "me": {
    "thuong": "me",
    "lo": "me_lo"
+  },
+  "bao_ve": {
+   "thuong": "bao_ve",
+   "roi": "bao_ve_roi",
+   "sung": "bao_ve_sung"
+  },
+  "khoi": {
+   "thuong": "khoi",
+   "khung": "khoi_khung"
   }
  },
  "canh": {
@@ -58,6 +67,11 @@
   "c_dem_c": "Tranh: ban đêm, Mít nằm ổ trong phòng khách, đá vòng cổ sáng xanh",
   "c_vong_do_c": "Tranh: cận mặt Mít ban đêm, đá vòng cổ lóe đỏ rực",
   "c_khe_cua_c": "Tranh: Mít áp mặt vào khe cửa thang máy sắp đóng, mắt ngấn nước",
-  "c_bao_ve_c": "Tranh: hành lang đêm, chú bảo vệ đỡ bác Tư ngồi tựa cửa, đưa cốc nước"
+  "c_bao_ve_c": "Tranh: hành lang đêm, chú bảo vệ đỡ bác Tư ngồi tựa cửa, đưa cốc nước",
+  "bao_ve": "chú bảo vệ dáng bình thường",
+  "khoi": "Khôi dáng bình thường",
+  "bao_ve_roi": "CHU BAO VE, chibi anxious flustered expression, sweaty forehead, raised eyebrows, worried open mouth, slightly hunched in light-blue security uniform with cap and walkie-talkie.",
+  "bao_ve_sung": "CHU BAO VE, chibi relieved and surprised expression, eyes widened with joy, open smile, holding a recovered brown envelope in his hand, light-blue security uniform and cap.",
+  "khoi_khung": "KHOI, chibi sudden frozen surprise, sleepy eyes widened, lips slightly parted, stiff posture, black messy hair, dark grey hoodie, headphones around neck, thin laptop under one arm."
  }
 }

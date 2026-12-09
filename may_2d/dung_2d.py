@@ -48,7 +48,7 @@ for ai, ds in sorted(vai.items(), key=lambda x: bool(x[1][0]['google'].get('hz')
         CAO[g['ten']] = cd; TEMPO[g['ten']] = 1 / (gc.get('toc_do', 1) * cd) if muc and g0 else 1
     HZ[ai] = round(g0 * cd)
     print(f'giọng {ai}: {gc["giong"]} gốc {g0:.0f} Hz → {HZ[ai]} Hz (mục tiêu {muc or "-"}), cao độ ×{cd:.2f}')
-h = sorted(HZ.items(), key=lambda x: x[1])
+h = sorted(((a, v) for a, v in HZ.items() if v > 0), key=lambda x: x[1])  # vai không đo được cao độ (câu quá ngắn như 'Hừm…') thì bỏ khỏi phép kiểm, tránh chia cho 0
 gan = [(a, b, round(hb / ha, 2)) for (a, ha), (b, hb) in zip(h, h[1:]) if a != 'loi_binh' and b != 'loi_binh' and hb / ha < CACH - 0.01]
 print('KIỂM PHÂN BIỆT GIỌNG:', 'đạt' if not gan else f'CẢNH BÁO các vai gần nhau {gan}')
 

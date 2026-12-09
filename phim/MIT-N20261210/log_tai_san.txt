@@ -1,0 +1,25 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/MIT-N20261210/tai_san/tun.png 20.7s {"input_tokens":1770,"input_tokens_details":{"image_tokens":1536,"text_tokens":234},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2902}
+tạo phim/MIT-N20261210/tai_san/tranh_sang_lanh_ban_cong.png 31.7s {"input_tokens":6408,"input_tokens_details":{"image_tokens":6144,"text_tokens":264},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":7540}
+tạo phim/MIT-N20261210/tai_san/tranh_me_dun_gung.png 30.0s {"input_tokens":3290,"input_tokens_details":{"image_tokens":3072,"text_tokens":218},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4422}
+tạo phim/MIT-N20261210/tai_san/tranh_bo_xem_dien_thoai.png 42.4s {"input_tokens":4842,"input_tokens_details":{"image_tokens":4608,"text_tokens":234},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":5974}
+tạo phim/MIT-N20261210/tai_san/tranh_chieu_dien_thoai_giao_vien.png 59.2s {"input_tokens":3296,"input_tokens_details":{"image_tokens":3072,"text_tokens":224},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4428}
+tạo phim/MIT-N20261210/tai_san/tranh_tun_ve_va_huong_vao_phong.png 27.6s {"input_tokens":4860,"input_tokens_details":{"image_tokens":4608,"text_tokens":252},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":5992}
+tạo phim/MIT-N20261210/tai_san/tranh_bua_toi_thieu_khoi.png 28.3s {"input_tokens":4857,"input_tokens_details":{"image_tokens":4608,"text_tokens":249},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":5989}
+tạo phim/MIT-N20261210/tai_san/tranh_mit_gom_tun_ra_ngoai.png 29.9s {"input_tokens":4858,"input_tokens_details":{"image_tokens":4608,"text_tokens":250},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":5990}
+tạo phim/MIT-N20261210/tai_san/tranh_mit_chan_loi_roi_nam_duoi_ban.png 31.9s {"input_tokens":4862,"input_tokens_details":{"image_tokens":4608,"text_tokens":254},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":5994}
+giọng phim/MIT-N20261210/tai_san/l01.wav Sulafat
+giọng phim/MIT-N20261210/tai_san/l02.wav Leda
+giọng phim/MIT-N20261210/tai_san/l03.wav Sulafat
+giọng phim/MIT-N20261210/tai_san/l04.wav Charon
+giọng phim/MIT-N20261210/tai_san/l05.wav Sulafat
+giọng phim/MIT-N20261210/tai_san/l06.wav Kore
+giọng phim/MIT-N20261210/tai_san/l07.wav Kore
+giọng phim/MIT-N20261210/tai_san/l08.wav Kore
+giọng phim/MIT-N20261210/tai_san/l09.wav Kore
+giọng phim/MIT-N20261210/tai_san/l10.wav Leda
+giọng phim/MIT-N20261210/tai_san/l11.wav Kore
+giọng phim/MIT-N20261210/tai_san/l12.wav Sulafat
+giọng phim/MIT-N20261210/tai_san/l13.wav Charon
+giọng phim/MIT-N20261210/tai_san/l14.wav Leda

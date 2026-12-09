@@ -5,10 +5,11 @@ from pathlib import Path
 
 GOC = Path(__file__).parent
 REPO = GOC.parent
-MO_HINH_LAP = os.environ.get("MO_HINH_LAP", "manh_nhat")   # 'manh_nhat' = model GPT-5 mới nhất tài khoản có (anh Hải duyệt 09/12/2026)
-MO_HINH_VIET = os.environ.get("MO_HINH_VIET", "manh_nhat")
+MO_HINH_LAP = os.environ.get("MO_HINH_LAP", "gpt-5.4")   # 'manh_nhat' = model GPT-5 mới nhất tài khoản có (anh Hải duyệt 09/12/2026)
+MO_HINH_VIET = os.environ.get("MO_HINH_VIET", "gpt-5.4")
 MO_HINH_CHAM = os.environ.get("MO_HINH_CHAM", "gpt-4.1")
-GIA = {"gpt-4.1": (2.0, 8.0), "gpt-4.1-mini": (0.4, 1.6), "gpt-5": (1.25, 10.0), "gpt-5-mini": (0.25, 2.0), "gpt-5.1": (1.25, 10.0)}
+GIA = {"gpt-4.1": (2.0, 8.0), "gpt-4.1-mini": (0.4, 1.6), "gpt-5": (1.25, 10.0), "gpt-5-mini": (0.25, 2.0), "gpt-5.1": (1.25, 10.0),
+       "gpt-5.2": (1.75, 14.0), "gpt-5.4": (2.5, 15.0), "gpt-5.5": (5.0, 30.0)}  # giá niêm yết OpenAI (kiểm 09/12/2026)
 GIA_KHONG_RO = (5.0, 20.0)  # model chưa có giá trong bảng: tính cao để chốt an toàn không bị hụt; nhật ký ghi rõ là ước  # USD / 1 triệu token (vào, ra)
 CHOT_AN_TOAN_USD = float(os.environ.get("CHOT_AN_TOAN_USD", "3"))  # chống lỗi lặp: 1 lượt vượt mức này thì dừng (không phải ngân sách)
 CHI = {"gpt": 0.0, "anh_giong": 0.0}
@@ -257,10 +258,11 @@ def cham(so, ke_hoach, so_tap, kb):
           "điều về chó đúng 'su_that', không vượt 'gioi_han', hiện qua hành động/tiếng lòng của Mít, không giảng",
           "Mít không nói với người; vòng chỉ nói với Mít; người không nghe thấy hai bên",
           "thoại tự nhiên, ngắn, đúng tính cách; không có câu vô nghĩa hay mâu thuẫn tình huống",
-          "hình/nét mặt chọn khớp với mô tả hình trong kho và với tình huống câu đó",
+          "hình/nét mặt chọn khớp với tình huống câu đó (hình có sẵn: xem mô tả trong kho_hinh; hình trong kich_ban.hinh_moi: xem mo_ta_en)",
           "khớp kế hoạch tập, nối được các tập trước", "không có lời bình/bài học nói thẳng"]
     he = ("Bạn là biên tập viên khắt khe của series '" + tg["ten"] + "', bảo vệ chất lượng như phim chiếu thật. "
           "Chấm TỪNG tiêu chí là đạt hay không, nêu câu cụ thể vi phạm. Một tiêu chí không đạt là cả kịch bản không đạt. "
+          "Lưu ý: các hình khai trong kich_ban.hinh_moi sẽ được máy vẽ mới trước khi dựng — dùng chúng là HỢP LỆ; việc hình có tồn tại hay không đã được máy kiểm riêng, không chấm điều đó. "
           "Trả JSON: {\"tieu_chi\": [{\"tieu_chi\": \"...\", \"dat\": true|false, \"vi_sao\": \"...\"}], \"diem\": 1-10, \"loi\": [\"lỗi cụ thể để sửa\"]}")
     nd = {"the_gioi": {k: tg[k] for k in ("muc_dich", "logic_tap", "nhip", "hinh_thuc")}, "nhan_vat": tg["nhan_vat"],
           "ke_hoach_tap": t, "nang_luc": nl.get(t.get("nang_luc_id")), "kho_hinh": mo_ta_kho(tg, kho_hinh()), "tieu_chi": tc, "kich_ban": kb}

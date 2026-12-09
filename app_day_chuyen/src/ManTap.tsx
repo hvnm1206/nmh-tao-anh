@@ -23,7 +23,7 @@ function LuuVaoMay({ url, ten }: { url: string; ten: string }) {
 }
 const phatPhim = (url: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.mp4)$/); return m ? `/xem-phim/${m[1]}` : url }
 import { timKhaiNiem } from './du_lieu/khai_niem'
-import { knHieuLuc } from './du_lieu/danh_sach_vang'
+import { knHieuLuc, vangCua } from './du_lieu/danh_sach_vang'
 import { soanLoiDang } from './loi_dang'
 import type { KetCham, TruyenMay } from './du_lieu/mau'
 
@@ -322,9 +322,10 @@ export function ChonYTruyen({ tap, chon, datChon }: { tap: TapT; chon?: number; 
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       {ds.map((y, i) => {
         const dangChon = datChon ? chon === i : daChon === i
+        const daBo = !!y.kho_id && !vangCua(y.kho_id) // truyện đã bỏ khỏi danh sách vàng (09/12): không cho chọn
         return (
-          <button key={i} type="button" disabled={!datChon} onClick={() => datChon?.(i)} className={`rounded-xl border-2 bg-white p-4 text-left text-sm ${dangChon ? 'border-[var(--nau)] shadow-md' : 'border-[var(--vien)]'} ${datChon ? 'hover:border-[var(--nau)]' : ''}`}>
-            <div className="mb-1 flex items-center gap-2"><span className="rounded bg-[var(--nau)] px-1.5 text-xs font-bold text-white">Ý {i + 1}</span>{y.loai === 'suu_tam' ? <Nhan mau="xanh">Sưu tầm</Nhan> : <Nhan>Sáng tác</Nhan>}{dangChon && <Nhan mau="nau">Đã chọn</Nhan>}</div>
+          <button key={i} type="button" disabled={!datChon || daBo} onClick={() => datChon?.(i)} className={`rounded-xl border-2 bg-white p-4 text-left text-sm ${daBo ? 'opacity-50' : ''} ${dangChon ? 'border-[var(--nau)] shadow-md' : 'border-[var(--vien)]'} ${datChon ? 'hover:border-[var(--nau)]' : ''}`}>
+            <div className="mb-1 flex items-center gap-2"><span className="rounded bg-[var(--nau)] px-1.5 text-xs font-bold text-white">Ý {i + 1}</span>{y.loai === 'suu_tam' ? <Nhan mau="xanh">Sưu tầm</Nhan> : <Nhan>Sáng tác</Nhan>}{dangChon && <Nhan mau="nau">Đã chọn</Nhan>}{daBo && <Nhan mau="do">Đã bỏ khỏi kho</Nhan>}</div>
             <div className="text-base font-bold">{y.ten_tam}</div>
             <div className="mt-0.5 text-xs text-stone-500">{y.vai} · {y.nguon}</div>
             <p className="mt-2 font-serif leading-6">{y.cot_truyen}</p>

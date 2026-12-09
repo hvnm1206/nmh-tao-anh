@@ -5,7 +5,7 @@ import { getStore } from '@netlify/blobs'
 import { coMa } from '../lib/khoa.mts'
 import { GIA_ANH, NGAN_SACH_TAP, soAnhToiDa, uocTram45 } from '../../src/du_lieu/gia.ts'
 import { chamLoiBinh, kiemLoiBinh, theTuLoiBinh, type LoiBinh, chamTruyen, deXuatY, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
-import { knHieuLuc } from '../../src/du_lieu/danh_sach_vang.ts'
+import { knHieuLuc, vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
 import { chayWorkflow, docTep, ghiTep } from '../lib/gh.mts'
 
 const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá OpenAI công bố)
@@ -117,6 +117,8 @@ export default async (req: Request) => {
       }
     }
     if (body.loai !== 'tram2' || !body.phieu?.nhu_cau) throw new Error('Thiếu phiếu')
+    // 09/12: truyện sưu tầm phải còn trong danh sách vàng (truyện đã bỏ như Gà gỗ thì không viết, không tốn tiền)
+    if (body.y_chon?.kho_id && !vangCua(body.y_chon.kho_id)) throw new Error('Truyện này đã bị bỏ khỏi danh sách vàng. Bấm "Chọn truyện khác".')
     let gopY = body.gop_y, banTruoc = body.ban_truoc
     let cuoi: object | null = null
     for (let lan = 1; lan <= SO_LAN; lan++) {

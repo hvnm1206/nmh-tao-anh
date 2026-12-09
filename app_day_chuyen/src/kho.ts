@@ -1,6 +1,7 @@
 // Trạng thái dây chuyền: nguồn chính trên máy chủ (/api/du-lieu, Netlify Blobs); trình duyệt giữ bản sao để mở nhanh.
 import { useEffect, useState } from 'react'
 import { viecConHieuLuc } from './du_lieu/viec'
+import { vangCua } from './du_lieu/danh_sach_vang'
 import { LUAT, PHIEN_LUAT, TAP_MAU, TRAM, type KetCham, type Luat, type Phieu, type Tap, type TruyenMay } from './du_lieu/mau'
 
 const KHOA = 'nmh-day-chuyen-v2' // v2: luật TR-04/05/07 sửa theo anh Hải 03/12
@@ -246,6 +247,7 @@ export async function chamTruyen(truyen: { ten: string; chu_de: string; co_che?:
 function chanVietLaiVoIch(ma: string) {
   const t = trangThai.tap.find((x) => x.ma === ma)
   const kho = t?.y_truyen?.ds[t.y_truyen.chon ?? -1]?.kho_id
+  if (kho && !vangCua(kho)) throw new Error('Truyện này đã bị bỏ khỏi danh sách vàng. Bấm "Chọn truyện khác".')
   if (t?.truyen?.dung && kho && t.truyen.kho_id === kho) throw new Error('Truyện này đã bị cổng trọng tâm dừng; viết lại không chữa được. Bấm "Chọn truyện khác".')
 }
 

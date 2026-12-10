@@ -7,7 +7,7 @@ import { writeFileSync } from 'node:fs'
 import { KHAI_NIEM } from '../app_day_chuyen/src/du_lieu/khai_niem.ts'
 
 type Dong = { kn: string; hat_nhan: string; hop: 'de' | 'vua' | 'kho'; tranh_nham: string[]; duyet: boolean }
-const NGAY_DUYET = '' // ví dụ '10/12/2026 10:30 — anh Hải: "duyệt hết"'
+const NGAY_DUYET = '10/12/2026 10:26 — anh Hải: "Đồng ý" (3 dòng thử: cua_so_vo, pygmalion, chi_phi_chim). 22 dòng còn lại CHƯA duyệt.'
 
 const BANG: Dong[] = [
   { kn: 'noi_quy_y_thuc', hop: 'de', tranh_nham: ['thuyet_xy'], duyet: false, hat_nhan: 'Lệnh cấm chỉ giữ được khi có kẻ canh; chỉ khi mỗi con tự hiểu vì sao phải giữ thì lúc vắng kẻ canh mới không ai phạm.' },
@@ -31,10 +31,10 @@ const BANG: Dong[] = [
   { kn: 'okr', hop: 'kho', tranh_nham: ['smart', 'goodhart'], duyet: false, hat_nhan: 'Đếm việc mình đã làm thì tưởng sắp tới đích; chỉ khi đo xem đích nhích lại gần bao nhiêu mới biết mình chăm chỉ mà vẫn dậm chân tại chỗ.' },
   { kn: 'diem_nghen', hop: 'de', tranh_nham: ['toi_uu_cuc_bo'], duyet: false, hat_nhan: 'Cả đoàn chỉ đi nhanh bằng chỗ chậm nhất; giục những kẻ nhanh đi nhanh thêm chỉ làm dồn ứ thêm phía sau chỗ tắc.' },
   { kn: 'thuyet_xy', hop: 'vua', tranh_nham: ['pygmalion'], duyet: false, hat_nhan: 'Kẻ cầm đầu tin bầy mình lười thì trói buộc chặt, bầy thôi tự giác thật; tin bầy tự lo được thì nới tay, bầy tự lo thật.' },
-  { kn: 'pygmalion', hop: 'vua', tranh_nham: ['thuyet_xy'], duyet: false, hat_nhan: 'Được kẻ dẫn dắt tin rằng mình sẽ làm được, kẻ yếu cố hết sức và làm được thật; bị coi là vô dụng, kẻ có tài cũng buông tay.' },
+  { kn: 'pygmalion', hop: 'vua', tranh_nham: ['thuyet_xy'], duyet: true, hat_nhan: 'Được kẻ dẫn dắt tin rằng mình sẽ làm được, kẻ yếu cố hết sức và làm được thật; bị coi là vô dụng, kẻ có tài cũng buông tay.' },
   { kn: 'nguoi_ngoai_cuoc', hop: 'de', tranh_nham: ['y_lai_nhom'], duyet: false, hat_nhan: 'Càng đông kẻ cùng thấy chuyện chẳng lành, mỗi kẻ càng chắc sẽ có kẻ khác ra tay, rốt cuộc không ai làm gì.' },
-  { kn: 'cua_so_vo', hop: 'de', tranh_nham: ['5s'], duyet: false, hat_nhan: 'Một chỗ hỏng nhỏ để đó không ai sửa là lời báo cho mọi kẻ rằng "ở đây chẳng ai để ý", thế là kẻ khác bắt đầu phá thêm.' },
-  { kn: 'chi_phi_chim', hop: 'de', tranh_nham: ['Kiên trì theo một việc đúng (kiên trì đúng thì không phải bẫy)'], duyet: false, hat_nhan: 'Vì đã lỡ bỏ ra nhiều công sức vào một việc, kẻ ấy không chịu dừng dù đã thấy rõ là sai, càng cố càng mất thêm.' },
+  { kn: 'cua_so_vo', hop: 'de', tranh_nham: ['5s'], duyet: true, hat_nhan: 'Một chỗ hỏng nhỏ để đó không ai sửa là lời báo cho mọi kẻ rằng "ở đây chẳng ai để ý", thế là kẻ khác bắt đầu phá thêm.' },
+  { kn: 'chi_phi_chim', hop: 'de', tranh_nham: ['Kiên trì theo một việc đúng (kiên trì đúng thì không phải bẫy)'], duyet: true, hat_nhan: 'Vì đã lỡ bỏ ra nhiều công sức vào một việc, kẻ ấy không chịu dừng dù đã thấy rõ là sai, càng cố càng mất thêm.' },
 ]
 
 const tim = (id: string) => KHAI_NIEM.find((k) => k.id === id)

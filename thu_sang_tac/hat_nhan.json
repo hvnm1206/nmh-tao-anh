@@ -1,6 +1,6 @@
 {
  "nguon": "Project: claude/HAT_NHAN_v1.md",
- "ngay_duyet": "",
+ "ngay_duyet": "10/12/2026 10:26 — anh Hải: \"Đồng ý\" (3 dòng thử: cua_so_vo, pygmalion, chi_phi_chim). 22 dòng còn lại CHƯA duyệt.",
  "bang": [
   {
    "kn": "noi_quy_y_thuc",
@@ -227,7 +227,7 @@
    "tranh_nham": [
     "thuyết X và thuyết Y: Người quản lý tin nhân viên lười (X) thì kiểm soát chặt, tin nhân viên tự giác (Y) thì trao quyền; niềm tin ấy dần tạo ra đúng kiểu nhân viên mình tin."
    ],
-   "duyet": false
+   "duyet": true
   },
   {
    "kn": "nguoi_ngoai_cuoc",
@@ -247,7 +247,7 @@
    "tranh_nham": [
     "5S: Sàng lọc, sắp xếp, sạch sẽ, săn sóc, sẵn sàng: 5S là một phương pháp quản lý chứ không chỉ là dọn vệ sinh; nơi làm việc gọn thì cái bất thường lộ ra ngay."
    ],
-   "duyet": false
+   "duyet": true
   },
   {
    "kn": "chi_phi_chim",
@@ -257,7 +257,7 @@
    "tranh_nham": [
     "Kiên trì theo một việc đúng (kiên trì đúng thì không phải bẫy)"
    ],
-   "duyet": false
+   "duyet": true
   }
  ]
 }

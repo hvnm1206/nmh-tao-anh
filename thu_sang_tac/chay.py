@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 MO_HINH = os.environ.get("MO_HINH", "gpt-6.2-sol")
-GIA_VAO, GIA_RA = 5.0, 30.0  # USD / 1 triệu token, cùng bảng giá app đang tính
+GIA_VAO, GIA_RA = 2.0, 10.0  # USD / 1 triệu token: giá Standard chính thức OpenAI cho gpt-6.2-sol (kiểm 10/12). Bản cũ ghi nhầm 5/30.
 TRAN_TOI_DA = 0.30  # muốn chạy trần cao hơn phải sửa mã, tức là phải hỏi anh trước
 TRAN = float(os.environ.get("TRAN") or "0.30")
 GIA_LAP = os.environ.get("GIA_LAP") == "1"

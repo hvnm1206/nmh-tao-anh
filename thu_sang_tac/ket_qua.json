@@ -1,0 +1,166 @@
+{
+ "mo_hinh": "gpt-6.2-sol",
+ "chi_phi_usd": 0.1819,
+ "ket": [
+  {
+   "kn": "cua_so_vo",
+   "ten_kn": "lý thuyết cửa sổ vỡ",
+   "co_che": "Một chỗ hư nhỏ để đó không ai sửa; mọi người dần coi sự bỏ bê là bình thường, rồi cái hỏng lan ra cả.",
+   "so_vong": 1,
+   "chon": {
+    "ten": "Mâm cỗ của phường chèo",
+    "noi_dung": "Phường chèo mượn mái đình che cỗ đãi bà lão tròn tám mươi. Mái có một viên ngói xô. Trời mưa, giọt nước rơi đúng chỗ ông bếp ngồi nhặt hành. Ông xích sang một gang. Đến bữa tập hát sau, người đánh trống mang cái chậu hứng. Chậu đầy thì trẻ con đem đổ, chẳng ai còn ngẩng lên. Nước ngấm vào rui, hết thanh này sang thanh khác. Hôm mở cỗ, bà lão xin ngồi ngoài hiên cho dễ xem trò. Con cháu vừa bưng mâm vào giữa đình thì mái đổ sầm. Bà lão cúi nhặt một củ hành lăn tới chân, nói: “Còn mâm nào thì bưng ra đây.”",
+    "cu_dao": "Chỗ ngoài hiên bà lão chọn để xem trò lại thành chỗ duy nhất còn bày được cỗ.",
+    "cham": {
+     "bai_hoc": "Xoay xở cho khỏi bất tiện trước mắt dễ khiến người ta quên mất cái hỏng vẫn còn đó.",
+     "lo_bai_giang": false,
+     "co_cu_dao": true,
+     "co_thuat_ngu": false,
+     "muon_ke_lai": 8,
+     "nhan_xet": "Mái sập thì đoán được, nhưng bà lão ra hiên chỉ để xem trò, rồi nhặt củ hành và gọi bưng cỗ ra, khiến tai họa bất ngờ thành chuyện đổi chỗ ăn. Câu nước ngấm hết thanh rui này sang thanh khác báo trước cú sập hơi lộ."
+    },
+    "khop": {
+     "khop": true,
+     "ly_do": "Việc xoay xở để khỏi bất tiện khiến người ta quen sống chung với chỗ hỏng thay vì sửa, tạo điều kiện cho hư hỏng lan rộng."
+    },
+    "dat": true
+   },
+   "tat_ca": [
+    {
+     "ten": "Chuyến đò ngày hội",
+     "noi_dung": "Bác lái đò dành một vò mật, đợi ngày hội đem sang bãi bán. Bên bến có sợi nước rỉ qua chân đê, nhỏ bằng que tăm. Bác nhặt hòn đất, toan nút lại. Có khách gọi đò, bác đặt hòn đất xuống. Mấy hôm sau, trẻ chăn trâu đã biết nhảy qua dòng nước ấy. Người lớn gánh rạ về cũng quen bước dài thêm một bước. Đêm trước ngày hội, bác nghe tiếng nước réo, tưởng gió luồn dưới sàn. Sáng ra, bác ôm vò mật mở cửa. Chiếc đò buộc ngoài bến đã trôi theo chỗ đê vỡ, mắc ngay vào cây cau. Bác đặt vò mật xuống, thò tay qua cửa buộc đò vào cột nhà.",
+     "cu_dao": "Bác lái đò định ra bến đi hội, nào ngờ nước vỡ đê đưa chiếc đò đến tận cửa nhà.",
+     "cham": {
+      "bai_hoc": "Một mối nguy không nhỏ đi chỉ vì mọi người đã quen bước qua nó.",
+      "lo_bai_giang": true,
+      "co_cu_dao": false,
+      "co_thuat_ngu": false,
+      "muon_ke_lai": 5,
+      "nhan_xet": "Chi tiết người gánh rạ quen bước dài thêm một bước cho thấy sự thích nghi mà không cần giảng giải. Nhưng đê vỡ là cái kết đã được báo trước, còn việc buộc đò vào cột nhà chỉ là ứng biến sau tai họa, chưa lật được tình thế."
+     },
+     "khop": {
+      "khop": false,
+      "ly_do": "Câu này nói rằng quen với mối nguy không làm nó giảm đi, chứ không nói việc quen bỏ qua một chỗ hỏng khiến hư hỏng lan rộng."
+     },
+     "dat": false
+    },
+    {
+     "ten": "Mâm cỗ của phường chèo",
+     "noi_dung": "Phường chèo mượn mái đình che cỗ đãi bà lão tròn tám mươi. Mái có một viên ngói xô. Trời mưa, giọt nước rơi đúng chỗ ông bếp ngồi nhặt hành. Ông xích sang một gang. Đến bữa tập hát sau, người đánh trống mang cái chậu hứng. Chậu đầy thì trẻ con đem đổ, chẳng ai còn ngẩng lên. Nước ngấm vào rui, hết thanh này sang thanh khác. Hôm mở cỗ, bà lão xin ngồi ngoài hiên cho dễ xem trò. Con cháu vừa bưng mâm vào giữa đình thì mái đổ sầm. Bà lão cúi nhặt một củ hành lăn tới chân, nói: “Còn mâm nào thì bưng ra đây.”",
+     "cu_dao": "Chỗ ngoài hiên bà lão chọn để xem trò lại thành chỗ duy nhất còn bày được cỗ.",
+     "cham": {
+      "bai_hoc": "Xoay xở cho khỏi bất tiện trước mắt dễ khiến người ta quên mất cái hỏng vẫn còn đó.",
+      "lo_bai_giang": false,
+      "co_cu_dao": true,
+      "co_thuat_ngu": false,
+      "muon_ke_lai": 8,
+      "nhan_xet": "Mái sập thì đoán được, nhưng bà lão ra hiên chỉ để xem trò, rồi nhặt củ hành và gọi bưng cỗ ra, khiến tai họa bất ngờ thành chuyện đổi chỗ ăn. Câu nước ngấm hết thanh rui này sang thanh khác báo trước cú sập hơi lộ."
+     },
+     "khop": {
+      "khop": true,
+      "ly_do": "Việc xoay xở để khỏi bất tiện khiến người ta quen sống chung với chỗ hỏng thay vì sửa, tạo điều kiện cho hư hỏng lan rộng."
+     },
+     "dat": true
+    },
+    {
+     "ten": "Cái cổng chuồng dê",
+     "noi_dung": "Nhà nọ chung một chuồng dê với hai nhà bên. Một cọc phên long chân. Con dê khoang hay cọ sườn vào đấy. Cô bé chăn dê lấy đá chèn, nhưng hòn đá vướng chân người gánh cỏ nên bị đá ra. Lâu dần, ai đi qua cũng tiện tay đẩy tấm phên cho khỏi vướng lối. Cọc nọ kéo xiêu cọc kia. Tối kia, cô bé muốn nhốt dê sớm để đi xem rước đèn. Cô đếm đủ đàn, cài then cổng, chạy đi. Lúc về, cô thấy cổng vẫn cài. Dê khoang đứng giữa luống cải, gặm nốt cây cuối cùng. Cô rút then, rồi nhấc cả cánh cổng đặt nằm lên chỗ phên đổ.",
+     "cu_dao": "Cái cổng vẫn khóa nguyên, nhưng cả đàn dê đã ra vườn qua chỗ hàng phên đổ.",
+     "cham": {
+      "bai_hoc": "Cài then cửa chẳng giữ được gì nếu chỗ hở thật sự nằm ở hàng rào.",
+      "lo_bai_giang": false,
+      "co_cu_dao": true,
+      "co_thuat_ngu": false,
+      "muon_ke_lai": 9,
+      "nhan_xet": "Cái then còn cài và con dê gặm nốt cây cải tạo thành một cặp hình ảnh đáng kể lại; hay hơn nữa là cô bé đem chính cánh cổng đi bịt chỗ phên đổ. Chi tiết cô nhấc được cả cánh cổng hơi tiện cho đoạn kết vì trước đó truyện chưa cho thấy cổng dễ tháo."
+     },
+     "khop": {
+      "khop": false,
+      "ly_do": "Câu này nói về phòng vệ sai chỗ, không phải về việc bỏ bê lâu ngày khiến một chỗ hỏng nhỏ lan rộng."
+     },
+     "dat": false
+    }
+   ]
+  },
+  {
+   "kn": "pygmalion",
+   "ten_kn": "hiệu ứng Pygmalion",
+   "co_che": "Người ta tin ai đó sẽ giỏi hay sẽ kém; chính niềm tin ấy, qua cách đối xử hằng ngày, làm người đó trở nên đúng như vậy.",
+   "so_vong": 1,
+   "chon": {
+    "ten": "Cái bát dưới chạn",
+    "noi_dung": "Bà chủ quán thấy thằng Tí nhặt hột cơm rơi, bụng nghĩ nó hay ăn vụng. Hễ dọn cơm, bà bắt nó đứng quạt cho khách. Khách ăn xong, bà mới xới cho nó một bát. Hôm nào hết cơm, bà úp bát xuống. Tí xin được xới phần mình trước. Bà không cho, còn cất bát nó xuống gầm chạn. Một hôm, khách đến muộn. Bà giở vung, thấy nồi cơm vơi mất một góc. Bà lục túi áo Tí, chẳng có hột nào. Cúi xuống gầm chạn, bà thấy bát nó đầy ngang miệng, đậy bằng lá chuối. Tí nhấc bát lên: “Bà chưa gọi ăn. Con vẫn đợi.”",
+    "cu_dao": "Tí quả đã lén lấy cơm, nhưng chỉ xới trước phần mình vào chính cái bát bà cất đi.",
+    "cham": {
+     "bai_hoc": "Sợ người khác ăn vụng, đôi khi ta chỉ khiến họ phải giấu đi phần đáng lẽ được ăn đàng hoàng.",
+     "lo_bai_giang": false,
+     "co_cu_dao": true,
+     "co_thuat_ngu": false,
+     "muon_ke_lai": 8,
+     "nhan_xet": "Cái bát đầy thoạt trông như bằng chứng buộc tội, vậy mà câu «Con vẫn đợi» khiến người đọc phải xét lại chính lệ chia cơm của bà chủ. Đoạn lục túi áo tìm hột cơm hơi gượng: nồi đã vơi cả một góc, sao bà lại nghĩ Tí giấu cơm trong túi?"
+    },
+    "khop": {
+     "khop": true,
+     "ly_do": "Sự nghi ngờ dẫn đến cách đối xử khiến người kia phải giấu phần ăn, từ đó tạo ra chính hành vi lén lút mà người ta lo sợ."
+    },
+    "dat": true
+   },
+   "tat_ca": [
+    {
+     "ten": "Chiếc thìa cong",
+     "noi_dung": "Bác thợ mộc bảo con Út có tay khéo. Bấy giờ nó gọt củ khoai còn vạt mất nửa củ. Mỗi chiều, bác vẫn chừa cho nó một mẩu gỗ, chỉ cách lách lưỡi dao qua mắt gỗ. Út thích gọt thìa. Mấy cái đầu nom như lá sâu ăn. Đến phiên chợ, nó bày thìa lên mẹt, mong bán được một cái. Khách cứ cầm lên rồi bỏ xuống. Riêng bà hàng tương nhặt cái thìa cong queo nhất. Bà luồn nó vào chiếc vò cổ hẹp, vét một vòng. Bao nhiêu tương đọng dưới vai vò theo thìa ra cả. Bà đặt cái vò lên mẹt: “Gọt cho tôi thêm hai cái cong thế này.”",
+     "cu_dao": "Chiếc thìa tưởng khó bán nhất lại vừa khéo vét được chỗ khuất trong vò tương.",
+     "cham": {
+      "bai_hoc": "Cái bị chê là vụng về có khi lại vừa vặn với một việc không ai nghĩ tới.",
+      "lo_bai_giang": false,
+      "co_cu_dao": true,
+      "co_thuat_ngu": false,
+      "muon_ke_lai": 9,
+      "nhan_xet": "Cú vét tương dưới vai vò cho thấy ngay vì sao cái thìa cong đáng tiền, không cần ai giảng giải. Lời khen «có tay khéo» mở ra chuyện học nghề, nhưng cái kết nghiêng về công dụng tình cờ của một món làm chưa khéo."
+     },
+     "khop": {
+      "khop": false,
+      "ly_do": "Bài học nói về việc một khả năng bị chê lại phù hợp với công việc khác, chứ không phải lời chê và cách đối xử khiến người đó trở nên vụng về."
+     },
+     "dat": false
+    },
+    {
+     "ten": "Cái bát dưới chạn",
+     "noi_dung": "Bà chủ quán thấy thằng Tí nhặt hột cơm rơi, bụng nghĩ nó hay ăn vụng. Hễ dọn cơm, bà bắt nó đứng quạt cho khách. Khách ăn xong, bà mới xới cho nó một bát. Hôm nào hết cơm, bà úp bát xuống. Tí xin được xới phần mình trước. Bà không cho, còn cất bát nó xuống gầm chạn. Một hôm, khách đến muộn. Bà giở vung, thấy nồi cơm vơi mất một góc. Bà lục túi áo Tí, chẳng có hột nào. Cúi xuống gầm chạn, bà thấy bát nó đầy ngang miệng, đậy bằng lá chuối. Tí nhấc bát lên: “Bà chưa gọi ăn. Con vẫn đợi.”",
+     "cu_dao": "Tí quả đã lén lấy cơm, nhưng chỉ xới trước phần mình vào chính cái bát bà cất đi.",
+     "cham": {
+      "bai_hoc": "Sợ người khác ăn vụng, đôi khi ta chỉ khiến họ phải giấu đi phần đáng lẽ được ăn đàng hoàng.",
+      "lo_bai_giang": false,
+      "co_cu_dao": true,
+      "co_thuat_ngu": false,
+      "muon_ke_lai": 8,
+      "nhan_xet": "Cái bát đầy thoạt trông như bằng chứng buộc tội, vậy mà câu «Con vẫn đợi» khiến người đọc phải xét lại chính lệ chia cơm của bà chủ. Đoạn lục túi áo tìm hột cơm hơi gượng: nồi đã vơi cả một góc, sao bà lại nghĩ Tí giấu cơm trong túi?"
+     },
+     "khop": {
+      "khop": true,
+      "ly_do": "Sự nghi ngờ dẫn đến cách đối xử khiến người kia phải giấu phần ăn, từ đó tạo ra chính hành vi lén lút mà người ta lo sợ."
+     },
+     "dat": true
+    },
+    {
+     "ten": "Con Vện và chiếc guốc",
+     "noi_dung": "Con Vện còn bé, dí mũi mãi mới thấy miếng cơm dưới chân. Ông lái đò cứ khen nó thính. Chiều nào ông cũng giấu một chiếc guốc dọc bến rồi thả nó đi tìm. Lúc đầu nó tha cả dép khách về. Về sau, guốc giấu dưới đống lưới nó cũng moi ra. Một đêm nước lớn, ông không về. Bà lái đò muốn sang bãi bên tìm chồng, nhưng chiếc đò đã tuột dây, dạt xuống khúc dưới. Bà đưa chiếc guốc còn lại cho Vện ngửi. Nó chạy tới chiếc đò úp trên bãi, cào vào mạn. Bà tưởng nó lại tìm thấy guốc. Dưới đò có tiếng ông: “Cào nữa đi, Vện!”",
+     "cu_dao": "Bà tưởng Vện đánh hơi ra chiếc guốc, ngờ đâu nó tìm được ông lái đò mắc dưới chiếc đò úp.",
+     "cham": {
+      "bai_hoc": "Một trò tập đi tập lại lúc yên lành có thể thành cách cứu người khi gặp nạn.",
+      "lo_bai_giang": false,
+      "co_cu_dao": false,
+      "co_thuat_ngu": false,
+      "muon_ke_lai": 7,
+      "nhan_xet": "Tiếng ông vọng từ dưới đò kết truyện gọn và có sức bật. Nhưng ngay khi bà đưa guốc cho Vện ngửi, đã dễ đoán nó sẽ tìm ra ông; chỗ ông mắc kẹt gây bất ngờ hơn chính việc tìm thấy ông."
+     },
+     "khop": {
+      "khop": false,
+      "ly_do": "Khả năng cứu người đến từ việc luyện tập nhiều lần, không phải từ kỳ vọng của người khác được truyền qua cách đối xử."
+     },
+     "dat": false
+    }
+   ]
+  }
+ ]
+}

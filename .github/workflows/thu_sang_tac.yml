@@ -1,6 +1,15 @@
-# Thử sáng tác ngụ ngôn (anh Hải duyệt 10/12/2026, trần 0,20 USD). Chỉ ghi thư mục thu_sang_tac/.
+# Thử sáng tác ngụ ngôn. Chỉ ghi thư mục thu_sang_tac/. TỐN TIỀN: chỉ chạy khi anh Hải đã nói "chạy" trong chat, kèm số tiền.
+# Đề chưa được anh duyệt hạt nhân (thu_sang_tac/hat_nhan.json, duyet=false) thì mã tự dừng trước khi gọi OpenAI.
 name: thu_sang_tac
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      de:
+        description: "Mã khái niệm, cách nhau dấu phẩy"
+        default: "cua_so_vo,pygmalion,chi_phi_chim"
+      tran:
+        description: "Trần chi phí USD (mã chặn tối đa 0.30)"
+        default: "0.30"
 permissions:
   contents: write
 jobs:
@@ -12,6 +21,8 @@ jobs:
       - name: Viết và chấm
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DE: ${{ inputs.de }}
+          TRAN: ${{ inputs.tran }}
         run: python3 thu_sang_tac/chay.py
       - name: Ghi kết quả
         if: always()

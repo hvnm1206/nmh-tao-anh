@@ -1,23 +1,30 @@
-"""Thử sáng tác ngụ ngôn (anh Hải duyệt 10/12, trần 0,20 USD). Không đụng dây chuyền làm phim.
-Cách làm: người viết KHÔNG thấy khái niệm, chỉ thấy một cơ chế đời thường; giám khảo chấm MÙ (không biết cơ chế) để bắt truyện "bài giảng".
-Đầu ra: thu_sang_tac/ket_qua.json và ket_qua.md."""
-import json, os, sys, time, urllib.request, urllib.error
+"""Thử sáng tác ngụ ngôn. Không đụng dây chuyền làm phim.
+Cách làm: người viết KHÔNG thấy khái niệm, chỉ thấy hạt nhân; giám khảo 1 chấm MÙ (không biết hạt nhân) để bắt truyện "bài giảng";
+giám khảo 2 đối chiếu bài học đọc ra với hạt nhân VÀ với các khái niệm dễ nhầm.
+Hạt nhân lấy từ thu_sang_tac/hat_nhan.json (sinh bằng tao_hat_nhan.mts). Đề chưa được anh Hải duyệt thì KHÔNG chạy.
+Biến môi trường: DE="cua_so_vo,pygmalion,chi_phi_chim"; TRAN (USD, tối đa 0.30); GIA_LAP=1 để chạy thử bằng dữ liệu giả, không gọi OpenAI.
+Đầu ra: thu_sang_tac/ket_qua.json và ket_qua.md (chạy giả thì ghi vào /tmp)."""
+import json, os, sys, time, random, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 MO_HINH = os.environ.get("MO_HINH", "gpt-6.2-sol")
 GIA_VAO, GIA_RA = 5.0, 30.0  # USD / 1 triệu token, cùng bảng giá app đang tính
-TRAN = 0.20
+TRAN_TOI_DA = 0.30  # muốn chạy trần cao hơn phải sửa mã, tức là phải hỏi anh trước
+TRAN = float(os.environ.get("TRAN") or "0.30")
+GIA_LAP = os.environ.get("GIA_LAP") == "1"
+RA = Path("/tmp/thu_sang_tac_gia_lap") if GIA_LAP else ROOT
 chi = 0.0
 
-DE = [
-    {"kn": "cua_so_vo", "ten_kn": "lý thuyết cửa sổ vỡ",
-     "co_che": "Một chỗ hư nhỏ để đó không ai sửa; mọi người dần coi sự bỏ bê là bình thường, rồi cái hỏng lan ra cả."},
-    {"kn": "pygmalion", "ten_kn": "hiệu ứng Pygmalion",
-     "co_che": "Người ta tin ai đó sẽ giỏi hay sẽ kém; chính niềm tin ấy, qua cách đối xử hằng ngày, làm người đó trở nên đúng như vậy."},
-    {"kn": "chi_phi_chim", "ten_kn": "bẫy chi phí chìm",
-     "co_che": "Vì đã bỏ ra quá nhiều vào một việc, người ta không chịu dừng dù đã thấy rõ là sai; càng đổ thêm càng mất."},
-]
+if TRAN > TRAN_TOI_DA:
+    raise SystemExit(f"Dừng: TRAN {TRAN} vượt mức tối đa {TRAN_TOI_DA} USD")
+BANG = {d["kn"]: d for d in json.loads((ROOT / "hat_nhan.json").read_text())["bang"]}
+ds_de = [x.strip() for x in os.environ.get("DE", "cua_so_vo,pygmalion,chi_phi_chim").split(",") if x.strip()]
+thieu = [x for x in ds_de if x not in BANG]
+chua_duyet = [x for x in ds_de if x in BANG and not BANG[x]["duyet"]]
+if thieu or chua_duyet:
+    raise SystemExit(f"Dừng, chưa gọi OpenAI: không có hạt nhân {thieu}; hạt nhân chưa được anh duyệt {chua_duyet}")
+DE = [BANG[x] for x in ds_de]
 
 VIET = """Bạn là người kể ngụ ngôn theo lối dân gian: Aesop, La Fontaine, truyện cổ Việt Nam, Trang Tử.
 Bạn nhận một HẠT NHÂN đời thường. Hãy viết 3 truyện ngụ ngôn KHÁC NHAU hẳn về nhân vật và tình huống, cùng mang hạt nhân đó.
@@ -40,8 +47,10 @@ Với từng truyện, hãy chấm thẳng thắn:
 - nhan_xet: một-hai câu, điểm mạnh và điểm yếu cụ thể nhất.
 Trả JSON: {"cham":[{"bai_hoc":"","lo_bai_giang":false,"co_cu_dao":true,"co_thuat_ngu":false,"loai_vat":true,"muon_ke_lai":7,"nhan_xet":""}]} theo đúng thứ tự truyện."""
 
-KHOP = """Cho một hạt nhân ý nghĩa và các câu "bài học" mà một biên tập viên rút ra từ từng truyện (họ không biết hạt nhân).
-Với từng truyện, chấm khop: true nếu bài học họ rút ra nói đúng hạt nhân (cùng cơ chế, không chỉ cùng chủ đề chung chung). Kèm ly_do một câu.
+KHOP = """Cho một HẠT NHÂN ý nghĩa, danh sách Ý DỄ NHẦM, và các câu "bài học" mà một biên tập viên rút ra từ từng truyện (họ không biết hạt nhân).
+Với từng truyện, chấm khop: true chỉ khi bài học họ rút ra nói đúng CƠ CHẾ của hạt nhân (cùng nguyên nhân dẫn tới cùng hệ quả), không chỉ cùng chủ đề chung chung,
+VÀ bài học đó không được mô tả đúng hơn bởi một ý dễ nhầm. Nếu bài học gần một ý dễ nhầm hơn hạt nhân thì khop=false và ghi rõ ý đó.
+Kèm ly_do một câu.
 Trả JSON: {"khop":[{"khop":true,"ly_do":""}]}"""
 
 
@@ -49,10 +58,30 @@ class HetTien(Exception):
     pass
 
 
+def gia_lap(he_thong, nguoi_dung):
+    """Trả lời giả đúng khuôn JSON thật, kèm số token cỡ lần chạy thật 10/12 (~0,09 USD/vòng)."""
+    if he_thong is VIET:
+        tra = {"truyen": [{"ten": f"Truyện giả {i}", "noi_dung": "Con cò ... (giả)", "cu_dao": "giả"} for i in range(3)]}
+        u = (900, 2000)
+    elif he_thong is CHAM:
+        tra = {"cham": [{"bai_hoc": "giả", "lo_bai_giang": False, "co_cu_dao": True, "co_thuat_ngu": False, "loai_vat": True,
+                         "muon_ke_lai": random.choice([6, 8]), "nhan_xet": "giả"} for _ in range(3)]}
+        u = (1200, 600)
+    else:
+        assert "Ý DỄ NHẦM" in nguoi_dung, "giám khảo 2 phải nhận danh sách ý dễ nhầm"
+        tra = {"khop": [{"khop": random.random() < 0.5, "ly_do": "giả"} for _ in range(3)]}
+        u = (700, 200)
+    return tra, {"prompt_tokens": u[0], "completion_tokens": u[1]}
+
+
 def goi(he_thong, nguoi_dung):
     global chi
     if chi >= TRAN:
         raise HetTien(f"Dừng: chạm trần {TRAN} USD")
+    if GIA_LAP:
+        tra, u = gia_lap(he_thong, nguoi_dung)
+        chi += u["prompt_tokens"] / 1e6 * GIA_VAO + u["completion_tokens"] / 1e6 * GIA_RA
+        return tra
     body = {"model": MO_HINH, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": he_thong}, {"role": "user", "content": nguoi_dung}]}
     req = urllib.request.Request("https://api.openai.com/v1/chat/completions", json.dumps(body).encode(),
@@ -86,12 +115,12 @@ try:
         vong = []
         for lan in (1, 2):
             if mot_vong and chi + mot_vong > TRAN:  # không mở vòng mới nếu vòng đó sẽ vượt trần
-                raise HetTien(f"Dừng trước đề {de['ten_kn']}: thêm một vòng sẽ vượt trần {TRAN} USD")
+                raise HetTien(f"Dừng trước đề {de['kn']}: thêm một vòng sẽ vượt trần {TRAN} USD")
             truoc = chi
-            nd = f"HẠT NHÂN: {de['co_che']}" + (f"\n\nBản trước bị chê:\n{gop_y}\nViết 3 truyện mới, tránh đúng các lỗi đó." if gop_y else "")
+            nd = f"HẠT NHÂN: {de['hat_nhan']}" + (f"\n\nBản trước bị chê:\n{gop_y}\nViết 3 truyện mới, tránh đúng các lỗi đó." if gop_y else "")
             ds = goi(VIET, nd)["truyen"][:3]
             cham = goi(CHAM, "\n\n".join(f"TRUYỆN {i+1}: {t['ten']}\n{t['noi_dung']}" for i, t in enumerate(ds)))["cham"]
-            khop = goi(KHOP, f"HẠT NHÂN: {de['co_che']}\n\n" + "\n".join(f"Truyện {i+1}: {c['bai_hoc']}" for i, c in enumerate(cham)))["khop"]
+            khop = goi(KHOP, f"HẠT NHÂN: {de['hat_nhan']}\n\nÝ DỄ NHẦM:\n" + "\n".join(f"- {t}" for t in de["tranh_nham"]) + "\n\n" + "\n".join(f"Truyện {i+1}: {c['bai_hoc']}" for i, c in enumerate(cham)))["khop"]
             mot_vong = max(mot_vong, chi - truoc)
             ban = [{**t, "cham": c, "khop": k, "dat": dat(c, k)} for t, c, k in zip(ds, cham, khop)]
             vong.append(ban)
@@ -107,12 +136,15 @@ except HetTien as e:
     ghi_chu = str(e)
     print(ghi_chu, flush=True)
 
-(ROOT / "ket_qua.json").write_text(json.dumps({"mo_hinh": MO_HINH, "chi_phi_usd": round(chi, 4), "ket": ket}, ensure_ascii=False, indent=1))
+RA.mkdir(parents=True, exist_ok=True)
+(RA / "ket_qua.json").write_text(json.dumps({"mo_hinh": MO_HINH, "chi_phi_usd": round(chi, 4), "ket": ket}, ensure_ascii=False, indent=1))
 md = [f"# Thử sáng tác ngụ ngôn — {MO_HINH} — chi phí {chi:.3f} USD {ghi_chu}\n"]
 for k in ket:
-    t = k["chon"]
-    md.append(f"## {k['ten_kn']} — {'ĐẠT' if t['dat'] else 'CHƯA ĐẠT'} ({k['so_vong']} vòng)\n\n**{t['ten']}**\n\n{t['noi_dung']}\n\n"
-              f"- Giám khảo mù đọc ra: {t['cham']['bai_hoc']}\n- Khớp hạt nhân: {t['khop']['khop']} — {t['khop']['ly_do']}\n"
-              f"- Bài giảng: {t['cham']['lo_bai_giang']} · Cú đảo: {t['cham']['co_cu_dao']} · Muốn kể lại: {t['cham']['muon_ke_lai']}/10\n- Nhận xét: {t['cham']['nhan_xet']}\n")
-(ROOT / "ket_qua.md").write_text("\n".join(md))
+    dat_ = [b for b in k["tat_ca"] if b["dat"]]
+    md.append(f"## {k['ten_kn']} — {len(dat_)} truyện ĐẠT / {len(k['tat_ca'])} ({k['so_vong']} vòng)\n\n> Hạt nhân: {k['hat_nhan']}\n")
+    for t in (dat_ or [k["chon"]]):
+        md.append(f"### {'ĐẠT' if t['dat'] else 'CHƯA ĐẠT (truyện khá nhất)'}: {t['ten']}\n\n{t['noi_dung']}\n\n"
+                  f"- Giám khảo mù đọc ra: {t['cham']['bai_hoc']}\n- Khớp hạt nhân: {t['khop']['khop']} — {t['khop']['ly_do']}\n"
+                  f"- Loài vật: {t['cham'].get('loai_vat')} · Bài giảng: {t['cham']['lo_bai_giang']} · Cú đảo: {t['cham']['co_cu_dao']} · Muốn kể lại: {t['cham']['muon_ke_lai']}/10\n- Nhận xét: {t['cham']['nhan_xet']}\n")
+(RA / "ket_qua.md").write_text("\n".join(md))
 print(f"Xong. Chi phí {chi:.4f} USD")

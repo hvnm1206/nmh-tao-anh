@@ -1,0 +1,57 @@
+{
+ "M01": {
+  "o": "CAP-L4",
+  "may_dat": true,
+  "diem_may": 90
+ },
+ "M02": {
+  "o": "A-pygmalion",
+  "may_dat": false,
+  "diem_may": 74
+ },
+ "M03": {
+  "o": "B-chi_phi_chim",
+  "may_dat": true,
+  "diem_may": 88
+ },
+ "M04": {
+  "o": "C-chi_phi_chim",
+  "may_dat": false,
+  "diem_may": 73
+ },
+ "M05": {
+  "o": "A-cua_so_vo",
+  "may_dat": true,
+  "diem_may": 84
+ },
+ "M06": {
+  "o": "B-pygmalion",
+  "may_dat": false,
+  "diem_may": 58
+ },
+ "M07": {
+  "o": "B-cua_so_vo",
+  "may_dat": true,
+  "diem_may": 82
+ },
+ "M08": {
+  "o": "A-chi_phi_chim",
+  "may_dat": true,
+  "diem_may": 89
+ },
+ "M09": {
+  "o": "CAP-L0",
+  "may_dat": true,
+  "diem_may": 87
+ },
+ "M10": {
+  "o": "C-cua_so_vo",
+  "may_dat": true,
+  "diem_may": 91
+ },
+ "M11": {
+  "o": "C-pygmalion",
+  "may_dat": false,
+  "diem_may": 78
+ }
+}

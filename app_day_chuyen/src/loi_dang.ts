@@ -31,7 +31,7 @@ export function soanLoiDang(tap: Tap): string {
   const tg = tangCua(kn?.id), hm = heMe(kn?.id) // ngôi nhà quản trị: người đọc thấy phim này là viên gạch nào
   if (kn && tg) dong.push(`Ngôi nhà quản trị: ${tg.nhan}${hm && hm.vai !== 'hệ thống' ? ` › ${hm.he}` : ''} › ${kn.ten}.`)
   if (hoi) dong.push('', hoi)
-  if (vang) dong.push('', `Truyện gốc: ${nguonNgan(vang.id, vang.nguon)}`)
+  if (vang) dong.push('', vang.loai === 'sang_tac' ? 'Truyện: sáng tác của NMH' : `Truyện gốc: ${nguonNgan(vang.id, vang.nguon)}`)
   dong.push(['#NgụNgônQuảnTrị', kn ? hashtag(kn.ten) : '', hm && hm.vai !== 'hệ thống' ? hashtag(hm.he) : '', '#QuảnTrị'].filter(Boolean).join(' '))
   return dong.join('\n')
 }

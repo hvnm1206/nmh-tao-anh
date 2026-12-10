@@ -4,6 +4,7 @@ import type { Config } from '@netlify/functions'
 import { getStore } from '@netlify/blobs'
 import { coMa, tuChoi } from '../lib/khoa.mts'
 import { vangTheoKhaiNiem } from '../../src/du_lieu/danh_sach_vang.ts'
+import { napKhoSangTac } from '../lib/sang_tac.mts'
 
 const kho = () => getStore({ name: 'du_lieu', consistency: 'strong' })
 
@@ -33,6 +34,7 @@ export default async (req: Request) => {
     const hien = await s.getWithMetadata(`tap/${t.ma}`, { type: 'json' })
     if (!hien && !(t as { mau?: string }).mau) { // tập mới: phim nào dứt phim đó
       const kn = (t as { phieu?: { khai_niem?: string } }).phieu?.khai_niem
+      await napKhoSangTac()
       if (!kn || !vangTheoKhaiNiem(kn).length) return Response.json({ loi: 'Khái niệm này chưa có truyện trong danh sách vàng — chọn khái niệm khác (Chuẩn 1.1).' }, { status: 409 })
       const ds = await s.list({ prefix: 'tap/' })
       const ton = (await Promise.all(ds.blobs.map((b) => s.get(b.key, { type: 'json' }) as Promise<{ ma: string; trang_thai?: string; mau?: string } | null>))).filter((x) => x && !x.mau && x.trang_thai !== 'xong')

@@ -7,6 +7,7 @@ import { GIA_ANH, NGAN_SACH_TAP, soAnhToiDa, uocTram45 } from '../../src/du_lieu
 import { chamLoiBinh, kiemLoiBinh, theTuLoiBinh, type LoiBinh, chamTruyen, deXuatY, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Luat, type Phieu, type Truyen, type Usage, type YTruyen } from '../lib/ai.mts'
 import { knHieuLuc, vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
 import { chayWorkflow, docTep, ghiTep } from '../lib/gh.mts'
+import { napKhoSangTac } from '../lib/sang_tac.mts'
 
 const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá OpenAI công bố)
 const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
@@ -14,6 +15,7 @@ const SO_LAN = 3
 
 export default async (req: Request) => {
   if (!coMa(req)) return // thiếu mã truy cập: không chạy GPT, không ghi gì
+  await napKhoSangTac() // truyện sáng tác anh đã duyệt (dây chuyền sáng tác) vào danh sách vàng
   const body = await req.json().catch(() => null) as null | { id: string; loai: 'tram2' | 'cham' | 'tram3' | 'y_truyen' | 'loi_binh_lai'; thu_muc?: string; phieu?: Phieu; y_chon?: YTruyen; ghi_chu_y?: string; luat: Luat[]; gop_y?: string; ban_truoc?: string; truyen?: Truyen }
   if (!body || !/^[\w-]{8,64}$/.test(body.id ?? '') || !Array.isArray(body.luat) || JSON.stringify(body).length > 30000) return
   const kho = getStore({ name: 'viec', consistency: 'strong' })

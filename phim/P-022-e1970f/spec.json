@@ -1,0 +1,277 @@
+{
+ "phong_cach": "Flat 2D cartoon illustration style for adult viewers (a storybook fable, not a kids' cartoon): clean bold dark outlines, flat colors with one soft shade, simple shapes, expressive eyes and body posture. Animals are drawn as REAL animals of their species: natural anatomy, natural posture and movement, natural habitat. NO clothes, no accessories, no standing on hind legs like a human, no human objects, no office, no city. Grown-up proportions, not babyish, not chibi, not 3D. No text, no letters, no logo, no watermark. Humans, if any, wear clothing of the time and place of the original folk tale.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "lo_xa",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult rohu in a natural horizontal swimming posture, facing frame left in left-flank profile. Streamlined silver-bronze body, a forked tail, and a small patch of paler scales along the dorsal ridge. Natural fish anatomy, no clothing or props, flat 2D storybook design., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nhanh_tri",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult rohu in a natural horizontal swimming posture, facing frame right in right-flank profile. Streamlined silver-bronze body, a forked tail, and a small copper-colored patch of scales behind the gill. Natural fish anatomy, no clothing or props, flat 2D storybook design., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing RIGHT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nhanh_tri_nam_gia_chet",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "nhanh_tri",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: nam_gia_chet. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "mac_ke",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult rohu in a natural horizontal swimming posture, facing frame left in left-flank profile. Streamlined silver-bronze body, a forked tail, and a small dark smudge of scales at the base of the tail. Natural fish anatomy, no clothing or props, flat 2D storybook design., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), three-quarter view facing LEFT, MOUTH CLOSED, eyes open. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "duoi_ho",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Flat 2D underwater background for a rural Indian freshwater lake, with soft late-afternoon light filtering down, reed roots along the outer edges, and open blue-green water above a sandy lakebed. Leave the lower center unobstructed for fish sprites. No characters or text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "tui_luoi",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Flat 2D waterline background beside a muddy bank of a rural Indian lake in morning light. The wet mesh of a partly raised fishing net curves along the bottom and side edges, framing an unobstructed pocket at lower center for the fish sprite. The mesh recedes toward the bank in the background, with a thin strip of foreground water below. No characters or text. Flat cartoon background art with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "lo_xa",
+    "nhanh_tri",
+    "mac_ke"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame underwater view of a broad freshwater lake in rural India, in a flat 2D storybook style. In the foreground, Lo Xa with pale dorsal scales swims toward frame left, Nhanh Tri with a small copper-colored patch behind the gill faces frame right, and Mac Ke with a dark smudge at the tail base faces frame left. All three are the same adult rohu body type and sex, with matching natural features and neutral expressions. Sunlight filters through the surface onto a sandy lakebed, with reed roots in the background. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "lo_xa",
+    "nhanh_tri",
+    "mac_ke"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame waterline view of a rural Indian lake. In the far right background, two fishers in simple cotton dhotis talk beside a bundled net on the earthen bank. In the underwater foreground, Lo Xa, marked by pale dorsal scales, leads toward a reed-lined opening at frame left, showing its left flank; Nhanh Tri, with copper scales behind the gill, and Mac Ke, with a dark tail-base smudge, hover just behind and watch. All three match the same adult rohu body type and sex, with natural neutral expressions. Warm late-afternoon light, flat 2D storybook illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "lo_xa"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame underwater view of a narrow, reed-lined channel leading out of the rural Indian lake. Lo Xa, the only fish in view, swims toward frame left, with its visible left flank close to the viewer and its pale dorsal scales catching the last afternoon light. The broad lake recedes into the right background between submerged roots. Flat 2D storybook illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nhanh_tri",
+    "mac_ke"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame dawn view at the waterline of the same rural Indian lake. Two fishers in cotton dhotis stand on the upper-right background bank, drawing in the edge of a cast net. The net closes around the whole shoal in the underwater foreground. Nhanh Tri, marked by copper scales behind the gill, and Mac Ke, marked by a dark smudge at the tail base, are recognizable inside the net. The rest of the shoal matches their adult rohu body type, sex and natural neutral features, varying only slightly in size or scale tint. Flat 2D storybook illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c08",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nhanh_tri"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame close view of the muddy shore of a rural Indian lake in morning light. A crouching fisher in a cotton dhoti finishes setting the limp Nhanh Tri on a low shelf of wet mud at frame left. The fish lies on its side, head toward frame right, with its right flank turned up toward the viewer and the small copper patch behind the gill visible. Open lake water is immediately beside the fish in the lower-right foreground; the second fisher and the gathered net are farther back. Flat 2D storybook illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c09",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nhanh_tri"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame close view at the same lakeshore. Nhanh Tri whips its tail and makes a bright splash as it slips into open water in the lower-right foreground. Its head points toward frame right and the copper patch behind the gill is visible on the right flank nearest the viewer. The wet mud shelf falls away to frame left, and the fishers remain on the bank in the background. Flat 2D storybook illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c10",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "mac_ke"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame view of the immediate aftermath on the rural Indian lakeshore, without blood or visible injury. In the lower-left foreground, Mac Ke faces frame left and lies motionless in the wet net, its snout caught in a mesh opening and the dark smudge at its tail base visible on the left flank. Droplets on the taut mesh catch the morning light. In the background, a fisher in a simple cotton dhoti holds a lowered wooden stick beside the gathered catch. Flat 2D storybook illustration, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Trong một hồ lớn có ba con cá: Lo Xa, Nhanh Trí và Mặc Kệ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Nghe người đánh cá bảo nhau mai đến thả lưới, Lo Xa rủ hai bạn sang hồ khác.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Nhanh Trí đáp:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "nhanh_tri",
+   "text": "Tôi ở đây lâu rồi.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.04,
+    "toc_do": 0.96,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "nhanh_tri",
+   "text": "Họ đến thì tôi tính.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.04,
+    "toc_do": 0.96,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Mặc Kệ bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "mac_ke",
+   "text": "Chưa chắc họ đến.",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "mac_ke",
+   "text": "Chẳng lẽ vì mấy lời ấy mà bỏ hồ quê?",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Lo Xa đi một mình.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Hôm sau, người đánh cá quăng lưới, bắt gọn cả đàn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Nhanh Trí giả chết.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Tưởng nó chết thật, họ nhấc nó đặt lên bờ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Nó quẫy xuống nước, thoát.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Mặc Kệ chúi đầu vào mắt lưới, vùng vẫy, bị họ lấy gậy đập chết.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Chuẩn bị sớm giữ lại những lựa chọn mà sự cố có thể lấy mất. Trong quản trị rủi ro, chuẩn bị trước là chừa đường lui; đợi có chuyện mới xoay xở là đánh cược vào cơ may thoát được. Mặc kệ dấu hiệu thì khi chuyện xảy ra, cái giá vẫn phải trả.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Việc gì đã có dấu hiệu bất ổn mà ta vẫn đợi có chuyện mới tính?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

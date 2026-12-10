@@ -1,0 +1,378 @@
+{
+ "ten": "Ba con cá",
+ "toc_do": 1,
+ "nv": {
+  "lo_xa": {
+   "thuong": [
+    "lo_xa",
+    null,
+    null
+   ]
+  },
+  "nhanh_tri": {
+   "thuong": [
+    "nhanh_tri",
+    null,
+    null
+   ],
+   "nam_gia_chet": [
+    "nhanh_tri_nam_gia_chet",
+    null,
+    null
+   ]
+  },
+  "mac_ke": {
+   "thuong": [
+    "mac_ke",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Trong một hồ lớn có ba con cá: Lo Xa, Nhanh Trí và Mặc Kệ."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Nghe người đánh cá bảo nhau mai đến thả lưới, Lo Xa rủ hai bạn sang hồ khác."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Nhanh Trí đáp:"
+  },
+  "l04": {
+   "ai": "nhanh_tri",
+   "chu": "Tôi ở đây lâu rồi."
+  },
+  "l05": {
+   "ai": "nhanh_tri",
+   "chu": "Họ đến thì tôi tính."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Mặc Kệ bảo:"
+  },
+  "l07": {
+   "ai": "mac_ke",
+   "chu": "Chưa chắc họ đến."
+  },
+  "l08": {
+   "ai": "mac_ke",
+   "chu": "Chẳng lẽ vì mấy lời ấy mà bỏ hồ quê?"
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Lo Xa đi một mình."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Hôm sau, người đánh cá quăng lưới, bắt gọn cả đàn."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Nhanh Trí giả chết."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Tưởng nó chết thật, họ nhấc nó đặt lên bờ."
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Nó quẫy xuống nước, thoát."
+  },
+  "l14": {
+   "ai": "ke",
+   "chu": "Mặc Kệ chúi đầu vào mắt lưới, vùng vẫy, bị họ lấy gậy đập chết."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l02"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "duoi_ho",
+   "loi": [
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "nhanh_tri",
+     "x": 560,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "gat_dau",
+       "tre": 0.7
+      }
+     ]
+    },
+    {
+     "id": "lo_xa",
+     "x": 1000,
+     "h": 600,
+     "huong": "trai",
+     "dong": []
+    },
+    {
+     "id": "mac_ke",
+     "x": 1440,
+     "h": 600,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "duoi_ho",
+   "loi": [
+    "l06",
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "mac_ke",
+     "x": 560,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "lac_dau",
+       "tre": 0.3
+      }
+     ]
+    },
+    {
+     "id": "nhanh_tri",
+     "x": 1000,
+     "h": 600,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "lo_xa",
+     "x": 1440,
+     "h": 600,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "tui_luoi",
+   "loi": [
+    "l11"
+   ],
+   "nv": [
+    {
+     "id": "nhanh_tri",
+     "x": 960,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l11",
+       "kieu": "cui",
+       "tre": 0.6
+      }
+     ],
+     "bieu": "nam_gia_chet"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c08",
+   "loi": [
+    "l12"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c09",
+   "loi": [
+    "l13"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c10",
+   "loi": [
+    "l14"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "mo_dau": {
+  "loi": "l08"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Chuẩn bị sớm giữ lại những lựa chọn mà sự cố có thể lấy mất.",
+  "doan": "Trong quản trị rủi ro, chuẩn bị trước là chừa đường lui; đợi có chuyện mới xoay xở là đánh cược vào cơ may thoát được. Mặc kệ dấu hiệu thì khi chuyện xảy ra, cái giá vẫn phải trả.",
+  "lien_he": "Liên hệ quản trị: quản trị rủi ro — Risk management (ISO 31000)",
+  "hoi": "Việc gì đã có dấu hiệu bất ổn mà ta vẫn đợi có chuyện mới tính?",
+  "khai_niem": "quản trị rủi ro",
+  "ban_do": {
+   "vi": "V4",
+   "nhan": "Vòng vận hành 4/5 · Kiểm soát kết quả",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

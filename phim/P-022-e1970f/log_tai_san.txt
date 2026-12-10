@@ -1,0 +1,31 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-022-e1970f/tai_san/lo_xa.png 21.2s {"input_tokens":263,"input_tokens_details":{"image_tokens":0,"text_tokens":263},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1712}
+tạo phim/P-022-e1970f/tai_san/nhanh_tri.png 15.7s {"input_tokens":263,"input_tokens_details":{"image_tokens":0,"text_tokens":263},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1712}
+tạo phim/P-022-e1970f/tai_san/nhanh_tri_nam_gia_chet.png 14.9s {"input_tokens":1220,"input_tokens_details":{"image_tokens":1024,"text_tokens":196},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2669}
+tạo phim/P-022-e1970f/tai_san/mac_ke.png 16.7s {"input_tokens":265,"input_tokens_details":{"image_tokens":0,"text_tokens":265},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1714}
+tạo phim/P-022-e1970f/tai_san/duoi_ho.png 15.5s {"input_tokens":226,"input_tokens_details":{"image_tokens":0,"text_tokens":226},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1358}
+tạo phim/P-022-e1970f/tai_san/tui_luoi.png 17.9s {"input_tokens":246,"input_tokens_details":{"image_tokens":0,"text_tokens":246},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1378}
+tạo phim/P-022-e1970f/tai_san/c01.png 22.5s {"input_tokens":3414,"input_tokens_details":{"image_tokens":3072,"text_tokens":342},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4546}
+tạo phim/P-022-e1970f/tai_san/c02.png 31.1s {"input_tokens":3430,"input_tokens_details":{"image_tokens":3072,"text_tokens":358},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4562}
+tạo phim/P-022-e1970f/tai_san/c05.png 21.6s {"input_tokens":1308,"input_tokens_details":{"image_tokens":1024,"text_tokens":284},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2440}
+tạo phim/P-022-e1970f/tai_san/c06.png 25.7s {"input_tokens":2392,"input_tokens_details":{"image_tokens":2048,"text_tokens":344},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3524}
+tạo phim/P-022-e1970f/tai_san/c08.png 52.7s {"input_tokens":1344,"input_tokens_details":{"image_tokens":1024,"text_tokens":320},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2476}
+tạo phim/P-022-e1970f/tai_san/c09.png 25.1s {"input_tokens":1323,"input_tokens_details":{"image_tokens":1024,"text_tokens":299},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2455}
+tạo phim/P-022-e1970f/tai_san/c10.png 25.7s {"input_tokens":1338,"input_tokens_details":{"image_tokens":1024,"text_tokens":314},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2470}
+giọng phim/P-022-e1970f/tai_san/l01.wav Achird
+giọng phim/P-022-e1970f/tai_san/l02.wav Achird
+giọng phim/P-022-e1970f/tai_san/l03.wav Achird
+giọng phim/P-022-e1970f/tai_san/l04.wav Despina
+giọng phim/P-022-e1970f/tai_san/l05.wav Despina
+giọng phim/P-022-e1970f/tai_san/l06.wav Achird
+giọng phim/P-022-e1970f/tai_san/l07.wav Schedar
+giọng phim/P-022-e1970f/tai_san/l08.wav Schedar
+giọng phim/P-022-e1970f/tai_san/l09.wav Achird
+giọng phim/P-022-e1970f/tai_san/l10.wav Achird
+giọng phim/P-022-e1970f/tai_san/l11.wav Achird
+giọng phim/P-022-e1970f/tai_san/l12.wav Achird
+giọng phim/P-022-e1970f/tai_san/l13.wav Achird
+giọng phim/P-022-e1970f/tai_san/l14.wav Achird
+giọng phim/P-022-e1970f/tai_san/t01.wav Rasalgethi
+giọng phim/P-022-e1970f/tai_san/t02.wav Rasalgethi

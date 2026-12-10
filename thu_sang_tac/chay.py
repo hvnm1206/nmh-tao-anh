@@ -52,8 +52,18 @@ def goi(he_thong, nguoi_dung):
             "messages": [{"role": "system", "content": he_thong}, {"role": "user", "content": nguoi_dung}]}
     req = urllib.request.Request("https://api.openai.com/v1/chat/completions", json.dumps(body).encode(),
                                  {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        d = json.loads(r.read())
+    import time, urllib.error
+    for thu in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                d = json.loads(r.read())
+            break
+        except urllib.error.HTTPError as e:
+            loi = e.read().decode()[:300]
+            print("OpenAI", e.code, loi, flush=True)
+            if e.code != 429 or "insufficient_quota" in loi or thu == 3:
+                raise SystemExit(f"Dừng: OpenAI {e.code}")
+            time.sleep(20 * (thu + 1))
     u = d.get("usage", {})
     chi += u.get("prompt_tokens", 0) / 1e6 * GIA_VAO + u.get("completion_tokens", 0) / 1e6 * GIA_RA
     return json.loads(d["choices"][0]["message"]["content"])

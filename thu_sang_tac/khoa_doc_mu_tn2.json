@@ -1,0 +1,47 @@
+{
+ "N01": {
+  "ten": "Dây buộc thúng",
+  "may_dat": false,
+  "diem": 82
+ },
+ "N02": {
+  "ten": "Bờ đất thủng",
+  "may_dat": true,
+  "diem": 90
+ },
+ "N03": {
+  "ten": "Bao khoai lên dốc",
+  "may_dat": true,
+  "diem": 94
+ },
+ "N04": {
+  "ten": "Mái chòi của Mèo",
+  "may_dat": true,
+  "diem": 96
+ },
+ "N05": {
+  "ten": "Bông hoa thêu dở",
+  "may_dat": true,
+  "diem": 94
+ },
+ "N06": {
+  "ten": "Nồi chè mặn",
+  "may_dat": true,
+  "diem": 95
+ },
+ "N07": {
+  "ten": "Nan rào gãy",
+  "may_dat": true,
+  "diem": 97
+ },
+ "N08": {
+  "ten": "Mớ rau ở chợ cũ",
+  "may_dat": true,
+  "diem": 95
+ },
+ "N09": {
+  "ten": "Cái trống đầu xóm",
+  "may_dat": true,
+  "diem": 92
+ }
+}

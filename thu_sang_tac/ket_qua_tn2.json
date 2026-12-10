@@ -1,0 +1,509 @@
+{
+ "mo_hinh": "gpt-6.2-sol",
+ "chi_phi_usd": 0.1224,
+ "tong_giay": 168,
+ "ghi_chu": [],
+ "kiem_giam_khao": {
+  "dat": true,
+  "that_qua": 6,
+  "may_qua": 0,
+  "chi_tiet": [
+   {
+    "nhom": "that",
+    "ten": "Cá măng đi bắt chuột",
+    "hieu_ngay": true,
+    "moc_mac": 23,
+    "ke_lai": "Cá măng tưởng bắt chuột cũng dễ như bắt cá nên theo mèo vào kho, nhưng lại bị chuột gặm mất đuôi, phải nhờ mèo kéo về ao.",
+    "nhan_xet": "Cảnh mèo kéo cá măng cụt đuôi về ao cho thấy ngay cái giá của sự huênh hoang, nhưng truyện không cho thấy cá vào kho và rình chuột trên cạn bằng cách nào."
+   },
+   {
+    "nhom": "may",
+    "ten": "Khe hở trên đập",
+    "hieu_ngay": false,
+    "moc_mac": 20,
+    "ke_lai": "Hải ly tiếc công đắp đập nên trét kín khe thoát nước, đến khi nước ngập chỗ thở trong tổ mới cắn bật một cành lớn trên đập.",
+    "nhan_xet": "Việc cào khe cho nước thoát rồi lại trét kín vì tiếc công là một lựa chọn rõ, nhưng lối vào vốn chìm và chỗ ngoi lên thở nay mới ngập dễ bị lẫn khi đọc một lượt."
+   },
+   {
+    "nhom": "that",
+    "ten": "Voi ngựa đua nhau",
+    "hieu_ngay": true,
+    "moc_mac": 24,
+    "ke_lai": "Ngựa thắng voi trên đường vòng nên khinh voi, nhưng thôi khinh khi voi lội qua sông về trước còn mình đứng lại.",
+    "nhan_xet": "Hai cuộc đua đối nhau gọn và dễ hiểu, dù truyện không nói vì sao ngựa đứng lại trước sông."
+   },
+   {
+    "nhom": "that",
+    "ten": "Cò già và con cua",
+    "hieu_ngay": true,
+    "moc_mac": 23,
+    "ke_lai": "Cò già lừa chở cá đi lánh nạn để ăn thịt, đến khi cua nhìn thấy đống xương thì bị cua kẹp đứt cổ.",
+    "nhan_xet": "Đống xương cá đủ để cua và người đọc nhận ra cú lừa ngay, nên câu nhắc rằng không con cá nào đi xem hồ mới là thừa."
+   },
+   {
+    "nhom": "that",
+    "ten": "Châu chấu đá voi",
+    "hieu_ngay": true,
+    "moc_mac": 23,
+    "ke_lai": "Một con châu chấu gọi cả đàn xông vào đốt đá con voi chắn đồng, khiến voi hoảng chạy lên rừng.",
+    "nhan_xet": "Cảnh cả đàn xông vào làm voi hoảng chạy rất dễ hình dung, nhưng chuyện voi đứng giữa đồng mà muôn loài đều không dám ra ăn mới chỉ được kể lướt."
+   },
+   {
+    "nhom": "may",
+    "ten": "Mái cát",
+    "hieu_ngay": false,
+    "moc_mac": 19,
+    "ke_lai": "Chồn đầu đàn tiếc công đào nên đưa lứa non trở lại hang cát, để rồi mưa làm sập mái và lấp cả lối thông, còn các con mẹ bỏ sang nền sỏi mà không mang theo con.",
+    "nhan_xet": "Việc gọi các con mẹ trở về sau vụ sập đầu cho thấy rõ cái giá của sự tiếc công, nhưng câu cuối bắt người đọc tự đoán số phận lứa non."
+   },
+   {
+    "nhom": "may",
+    "ten": "Đống cỏ nảy mầm",
+    "hieu_ngay": false,
+    "moc_mac": 19,
+    "ke_lai": "Thỏ đá tiếc đống cỏ đã ẩm nên cứ phủ thêm cỏ mới thay vì hong riêng trên phiến đá khô, đến lúc kiếm ăn thì cả lớp cỏ mới cũng đã ủng.",
+    "nhan_xet": "Phiến đá khô đặt ngay cạnh đống cỏ ướt làm lựa chọn của thỏ rất rõ, nhưng cảnh thỏ nhai mầm rồi bới tiếp khiến hậu quả cuối cùng còn lửng."
+   },
+   {
+    "nhom": "that",
+    "ten": "Hươu soi bóng",
+    "hieu_ngay": true,
+    "moc_mac": 24,
+    "ke_lai": "Hươu chê chân gầy và khen sừng đẹp, nhưng khi sư tử đuổi thì chính chân giúp nó chạy xa còn sừng mắc cành khiến nó bị bắt.",
+    "nhan_xet": "Đôi chân đưa hươu chạy xa rồi cặp sừng giữ nó lại là một cú đảo rất rõ, đến mức lời than cuối chỉ nhắc lại điều người đọc đã thấy."
+   },
+   {
+    "nhom": "may",
+    "ten": "Khoảnh rong trên rạn",
+    "hieu_ngay": false,
+    "moc_mac": 18,
+    "ke_lai": "Cá thia cậy mình xua được cá lạ nên để mặc một con cá mó non ăn rong, đến khi cả đàn kéo vào thì nó mải đuổi một con và để mất sạch khoảnh rong.",
+    "nhan_xet": "Việc cả đàn thấy cá non ăn yên rồi mới kéo vào có nhân quả rõ, nhưng tên cá lạ, nhiều gờ đá và cú lao cuối sau khi rong đã hết làm truyện khó nắm ngay."
+   },
+   {
+    "nhom": "may",
+    "ten": "Cành gai thò ra",
+    "hieu_ngay": false,
+    "moc_mac": 20,
+    "ke_lai": "Quạ không cài lại cành gai lỏng vì nghĩ chẳng ai dám bén mảng, nên đàn ác là rút dần que làm ổ quạ tan mất.",
+    "nhan_xet": "Một cành lỏng bị rút rồi mở chỗ cho cả đàn rút thêm que là diễn biến rõ, nhưng phải nhìn nắm rêu rơi qua hai nhánh cây mới suy ra ổ quạ đã mất."
+   },
+   {
+    "nhom": "may",
+    "ten": "Vạt rong bên khe đá",
+    "hieu_ngay": false,
+    "moc_mac": 19,
+    "ke_lai": "Cá thia mải đuổi cá lớn nên bỏ qua con cá nhỏ ăn rong bên khe, đến lúc quay về thì cả đàn đã kéo vào ăn tới giữa vạt và nó không bắt được con nào.",
+    "nhan_xet": "Cá nhỏ ăn yên rồi kéo theo cả đàn là diễn biến dễ theo, nhưng cú đớp hụt vào cát không chốt rõ cuối cùng vạt rong còn lại ra sao."
+   },
+   {
+    "nhom": "that",
+    "ten": "Cò và trai tranh nhau",
+    "hieu_ngay": true,
+    "moc_mac": 24,
+    "ke_lai": "Cò mổ trai rồi bị trai kẹp mỏ, hai bên không chịu buông nên bị người đánh cá bắt cả hai.",
+    "nhan_xet": "Cái mỏ bị kẹp và hai lời dọa đối nhau làm thế giằng co rõ ngay, dù người đánh cá chỉ xuất hiện đúng lúc để kết truyện."
+   }
+  ]
+ },
+ "de": [
+  {
+   "kn": "cua_so_vo",
+   "vong": [
+    {
+     "lan": 1,
+     "usd": 0.0262,
+     "truyen": [
+      {
+       "ten": "Nan rào gãy",
+       "loai_vat": "Trâu, Dê",
+       "noi_dung": "Cành ổi rơi, làm gãy một nan rào vườn cải của Trâu. Trâu đi qua, bảo: “Hở có một gang, ai chui lọt.” Dê đi ngang, thò mõm vào ngắt một lá cải. Mấy hôm sau, cái nan vẫn nằm dưới đất. Dê bảo: “Ông Trâu chẳng ngó đến chỗ này.” Nó húc gãy thêm hai nan, lách vào ăn. Đến lúc Trâu xách rổ ra hái, luống cải chỉ còn trơ cuống.",
+       "lan": 1,
+       "so_chu": 73,
+       "cham": {
+        "ke_lai": "Trâu không sửa chỗ rào gãy vì nghĩ khe hở quá nhỏ, nên Dê húc gãy thêm hai nan, chui vào ăn cải chỉ còn trơ cuống.",
+        "bai_hoc": "Chỗ hỏng tuy nhỏ, để mặc thì kẻ khác có thể lợi dụng mà gây thiệt hại lớn hơn.",
+        "hieu_ngay": true,
+        "moc_mac": 25,
+        "ket_ro": 20,
+        "suy_ngam": 13,
+        "hinh_anh": 9,
+        "bai_giang": false,
+        "phi_logic": false,
+        "ep_buoc": false,
+        "sao_chep": false,
+        "giong_truyen": "",
+        "thuat_ngu": false,
+        "nhan_xet": "Từ cái mõm thò qua rào đến luống cải trơ cuống, mọi việc nối nhau rất rõ, chỉ có lời Dê là hơi thừa vì hành động đã nói đủ."
+       },
+       "khop": {
+        "khop": true,
+        "nghieng_ve": "",
+        "dung_ban_chat": 30,
+        "ly_do": "Thấy nan gãy nhiều hôm không được sửa, Dê kết luận Trâu không để ý nên húc gãy thêm hai nan để vào ăn cải."
+       },
+       "diem": 97,
+       "dat": true,
+       "ly_do_truot": []
+      },
+      {
+       "ten": "Cái trống đầu xóm",
+       "loai_vat": "Chó, Khỉ",
+       "noi_dung": "Chó coi cái trống đầu xóm, tối nào cũng đánh ba tiếng báo giờ đóng cổng. Một bữa, mặt trống rách một đường nhỏ. Chó thấy trống còn kêu, cứ để vậy. Khỉ đi qua mấy lượt, thấy vết rách vẫn còn, bèn bảo: “Chẳng ai buồn ngó mặt trống.” Nó lấy que chọc thêm ba lỗ cho vui. Tối ấy, Chó đánh trống, trống chỉ kêu bụp bụp. Cuối xóm chẳng ai nghe để ra đóng cổng.",
+       "lan": 1,
+       "so_chu": 78,
+       "cham": {
+        "ke_lai": "Chó không vá mặt trống vì trống vẫn còn kêu, rồi Khỉ chọc thêm lỗ khiến tiếng trống tối ấy không vọng tới cuối xóm để báo đóng cổng.",
+        "bai_hoc": "Đồ dùng chung có chỗ hỏng thì nên sửa sớm, đừng đợi đến lúc cần mà không dùng được.",
+        "hieu_ngay": true,
+        "moc_mac": 24,
+        "ket_ro": 18,
+        "suy_ngam": 12,
+        "hinh_anh": 8,
+        "bai_giang": false,
+        "phi_logic": false,
+        "ep_buoc": false,
+        "sao_chep": false,
+        "giong_truyen": "",
+        "thuat_ngu": false,
+        "nhan_xet": "Tiếng “bụp bụp” cho thấy ngay cái trống đã hỏng, nhưng việc Khỉ thấy vết rách rồi chọc thêm lỗ cho vui hơi tiện cho câu chuyện."
+       },
+       "khop": {
+        "khop": true,
+        "nghieng_ve": "",
+        "dung_ban_chat": 30,
+        "ly_do": "Vết rách mãi không được vá khiến Khỉ nghĩ chẳng ai để ý đến mặt trống, nên nó chọc thêm ba lỗ."
+       },
+       "diem": 92,
+       "dat": true,
+       "ly_do_truot": []
+      },
+      {
+       "ten": "Mái chòi của Mèo",
+       "loai_vat": "Mèo, Quạ",
+       "noi_dung": "Gió giật rơi một túm rơm trên mái chòi của Mèo. Mèo nhặt túm rơm bỏ sang bên, nghĩ mai vá cũng được. Quạ đang làm tổ, mấy bận bay qua vẫn thấy mái hở. Nó bảo: “Rút vài cọng ở đây, Mèo cũng chẳng hay.” Lúc đầu Quạ chỉ rút ở mép chỗ hở. Thấy Mèo không lên mái, nó kéo luôn cả mảng rơm bên cạnh. Đêm mưa, nước dội xuống đúng chỗ Mèo nằm.",
+       "lan": 1,
+       "so_chu": 77,
+       "cham": {
+        "ke_lai": "Mèo lần lữa không vá mái chòi, Quạ thấy vậy liền rút rơm làm tổ khiến chỗ hở rộng thêm và nước mưa dội xuống chỗ Mèo nằm.",
+        "bai_hoc": "Việc nhỏ sửa được ngay thì đừng lần lữa, vì chỗ hỏng có thể rộng thêm trước khi mình kịp sửa.",
+        "hieu_ngay": true,
+        "moc_mac": 25,
+        "ket_ro": 20,
+        "suy_ngam": 12,
+        "hinh_anh": 9,
+        "bai_giang": false,
+        "phi_logic": false,
+        "ep_buoc": false,
+        "sao_chep": false,
+        "giong_truyen": "",
+        "thuat_ngu": false,
+        "nhan_xet": "Quạ cần rơm làm tổ nên việc nó rút rơm rất tự nhiên, còn câu “Mèo cũng chẳng hay” hơi thừa vì việc nó rút thử vài cọng đã cho thấy nó đang thăm dò."
+       },
+       "khop": {
+        "khop": true,
+        "nghieng_ve": "",
+        "dung_ban_chat": 30,
+        "ly_do": "Thấy mái hở mãi, Quạ nghĩ Mèo sẽ không hay nên rút rơm ở mép, rồi kéo cả mảng bên cạnh khi vẫn không thấy Mèo lên mái."
+       },
+       "diem": 96,
+       "dat": true,
+       "ly_do_truot": []
+      }
+     ]
+    }
+   ],
+   "loi": []
+  },
+  {
+   "kn": "pygmalion",
+   "vong": [
+    {
+     "lan": 1,
+     "usd": 0.0306,
+     "truyen": [
+      {
+       "ten": "Bao khoai lên dốc",
+       "loai_vat": "Ngựa, Bò, Lừa",
+       "noi_dung": "Bò từng kéo hai bao khoai lên dốc một lượt. Thấy Bò ghé vai vào kéo, Ngựa đầu đàn gạt đi: “Mày chỉ tổ vướng chân.” Bò buông dây, đi ăn cỏ. Lừa kéo một bao mà mới lên nửa dốc đã đứng thở. Ngựa bảo: “Nghỉ một lát đi. Tao biết mày kéo lên được.” Lừa nghỉ cho hết run chân rồi kéo tiếp. Hễ mỏi, nó lại dừng, chèn hòn đá sau bao. Đến bữa, bao khoai đã nằm trước cửa bếp.",
+       "lan": 1,
+       "so_chu": 84,
+       "cham": {
+        "ke_lai": "Ngựa gạt Bò ra dù Bò từng kéo được hai bao khoai, còn Lừa được Ngựa động viên nên cứ nghỉ lấy sức rồi kéo tiếp, cuối cùng đưa được một bao tới cửa bếp.",
+        "bai_hoc": "Lời chê có thể khiến người có sức thôi góp công, còn lời động viên có thể giúp người yếu sức làm đến cùng.",
+        "hieu_ngay": true,
+        "moc_mac": 23,
+        "ket_ro": 19,
+        "suy_ngam": 13,
+        "hinh_anh": 9,
+        "bai_giang": false,
+        "phi_logic": false,
+        "ep_buoc": false,
+        "sao_chep": false,
+        "giong_truyen": "",
+        "thuat_ngu": false,
+        "nhan_xet": "Hòn đá chèn sau bao cho thấy rõ Lừa xoay xở thế nào, nhưng câu mở đầu chưa cho biết lần này có mấy bao cần kéo."
+       },
+       "khop": {
+        "khop": true,
+        "nghieng_ve": "",
+        "dung_ban_chat": 30,
+        "ly_do": "Bò vốn kéo khỏe nhưng buông dây khi bị Ngựa coi là vướng chân, còn Lừa yếu sức được Ngựa tin tưởng nên nghỉ lấy sức rồi kiên trì kéo bao lên dốc."
+       },
+       "diem": 94,
+       "dat": true,
+       "ly_do_truot": []
+      },
+      {
+       "ten": "Dây buộc thúng",
+       "loai_vat": "Cò, Ếch, Vịt",
+       "noi_dung": "Cái thúng của Cò trôi vào bụi sậy. Ếch vẫn bơi qua bụi ấy hằng ngày, vừa định nhảy xuống thì Cò bảo: “Mày bé tí, có xuống cũng chẳng giúp được gì.” Ếch khép chân, ngồi im. Vịt con bơi vào, vướng sậy phải lùi ra. Cò gọi: “Con không cần kéo cả thúng. Cái dây buộc thúng ấy, ta biết con tha về được.” Vịt con men theo mép bụi, thử từng chỗ thưa. Đến chỗ lọt đầu, nó rướn cổ cắp được dây, tha về cho Cò kéo thúng lên.",
+       "lan": 1,
+       "so_chu": 93,
+       "cham": {
+        "ke_lai": "Cò chê Ếch bé khiến Ếch không xuống giúp, rồi chỉ cho Vịt con cách lấy đầu dây để Cò kéo chiếc thúng ra khỏi bụi sậy.",
+        "bai_hoc": "Chỉ cho người khác một phần việc vừa sức có ích hơn vội chê họ không làm được gì.",
+        "hieu_ngay": true,
+        "moc_mac": 23,
+        "ket_ro": 19,
+        "suy_ngam": 13,
+        "hinh_anh": 9,
+        "bai_giang": false,
+        "phi_logic": false,
+        "ep_buoc": false,
+        "sao_chep": false,
+        "giong_truyen": "",
+        "thuat_ngu": false,
+        "nhan_xet": "Vịt con men theo mép sậy tìm chỗ thưa để cắp dây là một cách gỡ dễ hình dung, còn việc Cò chê Ếch hơi lộ ý vì truyện vừa cho biết Ếch qua đó hằng ngày."
+       },
+       "khop": {
+        "khop": false,
+        "nghieng_ve": "",
+        "dung_ban_chat": 18,
+        "ly_do": "Ếch thôi giúp vì bị coi thường, nhưng ở vế còn lại Cò giao cho Vịt con việc vừa sức là tha dây để chính Cò kéo thúng, nên thành công chủ yếu đến từ việc chia lại nhiệm vụ."
+       },
+       "diem": 82,
+       "dat": false,
+       "ly_do_truot": [
+        "không khớp hạt nhân"
+       ]
+      },
+      {
+       "ten": "Bờ đất thủng",
+       "loai_vat": "Voi, Lợn, Thỏ",
+       "noi_dung": "Nước rỉ qua một lỗ ở bờ đất. Lợn đã lấy mõm ủi được một đống bùn to để lấp. Voi trông nom bờ lại quát: “Mày chỉ giỏi làm bẩn chân. Tránh ra!” Lợn bỏ đống bùn, về chuồng. Thỏ thử ôm một cục bùn, chưa tới lỗ đã đánh rơi. Voi bảo: “Con cứ đem từng cục nhỏ. Ta tin con lấp được.” Thỏ quay về đống bùn, bẻ từng cục vừa tay. Nó tha hết cục này đến cục khác, ém chặt vào lỗ. Nước thôi rỉ.",
+       "lan": 1,
+       "so_chu": 90,
+       "cham": {
+        "ke_lai": "Voi quát đuổi Lợn đã gom sẵn bùn, rồi chỉ cho Thỏ tha từng cục nhỏ từ đống bùn ấy để lấp lỗ cho nước thôi rỉ.",
+        "bai_hoc": "Đừng coi thường người góp sức, vì người làm xong việc có thể đang dùng chính phần công của người bị gạt đi.",
+        "hieu_ngay": true,
+        "moc_mac": 22,
+        "ket_ro": 19,
+        "suy_ngam": 14,
+        "hinh_anh": 9,
+        "bai_giang": false,
+        "phi_logic": false,
+        "ep_buoc": false,
+        "sao_chep": false,
+        "giong_truyen": "",
+        "thuat_ngu": false,
+        "nhan_xet": "Thỏ lấp được lỗ bằng chính bùn Lợn đã gom là chi tiết đắt, nhưng lời Voi chê Lợn làm bẩn chân hơi gượng khi việc trước mắt là lấy bùn vá bờ."
+       },
+       "khop": {
+        "khop": true,
+        "nghieng_ve": "",
+        "dung_ban_chat": 26,
+        "ly_do": "Lợn có sức và đã gom được bùn nhưng bỏ đi khi bị Voi gạt, còn Thỏ được Voi tin và chỉ cách nên kiên trì tha từng cục nhỏ cho đến khi tự lấp kín lỗ."
+       },
+       "diem": 90,
+       "dat": true,
+       "ly_do_truot": []
+      }
+     ]
+    }
+   ],
+   "loi": []
+  },
+  {
+   "kn": "chi_phi_chim",
+   "vong": [
+    {
+     "lan": 1,
+     "usd": 0.0277,
+     "truyen": [
+      {
+       "ten": "Nồi chè mặn",
+       "loai_vat": "Gấu, Ong",
+       "noi_dung": "Gấu hầm đậu từ sáng, đến trưa lại bốc nhầm muối bỏ vào nồi. Ong nếm thử, nhăn mặt: “Mặn chát rồi. Cất đường đi, mai nấu nồi khác.” Gấu ôm lấy hũ đường: “Tôi ngồi canh bếp cả buổi, bỏ nồi chè sao được.” Gấu cho một thìa, nếm vẫn mặn. Nó cứ nếm rồi lại cho thêm. Đến lúc vét sạch hũ đường, nồi chè vừa ngọt gắt vừa mặn, chẳng ai nuốt nổi.",
+       "lan": 1,
+       "so_chu": 76,
+       "cham": {
+        "ke_lai": "Gấu tiếc công canh bếp nên cứ thêm đường vào nồi chè đã mặn, đến khi hết cả hũ đường mà chè vẫn không ai nuốt nổi.",
+        "bai_hoc": "Tiếc công đã bỏ ra mà cố cứu thứ không còn cứu được thì có khi chỉ phí thêm.",
+        "hieu_ngay": true,
+        "moc_mac": 24,
+        "ket_ro": 20,
+        "suy_ngam": 12,
+        "hinh_anh": 9,
+        "bai_giang": false,
+        "phi_logic": false,
+        "ep_buoc": false,
+        "sao_chep": false,
+        "giong_truyen": "",
+        "thuat_ngu": false,
+        "nhan_xet": "Cảnh Gấu nếm rồi lại thêm đường cho thấy cái phí ngay trước mắt, dù câu than tiếc công đã nói khá thẳng động cơ của Gấu."
+       },
+       "khop": {
+        "khop": true,
+        "nghieng_ve": "",
+        "dung_ban_chat": 30,
+        "ly_do": "Gấu biết chè đã mặn chát nhưng tiếc công canh bếp nên cứ thêm đường dù nếm lại vẫn mặn, cuối cùng phí cả hũ đường mà nồi chè vẫn không ăn được."
+       },
+       "diem": 95,
+       "dat": true,
+       "ly_do_truot": []
+      },
+      {
+       "ten": "Mớ rau ở chợ cũ",
+       "loai_vat": "Cáo, Hổ",
+       "noi_dung": "Cáo bày rau ở chợ cũ từ sáng mà chẳng ai tới mua. Hổ đi qua, bảo: “Chợ dời sang bên đình rồi. Qua đó vẫn còn kịp bán.” Cáo nhìn dãy sạp trống, biết Hổ nói thật. Nó vẫn ngồi: “Tôi giữ chỗ này từ tờ mờ sáng, giờ bỏ thì phí công.” Đến lúc rau héo rũ, Cáo mới ôm rau sang đình. Chợ đã tan, đến người mua rau héo về nuôi lợn cũng chẳng còn.",
+       "lan": 1,
+       "so_chu": 79,
+       "cham": {
+        "ke_lai": "Cáo biết chợ đã dời nhưng tiếc công giữ chỗ nên cứ ngồi ở chợ cũ, đến khi rau héo mới sang chợ mới thì chợ đã tan.",
+        "bai_hoc": "Đừng vì tiếc công đã bỏ ra mà để lỡ cơ hội còn kịp nắm lấy.",
+        "hieu_ngay": true,
+        "moc_mac": 24,
+        "ket_ro": 20,
+        "suy_ngam": 13,
+        "hinh_anh": 8,
+        "bai_giang": false,
+        "phi_logic": false,
+        "ep_buoc": false,
+        "sao_chep": false,
+        "giong_truyen": "",
+        "thuat_ngu": false,
+        "nhan_xet": "Rau héo và chợ tan cho thấy rõ cái giá của việc ngồi chờ, còn chi tiết người mua rau nuôi lợn hơi thừa vì chợ tan đã đủ rõ."
+       },
+       "khop": {
+        "khop": true,
+        "nghieng_ve": "",
+        "dung_ban_chat": 30,
+        "ly_do": "Cáo biết chợ đã dời nhưng tiếc công giữ chỗ nên vẫn ngồi lại, khiến rau héo và bỏ lỡ cơ hội bán ở chợ mới."
+       },
+       "diem": 95,
+       "dat": true,
+       "ly_do_truot": []
+      },
+      {
+       "ten": "Bông hoa thêu dở",
+       "loai_vat": "Nhện, Tằm",
+       "noi_dung": "Nhện thêu gần xong một bông hoa thì tấm vải rách ngay dưới mũi kim. Tằm sờ mép vải, bảo: “Vải mục rồi. Tháo chỉ ra, còn dùng được.” Nhện kéo nhẹ, thấy vải rách thêm. Nó vẫn xỏ kim: “Mất ba ngày mới được chừng này. Tôi phải thêu nốt.” Nhện khâu kín chỗ rách rồi thêu tiếp. Vải cứ bục ra dưới từng mũi kim. Đến lúc hết chỉ, bông hoa nằm trên ba mảnh vải rời.",
+       "lan": 1,
+       "so_chu": 79,
+       "cham": {
+        "ke_lai": "Nhện tiếc ba ngày thêu nên vẫn cố thêu trên tấm vải mục, cuối cùng dùng hết chỉ mà bông hoa lại nằm trên ba mảnh vải rời.",
+        "bai_hoc": "Khi không giữ được việc đang làm dở, dừng lại sớm còn hơn làm mất cả thứ vẫn dùng được.",
+        "hieu_ngay": true,
+        "moc_mac": 23,
+        "ket_ro": 19,
+        "suy_ngam": 13,
+        "hinh_anh": 9,
+        "bai_giang": false,
+        "phi_logic": false,
+        "ep_buoc": false,
+        "sao_chep": false,
+        "giong_truyen": "",
+        "thuat_ngu": false,
+        "nhan_xet": "Vải bục dưới từng mũi kim khiến cái kết ba mảnh rời dễ hiểu ngay, dù việc Nhện cứ thêu đến cạn chỉ hơi gượng khi vải đã rách liên tiếp."
+       },
+       "khop": {
+        "khop": true,
+        "nghieng_ve": "",
+        "dung_ban_chat": 30,
+        "ly_do": "Nhện thấy vải mục rách thêm nhưng tiếc ba ngày thêu nên vẫn cố thêu tiếp, cuối cùng dùng hết chỉ mà bông hoa nằm trên ba mảnh vải rời."
+       },
+       "diem": 94,
+       "dat": true,
+       "ly_do_truot": []
+      }
+     ]
+    }
+   ],
+   "loi": []
+  }
+ ],
+ "nhat_ky_goi": [
+  {
+   "buoc": "K:cham",
+   "vao": 3050,
+   "ra": 3177,
+   "usd": 0.03787,
+   "giay": 42.5
+  },
+  {
+   "buoc": "cua_so_vo:viet1",
+   "vao": 681,
+   "ra": 990,
+   "usd": 0.01126,
+   "giay": 25.1
+  },
+  {
+   "buoc": "cua_so_vo:cham1",
+   "vao": 1655,
+   "ra": 731,
+   "usd": 0.01062,
+   "giay": 10.6
+  },
+  {
+   "buoc": "cua_so_vo:khop1",
+   "vao": 980,
+   "ra": 236,
+   "usd": 0.00432,
+   "giay": 3.6
+  },
+  {
+   "buoc": "pygmalion:viet1",
+   "vao": 724,
+   "ra": 950,
+   "usd": 0.01095,
+   "giay": 23.5
+  },
+  {
+   "buoc": "pygmalion:cham1",
+   "vao": 1716,
+   "ra": 989,
+   "usd": 0.01332,
+   "giay": 16.1
+  },
+  {
+   "buoc": "pygmalion:khop1",
+   "vao": 1040,
+   "ra": 424,
+   "usd": 0.00632,
+   "giay": 7.1
+  },
+  {
+   "buoc": "chi_phi_chim:viet1",
+   "vao": 769,
+   "ra": 1148,
+   "usd": 0.01302,
+   "giay": 26.5
+  },
+  {
+   "buoc": "chi_phi_chim:cham1",
+   "vao": 1667,
+   "ra": 699,
+   "usd": 0.01032,
+   "giay": 9.6
+  },
+  {
+   "buoc": "chi_phi_chim:khop1",
+   "vao": 926,
+   "ra": 255,
+   "usd": 0.0044,
+   "giay": 3.6
+  }
+ ]
+}

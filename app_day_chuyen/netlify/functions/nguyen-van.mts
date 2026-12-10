@@ -1,7 +1,9 @@
 // Trả nguyên văn bản gốc của một truyện trong kho (để anh Hải đọc khi chọn truyện, và để kiểm tra nguồn).
 import { napNguyenVan, NV_MAP } from '../lib/ai.mts'
+import { napKhoSangTac } from '../lib/sang_tac.mts'
 export default async (req: Request) => {
   const id = new URL(req.url).searchParams.get('id') ?? ''
+  if (id.startsWith('st-')) await napKhoSangTac() // truyện sáng tác: nguyên văn chính là bản anh duyệt
   await napNguyenVan(id)
   const v = NV_MAP[id]
   if (new URL(req.url).searchParams.has('doc') && v) {

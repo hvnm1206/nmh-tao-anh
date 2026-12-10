@@ -11,6 +11,7 @@ const truyenCua = (id: string) => vangTheoKhaiNiem(id).filter((t) => !BO_TRUYEN.
 export const BO_TRUYEN = new Set<string>()
 void fetch('/api/bo-truyen').then((r) => r.json()).then((ds: string[]) => ds.forEach((x) => BO_TRUYEN.add(x))).catch(() => {})
 import { Nhan, NutChinh, NutPhu, TieuDe, Trong, di, the } from './chung'
+import { ManSangTac } from './SangTac'
 
 function useDuong() {
   const [d, setD] = useState(() => window.location.hash.slice(1) || '/')
@@ -25,6 +26,7 @@ function useDuong() {
 const MENU = [
   ['/', 'Tổng quan dây chuyền'],
   ['/dat-phim', 'Đặt phim'],
+  ['/sang-tac', 'Sáng tác'],
   ['/duyet', 'Duyệt'],
   ['/thu-vien', 'Thư viện'],
   ['/luat', 'Bộ luật'],
@@ -41,6 +43,7 @@ export default function App() {
     man = tap ? <ManTapChiTiet tap={tap} chon={Number(so) || tap.tram} /> : <Trong>Không tìm thấy tập.</Trong>
   } else if (duong === '/dat-phim') man = <ManDatPhim />
   else if (duong === '/duyet') man = <ManDuyet />
+  else if (duong === '/sang-tac') man = <ManSangTac />
   else if (duong === '/thu-vien') man = <ManThuVien />
   else if (duong === '/luat') man = <ManLuat />
   else man = <ManTongQuan />
@@ -244,7 +247,7 @@ function ManDatPhim() {
   const kn = timKhaiNiem(p.khai_niem)
   const cap = capCuaNguoiXem(p.nguoi_xem)
   const hop = KHAI_NIEM.filter((k) => !cap || k.cap.includes(cap)), khac = KHAI_NIEM.filter((k) => cap && !k.cap.includes(cap))
-  const nhomOpt = (ds: typeof KHAI_NIEM, them = '') => [...new Set(ds.map((k) => k.nhom))].map((nh) => <optgroup key={them + nh} label={them + nh}>{ds.filter((k) => k.nhom === nh).map((k) => <option key={k.id} value={k.id} disabled={!truyenCua(k.id).length}>{k.ten.charAt(0).toUpperCase() + k.ten.slice(1)}{truyenCua(k.id).length ? ` (${truyenCua(k.id).length} truyện gốc)` : ' (chưa có truyện gốc)'}</option>)}</optgroup>)
+  const nhomOpt = (ds: typeof KHAI_NIEM, them = '') => [...new Set(ds.map((k) => k.nhom))].map((nh) => <optgroup key={them + nh} label={them + nh}>{ds.filter((k) => k.nhom === nh).map((k) => <option key={k.id} value={k.id} disabled={!truyenCua(k.id).length}>{k.ten.charAt(0).toUpperCase() + k.ten.slice(1)}{truyenCua(k.id).length ? ` (${truyenCua(k.id).length} truyện)` : ' (chưa có truyện — có thể sáng tác)'}</option>)}</optgroup>)
   const o = 'mt-1 w-full rounded-lg border border-[var(--vien)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--nau)]'
   const dang = tapDo(useKho().tap)
   if (dang.length) return (
@@ -268,13 +271,13 @@ function ManDatPhim() {
             {khac.length > 0 && nhomOpt(khac, 'Cấp khác · ')}
           </select>
         </label>
-        {kn && <div className="rounded-lg bg-[#f6efe0] p-3 text-sm leading-6 text-[#4a2e14]"><b>{kn.goc}.</b> {kn.mo_ta}{kn.luu_y && <span className="italic"> Lưu ý: {kn.luu_y}</span>}{kn.he_thong && <div className="mt-1"><b>Hệ thống áp dụng:</b> {kn.he_thong}</div>}<div className="mt-2"><b>Truyện gốc máy sẽ đưa anh chọn:</b> {truyenCua(kn.id).map((t) => t.ten).join(' · ')}</div></div>}
+        {kn && <div className="rounded-lg bg-[#f6efe0] p-3 text-sm leading-6 text-[#4a2e14]"><b>{kn.goc}.</b> {kn.mo_ta}{kn.luu_y && <span className="italic"> Lưu ý: {kn.luu_y}</span>}{kn.he_thong && <div className="mt-1"><b>Hệ thống áp dụng:</b> {kn.he_thong}</div>}<div className="mt-2"><b>Truyện máy sẽ đưa anh chọn:</b> {truyenCua(kn.id).map((t) => t.loai === 'sang_tac' ? `${t.ten} (sáng tác)` : t.ten).join(' · ')}</div></div>}
         <label className="block text-sm font-semibold">Bối cảnh / vấn đề cụ thể (không bắt buộc)
           <textarea rows={3} className={o} value={p.nhu_cau} onChange={(e) => setP({ ...p, nhu_cau: e.target.value })} placeholder="Ví dụ: Tổ trưởng giao việc không nói mục đích, công nhân làm đúng lệnh mà sai việc." />
         </label>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <label className="block text-sm font-semibold">Dùng để<select className={o} value={p.muc_dich} onChange={(e) => setP({ ...p, muc_dich: e.target.value })}>{['Đào tạo', 'Thảo luận nội bộ', 'Microlearning', 'Đăng kênh'].map((x) => <option key={x}>{x}</option>)}</select></label>
-          <div className="text-sm text-stone-600"><b>Nguồn truyện:</b> chỉ truyện ngụ ngôn gốc có thật (Aesop, La Fontaine, Krylov, cổ Trung Hoa, Ấn Độ, dân gian Việt Nam). Máy không sáng tác.</div>
+          <div className="text-sm text-stone-600"><b>Nguồn truyện:</b> truyện ngụ ngôn gốc có thật (Aesop, La Fontaine, Krylov, cổ Trung Hoa, Ấn Độ, dân gian Việt Nam) và truyện sáng tác anh đã duyệt từng truyện ở trang <a className="underline" href="#/sang-tac">Sáng tác</a> (nhãn Sáng tác, xếp sau truyện sưu tầm).</div>
         </div>
         <label className="block text-sm font-semibold">Ghi chú (loài muốn dùng, điều cần tránh)
           <input className={o} value={p.ghi_chu} onChange={(e) => setP({ ...p, ghi_chu: e.target.value })} />

@@ -52,7 +52,7 @@ ket_luan: "dat" nếu mọi điều luật đạt VÀ diem_hay ≥ 7, ngược l
 
 // Gọi GPT ở chế độ trả từng phần (stream): phản hồi đầu về ngay nên không bị Node cắt sau 300 giây chờ (lỗi "fetch failed"
 // ở các bước nghĩ lâu như phân cảnh); lỗi mạng và lỗi 5xx/429 thì thử lại tối đa 3 lần.
-async function goiGpt(moHinh: string, heThong: string, nguoiDung: string, ten: string, schema: object) {
+export async function goiGpt(moHinh: string, heThong: string, nguoiDung: string, ten: string, schema: object) {
   let loi = ''
   for (let thu = 0; thu < 3; thu++) {
     try {
@@ -308,10 +308,11 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
 
 // ---------------- Trạm 1 · Truyện cho cổng C0 (danh sách vàng, không gọi GPT) ----------------
 // Chuẩn 1.1 (anh Hải 04/12 23:40): máy CHỈ lấy truyện trong danh sách vàng anh đã duyệt; mỗi truyện một khái niệm, tóm tắt viết từ nguyên văn.
+// Từ 10/12: danh sách vàng gồm cả truyện SÁNG TÁC anh đã duyệt từng truyện ở dây chuyền sáng tác (nạp từ Blobs, nhãn "Sáng tác", xếp sau truyện sưu tầm).
 export function yTuKho(khaiNiemId: string, boQua: string[] = []): YTruyen[] {
   return vangTheoKhaiNiem(khaiNiemId).filter((v) => !boQua.includes(v.id)).map((v) => ({
-    loai: 'suu_tam' as const, kho_id: v.id, ten_tam: v.ten, nguon: KHO_TRUYEN.find((k) => k.id === v.id)?.nguon ?? v.nguon, vai: v.vai,
-    co_che: v.vi_sao, cot_truyen: v.tom_tat, cu_dao: '', cau_chot: '', vi_sao_hay: v.khop === 'ro' ? 'Khớp rõ với khái niệm (danh sách vàng).' : 'Khớp vừa: lời bình phải giải thích thêm một bước.',
+    loai: v.loai ?? 'suu_tam', kho_id: v.id, ten_tam: v.ten, nguon: KHO_TRUYEN.find((k) => k.id === v.id)?.nguon ?? v.nguon, vai: v.vai,
+    co_che: v.vi_sao, cot_truyen: v.tom_tat, cu_dao: '', cau_chot: '', vi_sao_hay: v.loai === 'sang_tac' ? 'Truyện sáng tác của NMH, anh Hải đã duyệt vào kho (dây chuyền sáng tác).' : v.khop === 'ro' ? 'Khớp rõ với khái niệm (danh sách vàng).' : 'Khớp vừa: lời bình phải giải thích thêm một bước.',
   }))
 }
 
@@ -319,7 +320,7 @@ export async function deXuatY(phieu: Phieu, _luat: Luat[], _gopY?: string, boQua
   // Chuẩn 1.1: không sáng tác, không gọi GPT ở trạm 1 — chỉ lấy truyện trong danh sách vàng theo khái niệm của phiếu
   if (!phieu.khai_niem) throw new Error('Phiếu phải chọn khái niệm quản trị; máy chỉ lấy truyện trong danh sách vàng, không sáng tác (Chuẩn 1.1).')
   const y = yTuKho(phieu.khai_niem, boQua)
-  if (!y.length) throw new Error(`Danh sách vàng chưa có truyện cho khái niệm "${timKhaiNiem(phieu.khai_niem)?.ten ?? phieu.khai_niem}". Máy không sáng tác; cần anh duyệt thêm truyện vào danh sách vàng.`)
+  if (!y.length) throw new Error(`Danh sách vàng chưa có truyện cho khái niệm "${timKhaiNiem(phieu.khai_niem)?.ten ?? phieu.khai_niem}". Cần anh duyệt thêm truyện vào danh sách vàng, hoặc sáng tác ở trang Sáng tác rồi duyệt vào kho.`)
   return { y, usage: { prompt_tokens: 0, completion_tokens: 0 }, mo_hinh: 'danh_sach_vang' }
 }
 

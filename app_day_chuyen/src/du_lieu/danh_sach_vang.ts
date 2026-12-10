@@ -3,7 +3,7 @@ import { timKhaiNiem } from './khai_niem.ts'
 // v2 (05/12/2026): thêm truyện 31–94; v3 (05/12): thêm 95–117 ngụ ngôn Trung Hoa; 118–132 Krylov, 133 Trang Tử (Project: claude/DANH_SACH_VANG_v2.md), CHỜ ANH DUYỆT.
 // Máy CHỈ lấy truyện trong danh sách này. Mỗi truyện đúng 1 khái niệm (Chuẩn 1.1 mục 6). Tóm tắt viết từ nguyên văn.
 // khop: 'ro' = nghe lời bình gọi tên là khớp ngay; 'vua' = lời bình phải giải thích thêm một bước.
-export type TruyenVang = { so: number; id: string; ten: string; nguon: string; vai: string; kn: string; khop: 'ro' | 'vua'; tom_tat: string; vi_sao: string; dai?: boolean }
+export type TruyenVang = { so: number; id: string; ten: string; nguon: string; vai: string; kn: string; khop: 'ro' | 'vua'; tom_tat: string; vi_sao: string; dai?: boolean; loai?: 'suu_tam' | 'sang_tac' }
 
 const NVN = 'Ôn Như Nguyễn Văn Ngọc, Truyện cổ nước Nam, quyển Muông chim (1934)'
 const NVN1 = 'Ôn Như Nguyễn Văn Ngọc, Truyện cổ nước Nam, quyển thượng Người ta (1932)'
@@ -396,7 +396,15 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     vi_sao: "Doanh nghiệp lớn sống giữa những bên nhỏ quanh mình; nể họ lúc mình còn mạnh, đến khi sa lưới chính họ là người gỡ được. Quan hệ với các bên liên quan phải xây từ khi chưa cần." },
 ]
 
-export const vangTheoKhaiNiem = (kn: string) => DANH_SACH_VANG.filter((v) => v.kn === kn).sort((a, b) => (a.khop === 'ro' ? 0 : 1) - (b.khop === 'ro' ? 0 : 1) || a.so - b.so)
+// Truyện SÁNG TÁC anh Hải đã duyệt vào kho (dây chuyền sáng tác, 10/12/2026). Nằm ở Blobs "sang_tac" của site, không nằm trong mã:
+// máy chủ và app nạp vào đây lúc chạy (themSangTac). Thay trọn bộ mỗi lần nạp, để truyện anh gỡ khỏi kho cũng mất khỏi đây.
+// Truyện sưu tầm luôn đứng trước (so ≥ 1000 với truyện sáng tác).
+export function themSangTac(ds: TruyenVang[]) {
+  for (let i = DANH_SACH_VANG.length - 1; i >= 0; i--) if (DANH_SACH_VANG[i].loai === 'sang_tac') DANH_SACH_VANG.splice(i, 1)
+  for (const v of ds) if (v.loai === 'sang_tac' && /^st-/.test(v.id) && !DANH_SACH_VANG.some((x) => x.id === v.id)) DANH_SACH_VANG.push(v)
+}
+// Thứ tự: truyện sưu tầm (có nguồn) luôn trước truyện sáng tác; trong mỗi nhóm, khớp rõ trước khớp vừa.
+export const vangTheoKhaiNiem = (kn: string) => DANH_SACH_VANG.filter((v) => v.kn === kn).sort((a, b) => (a.loai === 'sang_tac' ? 1 : 0) - (b.loai === 'sang_tac' ? 1 : 0) || (a.khop === 'ro' ? 0 : 1) - (b.khop === 'ro' ? 0 : 1) || a.so - b.so)
 // Truyện vàng của một tập, theo mã truyện anh chọn ở C0 (tap.y_truyen → truyen.kho_id).
 export const vangCua = (khoId?: string) => DANH_SACH_VANG.find((v) => v.id === khoId)
 // Khái niệm hiện hành: khái niệm ở phiếu nếu còn trong danh mục; nếu đã bị tách/đổi (ví dụ '3m' tách 07/12) thì lấy khái niệm hiện hành của truyện vàng.

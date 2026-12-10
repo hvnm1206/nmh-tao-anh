@@ -23,7 +23,7 @@ VIET = """Bạn là người kể ngụ ngôn theo lối dân gian: Aesop, La Fo
 Bạn nhận một HẠT NHÂN đời thường. Hãy viết 3 truyện ngụ ngôn KHÁC NHAU hẳn về nhân vật và tình huống, cùng mang hạt nhân đó.
 Mỗi truyện:
 - 90–150 chữ tiếng Việt mộc mạc, câu ngắn, kể như người xưa kể.
-- Nhân vật: loài vật sống đúng tập tính tự nhiên, hoặc người dân dã thời xưa (nông dân, thợ, vua quan, nhà sư...). Không có công ty, tiền lương, văn phòng, máy móc hiện đại.
+- Nhân vật: ƯU TIÊN LOÀI VẬT (anh Hải 10/12). Ít nhất 2 trong 3 truyện chỉ có loài vật; nhân vật chính của cả 3 truyện phải là loài vật. Con vật sống đúng tập tính và môi trường tự nhiên của loài, không mặc đồ, không dùng đồ của người; cú đảo nên nảy ra từ chính tập tính loài (cách kiếm ăn, làm tổ, di cư, bầy đàn...). Không có công ty, tiền lương, văn phòng, máy móc hiện đại.
 - Có nhân vật muốn một điều, gặp trở ngại hoặc xung đột, và có MỘT cú đảo trớ trêu người đọc không đoán trước.
 - Kết rõ bằng một hành động hoặc một câu thoại ngắn. Truyện phải đứng được một mình như một truyện hay, kể cả khi người đọc không nghĩ tới bài học.
 - CẤM: thuật ngữ quản trị, kinh doanh; câu đạo lý; nhân vật giảng giải bài học; kết kiểu "từ đó...", "bài học là...". Hạt nhân phải lộ ra qua việc xảy ra, không qua lời nói.
@@ -35,9 +35,10 @@ Với từng truyện, hãy chấm thẳng thắn:
 - lo_bai_giang: true nếu truyện đọc như bài giảng khoác áo truyện (mọi chi tiết chỉ để minh họa bài học, nhân vật nói ra bài học, kết bằng lời đạo lý, hoặc đoán được kết từ câu đầu).
 - co_cu_dao: true nếu có cú đảo trớ trêu thật, bất ngờ mà hợp lý.
 - co_thuat_ngu: true nếu có từ ngữ quản trị/kinh doanh/hiện đại lạc giọng ngụ ngôn.
+- loai_vat: true nếu nhân vật chính là loài vật sống đúng tập tính tự nhiên.
 - muon_ke_lai: điểm 1–10, bạn có muốn kể lại truyện này cho người khác không.
 - nhan_xet: một-hai câu, điểm mạnh và điểm yếu cụ thể nhất.
-Trả JSON: {"cham":[{"bai_hoc":"","lo_bai_giang":false,"co_cu_dao":true,"co_thuat_ngu":false,"muon_ke_lai":7,"nhan_xet":""}]} theo đúng thứ tự truyện."""
+Trả JSON: {"cham":[{"bai_hoc":"","lo_bai_giang":false,"co_cu_dao":true,"co_thuat_ngu":false,"loai_vat":true,"muon_ke_lai":7,"nhan_xet":""}]} theo đúng thứ tự truyện."""
 
 KHOP = """Cho một hạt nhân ý nghĩa và các câu "bài học" mà một biên tập viên rút ra từ từng truyện (họ không biết hạt nhân).
 Với từng truyện, chấm khop: true nếu bài học họ rút ra nói đúng hạt nhân (cùng cơ chế, không chỉ cùng chủ đề chung chung). Kèm ly_do một câu.
@@ -73,7 +74,7 @@ def goi(he_thong, nguoi_dung):
 
 
 def dat(c, k):
-    return (not c["lo_bai_giang"]) and c["co_cu_dao"] and (not c["co_thuat_ngu"]) and k["khop"] and c["muon_ke_lai"] >= 7
+    return c.get("loai_vat", False) and (not c["lo_bai_giang"]) and c["co_cu_dao"] and (not c["co_thuat_ngu"]) and k["khop"] and c["muon_ke_lai"] >= 7
 
 
 ket = []

@@ -1,7 +1,7 @@
 """Thử sáng tác ngụ ngôn (anh Hải duyệt 10/12, trần 0,20 USD). Không đụng dây chuyền làm phim.
 Cách làm: người viết KHÔNG thấy khái niệm, chỉ thấy một cơ chế đời thường; giám khảo chấm MÙ (không biết cơ chế) để bắt truyện "bài giảng".
 Đầu ra: thu_sang_tac/ket_qua.json và ket_qua.md."""
-import json, os, sys, urllib.request
+import json, os, sys, time, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -44,15 +44,18 @@ Với từng truyện, chấm khop: true nếu bài học họ rút ra nói đú
 Trả JSON: {"khop":[{"khop":true,"ly_do":""}]}"""
 
 
+class HetTien(Exception):
+    pass
+
+
 def goi(he_thong, nguoi_dung):
     global chi
     if chi >= TRAN:
-        raise SystemExit(f"Dừng: chạm trần {TRAN} USD")
+        raise HetTien(f"Dừng: chạm trần {TRAN} USD")
     body = {"model": MO_HINH, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": he_thong}, {"role": "user", "content": nguoi_dung}]}
     req = urllib.request.Request("https://api.openai.com/v1/chat/completions", json.dumps(body).encode(),
                                  {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]})
-    import time, urllib.error
     for thu in range(4):
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
@@ -74,27 +77,37 @@ def dat(c, k):
 
 
 ket = []
-for so, de in enumerate(DE):
-    gop_y = ""
-    vong = []
-    for lan in (1, 2):
-        nd = f"HẠT NHÂN: {de['co_che']}" + (f"\n\nBản trước bị chê:\n{gop_y}\nViết 3 truyện mới, tránh đúng các lỗi đó." if gop_y else "")
-        ds = goi(VIET, nd)["truyen"][:3]
-        cham = goi(CHAM, "\n\n".join(f"TRUYỆN {i+1}: {t['ten']}\n{t['noi_dung']}" for i, t in enumerate(ds)))["cham"]
-        khop = goi(KHOP, f"HẠT NHÂN: {de['co_che']}\n\n" + "\n".join(f"Truyện {i+1}: {c['bai_hoc']}" for i, c in enumerate(cham)))["khop"]
-        ban = [{**t, "cham": c, "khop": k, "dat": dat(c, k)} for t, c, k in zip(ds, cham, khop)]
-        vong.append(ban)
-        print(de["kn"], "lần", lan, [b["dat"] for b in ban], f"{chi:.3f} USD", flush=True)
-        con_lai = len(DE) - so - 1  # giữ tiền cho các đề sau: mỗi đề một vòng ≈ 0,06 USD
-        if any(b["dat"] for b in ban) or chi + 0.06 * (con_lai + 1) > TRAN:
-            break
-        gop_y = "\n".join(f"- {b['ten']}: {b['cham']['nhan_xet']} (bài học đọc ra: {b['cham']['bai_hoc']}; khớp: {b['khop']['ly_do']})" for b in ban)
-    tat_ca = [b for v in vong for b in v]
-    tot = max(tat_ca, key=lambda b: (b["dat"], b["cham"]["muon_ke_lai"]))
-    ket.append({**de, "so_vong": len(vong), "chon": tot, "tat_ca": tat_ca})
+mot_vong = 0.0  # chi phí thật đo được của một vòng (viết 3 truyện + chấm + khớp)
+ghi_chu = ""
+try:
+    for so, de in enumerate(DE):
+        gop_y = ""
+        vong = []
+        for lan in (1, 2):
+            if mot_vong and chi + mot_vong > TRAN:  # không mở vòng mới nếu vòng đó sẽ vượt trần
+                raise HetTien(f"Dừng trước đề {de['ten_kn']}: thêm một vòng sẽ vượt trần {TRAN} USD")
+            truoc = chi
+            nd = f"HẠT NHÂN: {de['co_che']}" + (f"\n\nBản trước bị chê:\n{gop_y}\nViết 3 truyện mới, tránh đúng các lỗi đó." if gop_y else "")
+            ds = goi(VIET, nd)["truyen"][:3]
+            cham = goi(CHAM, "\n\n".join(f"TRUYỆN {i+1}: {t['ten']}\n{t['noi_dung']}" for i, t in enumerate(ds)))["cham"]
+            khop = goi(KHOP, f"HẠT NHÂN: {de['co_che']}\n\n" + "\n".join(f"Truyện {i+1}: {c['bai_hoc']}" for i, c in enumerate(cham)))["khop"]
+            mot_vong = max(mot_vong, chi - truoc)
+            ban = [{**t, "cham": c, "khop": k, "dat": dat(c, k)} for t, c, k in zip(ds, cham, khop)]
+            vong.append(ban)
+            print(de["kn"], "lần", lan, [b["dat"] for b in ban], f"{chi:.3f} USD", flush=True)
+            con_lai = len(DE) - so - 1  # giữ đủ tiền cho mỗi đề sau một vòng, theo chi phí đo thật
+            if any(b["dat"] for b in ban) or chi + mot_vong * (con_lai + 1) > TRAN:
+                break
+            gop_y = "\n".join(f"- {b['ten']}: {b['cham']['nhan_xet']} (bài học đọc ra: {b['cham']['bai_hoc']}; khớp: {b['khop']['ly_do']})" for b in ban)
+        tat_ca = [b for v in vong for b in v]
+        tot = max(tat_ca, key=lambda b: (b["dat"], b["cham"]["muon_ke_lai"]))
+        ket.append({**de, "so_vong": len(vong), "chon": tot, "tat_ca": tat_ca})
+except HetTien as e:
+    ghi_chu = str(e)
+    print(ghi_chu, flush=True)
 
 (ROOT / "ket_qua.json").write_text(json.dumps({"mo_hinh": MO_HINH, "chi_phi_usd": round(chi, 4), "ket": ket}, ensure_ascii=False, indent=1))
-md = [f"# Thử sáng tác ngụ ngôn — {MO_HINH} — chi phí {chi:.3f} USD\n"]
+md = [f"# Thử sáng tác ngụ ngôn — {MO_HINH} — chi phí {chi:.3f} USD {ghi_chu}\n"]
 for k in ket:
     t = k["chon"]
     md.append(f"## {k['ten_kn']} — {'ĐẠT' if t['dat'] else 'CHƯA ĐẠT'} ({k['so_vong']} vòng)\n\n**{t['ten']}**\n\n{t['noi_dung']}\n\n"

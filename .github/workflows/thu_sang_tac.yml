@@ -1,0 +1,21 @@
+# Thử sáng tác ngụ ngôn (anh Hải duyệt 10/12/2026, trần 0,20 USD). Chỉ ghi thư mục thu_sang_tac/.
+name: thu_sang_tac
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Viết và chấm
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 thu_sang_tac/chay.py
+      - name: Ghi kết quả
+        if: always()
+        run: |
+          git config user.name "nmh-bot"; git config user.email "nmh-bot@users.noreply.github.com"
+          git add thu_sang_tac/ket_qua.* 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "thu_sang_tac: kết quả"; for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done; }

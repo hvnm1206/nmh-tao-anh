@@ -394,6 +394,9 @@ export const DANH_SACH_VANG: TruyenVang[] = [
   { so: 166, id: "pan-chuot-cuu-voi", ten: "Bầy chuột cứu đàn voi", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"The Mice That Set Elephants Free\"", vai: "bầy chuột, voi chúa, đàn voi, thợ săn của vua", kn: "vai_tro_xa_hoi", khop: "ro",
     tom_tat: "Đàn voi đi uống nước, giẫm qua làng chuột chết rất nhiều. Chuột cử người đến xin voi chúa đi lối khác, hứa sẽ có ngày đền đáp. Voi chúa nể lời, đổi đường. Ít lâu sau, thợ săn của vua bẫy lưới bắt cả đàn voi buộc vào cây. Voi chúa nhờ một con voi chưa bị bắt chạy báo chuột. Hàng nghìn con chuột kéo đến gặm đứt dây, cứu cả đàn voi.",
     vi_sao: "Doanh nghiệp lớn sống giữa những bên nhỏ quanh mình; nể họ lúc mình còn mạnh, đến khi sa lưới chính họ là người gỡ được. Quan hệ với các bên liên quan phải xây từ khi chưa cần." },
+  { so: 167, id: 'kry-thien-nga', ten: 'Thiên nga, tôm càng và cá măng', nguon: KRY('Лебедь, Щука и Рак'), vai: 'thiên nga, tôm càng, cá măng', kn: 'chinh_sach', khop: 'ro',
+    tom_tat: 'Một hôm, thiên nga, tôm càng và cá măng rủ nhau kéo một cỗ xe chở hàng. Cả ba cùng mắc vào ách, con nào cũng dốc hết sức, gắng đến tróc da, vậy mà xe chẳng nhích chút nào. Hàng trên xe đâu có nặng gì. Chỉ có điều thiên nga cứ rướn lên mây, tôm càng cứ lùi về phía sau, còn cá măng một mực kéo xuống nước. Con nào phải, con nào trái, chẳng ai phân xử. Chỉ biết cỗ xe đến giờ vẫn nằm nguyên chỗ cũ.',
+    vi_sao: 'Con nào cũng hết sức, nhưng mỗi con kéo theo hướng của mình nên sức nọ triệt tiêu sức kia và xe đứng yên: thiếu một hướng chung thì càng chăm càng không tới đâu.' },
 ]
 
 export const vangTheoKhaiNiem = (kn: string) => DANH_SACH_VANG.filter((v) => v.kn === kn).sort((a, b) => (a.khop === 'ro' ? 0 : 1) - (b.khop === 'ro' ? 0 : 1) || a.so - b.so)

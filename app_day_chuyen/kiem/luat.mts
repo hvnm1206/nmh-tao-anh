@@ -22,6 +22,11 @@ kq('Giám khảo truyện không nhắc luật ngoài danh sách chấm', !maLa(
 kq('Giám khảo lời bình không nhắc luật ngoài danh sách chấm', !maLa(A.HUONG_DAN_CHAM_LB, luatLB('cham'), 'LB').length, maLa(A.HUONG_DAN_CHAM_LB, luatLB('cham'), 'LB').join(','))
 const pcThieu = LUAT.filter((l) => l.ma.startsWith('PC-') && l.ap.includes('viet') && ['PC-05', 'PC-06'].includes(l.ma)).filter((l) => !A.HUONG_DAN_PHAN_CANH.includes(`${l.ma}: ${l.noi_dung}`)).map((l) => l.ma)
 kq('Lệnh PHÂN CẢNH chứa nguyên văn luật câu móc (PC-05) và tranh vuông (PC-06)', !pcThieu.length, pcThieu.join(','))
+const pcMoc = (moc: string, ten = '') => A.kiemCauTruc({ loi: [], canh: [], nhan_vat: [], boi_canh: [], moc, the: { nhom: '', tieu_de: '', doan: '', lien_he: '', hoi: '' } } as any, ten).filter((x: string) => x.startsWith('PC-05'))
+kq('Mã kiểm câu móc trùng nguyên văn tên truyện thì trượt, khác thì đạt', pcMoc('Khoai dưới đất!', 'Khoai dưới đất').length === 1 && pcMoc('Củ khoai to nhất là công của ai?', 'Khoai dưới đất').length === 0)
+{ const pc = { loi: [{ ma: 'L1', ai: 'ke', chu: 'Đàn lợn đào khoai.' }], canh: [{ kieu: 'tranh', loi: ['L1'], nen: '', mo_ta_anh: 'pigs digging', nv_trong_tranh: [], nv: [], hieu_ung: [] }], nhan_vat: [], boi_canh: [], moc: 'Ai đào được củ to?', the: { nhom: '', tieu_de: '', doan: '', lien_he: '', hoi: '' } }
+  const kb = A.doiSangKichBan(pc as any, 'Thử'), tranh = kb.spec.anh.filter((a: any) => kb.kich_ban.canh.some((c: any) => c.kieu === 'tranh' && c.anh === a.ten))
+  kq(`PC-06 mã: cảnh tranh trong spec đúng khổ ${SO.hinh.kho_tranh}; câu móc vào kịch bản`, tranh.length === 1 && tranh.every((a: any) => a.size === SO.hinh.kho_tranh) && kb.kich_ban.moc === 'Ai đào được củ to?') }
 const pcMa = (moc: string) => A.kiemCauTruc({ loi: [], canh: [], nhan_vat: [], boi_canh: [], moc, the: { nhom: '', tieu_de: '', doan: '', lien_he: '', hoi: '' } } as any).some((x: string) => x.startsWith('PC-05'))
 kq(`Mã kiểm câu móc: ${SO.phim.moc_chu_toi_da} chữ đạt, ${SO.phim.moc_chu_toi_da + 1} chữ trượt, rỗng trượt`, !pcMa(vb(SO.phim.moc_chu_toi_da)) && pcMa(vb(SO.phim.moc_chu_toi_da + 1)) && pcMa(''))
 // 3. Lời bình: 3 việc (Q1) có đủ; không còn nghĩa vụ "đông người / lớn lên" trong phần đọc

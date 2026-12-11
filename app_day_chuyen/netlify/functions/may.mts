@@ -105,7 +105,7 @@ export default async (req: Request) => {
         pc.the = theTuLoiBinh(lb)
         chiPhi += tienGpt(usage)
         await ghi({ trang_thai: 'dang_chay', tien_do: `Phân cảnh lần ${lan}/${SO_LAN}: mã đang kiểm nguyên văn, cấu trúc, thời lượng, tiền…` })
-        const loi = [kiemNguyenVan(body.truyen.ban_chu, pc), ...kiemCauTruc(pc)].filter(Boolean) as string[]
+        const loi = [kiemNguyenVan(body.truyen.ban_chu, pc), ...kiemCauTruc(pc, body.truyen.ten)].filter(Boolean) as string[]
         const { kich_ban, spec, nhan_vat } = doiSangKichBan(pc, body.truyen.ten)
         const soCau = Object.keys(kich_ban.loi).length + 2
         const uocUsd = uocCaPhim({ ...body.chi_phi, t3: (body.chi_phi?.t3 ?? 0) + chiPhi }, spec.anh.length, soCau)

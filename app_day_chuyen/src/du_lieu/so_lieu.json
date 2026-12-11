@@ -42,6 +42,8 @@
     "giong_toi_thieu": 0.01
   },
   "hinh": {
+    "kho_tranh": "1024x1024",
+    "_kho_tranh": "Khổ cảnh tranh (12/12: vuông, dọc là chính — Reels). Cảnh nv giữ nền 1536x1024.",
     "tuong_phan_toi_thieu": 3.0,
     "_tuong_phan": "Tỷ lệ độ sáng (L1+0,05)/(L2+0,05) giữa nhân vật và nền (cách đo WCAG). Đo 11/12 (vùng giữa–dưới của nền, nơi nhân vật đứng): P-024 dê già 1,1 (anh chê tối trên Facebook); THU-HK-HXB 3,4–4,8 đạt; P-025 có Klimých 2,4 và Foka 2,3 dưới ngưỡng."
   },

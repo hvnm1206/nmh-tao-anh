@@ -58,8 +58,8 @@ export const LUAT: Luat[] = [
     noi_dung: `TIỀN: trần ${SO.tien.tran_usd_ca_phim} USD cho cả phim (GPT + ảnh + giọng). Ước vượt thì máy chặn cứng, không gửi vẽ.` },
 
   { ma: 'PC-05', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã đếm chữ câu móc', nguon: 'Anh Hải 11/12 23:24 (số liệu Facebook: 72% người xem bỏ đi trong 3 giây đầu)',
-    noi_dung: `CÂU MÓC (moc): một câu ≤ ${P.moc_chu_toi_da} chữ hiện chữ to trên hình ngay khung đầu phim (Reels tự phát không tiếng): nêu tình huống gây tò mò của chính truyện bằng lời mộc mạc; không lộ kết, không thuật ngữ quản trị, không câu đạo lý; không trùng nguyên văn tên truyện.` },
-  { ma: 'PC-06', tram: 3, ap: ['viet'], kiem: 'Câu tả ảnh', nguon: 'Anh Hải 11/12 23:24 (dọc là chính, Reels)',
+    noi_dung: `CÂU MÓC (moc): một câu ≤ ${P.moc_chu_toi_da} chữ hiện chữ to trên hình ngay khung đầu phim (Reels tự phát không tiếng): nêu tình huống gây tò mò của chính truyện bằng lời mộc mạc; không lộ kết, không thuật ngữ quản trị, không câu đạo lý; không trùng nguyên văn tên truyện (tên truyện đã có ở đầu khung).` },
+  { ma: 'PC-06', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã kiểm khổ ảnh trong spec', nguon: 'Anh Hải 11/12 23:24 (dọc là chính, Reels)',
     noi_dung: 'TRANH KHỔ VUÔNG: cảnh "tranh" vẽ khổ vuông, chủ thể và nhân vật nằm gọn ở vùng giữa, chiếm phần lớn khung; bản dọc dùng tranh phủ kín vùng hình, bản ngang để hai bên mờ.' },
 
   // ---------- Trạm 4–6 · hình, tiếng, dựng (mã kiểm trên GitHub) ----------

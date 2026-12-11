@@ -210,10 +210,12 @@ export function kiemNguyenVan(banChu: string, pc: PhanCanh) {
   while (i < a.length && a[i] === b[i]) i++
   return `PC-01 trượt: lời phân cảnh lệch bản chữ từ đoạn "${a.slice(Math.max(0, i - 30), i + 40)}" (phân cảnh: "${b.slice(Math.max(0, i - 30), i + 40)}")`
 }
-export function kiemCauTruc(pc: PhanCanh) {
+export function kiemCauTruc(pc: PhanCanh, ten = '') {
   const loi: string[] = []
   const nMoc = (pc.moc ?? '').trim().split(/\s+/).filter(Boolean).length
   if (nMoc === 0 || nMoc > SO.phim.moc_chu_toi_da) loi.push(`PC-05: câu móc ${nMoc} chữ, cần 1–${SO.phim.moc_chu_toi_da} chữ`)
+  const bo = (x: string) => x.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  if (nMoc && ten && bo(pc.moc) === bo(ten)) loi.push('PC-05: câu móc trùng nguyên văn tên truyện')
   const maLoi = new Set(pc.loi.map((l) => l.ma))
   const daDung = pc.canh.flatMap((c) => c.loi)
   if (daDung.join() !== pc.loi.map((l) => l.ma).join()) loi.push('Cảnh phải dùng hết lời, đúng thứ tự, mỗi lời một lần')
@@ -297,7 +299,7 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
     if (c.kieu === 'tranh') {
       const tenAnh = `c${String(i + 1).padStart(2, '0')}`
       const tu = c.nv_trong_tranh.filter((id) => nv[id]).slice(0, 4).map((id) => nv[id].thuong[0]!)
-      anhCanh.push({ ten: tenAnh, size: '1024x1024', background: 'opaque', ...(tu.length ? { tu } : {}), prompt: `Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. ${c.mo_ta_anh}${tu.length ? ' Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking.' : ''}` })
+      anhCanh.push({ ten: tenAnh, size: SO.hinh.kho_tranh, background: 'opaque', ...(tu.length ? { tu } : {}), prompt: `Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. ${c.mo_ta_anh}${tu.length ? ' Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking.' : ''}` })
       return { kieu: 'tranh', anh: tenAnh, loi: maLoi, may: MAY_MAU[soTranh++ % MAY_MAU.length], hieu_ung: c.hieu_ung, nv_trong_tranh: c.nv_trong_tranh.filter((id) => nv[id]) }
     }
     const xs = X_THEO_SO[Math.min(c.nv.length, 4)]
@@ -306,6 +308,9 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
   const kichBan = { ten, toc_do: 1, moc: (pc.moc ?? '').trim(), nv, loi, canh, the: { ...pc.the, loi: [] as string[] } }
   const boiCanh = pc.boi_canh.map((b) => ({ ten: b.ten, size: '1536x1024', background: 'opaque', prompt: `Background scene only, no characters: ${b.mo_ta} One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand.` }))
   const spec = { phong_cach: PHONG_CACH, chep_tu_tap_2d_ho: Array.from(new Set(chep)), anh: [...anhNhanVatMoi, ...boiCanh, ...anhCanh] }
+  // PC-06 (mã): mọi cảnh tranh trong spec phải đúng khổ tranh của so_lieu
+  const saiKho = spec.anh.filter((a: any) => kichBan.canh.some((c: any) => c.kieu === 'tranh' && c.anh === a.ten) && a.size !== SO.hinh.kho_tranh).map((a: any) => a.ten)
+  if (saiKho.length) throw new Error(`PC-06: tranh sai khổ ${saiKho.join(', ')}`)
   return { kich_ban: kichBan, spec, nhan_vat: pc.nhan_vat }
 }
 

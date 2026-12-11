@@ -1,0 +1,13 @@
+{
+  "ghi_chu": "Thử phong cách 'Đèn kéo quân' (anh Hải 11/12/2026 07:11: 'Vẽ thử'). 3 ảnh: nhân vật, cùng nhân vật tư thế khác (kiểm giữ dáng), cảnh đầy đủ. Không dựng phim.",
+  "phong_cach": "Vietnamese 'den keo quan' (Mid-Autumn revolving paper lantern) shadow-puppet style for adult viewers. Characters are flat SILHOUETTES cut from dark brown-black paper: crisp clean cut edges, a small cut-out hole for the eye and a few decorative cut lines, and visible round brass paper-fastener pins at the joints (neck, shoulders, hips, knees) like a jointed paper puppet. Backgrounds look like the inside of a glowing paper lantern: warm amber-orange light, layered cut-paper hills, trees and bamboo in deepening flat shades of orange, amber and brown, subtle paper texture. Exactly ONE accent color is allowed: the story's key object may be bright vermilion red; nothing else is red. Animals are REAL animals of their species in natural posture (four-legged animals stand on four legs), no clothes. Simple, bold, readable shapes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+  "anh": [
+    { "ten": "trau", "size": "1024x1024", "background": "transparent",
+      "prompt": "Full body character silhouette: an adult Vietnamese water buffalo with wide crescent horns, strict side view facing RIGHT, standing naturally on four legs, cut from one sheet of dark paper; brass pins at neck, shoulder, hip and each knee; the eye is a small cut-out hole. Isolated, no ground, no shadow, no background." },
+    { "ten": "trau_keo", "size": "1024x1024", "background": "transparent", "tu": "trau",
+      "prompt": "The SAME buffalo puppet silhouette from the reference: identical shape, horns, pins, proportions and color. NEW POSE ONLY: head lowered, front legs braced and back legs pushing, straining forward as if pulling a heavy load. Side view facing RIGHT. Isolated, no ground, no background." },
+    { "ten": "c01", "size": "1536x1024", "background": "opaque", "tu": ["trau"],
+      "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders). A dirt road going down a gentle hill past a bamboo grove in the Vietnamese countryside, lit like the inside of a glowing paper lantern. The buffalo puppet from the reference, facing right, pulls a small two-wheeled wooden cart loaded with round pumpkins; the ropes over the pumpkins hang loose. The pumpkins are the only vermilion red accent; everything else is dark silhouette and warm lantern tones. Same character design as the reference." }
+  ],
+  "giong": []
+}

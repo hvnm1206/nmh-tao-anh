@@ -1,0 +1,150 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "khi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult female long-tailed macaque in a natural quadrupedal stance, facing frame left with its left flank visible. The single dominant block is a compact, high-shouldered oval torso that exaggerates the macaque's agile, forward-weighted build. Use pale stone-beige fur, a small bare cream muzzle, close rounded ears, a dot eye, short simplified limbs with natural grasping digits, and a long tapering tail curving behind the body. Alert neutral face, no clothing and no objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "khi_ban",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One slightly smaller adult female long-tailed macaque in a natural quadrupedal stance, facing frame right with its right flank visible. Match the troop's design: one dominant compact, high-shouldered oval torso, pale stone-beige fur, a small bare cream muzzle, close rounded ears, a dot eye, short simplified limbs with natural grasping digits, and a long tapering tail curving behind the body. Alert neutral face, no clothing and no objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "me_luong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: An empty stretch of harvested sweet-potato ground beside a riverside fig tree in rural Vietnam, with a solid deep dark aubergine background. In the viewer's left foreground, one low ridge ends just left of center beside a large exposed sweet potato, bright warm golden-orange and clearly the brightest object. In the viewer's right background, a pale gray fig trunk angles toward the middle, with a small cluster of muted figs on the far side. Keep the lower middle clean, open and level for two macaques to face each other. Simple ground shapes, soft sidelight, key details well away from the edges, no animals and no lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1024x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. A single wide view of a harvested sweet-potato patch beside tropical woodland in rural Vietnam, with a solid deep dark olive-green background. A small group of pale peach-beige pigs presses broad snouts into low, compacted ridges, breaking the hard crust a little at a time. Each pig has the same natural four-legged build, one exaggerated barrel-shaped body, a blunt digging snout, small triangular ears, short simple legs and dot eyes; individuals differ only slightly in size. The rounded tip of one large sweet potato peeks from a cracked ridge near the center, a bright warm golden-orange accent and the brightest object in the shot. Soft side light makes the hard soil and pale bodies easy to read. Keep the pigs and working ridges in the central safe area, well clear of all four edges. No lettering."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "khi"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. A single wide view where a Vietnamese riverside fig tree borders a harvested sweet-potato patch, with a solid deep dark indigo-slate background. In the viewer's left foreground, a pale peach-beige pig levers several large tubers out of a low ridge with its blunt snout; the biggest tuber is bright warm golden-orange, distinctly brighter than everything else. Nearby pigs repeat its exaggerated barrel-shaped body, blunt snout, small triangular ears, short legs and dot eyes, differing only slightly in size. At center-right, on the sloping trunk running from the right background toward the left foreground, the pale stone-beige macaque khi scrambles leftward and downward toward the exposed tubers. Its visible left flank and left eye face the viewer; its right flank is hidden toward the background. A few matching macaques follow along the same trunk, with the same compact body shape, natural build and alert face, differing only slightly in size. Several muted ripe figs still cling to the branch they have left in the right background. Directional daylight separates the pale animals from the dark field of color. Keep the whole action and the tree fork near the middle, clear of all edges. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "khi"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single continuous ground-level view across neighboring ridges of a harvested sweet-potato patch in rural Vietnam, with a solid deep dark slate-teal background. At center-left, pale peach-beige pigs feed on the exposed tubers they rooted up. Every pig has the same exaggerated barrel-shaped body, blunt snout, small triangular ears, short legs and dot eyes, with only minor size differences. One pig is eating the large warm golden-orange tuber, the brightest object; the other tubers are subdued ochre. At center-right, the pale stone-beige macaque khi crouches naturally and rakes compacted soil with its fingers around one thin, dull root with no tuber. It faces frame left, showing its left flank and left eye toward the foreground. A few matching macaques scratch nearby, all sharing its species-accurate build, compact torso block and plain dot-eyed face, with only slight differences in size. Low raking daylight reveals loose soil around the pigs and shallow finger marks around the monkeys. Keep the animals and both finds clustered near the center with ample margin on every side. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "khi"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single medium-wide view of the fruiting trunk and low fork of a Vietnamese riverside fig tree against a solid deep dark rust-brown background. In the central area, the pale stone-beige macaque khi has climbed back to the fork and faces frame left, with its left eye and left flank visible toward the viewer. Its gaze falls on bare fruit stems and a few pecked fig skins on the foreground side of the trunk at center-left; no intact ripe fig remains. Two small pale gray bulbuls of the same design, differing only slightly in size, perch farther back along the fork. Soft late light picks out the empty stems and the macaque's silhouette. Use only the trunk, bare fruit clusters and animals, all held well inside the four edges. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Đàn lợn ra bãi đào khoai sót.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Đất cứng, chúng lấy mõm ủi từng luống.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Đàn khỉ đang hái sung, thấy lợn lôi lên mấy củ to thì bỏ cây chạy xuống.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Một con bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "khi",
+   "text": "“Thôi ăn sung làm gì, đào khoai đi!”",
+   "google": {
+    "giong": "Puck",
+    "cao_do": 1.4,
+    "toc_do": 0.75,
+    "hz": 204
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Cả đàn lấy tay cào đất.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Lợn đào được đủ khoai ăn no mà khỉ mới moi trơ một cái rễ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Lúc khỉ quay lên cây, chim đã rỉa hết quả chín.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Thấy người khác được lợi mà vội bỏ sở trường, dễ mất cả hai. Trong quản trị chiến lược, năng lực cốt lõi là nền tảng: cái mình làm giỏi, người khác khó bắt chước. Chạy theo ngành nóng dễ làm mảng đang nuôi doanh nghiệp hụt người.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

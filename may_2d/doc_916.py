@@ -86,7 +86,9 @@ for i, (a, b, chu) in enumerate(moc):
     f = f'{RA}.k/{i:03d}.png'; khung(chu).save(f); ds.write(f"file '{f}'\nduration {max(0.04, b - a):.3f}\n")
 ds.write(f"file '{f}'\n"); ds.close()
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', RA + '.k/ds.txt', '-i', VAO] + (['-i', CANH] if CANH else []) + [
-                '-filter_complex', f'[0:v]fps=24,format=yuv420p[n];[{2 if CANH else 1}:v]scale={PW}:{PH}[p];[n][p]overlay=0:{PY}:shortest=1[v]',
-                '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-c:a', 'aac', '-b:a', '128k',
+                '-filter_complex', f'[0:v]fps=24,format=yuv420p[n];[{2 if CANH else 1}:v]scale={PW}:{PH}[p];[n][p]overlay=0:{PY}:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]',
+                # bản đăng Reels: nén chất lượng cao (Facebook nén lại lần nữa, bản gửi lên càng ít vỡ thì cảnh tối càng giữ chi tiết), gắn đủ nhãn màu BT.709
+                '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+                '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '160k',
                 '-movflags', '+faststart', RA], check=True)
 print('xong bản dọc', RA, len(moc), 'khung chữ')

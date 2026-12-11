@@ -167,7 +167,7 @@ chay('node', GM, 'render', OUT + '/index.html', '--no-cache', '-o', OUT + '/hinh
 if '--khong-doc' not in sys.argv:
     chay('node', GM, 'render', OUT + '/index_doc.html', '--no-cache', '-o', OUT + '/hinh_doc.mp4')
     chay('ffmpeg', '-loglevel', 'error', '-y', '-i', OUT + '/hinh_doc.mp4', '-vf', f"sendcmd=f={OUT}/cat_doc.txt,crop={CW}:1080:{(1920 - CW) // 2}:0,scale=1080:1300", '-an',
-         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', RA + '.canh_doc.mp4')
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', RA + '.canh_doc.mp4')  # bản trung gian: nén nhẹ để bản dọc cuối không vỡ hai lần
 
 # Tiếng: các câu đặt đúng giây, nhạc nền tổng hợp -32 LUFS tự hạ khi có lời, tổng -14 LUFS
 chay('ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i',

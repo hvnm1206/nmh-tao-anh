@@ -1,0 +1,5 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/THU-DKQ-01/tai_san/trau.png 17.5s {"input_tokens":278,"input_tokens_details":{"image_tokens":0,"text_tokens":278},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1727}
+tạo phim/THU-DKQ-01/tai_san/trau_keo.png 20.1s {"input_tokens":1304,"input_tokens_details":{"image_tokens":1024,"text_tokens":280},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2753}
+tạo phim/THU-DKQ-01/tai_san/c01.png 24.5s {"input_tokens":1348,"input_tokens_details":{"image_tokens":1024,"text_tokens":324},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2480}

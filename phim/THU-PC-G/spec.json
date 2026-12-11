@@ -1,0 +1,32 @@
+{
+ "ghi_chu": "Thử hướng hình khối theo đặc tính loài (anh Hải 11/12 08:35: 'Vẽ thử'). 3 ảnh: nhân vật, 2 cảnh liên tiếp để kiểm giữ dáng.",
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with tiny simple legs, small dot eyes and expressive brows; character reads instantly from its silhouette. Flat colors with a subtle hand-printed texture, no outlines, no gradients, no realism, no fine detail. Each scene has ONE strong solid background color and only the few props the story needs; a simple ground plane. Humor and meaning come from body language and action. Animals are their real species, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "anh": [
+  {
+   "ten": "trau",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Character: a Vietnamese water buffalo whose whole body is one huge heavy rounded block in deep slate grey, with enormous sweeping crescent horns much wider than its body, a small head with a calm proud half-closed eye, four short stubby legs, a thin tail with a tuft. Side view facing RIGHT. Isolated, no background."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "trau"
+   ],
+   "prompt": "Scene on a solid warm mustard-yellow background with a simple ground line. The buffalo from the reference, facing right, walks proudly with its nose in the air, pulling a small two-wheeled cart piled very high with round orange pumpkins; the ropes are loose and the top pumpkin is tipping over the back edge. Nothing else. Same character design as the reference."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "trau",
+    "c01"
+   ],
+   "prompt": "Next moment, solid dusty-teal background with the same simple ground line. The SAME buffalo (identical shape, color, horns) has stopped and turned its head back over its shoulder, eyes wide in shock, looking at a trail of orange pumpkins rolling away behind the nearly empty cart. Nothing else. Same character design as the reference."
+  }
+ ],
+ "giong": []
+}

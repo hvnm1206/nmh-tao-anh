@@ -1,0 +1,18 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-023-0667f0/tai_san/bharunda.png 20.9s {"input_tokens":464,"input_tokens_details":{"image_tokens":0,"text_tokens":464},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1913}
+tạo phim/P-023-0667f0/tai_san/bharunda_co_hai_gian.png 16.3s {"input_tokens":1318,"input_tokens_details":{"image_tokens":1024,"text_tokens":294},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2767}
+tạo phim/P-023-0667f0/tai_san/bo_ho_mat.png 20.1s {"input_tokens":352,"input_tokens_details":{"image_tokens":0,"text_tokens":352},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1484}
+tạo phim/P-023-0667f0/tai_san/bo_ho_re_say.png 22.3s {"input_tokens":358,"input_tokens_details":{"image_tokens":0,"text_tokens":358},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1490}
+tạo phim/P-023-0667f0/tai_san/c01.png 21.2s {"input_tokens":1460,"input_tokens_details":{"image_tokens":1024,"text_tokens":436},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2592}
+tạo phim/P-023-0667f0/tai_san/c02.png 23.0s {"input_tokens":1442,"input_tokens_details":{"image_tokens":1024,"text_tokens":418},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2574}
+tạo phim/P-023-0667f0/tai_san/c05.png 25.2s {"input_tokens":1452,"input_tokens_details":{"image_tokens":1024,"text_tokens":428},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2584}
+giọng phim/P-023-0667f0/tai_san/l01.wav Achird
+giọng phim/P-023-0667f0/tai_san/l02.wav Achird
+giọng phim/P-023-0667f0/tai_san/l03.wav Achird
+giọng phim/P-023-0667f0/tai_san/l04.wav Achird
+giọng phim/P-023-0667f0/tai_san/l05.wav Despina
+giọng phim/P-023-0667f0/tai_san/l06.wav Achird
+giọng phim/P-023-0667f0/tai_san/l07.wav Achird
+giọng phim/P-023-0667f0/tai_san/l08.wav Achird
+giọng phim/P-023-0667f0/tai_san/t01.wav Rasalgethi

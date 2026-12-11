@@ -1,0 +1,297 @@
+{
+ "ten": "Lối đá qua bãi lầy",
+ "toc_do": 1,
+ "nv": {
+  "de_gia": {
+   "thuong": [
+    "de_gia",
+    null,
+    null
+   ]
+  },
+  "de_non": {
+   "thuong": [
+    "de_non",
+    null,
+    null
+   ],
+   "chan_nan": [
+    "de_non_chan_nan",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Bên kia bãi lầy có bãi cỏ xanh cả mùa hạn."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Đàn dê muốn sang, nhưng vừa đặt chân xuống đã lún."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Dê non quay đi:"
+  },
+  "l04": {
+   "ai": "de_non",
+   "chu": "Thôi, kiếm lá ăn đã."
+  },
+  "l05": {
+   "ai": "de_non",
+   "chu": "Cỏ bên ấy có xanh cũng chẳng sang được."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Dê già bảo:"
+  },
+  "l07": {
+   "ai": "de_gia",
+   "chu": "Mỗi ngày ta tha một hòn đá ra đây."
+  },
+  "l08": {
+   "ai": "de_gia",
+   "chu": "Có lối sang thì mùa hạn cũng no."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Hôm sau, cả đàn tha đá đến rồi mới tản đi kiếm ăn."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Hết năm đầu, lối đá chưa tới giữa bãi."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Qua ba mùa hạn, hòn đá cuối cùng chạm bờ bên kia."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Đàn dê nối đuôi nhau sang gặm cỏ."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_lay_cham",
+   "loi": [
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "de_gia",
+     "x": 640,
+     "h": 700,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "de_non",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "lac_dau",
+       "tre": 0.3
+      }
+     ],
+     "bieu": "chan_nan"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_lay_xanh",
+   "loi": [
+    "l06",
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "de_gia",
+     "x": 640,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "gat_dau",
+       "tre": 0.4
+      }
+     ]
+    },
+    {
+     "id": "de_non",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l11"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l12"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l07"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Việc lớn mà cả tập thể cần có thể làm xong nhờ mỗi ngày góp một phần nhỏ.",
+  "doan": "Trong quản trị chiến lược, tầm nhìn dài hạn cho những phần góp ấy một đích chung. Có việc hôm nay chưa thấy kết quả, nhưng vẫn đáng làm vì nó đưa mọi người gần đích hơn.",
+  "lien_he": "Liên hệ quản trị: tầm nhìn dài hạn · điểm xuất phát của quản trị chiến lược (chọn hướng đi dài hạn và cách thắng) — Vision, tư duy dài hạn (James Collins, Jerry Porras, \"Built to Last\", 1994)",
+  "hoi": "",
+  "khai_niem": "tầm nhìn dài hạn",
+  "ban_do": {
+   "vi": "V1",
+   "nhan": "Vòng vận hành 1/5 · Định hướng",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "quản trị chiến lược"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

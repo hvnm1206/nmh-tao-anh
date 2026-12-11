@@ -1,0 +1,203 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; characters stay clearly readable against it. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. Harness for draft animals: a simple wooden yoke on the neck behind the head, wooden shafts back to the cart, nothing in the mouth. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "de_gia",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One elderly male goat standing naturally on all four hooves, facing frame-right in profile with his right flank visible. His dominant exaggerated geometric mass is one broad, low, rounded wedge torso in muted charcoal brown. Short simple legs come to small cloven hooves. Long backward-sweeping goat horns, a short upturned tail and a narrow grizzled beard establish his silhouette and age. Dot eye, natural goat anatomy, no clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "de_non",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young female goat standing naturally on all four hooves, facing frame-left in profile with her left flank visible. Her dominant exaggerated geometric mass is one compact tapered wedge torso in muted clay gray. Short simple legs with small cloven hooves, small backward-curving horns, a short upturned tail, clean chin and dot eye. Natural juvenile goat proportions, no clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "de_non_chan_nan",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "de_non",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: chan_nan. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "bo_lay_cham",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Solid deep dark indigo-slate background. A simple upland mudflat under subdued dry-season light. A bare stretch of firm near-bank ground occupies the lower middle foreground; leave it open and level for the characters. Beyond it, dark mud runs diagonally toward a small muted green meadow on the far bank in the upper-right background. The crossing is still bare mud, with no stepping stones. Keep terrain features away from the frame edges. No animals, people or text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "bo_lay_xanh",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Solid deep dark olive-green background. The same upland mudflat and low banks in soft, even light. Leave a broad, level patch of bare near-bank ground open in the lower middle foreground for the characters. Behind it, a simple dark mud surface separates the near bank from a clearly defined but muted green meadow on the opposite bank in the upper-right background. No stepping stones yet. Keep terrain features away from the frame edges. No animals, people or text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One wide view of a seasonally dry upland pasture on a solid deep dark olive-green background. From the near bank in the lower-left foreground, three goats face frame-right toward a strip of richly green but muted grass on the opposite bank in the upper-right background. The leading goat's right flank is visible, and its near forehoof has just sunk into the dark mud; the other two are still on firm ground. All three use one identical female herd-goat design: a low clay-gray wedge torso, short slender legs, small backward-curving horns, dot eyes and the same neutral face, varying only slightly in size. Soft dry-season light, bare banks, and no stepping stones yet. Keep the herd, mud crossing and meadow inside the central area with broad margins. No text."
+  },
+  {
+   "ten": "c04",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One wide view on a solid deep dark slate-teal background, looking diagonally across the same upland mudflat. Three herd goats share one identical female design: a low clay-gray wedge torso, short slender legs, small backward-curving horns, dot eyes and the same neutral face, varying only slightly in size. In the lower-left foreground, the last goat lowers its muzzle to set a small flat stone at the tip of the first short line of stepping stones. On firm ground just behind it, the other two are already dispersing toward separate low leafy shrubs. The opposite meadow sits in the upper-right background. The new stepping-stone path is warm golden ochre, brighter than everything else in the muted morning light. Cluster the important elements near the center and well away from all four edges. No text."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One high wide view of the upland mudflat on a solid deep dark indigo-slate background. The warm golden-ochre stepping-stone path starts at the dry near bank in the lower-left foreground and stops clearly before the halfway point of the mudflat. Leave a broad, unbroken stretch of dark mud between its tip and the muted green meadow on the upper-right far bank. No animals. Flat light leaves the warm stones as the brightest feature. Keep the whole crossing centered and clear of all four edges. No text."
+  },
+  {
+   "ten": "c06",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One low oblique view across the upland mudflat on a solid deep dark umber background. The continuous line of warm golden-ochre stepping stones runs from the lower-left foreground through the middle and now reaches the opposite bank in the upper-right background. The final stone touches the dry earthen lip at the edge of the green meadow, with no mud gap between stone and bank. Low raking sunlight makes that contact point easy to see and leaves the path brighter than anything else. No animals, spare terrain, broad margins around the crossing. No text."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One wide view of the completed crossing on a solid deep dark rust-brown background. Three goats form a single file leading frame-right from the warm golden-ochre stepping-stone path in the lower-left foreground to the muted green meadow on the upper-right far bank. The first has reached firm ground and lowered its head to graze; the other two follow one behind the other on the stones, with their right flanks visible. All three share one identical female herd-goat design: a low clay-gray wedge torso, short slender legs, small backward-curving horns, dot eyes and the same neutral face, varying only slightly in size. In soft late light, the path remains the brightest feature. Keep the procession and the patch of grass well inside the central area. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Bên kia bãi lầy có bãi cỏ xanh cả mùa hạn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Đàn dê muốn sang, nhưng vừa đặt chân xuống đã lún.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Dê non quay đi:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "de_non",
+   "text": "Thôi, kiếm lá ăn đã.",
+   "google": {
+    "giong": "Zephyr",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "de_non",
+   "text": "Cỏ bên ấy có xanh cũng chẳng sang được.",
+   "google": {
+    "giong": "Zephyr",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Dê già bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "de_gia",
+   "text": "Mỗi ngày ta tha một hòn đá ra đây.",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 0.9,
+    "toc_do": 1.11,
+    "hz": 115
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "de_gia",
+   "text": "Có lối sang thì mùa hạn cũng no.",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 0.9,
+    "toc_do": 1.11,
+    "hz": 115
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Hôm sau, cả đàn tha đá đến rồi mới tản đi kiếm ăn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Hết năm đầu, lối đá chưa tới giữa bãi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Qua ba mùa hạn, hòn đá cuối cùng chạm bờ bên kia.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Đàn dê nối đuôi nhau sang gặm cỏ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Việc lớn mà cả tập thể cần có thể làm xong nhờ mỗi ngày góp một phần nhỏ. Trong quản trị chiến lược, tầm nhìn dài hạn cho những phần góp ấy một đích chung. Có việc hôm nay chưa thấy kết quả, nhưng vẫn đáng làm vì nó đưa mọi người gần đích hơn.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

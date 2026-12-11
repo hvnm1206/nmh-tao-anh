@@ -1,6 +1,6 @@
 {
- "ghi_chu": "Phim thử phong cách hình khối, màu trầm (anh Hải 11/12 08:53: 'Thử đi. Màu trầm ok hơn'). Truyện 'Hai xe bí' (sáng tác, anh duyệt 10/12).",
- "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette only: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white; pumpkins are a muted burnt orange. Each scene has ONE muted solid background color and only the few props the story needs, on a simple ground plane. Meaning comes from body language and action. Animals are their real species, no clothes. Harness: a simple wooden yoke rests on the neck behind the head, two wooden shafts run back to the cart; nothing in the mouth. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "ghi_chu": "Phim thử phong cách hình khối, màu trầm (anh Hải 11/12 08:53: 'Thử đi. Màu trầm ok hơn'). Truyện 'Hai xe bí' (sáng tác, anh duyệt 10/12). Sửa 11/12 09:33: nền sẫm hơn (anh: 'nhợt nhạt'), vẽ lại 4 ảnh nền/cảnh.",
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette only: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white; pumpkins are a muted burnt orange. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out): e.g. deep olive green, dark slate blue, deep rust brown, dark plum, charcoal teal; characters stay clearly readable against it. and only the few props the story needs, on a simple ground plane. Meaning comes from body language and action. Animals are their real species, no clothes. Harness: a simple wooden yoke rests on the neck behind the head, two wooden shafts run back to the cart; nothing in the mouth. No text, no letters, no logo, no watermark, not 3D, not a photo. Keep every character and key object inside the central area of the frame with a clear margin from all four edges.",
  "anh": [
   {
    "ten": "trau_xe",
@@ -39,7 +39,7 @@
    "ten": "nen_doc",
    "size": "1536x1024",
    "background": "opaque",
-   "prompt": "Background only, no characters, no carts: solid muted dusty-sage background; a simple flat dirt road starts level in the lower third and slopes gently down toward the right; one small raised bump across the road on the left; a few minimal flat grass tufts. Calm and empty."
+   "prompt": "Background only, no characters, no carts: solid deep dark olive-green background; a simple flat dirt road starts level in the lower third and slopes gently down toward the right; one small raised bump across the road on the left; a few minimal flat grass tufts. Calm and empty."
   },
   {
    "ten": "c_buoc",
@@ -49,7 +49,7 @@
     "trau_xe",
     "bo_xe"
    ],
-   "prompt": "Single full-frame scene on a solid muted stone-beige background with a simple road sloping down to the right. In the foreground left, the buffalo from the reference has stopped beside its cart and is pulling a new rope tight over the pumpkins with its horns, focused. Further down the slope on the right, the cow from the reference keeps walking away with its cart, ropes visibly slack, not looking back. Same character designs as the references."
+   "prompt": "Single full-frame scene on a solid deep dark slate-teal background with a simple road sloping down to the right. In the foreground left, the buffalo from the reference has stopped beside its cart and is pulling a new rope tight over the pumpkins with its horns, focused. Further down the slope on the right, the cow from the reference keeps walking away with its cart, ropes visibly slack, not looking back. Same character designs as the references."
   },
   {
    "ten": "c_bung",
@@ -58,7 +58,7 @@
    "tu": [
     "bo_xe"
    ],
-   "prompt": "Single full-frame scene on a solid muted slate-blue-grey background. A bumpy downhill road with two potholes ends at the edge of a ravine on the right. The cow from the reference stands frozen beside its cart, eyes wide, watching: the rope has snapped and burnt-orange pumpkins are bouncing and rolling off the road down into the ravine. The cart is almost empty. Same character design as the reference."
+   "prompt": "Single full-frame scene on a solid deep dark indigo-slate background. A bumpy downhill road with two potholes ends at the edge of a ravine on the right. The cow from the reference stands frozen beside its cart, eyes wide, watching: the rope has snapped and burnt-orange pumpkins are bouncing and rolling off the road down into the ravine. The cart is almost empty. Same character design as the reference."
   },
   {
    "ten": "c_ve",
@@ -67,7 +67,7 @@
    "tu": [
     "trau_xe"
    ],
-   "prompt": "Single full-frame scene on a solid muted faded-terracotta background. A few simple flat village house shapes with tiled roofs and a bamboo clump on the right. The buffalo from the reference, facing right, calmly arrives pulling its cart still fully loaded with burnt-orange pumpkins, ropes tight. Quiet satisfied expression. Same character design as the reference."
+   "prompt": "Single full-frame scene on a solid deep dark rust-brown background. A few simple flat village house shapes with tiled roofs and a bamboo clump on the right. The buffalo from the reference, facing right, calmly arrives pulling its cart still fully loaded with burnt-orange pumpkins, ropes tight. Quiet satisfied expression. Same character design as the reference."
   }
  ],
  "giong": [

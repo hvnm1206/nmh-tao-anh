@@ -80,7 +80,7 @@
    "nv": [
     {
      "id": "bo",
-     "x": 520,
+     "x": 380,
      "h": 300,
      "huong": "phai",
      "nhin": "phai",
@@ -99,7 +99,7 @@
     },
     {
      "id": "trau",
-     "x": 1360,
+     "x": 1150,
      "h": 330,
      "huong": "phai",
      "nhin": "phai",
@@ -134,14 +134,14 @@
    "nv": [
     {
      "id": "bo",
-     "x": 670,
+     "x": 520,
      "h": 300,
      "huong": "phai",
      "nhin": "phai"
     },
     {
      "id": "trau",
-     "x": 1510,
+     "x": 1400,
      "h": 330,
      "huong": "phai",
      "nhin": "phai",

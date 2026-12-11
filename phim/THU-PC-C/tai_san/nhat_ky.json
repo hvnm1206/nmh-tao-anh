@@ -1,0 +1,38 @@
+[
+ {
+  "loai": "anh",
+  "ten": "trau",
+  "giay": 19.277,
+  "usage": {
+   "input_tokens": 174,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 174
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1623
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c01",
+  "giay": 28.119,
+  "usage": {
+   "input_tokens": 1291,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 267
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 2423
+  }
+ }
+]

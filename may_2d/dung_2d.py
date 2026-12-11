@@ -171,7 +171,7 @@ if '--khong-doc' not in sys.argv:
 
 # Tiếng: các câu đặt đúng giây + NHẠC NỀN THẬT (may_2d/nhac/*.ogg, soạn bằng tao_nhac.py: sáo trúc, đàn tranh, mõ — 11/12/2026).
 # Bài nhạc: kich_ban["nhac"] nếu có (nhe | vui | tram), không thì chọn ổn định theo tên thư mục. Lặp cho đủ dài, vào/ra êm.
-# Mức: nhạc -24 LUFS khi không có lời, tự hạ mạnh khi có lời (sidechain), tổng -14 LUFS.
+# Mức: nhạc -30 LUFS đều suốt phim, hạ nhẹ và chậm khi có lời, tổng -14 LUFS. Nhạc phải là nhạc thu thật có giấy phép (nhạc soạn bằng mã bị chê 'nhà quê').
 import hashlib
 _NHAC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nhac')
 _ds_nhac = sorted(f[:-4] for f in os.listdir(_NHAC_DIR) if f.endswith('.ogg')) if os.path.isdir(_NHAC_DIR) else []
@@ -188,8 +188,9 @@ for i, (ma, bd) in enumerate(cau):
     ins += ['-i', f'{OUT}/a/{ma}.wav']; fl.append(f'[{i}:a]adelay={int(bd * 1000)}:all=1[v{i}]')
 n = len(cau); ins += ['-i', OUT + '/nhac.wav', '-i', OUT + '/hinh.mp4']
 fl.append(''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad,atrim=0:{tong:.3f},asplit=2[gong][khoa]')
-fl.append(f'[{n}:a]loudnorm=I=-24:TP=-6,aresample=48000[nhac]')
-fl.append('[nhac][khoa]sidechaincompress=threshold=0.015:ratio=10:attack=15:release=600:makeup=1[nhacg]')
+# Trộn kiểu chuyên nghiệp (anh Hải 11/12: 'hở ra là chèn' không chấp nhận): nhạc nằm ĐỀU, THẤP dưới giọng; chỉ hạ nhẹ ~3 dB, nhả rất chậm, không nhấp nhô theo từng câu.
+fl.append(f'[{n}:a]loudnorm=I=-30:TP=-10,aresample=48000[nhac]')
+fl.append('[nhac][khoa]sidechaincompress=threshold=0.05:ratio=2:attack=400:release=2500:makeup=1[nhacg]')
 fl.append('[gong][nhacg]amix=inputs=2:normalize=0,alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
 chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', f'{n + 1}:v', '-map', '[out]',
      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{tong:.3f}', '-movflags', '+faststart', RA)

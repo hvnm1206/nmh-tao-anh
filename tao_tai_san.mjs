@@ -4,13 +4,15 @@ import fs from 'node:fs'; import path from 'node:path';
 const K = process.env.OPENAI_API_KEY; if (!K) throw new Error('thiếu OPENAI_API_KEY');
 const D = process.argv[2] || '.'; const S = JSON.parse(fs.readFileSync(path.join(D, 'spec.json'), 'utf8')); const OUT = path.join(D, 'tai_san'); fs.mkdirSync(OUT, { recursive: true });
 const nk = []; const H = { authorization: 'Bearer ' + K };
+// 11/12: CHI=giong → chỉ đọc giọng (rẻ, để ĐO THẬT thời lượng phim trước); CHI=anh → chỉ vẽ ảnh (sau khi đo đạt ≤ 60 giây)
+const CHI = process.env.CHI || '';
 // Chọn mô hình theo danh sách thật của tài khoản (không đoán tên): ảnh = gpt-image mới nhất, giọng = *tts mới nhất.
 const ds = (await (await fetch('https://api.openai.com/v1/models', { headers: H })).json()).data.map(m => m.id).sort();
 console.log('mô hình ảnh/giọng có:', ds.filter(m => /image|tts/.test(m)).join(', '));
 const uuTien = (re, loai) => ds.filter(m => re.test(m) && !loai.test(m)).sort((a, b) => b.localeCompare(a, 'en', { numeric: true }))[0];
 const MA = process.env.MO_HINH_ANH || uuTien(/^gpt-image/, /mini|\d{4}-\d\d-\d\d/); const MG = process.env.MO_HINH_GIONG || uuTien(/tts/, /\d{4}-\d\d-\d\d|^tts-1/) || 'tts-1-hd';
 console.log('dùng ảnh:', MA, '· giọng:', MG); if (!MA) throw new Error('tài khoản không có mô hình gpt-image');
-for (const a of S.anh) {
+for (const a of CHI === 'giong' ? [] : S.anh) {
   const f = path.join(OUT, a.ten + '.png'); if (fs.existsSync(f)) { console.log('có rồi', f); continue; }
   const prompt = S.phong_cach + '\n' + a.prompt; const t0 = Date.now(); let r;
   const tu = a.tu ? [].concat(a.tu) : []; const thieu = tu.filter(x => !fs.existsSync(path.join(OUT, x + '.png')));
@@ -31,7 +33,7 @@ for (const a of S.anh) {
 }
 // Giọng: vai có "google" → Google Cloud TTS (Chirp3-HD tiếng Việt, cách của Ngáo), khóa GOOGLE_TTS_KEY; vai cũ chỉ có "voice" → OpenAI.
 const KG = process.env.GOOGLE_TTS_KEY;
-for (const g of S.giong) {
+for (const g of CHI === 'anh' ? [] : S.giong) {
   const f = path.join(OUT, g.ten + '.wav'); if (fs.existsSync(f)) continue; const t0 = Date.now();
   if (g.google) {
     if (!KG) { console.error(g.ten, 'thiếu GOOGLE_TTS_KEY'); process.exitCode = 1; continue; }

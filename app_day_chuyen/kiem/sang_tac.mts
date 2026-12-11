@@ -36,10 +36,10 @@ globalThis.fetch = (async (input: any, init?: any) => {
 const { default: sangTac } = await import('../netlify/functions/sang-tac.mts')
 const { default: khoFn } = await import('../netlify/functions/sang-tac-kho.mts')
 const { default: nguyenVan } = await import('../netlify/functions/nguyen-van.mts')
-const { default: duLieu } = await import('../netlify/functions/du-lieu.mts')
+const { default: lenhFn } = await import('../netlify/functions/lenh.mts')
 const { default: may } = await import('../netlify/functions/may.mts')
 const { napKhoSangTac } = await import('../netlify/lib/sang_tac.mts')
-const { yTuKho, deXuatY } = await import('../netlify/lib/ai.mts')
+const { yTuKhoVang: yTuKho, docTap } = await import('../netlify/lib/chuyen.mts')
 const { vangTheoKhaiNiem, vangCua, DANH_SACH_VANG } = await import('../src/du_lieu/danh_sach_vang.ts')
 const { soanLoiDang } = await import('../src/loi_dang.ts')
 const { HAT_NHAN } = await import('../src/du_lieu/hat_nhan.ts')
@@ -121,17 +121,23 @@ kichBan = 'dat'; soVong = 0
 await chay('viec-okr-lan-1', 'viet', 'okr')
 await post({ hanh_dong: 'duyet_truyen', ban_id: 'viec-okr-lan-1', so: 0 })
 const okrSuuTam = DANH_SACH_VANG.filter((v) => v.kn === 'okr' && v.loai !== 'sang_tac').length
-const ph = { ma: 'P-901', ban: 1, phieu: { nhu_cau: 'n', khai_niem: 'okr' }, trang_thai: 'dang_lam', tram: 1, lich_su: [] }
-const rDl = await duLieu(new Request('http://x/api/du-lieu', { method: 'POST', headers: H(), body: JSON.stringify({ tap: [ph] }) }))
-kq(`Đặt phim khái niệm chỉ có truyện sáng tác (okr, ${okrSuuTam} truyện sưu tầm) không bị chặn`, rDl.status === 200, `HTTP ${rDl.status} ${(await rDl.clone().text()).slice(0, 100)}`)
-const dx = await deXuatY({ nhu_cau: 'n', khai_niem: 'okr' }, [])
-kq('Trạm 1 đề xuất được truyện sáng tác cho okr', dx.y.some((x: any) => x.loai === 'sang_tac'))
+const lenh = (b: object) => lenhFn(new Request('http://x/api/lenh', { method: 'POST', headers: H(), body: JSON.stringify(b) }))
+const rDl = await lenh({ lenh: 'dat', phieu: { nhu_cau: 'n', nguoi_xem: 'Quản lý', muc_dich: 'Đào tạo', nguon: '', ghi_chu: '', khai_niem: 'okr' } })
+const tapOkr = (await rDl.clone().json()).tap
+kq(`Đặt phim khái niệm chỉ có truyện sáng tác (okr, ${okrSuuTam} truyện sưu tầm) không bị chặn`, rDl.status === 200 && tapOkr?.trang_thai === 'cho_duyet', `HTTP ${rDl.status} ${(await rDl.clone().text()).slice(0, 100)}`)
+const dx = { y: yTuKho('okr') }
+kq('Trạm 1 đề xuất được truyện sáng tác cho okr', dx.y.some((x: any) => x.loai === 'sang_tac') && tapOkr?.y_truyen?.ds?.some((x: any) => x.loai === 'sang_tac'))
 
-// 6. Trạm 2 với truyện sáng tác: không bị chặn là "đã bỏ khỏi danh sách vàng"
-const idMay = 'viec-may-tram2-st'
-await may(new Request('http://x/api/may', { method: 'POST', headers: H(), body: JSON.stringify({ id: idMay, loai: 'tram2', phieu: { nhu_cau: 'n', khai_niem: 'cua_so_vo' }, y_chon: y, luat: [] }) }))
-const vm = await viec(idMay)
-kq('Trạm 2 nhận truyện sáng tác (lỗi nếu có chỉ là GPT giả không hỗ trợ, không phải "đã bỏ")', !/đã bị bỏ khỏi danh sách vàng/.test(vm?.loi ?? '') && vm !== null, vm?.loi?.slice(0, 80))
+// 6. Trạm 2 với truyện sáng tác đã duyệt (11/12): dùng NGUYÊN VĂN bản anh duyệt, không gọi GPT, không tốn tiền, lên C1 ngay
+goi = 0
+const iSt = tapOkr.y_truyen.ds.findIndex((x: any) => x.loai === 'sang_tac')
+const rChon = await lenh({ lenh: 'chon_y', ma: tapOkr.ma, chon: iSt, ghi_chu: '' })
+const tSt = await docTap(tapOkr.ma)
+const vSt = vangCua(tapOkr.y_truyen.ds[iSt].kho_id)
+kq('Chọn truyện sáng tác đã duyệt: chữ trong tập trùng 100% bản anh duyệt, 0 lần gọi GPT, 0 USD, chờ C1', rChon.status === 200 && tSt?.truyen?.ban_chu === vSt?.tom_tat.trim() && goi === 0 && !tSt?.viec && tSt?.tram === 2 && tSt?.trang_thai === 'cho_duyet' && (tSt?.chi_phi?.t12 ?? 0) === 0, `${rChon.status} ${tSt?.trang_thai}`)
+const rT2 = await lenh({ lenh: 'chay_tram2', ma: tapOkr.ma })
+kq('…bấm kể lại truyện sáng tác bị chặn (không tốn tiền)', rT2.status === 400 && goi === 0)
+await lenhFn(new Request(`http://x/api/du-lieu`, { method: 'GET' })) // (không dùng)
 
 // 7. Gỡ khỏi kho
 kq('Gỡ khỏi kho', (await post({ hanh_dong: 'go_khoi_kho', id: 'st-cua_so_vo-2' })).status === 200)

@@ -13,7 +13,7 @@ LỜI BÌNH — sản phẩm trí tuệ độc lập, không nhắc lại truy�
 
 Tuyệt đối tránh: bài giảng quản trị dưới hình thức động vật đối thoại; nhồi học thuyết vào cốt truyện; lạm dụng triết lý, câu đạo lý, kết luận giáo huấn; nhân vật thiện–ác một chiều; mọi tác phẩm cùng một công thức diễn biến và kết thúc; lời bình dài mà không thêm nhận thức.`
 
-export const TRUYEN_MAU = `TRUYỆN MẪU CHUẨN (anh Hải chọn — học giọng, nhịp, độ hàm súc; KHÔNG chép ý, hình ảnh hay câu chữ):
+export const TRUYEN_MAU_CHUYEN = `TRUYỆN MẪU CHUẨN (anh Hải chọn — học giọng, nhịp, độ hàm súc; KHÔNG chép ý, hình ảnh hay câu chữ):
 Con nhện và dòng suối
 Bên bờ suối có một con nhện già. Suốt mùa hạ, nó giăng tơ giữa hai nhánh cây chìa ra mặt nước.
 Một hôm, mưa lớn. Nước suối dâng lên, cuốn mất nửa tấm lưới.
@@ -26,9 +26,10 @@ Nhện đáp:
 Chuồn chuồn bay đi.
 Mưa kéo dài thêm ba ngày.
 Khi trời quang, trên nhánh cây cũ chỉ còn vài sợi tơ phất phơ trong gió.
-Dòng suối vẫn chảy.
+Dòng suối vẫn chảy.`
 
-LỜI BÌNH MẪU:
+// Lời bình mẫu anh chọn: học GIỌNG điềm đạm, sắc; độ dài và 3 việc của phần đọc theo luật LB (11/12), không theo độ dài của mẫu.
+export const LOI_BINH_MAU = `LỜI BÌNH MẪU (học giọng điềm đạm, sắc; KHÔNG theo độ dài hay số câu của mẫu — độ dài theo luật hiện hành):
 Kinh nghiệm là tài sản, nhưng cũng có thể trở thành rào cản của nhận thức.
 Con nhện không thiếu năng lực, cũng không thiếu sự chăm chỉ. Điều nó thiếu là khả năng nhận ra rằng hoàn cảnh đã thay đổi.
 Trong quản trị doanh nghiệp, không ít nhà quản lý tiếp tục sử dụng những phương pháp từng đem lại thành công, ngay cả khi điều kiện thị trường, công nghệ và con người đã khác trước.
@@ -41,8 +42,8 @@ Liên hệ quản trị: Quản trị sự thay đổi, tư duy lối mòn và t
 export const GIONG_NGU_NGON = `GIỌNG NGỤ NGÔN (anh Hải 04/12 — đứng trên cách hiểu "tinh tế, dư âm" trong DNA):
 Ngụ ngôn là một câu chuyện HOÀN CHỈNH, RÕ RÀNG, không có ẩn ý lấp lửng. Ý nghĩa do người đọc tự áp vào việc của họ; truyện không nói ra bài học, nhưng chuyện thì phải rõ.
 - KỂ, không tả: kể ai làm gì, nói gì, rồi ra sao. Chỉ giữ chi tiết làm nên chuyện; không tả cảnh, âm thanh, ánh sáng tỉ mỉ như văn xuôi hiện đại hay kịch bản phim.
-- Mở bằng một câu kể hoàn cảnh giản dị ("Có một con…", "Ngày xưa…", "Một hôm…").
-- Nhân vật có tên loài và tính cách rõ (bảng loài), có lời thoại đối đáp; xung đột hiện ra qua lời nói và việc làm của họ. Không để nhân vật vô danh kiểu "một con", "mấy con", "tốp kia".
+- Mở truyện, nhân vật, lời thoại: THEO BẢN GỐC (11/12: máy chỉ kể lại truyện sưu tầm; không đổi cách mở, không thêm đối đáp hay đặt tên cho nhân vật mà bản gốc không có).
+- Xung đột hiện ra qua lời nói và việc làm của nhân vật.
 - Diễn biến theo nhân quả, dễ theo dõi khi nghe một lần.
 - KẾT RÕ: hậu quả hoặc kết cục xảy ra rõ ràng (có thể là một hành động, một câu thoại cuối, một kết cục chua chát hay hóm hỉnh). Không kết bằng hình ảnh mơ hồ bắt người nghe đoán chuyện gì đã xảy ra.
 - Lời văn mộc mạc, dân dã, có nhịp kể (dùng từ láy, cách nói dân gian vừa phải); câu không cụt lủn đều đều; không từ ngữ hiện đại, kỹ thuật.
@@ -77,3 +78,6 @@ export const BANG_LOAI: [string, string, string][] = [
   ['Vẹt', 'Giao tiếp, truyền đạt', 'Lặp lại máy móc'], ['Tắc kè', 'Thích nghi', 'Thiếu nhất quán'],
 ]
 export const bangLoaiChu = () => BANG_LOAI.map(([l, d, m]) => `${l} (${d}; mặt trái: ${m})`).join(' · ')
+
+// Trang DNA trong app hiển thị đủ truyện mẫu và lời bình mẫu
+export const TRUYEN_MAU = `${TRUYEN_MAU_CHUYEN}\n\n${LOI_BINH_MAU}`

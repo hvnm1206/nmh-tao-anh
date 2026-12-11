@@ -1,0 +1,201 @@
+// Kiểm ĐẦU–CUỐI dây chuyền phim theo kiến trúc MỘT NGƯỜI GHI (11/12/2026), KHÔNG tốn tiền:
+// Blobs giả (BlobsServer), GPT giả, GitHub giả (kho tệp trong bộ nhớ), máy nền /api/may gọi trực tiếp.
+// Chạy: npx tsx kiem/day_chuyen.mts — trượt thì không deploy.
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { BlobsServer } from '@netlify/blobs/server'
+
+const MA = 'ma-thu-123456'
+;(globalThis as any).Netlify = { env: { get: (k: string) => ({ MA_TRUY_CAP: MA, OPENAI_API_KEY: 'gia', GITHUB_TOKEN: 'gia', URL: 'http://x' } as Record<string, string>)[k] } }
+const token = 'tk'
+const sv = new BlobsServer({ directory: mkdtempSync(join(tmpdir(), 'blobs-')), token, port: 0 })
+const { port } = await sv.start()
+const url = `http://localhost:${port}`
+;(globalThis as any).netlifyBlobsContext = Buffer.from(JSON.stringify({ siteID: 'thu', token, edgeURL: url, uncachedEdgeURL: url, primaryRegion: 'us-east-1' })).toString('base64')
+
+const { DANH_SACH_VANG } = await import('../src/du_lieu/danh_sach_vang.ts')
+const { timKhaiNiem, heMe } = await import('../src/du_lieu/khai_niem.ts')
+const { luatTR, luatLB } = await import('../src/du_lieu/luat.ts')
+const SO = (await import('../src/du_lieu/so_lieu.json', { with: { type: 'json' } })).default
+// Truyện vàng sưu tầm có khái niệm có hệ thống mẹ (để thử luật LB-04 đủ)
+const V = DANH_SACH_VANG.find((v) => v.loai !== 'sang_tac' && heMe(v.kn) && timKhaiNiem(v.kn))!
+const KN = timKhaiNiem(V.kn)!, HM = heMe(V.kn)!
+
+// ---------- GPT giả ----------
+let goi = 0, cheDo: { truyenDai?: boolean; lbTruot?: boolean; gptLoi?: boolean } = {}
+const chu = (n: number) => Array.from({ length: n }, (_, i) => `chữ${i}`).join(' ')
+const cau = (n: number, m = 9) => Array.from({ length: Math.ceil(n / m) }, (_, i) => `${chu(m)} câu${i}.`).join(' ')
+function traGpt(ten: string, b: any): object {
+  if (ten === 'truyen') return { ten: V.ten, chu_de: 'c', co_che: 'cơ chế', nguon: V.nguon, vai: V.vai, ban_chu: cau(cheDo.truyenDai ? 300 : 90), ly_do_hop_chu_de: 'l' }
+  if (ten === 'cham_truyen') return { cham: Object.fromEntries(luatTR('cham').map((l) => [l.ma, { dat: true, bang_chung: 'b', ly_do: 'l' }])), diem_hay: 8, nhan_xet_hay: 'n', nhan_xet: 'n' }
+  if (ten === 'loi_binh') return { van_ban: `Quy luật chung của truyện. ${KN.ten} là một phần của ${HM.he}. ${chu(20)}.`, hoi: '', khai_niem: KN.ten, ung_dung: chu(70), lien_he: '' }
+  if (ten === 'cham_loi_binh') return { cham: Object.fromEntries(luatLB('cham').map((l) => [l.ma, { dat: !cheDo.lbTruot, bang_chung: 'b', ly_do: 'l' }])), nhan_xet: 'n' }
+  if (ten === 'phan_canh') {
+    const ban = String(b.messages[1].content).split('BẢN CHỮ ĐÃ DUYỆT:\n')[1].split('\nLỜI BÌNH')[0]
+    const cs = ban.split(/(?<=\.)\s+/).filter(Boolean)
+    const loi = cs.map((c, i) => ({ ma: `l${i}`, ai: 'ke', chu: c }))
+    const canh = Array.from({ length: Math.ceil(loi.length / 2) }, (_, i) => ({ kieu: 'tranh', loi: loi.slice(i * 2, i * 2 + 2).map((l) => l.ma), nen: '', mo_ta_anh: 'scene', nv_trong_tranh: [], nv: [], hieu_ung: [] }))
+    return { loi, canh, nhan_vat: [], boi_canh: [], the: { nhom: 'LỜI BÌNH', tieu_de: 't', doan: 'd', lien_he: '', hoi: '' } }
+  }
+  throw new Error('schema lạ ' + ten)
+}
+
+// ---------- GitHub giả ----------
+const repo = new Map<string, string>(), chay: { thu_muc: string; buoc: string }[] = []
+let sha = 0
+function gh(u: string, init?: any): Response {
+  const duong = u.replace('https://api.github.com/repos/hvnm1206/nmh-tao-anh', '')
+  const j = (x: object, s = 200) => new Response(JSON.stringify(x), { status: s })
+  if (duong.startsWith('/contents/phim?')) return j([...new Set([...repo.keys()].filter((k) => k.startsWith('phim/')).map((k) => k.split('/')[1]))].map((name) => ({ name, type: 'dir' })))
+  if (duong.startsWith('/contents/')) { const p = duong.slice(10).split('?')[0]; const c = repo.get(p); return c == null ? j({}, 404) : j({ content: Buffer.from(c).toString('base64') }) }
+  if (duong === '/git/ref/heads/main') return j({ object: { sha: String(sha) } })
+  if (duong.startsWith('/git/commits/')) return j({ tree: { sha: 't' } })
+  if (duong === '/git/trees') { for (const f of JSON.parse(init.body).tree) repo.set(f.path, f.content); return j({ sha: 't2' }) }
+  if (duong === '/git/commits') return j({ sha: String(++sha) })
+  if (duong === '/git/refs/heads/main') return j({})
+  if (duong === '/actions/workflows/day_chuyen.yml/dispatches') { chay.push(JSON.parse(init.body).inputs); return new Response(null, { status: 204 }) }
+  return j({ loi: 'gh giả không có ' + duong }, 500)
+}
+const viecDangChay: Promise<unknown>[] = []
+let may: (r: Request) => Promise<unknown>
+const gocFetch = globalThis.fetch
+globalThis.fetch = (async (input: any, init?: any) => {
+  const u = typeof input === 'string' ? input : input.url
+  if (u.startsWith('https://api.openai.com')) {
+    goi++
+    if (cheDo.gptLoi) return new Response(JSON.stringify({ error: { code: 'insufficient_quota' } }), { status: 429 === 0 ? 0 : 400 })
+    const b = JSON.parse(init.body), ket = traGpt(b.response_format.json_schema.name, b)
+    const sse = `data: ${JSON.stringify({ model: 'gpt-6.2-sol', choices: [{ delta: { content: JSON.stringify(ket) } }] })}\n\ndata: ${JSON.stringify({ choices: [], usage: { prompt_tokens: 5000, completion_tokens: 1000 } })}\n\ndata: [DONE]\n`
+    return new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(sse)); c.close() } }), { status: 200 })
+  }
+  if (u.startsWith('https://api.github.com')) return gh(u, init)
+  if (u === 'http://x/api/may') { viecDangChay.push(may(new Request(u, { method: 'POST', headers: init.headers, body: init.body }))); return new Response(null, { status: 202 }) }
+  if (u.startsWith('http://x/xem-phim/')) return new Response('mp4')
+  if (u.startsWith('https://zh.wikisource.org')) return new Response('', { status: 404 })
+  return gocFetch(input, init)
+}) as typeof fetch
+
+may = (await import('../netlify/functions/may.mts')).default as any
+const { default: lenhFn } = await import('../netlify/functions/lenh.mts')
+const { docTap, suaTap, khoTap } = await import('../netlify/lib/chuyen.mts')
+const { dieuPhoi } = await import('../netlify/lib/dieu_phoi.mts')
+const { default: duLieu } = await import('../netlify/functions/du-lieu.mts')
+
+let ok = 0, sai = 0; const kq = (ten: string, dat: boolean, ct = '') => { dat ? ok++ : sai++; console.log(dat ? 'ĐẠT ' : 'TRƯỢT', ten, ct) }
+const H = () => ({ 'Content-Type': 'application/json', 'x-ma-nmh': MA })
+const lenh = async (b: object) => { const r = await lenhFn(new Request('http://x/api/lenh', { method: 'POST', headers: H(), body: JSON.stringify(b) })); return { s: r.status, d: await r.json() as any } }
+const xongViec = async () => { while (viecDangChay.length) await viecDangChay.shift() }
+const dem = (t: any, re: RegExp) => t.lich_su.filter((l: any) => re.test(l.ghi_chu)).length
+const phieu = { nhu_cau: 'n', nguoi_xem: 'Quản lý', muc_dich: 'Đào tạo', nguon: '', ghi_chu: '', khai_niem: V.kn }
+// Áp đồng thời từ mọi phía: 4 lần đồng bộ (như 2 tab điện thoại + máy tính) + 2 lần máy điều phối
+const apDonDap = () => Promise.all([lenh({ lenh: 'dong_bo', ma: 'P-001' }), lenh({ lenh: 'dong_bo', ma: 'P-001' }), dieuPhoi(), lenh({ lenh: 'dong_bo', ma: 'P-001' }), dieuPhoi(), lenh({ lenh: 'dong_bo', ma: 'P-001' })])
+
+// 0. Trình duyệt không ghi tập trực tiếp nữa
+const r0 = await duLieu(new Request('http://x/api/du-lieu', { method: 'POST', headers: H(), body: JSON.stringify({ tap: [{ ma: 'P-999' }] }) }))
+kq('Trình duyệt ghi thẳng tập bị từ chối (410) — chỉ máy chủ ghi', r0.status === 410)
+kq('Lệnh không có mã truy cập bị từ chối', (await lenhFn(new Request('http://x/api/lenh', { method: 'POST', body: '{"lenh":"dat"}' }))).status === 401)
+
+// 1. Đặt phim → trạm 1 làm ngay (không GPT)
+goi = 0
+const d1 = await lenh({ lenh: 'dat', phieu })
+kq('Đặt phim: trạm 1 lấy truyện vàng ngay, 0 lần gọi GPT, chờ C0', d1.s === 200 && d1.d.tap.ma === 'P-001' && d1.d.tap.trang_thai === 'cho_duyet' && goi === 0 && d1.d.tap.y_truyen.ds.length > 0)
+kq('Phim nào dứt phim đó: đặt phim thứ hai bị chặn', (await lenh({ lenh: 'dat', phieu })).s === 400)
+
+// 2. Chọn truyện → máy kể lại; kết quả áp ĐÚNG MỘT LẦN dù mọi phía cùng áp
+const iV = d1.d.tap.y_truyen.ds.findIndex((y: any) => y.kho_id === V.id)
+await lenh({ lenh: 'chon_y', ma: 'P-001', chon: iV, ghi_chu: '' })
+await xongViec(); await apDonDap(); await apDonDap()
+let t = await docTap('P-001') as any
+kq('Trạm 2: kết quả áp đúng 1 lần (6 phía áp đồng thời × 2 đợt)', dem(t, /^Trạm 2 xong/) === 1 && !t.viec && t.trang_thai === 'cho_duyet', `${dem(t, /^Trạm 2 xong/)} dòng`)
+const gia1 = (5000 * SO.tien.gpt_vao_moi_trieu + 1000 * SO.tien.gpt_ra_moi_trieu) / 1e6
+kq('Trạm 2: chi phí cộng đúng 1 lần (2 lần gọi GPT)', Math.abs(t.chi_phi.t12 - 2 * gia1) < 1e-9, `${t.chi_phi.t12}`)
+kq('Trạm 2: có ước thời lượng ở C1', typeof t.truyen.uoc_giay === 'number')
+kq('Giám khảo chấm đủ mọi luật TR (cham), không hơn không kém', t.truyen.cham.map((c: any) => c.ma).join() === luatTR('cham').map((l) => l.ma).join())
+
+// 3. Duyệt C1 → máy tự làm lời bình + phân cảnh; áp 1 lần
+await lenh({ lenh: 'duyet', ma: 'P-001', ghi_chu: '' })
+await xongViec(); await apDonDap()
+t = await docTap('P-001')
+kq('Trạm 3: đạt, ước phim ≤ trần, áp đúng 1 lần', t.tram === 4 && t.phan_canh.dat && t.phan_canh.uoc_giay <= SO.phim.giay_uoc_toi_da && dem(t, /^Trạm 3 xong/) === 1, `${t.tram} ${t.phan_canh?.kiem}`)
+kq('Lời bình: giám khảo chấm từng luật LB, phần đọc có tên khái niệm và hệ thống mẹ', t.phan_canh.loi_binh.van_ban.includes(KN.ten) && t.phan_canh.loi_binh.van_ban.includes(HM.he))
+
+// 4. Trần 1 USD cho cả phim: GPT đã tiêu lớn → máy chủ chặn, không gửi vẽ
+const chayTruoc = chay.length
+await suaTap('P-001', (x: any) => ({ ...x, chi_phi: { ...x.chi_phi, t12: 0.95 } }))
+const d4 = await lenh({ lenh: 'chay_tram45', ma: 'P-001' })
+kq('Trần 1 USD cả phim: vượt thì máy chủ chặn, không gửi GitHub', d4.s === 400 && /vượt trần/.test(d4.d.loi) && chay.length === chayTruoc, d4.d.loi)
+await suaTap('P-001', (x: any) => ({ ...x, chi_phi: { ...x.chi_phi, t12: 2 * gia1 } }))
+
+// 5. Trạm 4–5: gửi vẽ; kết quả GitHub áp 1 lần; tiền ảnh GÁN (không cộng hai lần)
+const d5 = await lenh({ lenh: 'chay_tram45', ma: 'P-001' })
+t = await docTap('P-001')
+kq('Trạm 4–5: gửi GitHub đúng 1 lần, tập ghi đang chờ', d5.s === 200 && chay.length === chayTruoc + 1 && t.gh === 'tai_san' && !!t.thu_muc)
+kq('Bấm vẽ lần hai bị chặn (không vẽ lặp)', (await lenh({ lenh: 'chay_tram45', ma: 'P-001' })).s === 400 && chay.length === chayTruoc + 1)
+repo.set(`phim/${t.thu_muc}/ket_qua_tai_san.json`, JSON.stringify({ buoc: 'tai_san', trang_thai: 'xong', run: 'r1', so_anh: 4, so_giong: 10, usd: 0.2, tuong_phan: [{ anh: 'a', nen: 'n', ti_le: 2.1, dat: false }] }))
+await apDonDap(); await apDonDap()
+t = await docTap('P-001')
+kq('Trạm 4–5: áp đúng 1 lần, tiền ảnh = 0,20 (không nhân đôi), báo tương phản kém', dem(t, /^Trạm 4–5 xong/) === 1 && t.chi_phi.t45 === 0.2 && t.tram === 5 && /TƯƠNG PHẢN KÉM/.test(t.lich_su.at(-1).ghi_chu))
+
+// 6. Duyệt C2 → máy dựng; kết quả cũ không bị đọc nhầm; cổng tự kiểm chặn C3 khi chưa đạt
+repo.set(`phim/${t.thu_muc}/ket_qua_dung.json`, JSON.stringify({ buoc: 'dung', trang_thai: 'xong', run: 'CU', phim: 'x', thoi_luong: 99 }))
+await lenh({ lenh: 'duyet', ma: 'P-001', ghi_chu: '' })
+await apDonDap()
+t = await docTap('P-001')
+kq('Trạm 6: đặt lại kết quả trước khi chạy — không áp nhầm kết quả dựng cũ', t.gh === 'dung' && !t.phim && JSON.parse(repo.get(`phim/${t.thu_muc}/ket_qua_dung.json`)!).trang_thai === 'cho_chay_lai')
+repo.set(`phim/${t.thu_muc}/ket_qua_dung.json`, JSON.stringify({ buoc: 'dung', trang_thai: 'xong', run: 'r2', phim: 'https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/P-001-x.mp4', phim_doc: 'https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/P-001-x-doc.mp4', thoi_luong: 63, kiem: ['DU-01: phim 63.0 giây > 60 giây'] }))
+await apDonDap()
+const d6 = await lenh({ lenh: 'duyet', ma: 'P-001', ghi_chu: '' })
+t = await docTap('P-001')
+kq('Cổng tự kiểm chưa đạt: C3 không duyệt được', t.trang_thai === 'cho_duyet' && t.tram === 6 && d6.d.tap.trang_thai !== 'xong' && dem(t, /^Trạm 6 xong/) === 1)
+
+// 7. Thời lượng vượt: máy DỪNG chờ anh, không tự cắt truyện, không tốn tiền vẽ
+await khoTap().delete('tap/P-001')
+cheDo = { truyenDai: true }
+const d7 = await lenh({ lenh: 'dat', phieu })
+await lenh({ lenh: 'chon_y', ma: d7.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+await lenh({ lenh: 'duyet', ma: d7.d.tap.ma, ghi_chu: '' }); await xongViec(); await apDonDap()
+t = await docTap(d7.d.tap.ma)
+kq('Truyện dài: trạm 3 dừng chờ anh (PC-03), không lên trạm 4, chữ truyện giữ nguyên', t.tram === 3 && t.phan_canh.can_anh === true && /PC-03/.test(t.phan_canh.kiem[0]) && t.truyen.ban_chu === cau(300), t.phan_canh.kiem?.[0]?.slice(0, 90))
+const d7b = await lenh({ lenh: 've_c1', ma: t.ma })
+kq('…anh bấm "Về C1": tập về cổng C1, giữ truyện', d7b.d.tap.tram === 2 && d7b.d.tap.trang_thai === 'cho_duyet' && !!d7b.d.tap.truyen)
+
+// 8. Lời bình trượt 3 lần: dừng chờ anh; chi phí cộng 1 lần
+await khoTap().delete(`tap/${t.ma}`)
+cheDo = { lbTruot: true }
+const d8 = await lenh({ lenh: 'dat', phieu })
+await lenh({ lenh: 'chon_y', ma: d8.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+await lenh({ lenh: 'duyet', ma: d8.d.tap.ma, ghi_chu: '' }); await xongViec(); await apDonDap()
+t = await docTap(d8.d.tap.ma)
+kq('Lời bình trượt 3 lần: dừng ở trạm 3, chi phí 6 lần gọi cộng đúng 1 lần', t.tram === 3 && !t.phan_canh.dat && Math.abs(t.chi_phi.t3 - 6 * gia1) < 1e-9 && dem(t, /^Trạm 3 chưa đạt/) === 1, `${t.chi_phi.t3}`)
+
+// 9. GPT lỗi: việc lỗi áp 1 lần, gỡ mã việc, ghi lỗi; không tự chạy lại
+await khoTap().delete(`tap/${t.ma}`)
+cheDo = { gptLoi: true }
+const d9 = await lenh({ lenh: 'dat', phieu })
+await lenh({ lenh: 'chon_y', ma: d9.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec(); await apDonDap()
+t = await docTap(d9.d.tap.ma)
+kq('GPT lỗi: ghi lỗi đúng 1 dòng, gỡ mã việc, không tự gửi lại', !t.viec && dem(t, /^Lỗi tram2/) === 1 && t.tram === 2)
+
+// 10. Trạm 4 đo thật quá 60 giây (đọc giọng trước): không vẽ ảnh, về trạm 3 chờ anh; gửi lại sau khi sửa không bị hỏi "vẽ lại toàn bộ"
+await khoTap().delete(`tap/${t.ma}`)
+cheDo = {}
+const d10 = await lenh({ lenh: 'dat', phieu }); const m10 = d10.d.tap.ma
+await lenh({ lenh: 'chon_y', ma: m10, chon: iV, ghi_chu: '' }); await xongViec()
+await lenh({ lenh: 'duyet', ma: m10, ghi_chu: '' }); await xongViec(); await apDonDap()
+await lenh({ lenh: 'chay_tram45', ma: m10 })
+t = await docTap(m10)
+const tm10 = t.thu_muc
+repo.set(`phim/${tm10}/ket_qua_tai_san.json`, JSON.stringify({ buoc: 'tai_san', trang_thai: 'xong', run: 'r9', so_anh: 0, so_giong: 12, usd: 0.01, qua_dai: 63.4 }))
+await Promise.all([lenh({ lenh: 'dong_bo', ma: m10 }), dieuPhoi(), lenh({ lenh: 'dong_bo', ma: m10 })])
+t = await docTap(m10)
+kq('Đo thật 63,4 giây: không vẽ ảnh, về trạm 3 chờ anh, ghi 1 dòng, tiền = tiền giọng', t.tram === 3 && t.phan_canh.can_anh && !t.thu_muc && dem(t, /^PC-03: đọc giọng xong/) === 1 && t.chi_phi.t45 === 0.01)
+await lenh({ lenh: 've_c1', ma: m10 }); await lenh({ lenh: 'duyet', ma: m10, ghi_chu: '' }); await xongViec(); await apDonDap()
+cheDo = {}
+const d10b = await lenh({ lenh: 'chay_tram45', ma: m10 })
+kq('…sau khi sửa, gửi vẽ lại không bị hỏi "vẽ lại toàn bộ" (thư mục cũ chưa vẽ ảnh nào)', d10b.s === 200 && d10b.d.tap.gh === 'tai_san', `${d10b.s} ${d10b.d.loi ?? ''}`)
+
+await sv.stop()
+globalThis.fetch = gocFetch
+console.log(`\n${ok} đạt, ${sai} trượt`)
+if (sai) process.exit(1)

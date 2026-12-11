@@ -37,7 +37,7 @@ body.doc #lb .bd{left:660px;top:250px;transform:scale(1.12);transform-origin:50%
 <div id="lb"><div class="n">LỜI BÌNH</div><div class="k"></div><div class="bd"></div><div class="c"></div></div>
 <div id="the" style="display:none"><div class="n"></div><h1></h1><div class="y"></div><div class="d"></div><div class="lh"></div><div class="h"></div><div class="l">NMH · NGỤ NGÔN QUẢN TRỊ</div></div>
 <script>{
-const D = __D__, I = {}, B = {}, CY = 1035;
+const D = __D__, I = {}, B = {}, CY = 1035, CAT_Y = D.cat_y ?? 0, MEP = new Set(); let IM = false;
 // Tên kênh lấy từ kịch bản (D.kenh); mặc định giữ chữ của Ngụ ngôn Quản trị
 if (D.kenh) { const k = D.kenh.toUpperCase(); document.getElementById('nh').textContent = k; document.querySelector('#td i').textContent = k; document.querySelector('#the .l').textContent = k; }
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), $ = id => document.getElementById(id);
@@ -52,7 +52,7 @@ gm.wait(Promise.all(D.anh.map(n => new Promise((ok, er) => { const i = new Image
 // thẻ quản trị
 $('td').querySelector('b').textContent = D.ten; if (D.td_kt > 3.9) { $('td').style.top = 'auto'; $('td').style.bottom = '60px'; } // có đoạn mở đầu: bong bóng thoại ở trên nên tên truyện xuống dưới
 $('bq').textContent = D.bq || ''; if (D.doc) document.body.classList.add('doc'); // bản dọc: chữ do doc_916 vẽ lớn bên ngoài khung cảnh
-const LB = $('lb'), LBc = LB.querySelector('.c'); LB.querySelector('.k').textContent = D.the.khai_niem ? D.the.khai_niem[0].toUpperCase() + D.the.khai_niem.slice(1) : '';
+const LB = $('lb'), LBc = LB.querySelector('.c'), LBbd = LB.querySelector('.bd'); LB.querySelector('.k').textContent = D.the.khai_niem ? D.the.khai_niem[0].toUpperCase() + D.the.khai_niem.slice(1) : '';
 // Ngôi nhà quản trị: mái (khách hàng, kết quả) – vòng vận hành 5 bước – móng 3 khối; viên gạch của phim này sáng lên
 if (D.the.ban_do) { const bd = D.the.ban_do, W = 600, X = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const chu = (t, cx, cy, w, co, dam) => { const ws = t.split(' '); let a = t, b = ''; if (t.length * co * .56 > w - 12) { let k = 1, best = 1e9; for (let i = 1; i < ws.length; i++) { const d = Math.abs(ws.slice(0, i).join(' ').length - ws.slice(i).join(' ').length); if (d < best) { best = d; k = i; } } a = ws.slice(0, k).join(' '); b = ws.slice(k).join(' '); }
@@ -184,14 +184,18 @@ function veCanh(c, t, a) {
     const dd = doc(c);
     for (const n of [...c.nv].sort((a, b) => dd ? (dd.sau[b.id] - dd.sau[a.id]) || a.h - b.h : a.h - b.h)) {
       const [ten, goc] = anhNV(c, n, t), b = B[goc], k = Math.min(n.h / b.h, 1000 / b.w) * (dd ? dd.sc[n.id] : 1), img = I[ten], NX = dd ? dd.x[n.id] : n.x, NY = dd ? dd.y[n.id] : 0; // dáng nằm/ngang: giới hạn bề ngang
-      const lnoi = D.loi.find(l => l.ai === n.id && !l.long && t >= l.bd && t < l.kt) /* tiếng lòng: nghĩ thầm, không nhún */, coMieng = !!D.nv[n.id][bieu(c, n, t)][1];
+      const lnoi = IM ? null : D.loi.find(l => l.ai === n.id && !l.long && t >= l.bd && t < l.kt) /* tiếng lòng: nghĩ thầm, không nhún; IM: đoạn lời bình chạy lại cảnh, không nhún theo lời */, coMieng = !!D.nv[n.id][bieu(c, n, t)][1];
       // không có ảnh mở miệng (tiết kiệm): nhân vật nhún theo nhịp tiếng nói (khung có tiếng = '1'), người xem vẫn thấy ai đang nói
       const am = lnoi ? (lnoi.mo[Math.floor((t - lnoi.bd) * 24)] === '1' ? 1 : 0) : 0, nhun = lnoi ? (coMieng ? Math.abs(Math.sin(t * 9)) * 5 : 3 + am * 7 + Math.abs(Math.sin(t * 7)) * 2) : 0;
       const tho = 1 + .008 * Math.sin(t * 2.2 + n.x * .01); let rung = 0;
       const lr = D.loi.find(l => l.rung && l.ai === n.id && t > l.bd && t < l.bd + .5); if (lr) rung = Math.sin(t * 70) * 8 * (1 - (t - lr.bd) / .5);
       const o = dongTac(c, n, t), fl = o.mat ? o.mat * (n.huong === 'phai' ? 1 : -1) : lat(c, n, t); n._x = NX + o.dx * (dd ? dd.sc[n.id] : 1); n._y = NY;
       // không để nhân vật bị cắt mép khung (trừ lúc đang đi vào/ra khỏi cảnh): khung dọc là dải giữa KD, khung ngang là vùng máy quay đang thấy
-      if (!o.mat) { const hw = b.w * k * Math.abs(o.sx) / 2, L0 = dd ? KD.l : M.cx - 960 / M.z + 8, R0 = dd ? KD.r : M.cx + 960 / M.z - 8; if (R0 - L0 > 2 * hw) n._x = cl(n._x, L0 + hw, R0 - hw); }
+      if (!o.mat) { const hw = b.w * k * Math.abs(o.sx) / 2, L0 = dd ? KD.l : M.cx - 960 / M.z + 8, R0 = dd ? KD.r : M.cx + 960 / M.z - 8; if (R0 - L0 > 2 * hw) n._x = cl(n._x, L0 + hw, R0 - hw);
+        // Cổng tự kiểm DU-02 (11/12): ghi mọi lần nhân vật ra ngoài khung nhìn thấy (ngang: cả màn; dọc: dải giữa 512–1408, từ y=CAT_Y), trừ lúc cố ý đi vào/ra
+        if (!IM) { const sx0 = 960 + (n._x - hw - M.cx) * M.z, sx1 = 960 + (n._x + hw - M.cx) * M.z, hh = b.h * k * Math.abs(o.sy), sy0 = 540 + (CY + NY - nhun + o.dy - hh - M.cy) * M.z, sy1 = 540 + (CY + NY + o.dy - M.cy) * M.z;
+          const x0 = dd ? 512 : 0, x1 = dd ? 1408 : 1920, y0 = dd ? CAT_Y : 0, ra = sx0 < x0 - 2 || sx1 > x1 + 2 || sy0 < y0 - 2 || sy1 > 1082;
+          const khoa = D.canh.indexOf(c) + ':' + n.id; if (ra && !MEP.has(khoa)) { MEP.add(khoa); console.log('MEP ' + JSON.stringify({ ban: dd ? 'doc' : 'ngang', canh: D.canh.indexOf(c) + 1, nv: n.id, giay: +t.toFixed(1), x: [Math.round(sx0), Math.round(sx1)], y: [Math.round(sy0), Math.round(sy1)] })); } } }
       ctx.fillStyle = 'rgba(40,25,10,' + (.22 * (1 + o.dy / 200)) + ')'; ctx.beginPath(); ctx.ellipse(n._x, CY + 6 + NY, b.w * k * .4 * o.sx * (1 + o.dy / 300), 20, 0, 0, 7); ctx.fill();
       ctx.save(); ctx.translate(n._x + rung, CY + NY - nhun + o.dy); ctx.rotate(o.rot * Math.PI / 180); ctx.scale(k * o.sx * fl, k * tho * o.sy); ctx.drawImage(img, -(b.x0 + b.w / 2), -b.y1); ctx.restore();
     }
@@ -201,10 +205,14 @@ const bb = $('bb'), du = $('du'), bs = bb.firstChild;
 gm.onFrame(t => {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, 1080);
   const cuoi = D.canh[D.canh.length - 1], i0 = D.canh.findIndex(c => t >= c.bd && t < c.kt), i = i0 < 0 && t >= cuoi.kt ? D.canh.length - 1 : i0, c = D.canh[i];
-  if (c) { veCanh(c, t, 1); const n = D.canh[i + 1], X = .4; if (n && t > c.kt - X) veCanh(n, t, sm(t, c.kt - X, c.kt)); }
+  if (D.mon && t >= D.mon.bd) { // DU-03 (11/12): suốt lời bình, các cảnh của truyện chạy lại nhẹ phía sau — không còn màn đứng yên
+    const M = D.mon, k = Math.min(M.ds.length - 1, Math.floor((t - M.bd) / M.dt)), u = cl((t - M.bd - k * M.dt) / M.dt), X = .45;
+    const ve = (j, a) => { const cc = D.canh[M.ds[j]], uu = j === k ? u : 0; IM = true; veCanh(cc, cc.bd + (.15 + .7 * uu) * (cc.kt - cc.bd), a); IM = false; };
+    ve(k, 1); if (k + 1 < M.ds.length && u > 1 - X / M.dt) ve(k + 1, sm(u, 1 - X / M.dt, 1));
+  } else if (c) { veCanh(c, t, 1); const n = D.canh[i + 1], X = .4; if (n && t > c.kt - X) veCanh(n, t, sm(t, c.kt - X, c.kt)); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // Reels: khung đầu phải có hình và tên truyện ngay, không mở bằng màn đen (người xem quyết định lướt trong 1–3 giây)
-  ctx.fillStyle = 'rgba(0,0,0,' + cl(0.58 * sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillStyle = 'rgba(0,0,0,' + cl(0.42 * sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, 1080);
   $('td').style.opacity = sm(t, .1, .4) * (1 - sm(t, D.td_kt - .5, D.td_kt));
   // lời kể: phụ đề dưới; lời nhân vật: bong bóng trên đầu người nói
   const l = D.loi.find(l => t >= l.bd - .1 && t < l.kt + .35);
@@ -213,12 +221,13 @@ gm.onFrame(t => {
   if (n && cc._M && t < cc.kt && !(D.doc && D.khong_bong_doc)) {
     const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + ((n._x ?? n.x) - M.cx) * M.z, dsc = cc._doc ? cc._doc.sc[n.id] : 1, hy = 540 + (CY + (n._y || 0) - Math.min(n.h, b.h * 1000 / b.w) * dsc - 50 - M.cy) * M.z;
     bb.classList.toggle('long', !!l.long); bs.textContent = l.chu; const w = bb.offsetWidth, h = bb.offsetHeight;
-    const x = D.doc ? cl(hx - w / 2, KD.l - 12, KD.r + 12 - w) : cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, 24, 1080 - h - 40);
+    const x = D.doc ? cl(hx - w / 2, KD.l - 12, KD.r + 12 - w) : cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, t < D.td_kt && !D.doc ? 230 : 24, 1080 - h - 40); // tên truyện đang hiện ở trên: bong bóng không đè lên
     const p = sm(t, l.bd - .1, l.bd + .12), q = 1 - sm(t, l.kt + .15, l.kt + .35);
     bb.style.left = x + 'px'; bb.style.top = y + 'px'; du.style.left = cl(hx - x - 17, 40, w - 74) + 'px';
     bb.style.opacity = p * q; bb.style.transform = 'scale(' + (.6 + .4 * p + (p < 1 ? .06 * Math.sin(p * 3.14) : 0)) + ')';
   } else bb.style.opacity = 0;
   const th = sm(t, D.the.bd, D.the.bd + .7) * (1 - sm(t, D.tong - 1, D.tong)); LB.style.opacity = th; $('nh').style.opacity = .8 * (1 - th);
+  LBbd.style.opacity = 1 - sm(t, D.the.bd + 3.2, D.the.bd + 3.9); // Ngôi nhà quản trị: chỉ hiện vài giây đầu lời bình (11/12)
   const cl_ = (D.the.cau || []).filter(x => t >= x.bd - .15), cu = cl_[cl_.length - 1];
   LBc.textContent = cu ? cu.chu : ''; LBc.classList.toggle('hoi', !!(cu && cu.hoi)); LBc.style.opacity = cu ? sm(t, cu.bd - .15, cu.bd + .2) : 0;
   SP.forEach((s, k) => s.style.opacity = sm(t, D.the.t1 + 2.5 + k * 1.1, D.the.t1 + 3 + k * 1.1)); T.querySelector('.h').style.opacity = sm(t, D.the.t2 - .3, D.the.t2 + .3);

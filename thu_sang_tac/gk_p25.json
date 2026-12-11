@@ -101,5 +101,19 @@
   "khai_niem": "hiệu ứng người ngoài cuộc",
   "ung_dung": "Khi một vấn đề được nêu trong cuộc họp hoặc nhóm chat, đừng dừng ở chỗ mọi người đã góp ý. Với việc cần xử lý, chốt ngay một người nhận bước đầu tiên, nói rõ bước đó là gì và khi nào cần báo lại. Người được gọi tên xác nhận mình nhận việc hoặc nói ngay nếu không thể nhận. Với những việc hay lặp lại, thống nhất trước ai là đầu mối để lần sau cả nhóm không phải đợi xem ai sẽ lên tiếng.",
   "lien_he": "Liên hệ quản trị: hiệu ứng người ngoài cuộc · vấn đề của làm việc nhóm (mục tiêu chung, vai trò riêng, hợp lực) — Bystander effect (John Darley, Bibb Latané)"
+ },
+ "dung_v2": {
+  "van_ban": "Việc ai cũng thấy dễ thành việc chẳng ai làm. Đó là hiệu ứng người ngoài cuộc, một vấn đề của làm việc nhóm: càng nhiều người chứng kiến, mỗi người càng ít thấy mình phải ra tay. Ở doanh nghiệp, việc chung chưa có người nhận thường nằm yên.",
+  "hoi": "",
+  "khai_niem": "hiệu ứng người ngoài cuộc",
+  "ung_dung": "Nhóm nhỏ chạy theo thói quen: ai thấy thì làm, nên ít khi hở. Khi đông người, chính thói quen ấy làm việc chung nằm yên vì ai cũng chờ người khác. Hiệu ứng người ngoài cuộc là một vấn đề của làm việc nhóm, nằm ở móng Tổ chức và đội ngũ của Ngôi nhà quản trị: móng hở thì cả vòng vận hành chậm, không vá lẻ được. Làm ngay: mỗi việc nêu trong họp hoặc nhóm chat chốt một người nhận bước đầu và hạn báo lại; việc lặp lại thì định sẵn đầu mối.",
+  "lien_he": "Liên hệ quản trị: hiệu ứng người ngoài cuộc · vấn đề của làm việc nhóm (mục tiêu chung, vai trò riêng, hợp lực) — Bystander effect (John Darley, Bibb Latané)"
+ },
+ "sai_v2": {
+  "van_ban": "Việc ai cũng thấy thì dễ thành việc chẳng ai làm. Đó là hiệu ứng người ngoài cuộc, một vấn đề của làm việc nhóm: trong truyện, ông Klimých định bắt kẻ trộm nhưng sợ hàng xóm cười nên thôi, còn Foka tự tay dựng lại kho.",
+  "hoi": "",
+  "khai_niem": "hiệu ứng người ngoài cuộc",
+  "ung_dung": "Nhóm nhỏ chạy theo thói quen: ai thấy thì làm, nên ít khi hở. Khi đông người, chính thói quen ấy làm việc chung nằm yên vì ai cũng chờ người khác. Hiệu ứng người ngoài cuộc là một vấn đề của làm việc nhóm, nằm ở móng Tổ chức và đội ngũ của Ngôi nhà quản trị: móng hở thì cả vòng vận hành chậm, không vá lẻ được. Làm ngay: mỗi việc nêu trong họp hoặc nhóm chat chốt một người nhận bước đầu và hạn báo lại; việc lặp lại thì định sẵn đầu mối.",
+  "lien_he": "Liên hệ quản trị: hiệu ứng người ngoài cuộc · vấn đề của làm việc nhóm (mục tiêu chung, vai trò riêng, hợp lực) — Bystander effect (John Darley, Bibb Latané)"
  }
 }

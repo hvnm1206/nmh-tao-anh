@@ -1,43 +1,63 @@
 import { useEffect, useState } from 'react'
 import { ANH_HO, GIONG, KICH_BAN_HO, TEN_AI, THE_TRI_THUC, THONG_SO_PHIM_HO, TRAM, TRUYEN_VO, anh, tieng, type Tap } from './du_lieu/mau'
 import { Nhan, NutPhu, Trong, the } from './chung'
-import { chamTruyen, useKho, uocTram45, NGAN_SACH_TAP, vietLaiLoiBinh, type KetQuaPhanCanh } from './kho'
+import { chamTruyen, useKho, uocTram45, uocCaPhim, GIA_ANH, TRAN_USD, vietLaiLoiBinh, type KetQuaPhanCanh } from './kho'
+import { GIAY_TOI_DA, GIAY_UOC_TOI_DA } from './du_lieu/thoi_luong'
+import SO from './du_lieu/so_lieu.json' with { type: 'json' }
+const TUONG_PHAN = SO.hinh.tuong_phan_toi_thieu
 import type { Tap as TapT } from './du_lieu/mau'
 
-// Phim trong bản phát hành GitHub phát qua /xem-phim/<tên> của app (đúng nhãn video/mp4, tua được) — Safari iPhone mới phát được.
-// Lưu bản dọc thẳng vào Ảnh trên điện thoại (bảng Chia sẻ của iPhone có "Lưu video"), để mở Facebook là chọn được ngay.
-// Link tải thường chỉ vào mục Tệp/Tải về của Safari, Facebook không thấy.
-function LuuVaoMay({ url, ten, nhan, tuDong }: { url: string; ten: string; nhan: string; tuDong: boolean }) {
-  // iPhone (app mở từ màn hình chính) KHÔNG tải được file qua link: trang tải trắng hoặc kẹt, không quay về được.
-  // Cách chạy chắc: tải phim vào app trước, rồi bấm là mở bảng Chia sẻ ngay (chọn "Lưu video" → vào Ảnh).
-  // navigator.share phải được gọi ngay trong cú bấm, nên phim phải sẵn trước khi bấm.
+// Phim phát qua /xem-phim/<tên>?v=<lần dựng> của app: CDN của app giữ sẵn phim (máy chủ gọi trước một lần khi phim dựng xong),
+// nên tải trên điện thoại lấy thẳng từ CDN, không qua hàm máy chủ (hàm bị giới hạn 10 giây — nghi phạm "kẹt" ngày 11/12).
+// iPhone (app mở từ màn hình chính) KHÔNG tải được file qua link (trang trắng, không có nút quay lại). Cách chắc:
+// bấm lần 1 tải phim vào app (hiện %), bấm lần 2 mở bảng Chia sẻ → "Lưu video" (navigator.share phải nằm ngay trong cú bấm).
+// Không tự tải trước khi mở trang (11/12): trước đây app tự kéo cả hai bản ~24 MB mỗi lần mở trang, làm chậm trên 4G.
+function LuuVaoMay({ url, run, ten, nhan }: { url: string; run: string; ten: string; nhan: string }) {
   const [tep, setTep] = useState<File | null>(null)
-  const [dangTai, setDangTai] = useState(false)
+  const [phan, setPhan] = useState<number | null>(null)
   const [tt, setTt] = useState('')
-  const tai = () => {
-    if (dangTai || tep) return
-    setDangTai(true); setTt('')
-    fetch(phatPhim(url)).then(r => { if (!r.ok) throw new Error('máy chủ trả ' + r.status); return r.blob() })
-      .then(b => setTep(new File([b], ten, { type: 'video/mp4' })))
-      .catch(e => setTt('Không tải được phim: ' + (e as Error).message + '. Bấm lại để thử lần nữa.'))
-      .finally(() => setDangTai(false))
+  useEffect(() => { setTep(null); setPhan(null) }, [url, run])
+  const tai = async () => {
+    setPhan(0); setTt('')
+    try {
+      const r = await fetch(phatPhim(url, run))
+      if (!r.ok || !r.body) throw new Error('máy chủ trả ' + r.status)
+      const tong = Number(r.headers.get('content-length')) || 0, doc = r.body.getReader(), khuc: Uint8Array[] = []
+      let co = 0
+      for (;;) { const { value, done } = await doc.read(); if (done) break; khuc.push(value); co += value.length; if (tong) setPhan(Math.round((co / tong) * 100)) }
+      if (tong && co < tong) throw new Error(`tải thiếu (${co}/${tong} byte)`)
+      setTep(new File(khuc as BlobPart[], ten, { type: 'video/mp4' }))
+      setTt(`Đã sẵn sàng (${(co / 1e6).toFixed(1)} MB). Bấm lần nữa để lưu.`)
+    } catch (e) { setTt('Không tải được phim: ' + (e as Error).message + '. Bấm lại để thử lần nữa.') }
+    finally { setPhan(null) }
   }
-  useEffect(() => { setTep(null); if (tuDong) tai() }, [url]) // eslint-disable-line react-hooks/exhaustive-deps
   const bam = () => {
-    if (!tep) { tai(); return }
+    if (phan !== null) return
+    if (!tep) { void tai(); return }
     if (navigator.canShare?.({ files: [tep] })) {
-      navigator.share({ files: [tep] }).catch(e => { if ((e as Error).name !== 'AbortError') setTt('Lỗi: ' + (e as Error).message + ' — bấm lại nút.') })
+      navigator.share({ files: [tep] }).then(() => setTt('Đã mở bảng Chia sẻ.')).catch((e) => { if ((e as Error).name !== 'AbortError') setTt('Lỗi: ' + (e as Error).message + ' — bấm lại nút.') })
       return
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(tep); a.download = ten; document.body.appendChild(a); a.click(); a.remove()
     setTt('Đã tải về mục Tải về của máy.')
   }
-  const chu = tep ? nhan : dangTai ? 'Đang chuẩn bị phim…' : nhan.replace('Lưu', 'Chuẩn bị')
-  return <div className="mb-2"><button onClick={bam} disabled={dangTai} className="w-full rounded-lg bg-[var(--nau)] px-4 py-3 text-base font-semibold text-white disabled:opacity-60 md:w-auto">{chu}</button>
+  const chu = phan !== null ? `Đang tải phim… ${phan}%` : tep ? nhan : nhan.replace('Lưu', 'Chuẩn bị')
+  return <div className="mb-2"><button onClick={bam} disabled={phan !== null} className="w-full rounded-lg bg-[var(--nau)] px-4 py-3 text-base font-semibold text-white disabled:opacity-60 md:w-auto">{chu}</button>
     {tt && <div className="mt-1 text-xs text-stone-600">{tt}</div>}</div>
 }
 
-const phatPhim = (url: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.mp4)$/); return m ? `/xem-phim/${m[1]}` : url }
+const phatPhim = (url: string, run?: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.mp4)$/); return m ? `/xem-phim/${m[1]}${run ? `?v=${run}` : ''}` : url }
+
+// Bảng tương phản nhân vật/nền (đo trên ảnh thật sau trạm 4, luật HI-02)
+function TuongPhan({ ds }: { ds: { anh: string; nen: string; ti_le: number; dat: boolean }[] }) {
+  const kem = ds.filter((x) => !x.dat)
+  return <div className={`rounded-lg p-3 text-sm ${kem.length ? 'bg-red-50 text-red-800' : 'bg-green-50 text-green-800'}`}>
+    <b>Tương phản nhân vật / nền (cần ≥ {TUONG_PHAN} : 1):</b> {kem.length ? `${kem.length} chỗ kém — nhân vật sẽ chìm trên điện thoại:` : 'đạt hết.'}
+    {kem.length > 0 && <ul className="ml-4 list-disc">{kem.map((x) => <li key={x.anh + x.nen}>{x.anh} trên nền {x.nen}: {x.ti_le.toFixed(1)} : 1</li>)}</ul>}
+    {kem.length > 0 && <div className="mt-1 text-xs">Anh có thể trả lại C2 kèm ghi chú (vd "nhân vật X màu sáng hơn") để máy phân cảnh và vẽ lại.</div>}
+  </div>
+}
+
 import { timKhaiNiem } from './du_lieu/khai_niem'
 import { knHieuLuc, vangCua } from './du_lieu/danh_sach_vang'
 import { soanLoiDang } from './loi_dang'
@@ -89,7 +109,7 @@ export function BangCham({ cham, tieu_de, phu }: { cham: KetCham[] | null; tieu_
       <div className="flex items-center justify-between border-b border-[var(--vien)] bg-[var(--nen)] px-4 py-2 text-sm font-semibold"><span>{tieu_de ?? 'Điểm từng luật (giám khảo AI)'}</span>{phu}</div>
       <table className="w-full text-sm">
         <tbody>
-          {kho.luat.filter((l) => l.tram === 2).map((l) => {
+          {kho.luat.filter((l) => l.ma.startsWith('TR-') && l.ap.includes('cham')).map((l) => {
             const c = theoMa.get(l.ma)
             return (
               <tr key={l.ma} className="border-b border-[var(--vien)] align-top last:border-0">
@@ -128,7 +148,8 @@ function TruyenMayXem({ t }: { t: TruyenMay }) {
         <div className="mb-1 text-xs text-stone-500">Nguồn: {t.nguon} · Vai: {t.vai}</div>
         <h3 className="mb-3 text-xl font-bold">{t.ten}</h3>
         <div className="space-y-3 whitespace-pre-line font-serif text-[15px] leading-7">{t.ban_chu.split(/\n\s*\n/).map((d, i) => <p key={i}>{d}</p>)}</div>
-        <p className="mt-3 text-xs text-stone-500">{t.so_chu} chữ · viết lần {t.lan} · {t.mo_hinh} · chi phí trạm 1–2: {t.chi_phi_usd.toFixed(3)} USD</p>
+        <p className="mt-3 text-xs text-stone-500">{t.so_chu} chữ · {t.lan ? `kể lần ${t.lan}` : 'nguyên văn truyện sáng tác đã duyệt'} · {t.mo_hinh} · chi phí trạm 2: {t.chi_phi_usd.toFixed(3)} USD</p>
+        {t.uoc_giay != null && <p className={`mt-1 text-xs ${t.uoc_giay > GIAY_UOC_TOI_DA ? 'font-semibold text-red-700' : 'text-stone-600'}`}>Ước phim khi có lời bình dài nhất: ~{t.uoc_giay} giây {t.uoc_giay > GIAY_UOC_TOI_DA ? `— có thể vượt ${GIAY_TOI_DA} giây; nếu trạm 3 báo dài, máy dừng hỏi anh (không tự cắt truyện).` : `(trần ${GIAY_TOI_DA} giây).`}</p>}
         <div className="mt-4 rounded-lg bg-[#f6efe0] p-3 text-xs text-[#4a2e14]"><b>Chủ đề:</b> {t.chu_de}<br /><b>Cơ chế:</b> {t.co_che}<br /><b>Vì sao hợp chủ đề:</b> {t.ly_do_hop_chu_de}</div>
       </div>
       <div className="space-y-3">
@@ -177,6 +198,8 @@ export function PhanCanhXem({ pc }: { pc: KetQuaPhanCanh }) {
         {pc.dat ? <Nhan mau="xanh">PC-01 lời trùng nguyên văn ✓</Nhan> : <Nhan mau="do">Chưa đạt kiểm</Nhan>}
         {pc.dat && <Nhan mau="xanh">PC-02 thoại ở cảnh nhân vật ✓</Nhan>}
         <Nhan mau="nau">{kb.canh.length} cảnh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'tranh').length} tranh</Nhan><Nhan>{kb.canh.filter((c) => c.kieu === 'nv').length} hoạt hình</Nhan>
+        {pc.uoc_giay != null && <Nhan mau={pc.uoc_giay > GIAY_UOC_TOI_DA ? 'do' : 'xanh'}>ước phim {pc.uoc_giay} giây</Nhan>}
+        {pc.uoc_usd != null && <Nhan mau={pc.uoc_usd > TRAN_USD ? 'do' : 'xanh'}>ước cả phim {pc.uoc_usd.toFixed(2)} USD</Nhan>}
         <span className="text-xs text-stone-500">làm lần {pc.lan} · chi phí trạm 3: {pc.chi_phi_usd.toFixed(3)} USD</span>
         <span className="flex flex-wrap gap-2 md:ml-auto"><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('kich_ban.json', kb)}>Tải kich_ban.json</NutPhu><NutPhu className="!px-3 !py-1 text-xs" onClick={() => taiVe('spec.json', pc.spec)}>Tải spec.json</NutPhu></span>
       </div>
@@ -210,7 +233,7 @@ export function PhanCanhXem({ pc }: { pc: KetQuaPhanCanh }) {
       </div>
       <div className={the('p-4 text-sm')}>
         <div className="font-semibold">Đầu vào cho trạm 4: {pc.spec.anh.length} ảnh cần vẽ{pc.spec.chep_tu_tap_2d_ho.length ? `, ${pc.spec.chep_tu_tap_2d_ho.length} ảnh dùng lại từ thư viện` : ''}</div>
-        <div className="mt-1 text-xs text-stone-600">Nhân vật mới: {pc.nhan_vat.filter((n) => !anhSan.has(n.id)).map((n) => `${n.loai} (${n.id})`).join(', ') || 'không'} · Ước chi phí vẽ ≈ {(pc.spec.anh.length * 0.05).toFixed(2)} USD (theo đo 02–03/12, 0,05 USD/ảnh; chưa phải số thật).</div>
+        <div className="mt-1 text-xs text-stone-600">Nhân vật mới: {pc.nhan_vat.filter((n) => !anhSan.has(n.id)).map((n) => `${n.loai} (${n.id})`).join(', ') || 'không'} · Ước tiền vẽ + đọc ≈ {uocTram45(pc.spec.anh.length, Object.keys(kb.loi).length + 2).toFixed(2)} USD ({GIA_ANH} USD/ảnh, ước cao hơn giá thật 0,034–0,05).</div>
       </div>
     </div>
   )
@@ -228,6 +251,7 @@ export function BanNhapXem({ tap }: { tap: TapT }) {
   return (
     <div className="space-y-3">
       <div className="text-sm text-stone-600">Bản nháp: ảnh tĩnh từng cảnh + nghe từng câu (tiếng gốc Google, chưa chỉnh cao độ theo vai). Vẽ mới {tap.tai_san.so_anh} ảnh, đọc {tap.tai_san.so_giong} câu · ước {tap.tai_san.chi_phi_uoc.toFixed(2)} USD · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/tree/main/phim/${tap.thu_muc}/tai_san`}>xem tệp trên GitHub</a></div>
+      {tap.tai_san.tuong_phan && <TuongPhan ds={tap.tai_san.tuong_phan} />}
       {kb.canh.map((c, i) => (
         <div key={i} className={the('grid grid-cols-1 gap-4 p-3 md:grid-cols-[360px_1fr]')}>
           <div className="relative overflow-hidden rounded-lg bg-stone-100">
@@ -241,7 +265,7 @@ export function BanNhapXem({ tap }: { tap: TapT }) {
         </div>
       ))}
       <LoiBinhXem lb={pc.loi_binh} />
-      <div className={the('p-3 text-sm')}><b>Lời đọc thẻ cuối phim (rút từ lời bình)</b><div className="mt-1 flex flex-wrap gap-2"><audio controls preload="none" src={tiengUrl('t01')} className="h-8 w-full md:w-72" /><audio controls preload="none" src={tiengUrl('t02')} className="h-8 w-full md:w-72" /></div></div>
+      <div className={the('p-3 text-sm')}><b>Lời đọc thẻ cuối phim (rút từ lời bình)</b><div className="mt-1 flex flex-wrap gap-2"><audio controls preload="none" src={tiengUrl('t01')} className="h-8 w-full md:w-72" />{kb.the.hoi?.trim() && <audio controls preload="none" src={tiengUrl('t02')} className="h-8 w-full md:w-72" />}</div></div>
     </div>
   )
 }
@@ -252,25 +276,29 @@ export function PhimXem({ tap }: { tap: TapT }) {
   const lb = tap.phan_canh!.loi_binh
   return (
     <div className="space-y-4">
+      {/* Cổng tự kiểm sau dựng: đặt TRÊN video để trên điện thoại thấy ngay (11/12) */}
+      <div className="text-sm">
+        {tap.phim.kiem ? (tap.phim.kiem.length ? <div className="rounded-lg bg-red-50 p-2 text-red-800"><b>Cổng tự kiểm chưa đạt (không duyệt C3 được):</b><ul className="ml-4 list-disc">{tap.phim.kiem.map((x) => <li key={x}>{x}</li>)}</ul></div> : <div className="rounded-lg bg-green-50 p-2 text-green-800">Cổng tự kiểm đạt: ≤ {GIAY_TOI_DA} giây, có bản dọc, nhân vật không chạm mép.</div>) : <div className="text-xs text-stone-500">Phim dựng trước 11/12: chưa qua cổng tự kiểm.</div>}
+      </div>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-4">
           {tap.phim.doc && (
             <div>
               <div className="mb-1 text-sm font-semibold">Bản dọc 9:16 (reels)</div>
-              <video controls playsInline preload="metadata" src={phatPhim(tap.phim.doc)} className="mx-auto aspect-[9/16] max-h-[78vh] w-full max-w-[380px] rounded-xl bg-black object-contain" />
+              <video controls playsInline preload="metadata" src={phatPhim(tap.phim.doc, tap.phim.run)} className="mx-auto aspect-[9/16] max-h-[78vh] w-full max-w-[380px] rounded-xl bg-black object-contain" />
             </div>
           )}
           <div>
             {tap.phim.doc && <div className="mb-1 text-sm font-semibold">Bản ngang 16:9</div>}
-            <video controls playsInline preload="metadata" src={phatPhim(tap.phim.url)} className="w-full rounded-xl bg-black" />
+            <video controls playsInline preload="metadata" src={phatPhim(tap.phim.url, tap.phim.run)} className="w-full rounded-xl bg-black" />
           </div>
         </div>
         <div className={the('h-fit space-y-2 p-4 text-sm')}>
           <div><b>Độ dài:</b> {Math.floor(tap.phim.thoi_luong / 60)}:{String(Math.round(tap.phim.thoi_luong % 60)).padStart(2, '0')} · 720p</div>
           <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
-          {tap.phim.doc && <LuuVaoMay url={tap.phim.doc} ten={`${tap.ma}-doc.mp4`} nhan="Lưu bản dọc vào điện thoại (đăng Reels)" tuDong />}
-          <LuuVaoMay url={tap.phim.url} ten={`${tap.ma}.mp4`} nhan="Lưu bản ngang vào điện thoại" tuDong={false} />
-          <div className="text-xs text-stone-600">Bấm nút, chọn "Lưu video": phim vào mục Ảnh. Trên máy tính: phim tải về mục Tải về.</div>
+          {tap.phim.doc && <LuuVaoMay url={tap.phim.doc} run={tap.phim.run} ten={`${tap.ma}-doc.mp4`} nhan="Lưu bản dọc vào điện thoại (đăng Reels)" />}
+          <LuuVaoMay url={tap.phim.url} run={tap.phim.run} ten={`${tap.ma}.mp4`} nhan="Lưu bản ngang vào điện thoại" />
+          <div className="text-xs text-stone-600">Bấm lần 1: app tải phim (hiện %). Bấm lần 2: bảng Chia sẻ mở, chọn "Lưu video" → phim vào mục Ảnh. Trên máy tính: phim tải về mục Tải về.</div>
           <div><a className="underline" target="_blank" rel="noopener" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
           <VietLaiLoiBinh ma={tap.ma} />
           {lb?.ung_dung && <div className="border-t border-[var(--vien)] pt-2"><b>Gợi ý chú thích bài đăng:</b> {lb.ung_dung}</div>}
@@ -287,7 +315,7 @@ function VietLaiLoiBinh({ ma }: { ma: string }) {
   const chay = async () => {
     if (!confirm('Viết lại lời bình theo luật hiện hành, đọc lại câu lời bình và dựng lại phim? Ảnh giữ nguyên. Chi phí khoảng 0,05 USD.')) return
     setKq('')
-    try { const r = await vietLaiLoiBinh(ma, setTienDo); setKq(r.dat ? `Lời bình mới: "${r.the?.tieu_de}". Phim đang dựng lại, khoảng 5 phút nữa tải lại trang để xem.` : (r.ghi_chu ?? 'Lời bình mới chưa đạt, phim giữ nguyên.')) }
+    try { const r = await vietLaiLoiBinh(ma, setTienDo); setKq(r.dat ? `${r.ghi_chu ?? 'Lời bình mới đã đạt.'} Phim đang dựng lại, trang tự cập nhật khi xong.` : (r.ghi_chu ?? 'Lời bình mới chưa đạt, phim giữ nguyên.')) }
     catch (e) { setKq(`Lỗi: ${(e as Error).message}`) } finally { setTienDo('') }
   }
   return (
@@ -316,12 +344,12 @@ function LoiDang({ tap }: { tap: TapT }) {
 function Tram4Xem({ tap }: { tap: TapT }) {
   const pc = tap.phan_canh
   if (!pc) return <Trong>Chưa có phân cảnh.</Trong>
-  const uoc = uocTram45(pc.spec.anh.length, Object.keys(pc.kich_ban.loi).length + 2)
+  const uoc = uocCaPhim(tap.chi_phi, pc.spec.anh.length, Object.keys(pc.kich_ban.loi).length + 2)
   return (
     <div className="space-y-3">
       <div className={the('p-4 text-sm')}>
-        <div className="font-semibold">{pc.spec.anh.length} ảnh cần vẽ · {Object.keys(pc.kich_ban.loi).length + 2} câu cần đọc · ước {uoc.toFixed(2)} USD (ngân sách {NGAN_SACH_TAP} USD/tập)</div>
-        <div className="mt-1 text-xs text-stone-600">{uoc <= NGAN_SACH_TAP ? 'Trong ngân sách: máy tự chạy ngay sau trạm 3.' : 'Vượt ngân sách: máy chờ anh bấm duyệt chi ở góc trên.'} Ảnh nhân vật đã có trong thư viện dùng lại, không vẽ lại.</div>
+        <div className="font-semibold">{pc.spec.anh.length} ảnh cần vẽ · {Object.keys(pc.kich_ban.loi).length + 2} câu cần đọc · ước CẢ PHIM {uoc.toFixed(2)} USD (trần {TRAN_USD} USD/phim, gồm GPT đã tiêu)</div>
+        <div className="mt-1 text-xs text-stone-600">{uoc <= TRAN_USD ? 'Trong trần. Vẽ ảnh tốn tiền nên máy chờ anh bấm ở góc trên.' : 'Vượt trần: máy chủ chặn, không gửi vẽ. Anh trả lại hoặc chọn truyện khác.'}</div>
       </div>
       {tap.tai_san ? <BanNhapXem tap={tap} /> : (
         <div className={the('overflow-hidden')}>
@@ -334,7 +362,7 @@ function Tram4Xem({ tap }: { tap: TapT }) {
 
 export function ChonYTruyen({ tap, chon, datChon }: { tap: TapT; chon?: number; datChon?: (i: number) => void }) {
   const ds = tap.y_truyen?.ds ?? []
-  if (!ds.length) return <Trong>Chưa có ý truyện. Bấm "Chạy trạm 1: đề xuất 3 ý truyện".</Trong>
+  if (!ds.length) return <Trong>Chưa có truyện vàng cho khái niệm này. Bấm "Lấy truyện vàng cho khái niệm" ở góc trên.</Trong>
   const daChon = tap.y_truyen?.chon
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -532,7 +560,7 @@ export function DauRa({ tap, tram }: { tap: Tap; tram: number }) {
   if (tram === 2 && tap.truyen) return <TruyenMayXem t={tap.truyen} />
   if (tram === 3 && tap.phan_canh) return <PhanCanhXem pc={tap.phan_canh} />
   if (tram === 3 && tap.tram === 3) return <Trong>Bản chữ đã duyệt. Bấm "Chạy trạm 3: phân cảnh" ở góc trên: máy chia cảnh, gán lời, chọn cảnh tranh/hoạt hình, nhân vật cần vẽ và thẻ quản trị; mã kiểm lời trùng nguyên văn bản đã duyệt.</Trong>
-  if (tram === 2) return <Trong>Chưa có truyện. Bấm "Chạy trạm 1–2: viết + chấm" ở góc trên: máy chuẩn hóa nhu cầu, sưu tầm hoặc sáng tác, giám khảo chấm từng luật; trượt thì tự viết lại (tối đa 3 lần); đạt thì đưa lên cổng C1.</Trong>
+  if (tram === 2) return <Trong>Chưa có truyện. Anh chọn truyện ở C0: truyện sưu tầm thì máy kể lại và giám khảo chấm từng luật TR; truyện sáng tác đã duyệt thì dùng nguyên văn.</Trong>
   return <Trong>{tram <= tap.tram ? `Trạm ${tram} chưa nối máy thật (Bước B) nên chưa có sản phẩm.` : 'Chưa tới trạm này.'}</Trong>
 }
 

@@ -44,68 +44,38 @@ export type Tram = {
 }
 export const TRAM: Tram[] = [
   {
-    so: 1, ten: 'Tiếp nhận + ý truyện', viec: 'Đọc phiếu, đối chiếu kho truyện gốc, đề xuất 3 ý truyện (cốt truyện, cú đảo, câu chốt, nguồn) để anh chọn.',
-    ra: '3 ý truyện', cong_cu: 'GPT + kho truyện gốc', chi_phi: '≈ 0,02 USD', luat: ['TT-01', 'TR-09'],
+    so: 1, ten: 'Tiếp nhận + chọn truyện', viec: 'Đọc khái niệm của phiếu, lấy các truyện trong danh sách vàng (sưu tầm có nguồn, và truyện sáng tác anh đã duyệt) để anh chọn. Không gọi GPT.',
+    ra: 'Danh sách truyện vàng hợp khái niệm', cong_cu: 'Danh sách vàng', chi_phi: '0', luat: [],
     cong: { ma: 'C0', ten: 'Duyệt ý truyện', duyet: 'Chọn 1 trong 3 ý trước khi máy viết' },
   },
   {
-    so: 2, ten: 'Truyện + giám khảo AI', viec: 'Sưu tầm hoặc sáng tác ngụ ngôn hợp chủ đề; giám khảo AI chấm riêng từng luật.',
-    ra: 'Bản chữ + điểm từng luật', cong_cu: 'GPT viết + GPT chấm riêng', chi_phi: 'chưa đo',
-    luat: ['TR-01', 'TR-02', 'TR-03', 'TR-04', 'TR-05', 'TR-06', 'TR-07', 'TR-08'],
+    so: 2, ten: 'Kể lại truyện + giám khảo', viec: 'Truyện sưu tầm: GPT kể lại trung thành bản gốc, giám khảo chấm từng luật TR. Truyện sáng tác anh đã duyệt: dùng nguyên văn bản đã duyệt, không viết lại.',
+    ra: 'Bản chữ + điểm từng luật', cong_cu: 'GPT viết + GPT chấm riêng', chi_phi: '≈ 0,04 USD',
+    luat: ['TR-01', 'TR-02', 'TR-03', 'TR-04', 'TR-05', 'TR-06', 'TR-07'],
     cong: { ma: 'C1', ten: 'Duyệt bản chữ', duyet: 'Truyện đọc bằng chữ thuần đã đủ hay (DNA)' },
   },
   {
-    so: 3, ten: 'Lời bình + phân cảnh', viec: 'Viết lời bình 4 tầng (giám khảo chấm), rồi chia cảnh, lời từng câu, ai nói, biểu cảm; thẻ cuối phim rút từ lời bình.',
-    ra: 'Lời bình + kich_ban.json', cong_cu: 'GPT', chi_phi: '≈ 0,04 USD', luat: ['LB-01', 'LB-02', 'PC-01', 'PC-02'],
+    so: 3, ten: 'Lời bình + phân cảnh', viec: 'Viết lời bình 3 việc (quy luật chung → tên khái niệm và hệ thống mẹ → một câu chạm việc thật), giám khảo chấm từng luật LB; rồi chia cảnh. Mã ước thời lượng và tiền trước khi cho vẽ.',
+    ra: 'Lời bình + kich_ban.json', cong_cu: 'GPT', chi_phi: '≈ 0,04 USD', luat: ['LB-01', 'LB-02', 'LB-03', 'LB-04', 'LB-05', 'LB-06', 'LB-07', 'LB-08', 'PC-01', 'PC-02', 'PC-03', 'PC-04'],
   },
   {
-    so: 4, ten: 'Hình 2D', viec: 'Vẽ nhân vật loài còn thiếu, bối cảnh, ảnh cảnh kể chuyện theo Visual Bible v2.',
-    ra: 'spec.json + ảnh PNG', cong_cu: 'OpenAI ảnh (workflow tao.yml)', chi_phi: '≈ 0,05 USD/ảnh', luat: ['HI-01', 'HI-02', 'HI-03', 'HI-04'],
+    so: 4, ten: 'Hình 2D', viec: 'Vẽ nhân vật, bối cảnh, ảnh cảnh kể chuyện theo phong cách hình khối màu trầm; mã đo tương phản nhân vật/nền.',
+    ra: 'spec.json + ảnh PNG', cong_cu: 'OpenAI ảnh (workflow day_chuyen)', chi_phi: '≈ 0,05 USD/ảnh', luat: ['HI-01', 'HI-02'],
   },
   {
-    so: 5, ten: 'Tiếng', viec: 'Đọc từng câu theo giọng hồ sơ nhân vật, chỉnh tốc độ và độ to.',
-    ra: 'Tệp tiếng từng câu', cong_cu: 'OpenAI TTS + ffmpeg', chi_phi: '< 0,02 USD/tập', luat: ['TI-01', 'TI-02'],
+    so: 5, ten: 'Tiếng', viec: 'Đọc từng câu bằng giọng Google Chirp3-HD tiếng Việt, mỗi vai một giọng.',
+    ra: 'Tệp tiếng từng câu', cong_cu: 'Google Cloud TTS', chi_phi: '< 0,02 USD/tập', luat: [],
     cong: { ma: 'C2', ten: 'Duyệt bản nháp', duyet: 'Ảnh tĩnh ghép tiếng đúng ý trước khi dựng' },
   },
   {
-    so: 6, ten: 'Dựng hoạt hình 2D', viec: 'Ghép cảnh, mấp máy miệng, bong bóng thoại, máy quay, lớp chuyển động nhẹ, nhạc, thẻ quản trị.',
-    ra: 'MP4 + thẻ quản trị + tài liệu thảo luận', cong_cu: 'may_2d/dung_2d.py (GiveMotion + Chrome)', chi_phi: '0', luat: ['DU-01', 'DU-02', 'DU-03'],
+    so: 6, ten: 'Dựng hoạt hình 2D', viec: 'Ghép cảnh, động tác, bong bóng thoại (bản ngang), phụ đề, lời bình trên nền các cảnh chạy lại, bản dọc 9:16 theo vùng an toàn Reels; mã đo thời lượng và mép khung.',
+    ra: 'MP4 + thẻ quản trị + tài liệu thảo luận', cong_cu: 'may_2d/dung_2d.py (GiveMotion + Chrome)', chi_phi: '0', luat: ['DU-01', 'DU-02', 'DU-03', 'DU-04'],
     cong: { ma: 'C3', ten: 'Duyệt phim', duyet: 'Phim xem được, đúng nguyên văn bản chữ' },
   },
 ]
 
-// ---------- Bộ luật (trích từ tài liệu đã chốt) ----------
-export type Luat = { ma: string; tram: number; noi_dung: string; kiem: string; nguon: string }
-// Phiên bản bộ luật: tăng mỗi khi luật trong mã đổi, để app thay bản cũ đang lưu trên máy chủ (tránh luật chạy thật lệch luật trong mã — audit 04/12)
-export const PHIEN_LUAT = '1.1b-04-12'
-export const LUAT: Luat[] = [
-  { ma: 'TT-01', tram: 1, noi_dung: 'Thẻ tri thức đủ 16 mục (tên, nguồn gốc, định nghĩa, bản chất, mục đích, cơ chế, điều kiện, phương pháp, sai lầm, giới hạn, tranh luận, mức bằng chứng, học thuyết liên quan, ví dụ, tình huống thành truyện, nguồn). Không tuyệt đối hóa học thuyết; phân biệt dữ liệu xác minh và nhận định.', kiem: 'Mã kiểm đủ mục + giám khảo', nguon: 'Yêu cầu gốc mục IV' },
-  { ma: 'TR-01', tram: 2, noi_dung: 'Nguồn: ưu tiên truyện ngụ ngôn nguyên bản sẵn có (kho truyện gốc). Chỉ sáng tác khi kho không có truyện hợp, và sáng tác phải đúng DNA IP, nguyên bản, không bắt chước máy móc.', kiem: 'Giám khảo + mã kiểm mã kho', nguon: 'Anh Hải 03/12 22:30; DNA IP' },
-  { ma: 'TR-02', tram: 2, noi_dung: 'Ý nghĩa của truyện vận được vào nhu cầu quản lý, quản trị của phiếu — nhưng không lái truyện: không đổi cốt truyện, cách kết hay lời văn để chiều theo quản trị.', kiem: 'Giám khảo', nguon: 'Anh Hải 03/12 22:30' },
-  { ma: 'TR-03', tram: 2, noi_dung: 'Truyện sưu tầm: kể lại trung thành bản gốc (cốt truyện, nhân vật, tình tiết chính, cách kết), bằng lời mới theo hành văn DNA; ghi nguồn; chuyển người thành loài vật thì ghi "phỏng theo".', kiem: 'Giám khảo đối chiếu bản gốc trong kho', nguon: 'Anh Hải 03/12; yêu cầu gốc' },
-  { ma: 'TR-04', tram: 2, noi_dung: 'Bản sắc ngụ ngôn: chất liệu thiên nhiên, muôn loài, đời sống; nhân vật là loài vật hoặc người (Chuẩn 1.1); mâu thuẫn từ bản năng, tính cách, lợi ích, nhận thức; diễn biến tự nhiên theo nhân quả. Truyện sưu tầm: giữ đúng nhân vật bản gốc (không đổi người thành vật hay ngược lại); luật này chỉ là lưu ý.', kiem: 'Giám khảo', nguon: 'DNA IP III.1' },
-  { ma: 'TR-05', tram: 2, noi_dung: 'Không đưa mô hình, thuật ngữ, tình huống quản trị doanh nghiệp vào truyện; không bài giảng quản trị dưới hình thức động vật đối thoại. Kiểm bằng đọc hiểu cả câu.', kiem: 'Giám khảo đọc hiểu', nguon: 'DNA IP III.1, VII' },
-  { ma: 'TR-06', tram: 2, noi_dung: 'Giọng ngụ ngôn: KỂ chứ không tả — kể ai làm gì, nói gì, rồi ra sao; lời văn mộc mạc, dân dã, có nhịp kể; không tả cảnh tỉ mỉ, không từ ngữ kỹ thuật; không câu đạo lý. Truyện sưu tầm: cách mở truyện theo bản gốc; luật này chỉ là lưu ý.', kiem: 'Giám khảo', nguon: 'DNA IP III.2; anh Hải 04/12' },
-  { ma: 'TR-07', tram: 2, noi_dung: 'Truyện hoàn chỉnh, rõ ràng: mở – diễn biến – kết theo nhân quả; nghe một lần hiểu ngay chuyện gì xảy ra và vì sao; kết rõ, không lửng lơ. Ngắn gọn khoảng 60–130 chữ để cả phim không quá 60 giây (Chuẩn 1.1); truyện gốc dài thì kể gọn nhưng giữ đủ tình tiết chính và cách kết.', kiem: 'Giám khảo', nguon: 'DNA IP III.3; anh Hải 04/12' },
-  { ma: 'TR-08', tram: 2, noi_dung: 'Nhân vật có đặc tính nhận diện nhưng không đóng khung đạo đức. Truyện sưu tầm: giữ nhân vật như bản gốc dù bản gốc có nhân vật một chiều; luật này chỉ là lưu ý.', kiem: 'Giám khảo', nguon: 'DNA IP III.4' },
-  { ma: 'TR-09', tram: 2, noi_dung: 'Giá trị văn học: truyện vẫn hay khi bỏ hoàn toàn lời bình; có chiều sâu vượt bề mặt; mở cho người đọc tự suy và áp vào việc của họ. Giám khảo chấm 1–10, dưới 7 thì viết lại.', kiem: 'Giám khảo chấm điểm', nguon: 'DNA IP VI; anh Hải 03/12' },
-  { ma: 'TR-11', tram: 2, noi_dung: 'Nhân vật có tên loài (hoặc vai người) và tính cách rõ; xung đột hiện qua lời nói và việc làm. Truyện sưu tầm: giữ nhân vật và lời thoại như bản gốc; luật này chỉ là lưu ý.', kiem: 'Giám khảo', nguon: 'DNA IP III.4; anh Hải 04/12' },
-  { ma: 'TR-10', tram: 2, noi_dung: 'Truyện chứa được khái niệm quản trị đã chọn ở phiếu: diễn biến và cách kết cho thấy đúng bản chất khái niệm ấy, để lời bình gọi tên là người xem thấy khớp ngay; nhưng trong truyện không có thuật ngữ hay tên khái niệm. Phiếu không chọn khái niệm thì đạt.', kiem: 'Giám khảo', nguon: 'Anh Hải 04/12' },
-  { ma: 'LB-01', tram: 3, noi_dung: 'Lời bình linh hoạt (Chuẩn 1.1): không có công thức bắt buộc; mẫu tham chiếu là lời bình "Con nhện và dòng suối". Không kể lại truyện; không nói sai điều truyện kể; không giáo điều, không khẩu hiệu, không "hãy…".', kiem: 'Giám khảo lời bình', nguon: 'DNA IP IV; anh Hải 04/12' },
-  { ma: 'LB-02', tram: 3, noi_dung: 'BẮT BUỘC nói tên MỘT khái niệm quản trị đã chọn ở phiếu trong phần đọc của phim (vd. Thuyết cửa sổ vỡ, Kaizen, Reaching Out, Maslow) để người xem thấy giá trị và tra cứu thêm; dùng đúng bản chất, khớp diễn biến chính. Dòng "Liên hệ quản trị" máy tự ghi tên và tên gốc.', kiem: 'Giám khảo lời bình + mã kiểm tên khái niệm', nguon: 'DNA IP IV, VI; anh Hải 04/12' },
-  { ma: 'LB-03', tram: 3, noi_dung: 'Lời bình đọc trên nền hình ở cuối phim, khoảng 25–60 chữ; câu hỏi cuối không bắt buộc. Cả phim không quá 60 giây; chữ hiện từng câu theo lúc đọc, không có màn chữ đứng yên.', kiem: 'Giám khảo lời bình + mã đếm chữ', nguon: 'Anh Hải 04/12' },
-  { ma: 'PC-01', tram: 3, noi_dung: 'Lời kể trong phân cảnh trùng nguyên văn bản chữ đã duyệt ở C1.', kiem: 'Mã so chuỗi', nguon: 'A3 dây chuyền mục 4 (T3)' },
-  { ma: 'PC-02', tram: 3, noi_dung: 'Hoạt hình chỉ ở cảnh thoại/cảm xúc (kiểu "nv"); còn lại kể bằng tranh (kiểu "tranh") + máy quay chậm + lớp chuyển động nhẹ.', kiem: 'Mã kiểm kiểu cảnh', nguon: 'Visual Bible v2 mục 1' },
-  { ma: 'HI-01', tram: 4, noi_dung: 'Mọi ảnh dùng nguyên văn câu phong cách đã chốt ở Chuẩn 1.1 (ảnh mẫu phim/THU-TN-01): loài vật tự nhiên, không quần áo; người theo thời và nơi của truyện gốc; không chữ trong ảnh.', kiem: 'Mã kiểm', nguon: 'Visual Bible v2 mục 2' },
-  { ma: 'HI-02', tram: 4, noi_dung: 'Thư viện nhân vật cũ (thú mặc đồ công sở) không dùng. Nhân vật mới chỉ vẽ khi truyện đã duyệt cần.', kiem: 'Mã kiểm thư viện', nguon: '00_DOC_TRUOC luật 9' },
-  { ma: 'HI-03', tram: 4, noi_dung: 'Biến thể miệng/mắt/biểu cảm làm bằng edit có "tu" = ảnh gốc, "The SAME … Change ONLY …" để khớp từng điểm ảnh.', kiem: 'Mã kiểm trường tu', nguon: 'Visual Bible v2 mục 4' },
-  { ma: 'HI-04', tram: 4, noi_dung: 'Bối cảnh 1536×1024, "no characters", chừa đất trống giữa dưới. Ảnh cảnh có vai vô danh: không đưa ảnh nhân vật chính vào "tu".', kiem: 'Mã kiểm + giám khảo', nguon: 'Visual Bible v2 mục 4' },
-  { ma: 'TI-01', tram: 5, noi_dung: 'Giọng theo hồ sơ nhân vật (Hổ onyx, người kể/Cú sage…).', kiem: 'Mã kiểm', nguon: 'Visual Bible v2 mục 6' },
-  { ma: 'TI-02', tram: 5, noi_dung: 'Tốc độ 1,3 (atempo, giữ cao độ); mỗi câu −16 LUFS; nhạc nền −32 LUFS tự hạ khi có lời; tổng −14 LUFS.', kiem: 'Mã đo LUFS', nguon: 'Visual Bible v2 mục 6' },
-  { ma: 'DU-01', tram: 6, noi_dung: 'Khớp thời lượng theo khung hình; phụ đề đúng nguyên văn; thẻ quản trị ở cuối phim; MP4 mở và phát được.', kiem: 'Mã kiểm', nguon: 'A3 dây chuyền mục 6' },
-  { ma: 'DU-02', tram: 6, noi_dung: 'Sau mỗi lần dựng xem khung hình rải đều cả phim: không cắt mép nhân vật, không hở nền đen, không cắt đầu nhân vật.', kiem: 'Mã trích khung + giám khảo', nguon: 'Bàn giao 29/11 lỗi 15' },
-  { ma: 'DU-03', tram: 6, noi_dung: 'Không dùng video AI cho phim thường. Chi phí mục tiêu ≈ 0,5–1 USD/truyện; máy ghi chi phí thật từng tập.', kiem: 'Mã chặn ngân sách', nguon: 'Visual Bible v2 mục 1, 7' },
-]
+// ---------- Bộ luật: một nguồn ở luat.ts (11/12) ----------
+export { LUAT, PHIEN_LUAT, type Luat } from './luat'
 
 // ---------- Nhân vật 2D (Visual Bible v2 + hồ sơ v1) ----------
 export const NHAN_VAT = [
@@ -169,6 +139,7 @@ export type TruyenMay = {
   cham: KetCham[]; diem_hay?: number; nhan_xet_hay?: string; ket_luan: 'dat' | 'truot'; nhan_xet: string; so_chu: number
   lan: number; chi_phi_usd: number; luc: string; mo_hinh: string
   kho_id?: string; dung?: boolean // dung: cổng trọng tâm kết luận viết lại không chữa được (09/12)
+  khai_niem?: string; uoc_giay?: number // ước thời lượng phim ở C1 (11/12)
 }
 export type Tap = {
   ban?: number // số phiên bản trên máy chủ (chống ghi đè bản mới bằng bản cũ)
@@ -178,8 +149,8 @@ export type Tap = {
   phan_canh?: import('../kho').KetQuaPhanCanh
   thu_muc?: string // phim/<thu_muc> trong repo nmh-tao-anh (trạm 4–6)
   gh?: 'tai_san' | 'dung' // việc đang chạy trên GitHub
-  tai_san?: { so_anh: number; so_giong: number; run: string; chi_phi_uoc: number }
-  phim?: { url: string; thoi_luong: number; run: string; doc?: string }
+  tai_san?: { so_anh: number; so_giong: number; run: string; chi_phi_uoc: number; tuong_phan?: { anh: string; nen: string; ti_le: number; dat: boolean }[] }
+  phim?: { url: string; thoi_luong: number; run: string; doc?: string; kiem?: string[]; mep?: string[] } // kiem: lỗi cổng tự kiểm sau dựng (rỗng = đạt)
   chi_phi?: Record<string, number> // USD theo trạm: t12, t3 (đo thật), t45 (ước)
   ma: string
   ten: string

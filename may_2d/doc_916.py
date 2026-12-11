@@ -6,9 +6,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 VAO, LICH, RA = sys.argv[1], sys.argv[2], sys.argv[3]
 L = json.load(open(LICH, encoding='utf-8'))
-W, H, PW, PH, PY = 1080, 1920, 1080, 608, 640           # khung dọc; phim ngang 1080×608 đặt ở y=640
+# Một nguồn số liệu (11/12): khung dọc theo vùng an toàn Reels — xem app_day_chuyen/src/du_lieu/so_lieu.json mục ban_doc
+BD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app_day_chuyen', 'src', 'du_lieu', 'so_lieu.json'), encoding='utf-8'))['ban_doc']
+W, H, PW, PH, PY = BD['rong'], BD['cao'], 1080, 608, 640           # khung dọc; phim ngang 1080×608 đặt ở y=640 (khi không có cảnh dọc riêng)
 CANH = L.get('canh_doc') if L.get('canh_doc') and os.path.exists(L['canh_doc']) else None
-if CANH: PH, PY = 1300, 250  # toàn màn hình: cảnh dọc (cắt bám người nói) 1080×1300 chiếm giữa khung, chữ trên và dưới
+if CANH: PH, PY = 2 * round(BD['cat_cao'] * 1080 / 896 / 2), BD['hinh_y']  # cảnh dọc 1080×1084 đặt ở y=250; phụ đề từ chu_y, đáy chữ ≤ chu_day_toi_da
 NEN, CHU, PHU, NHAN = (26, 21, 16), (250, 245, 235), (232, 196, 120), (190, 175, 150)
 def font(dam, co):
     for f in ([
@@ -52,19 +54,21 @@ def khung(dong_duoi):
         viet(d, dong_duoi, font(True, co), PY + PH + 90, CHU, toi_da=None)
     return im
 
-def khung_day(im, d, dong_duoi):  # đầu khung gọn (tên truyện, khái niệm, vị trí ngôi nhà), chữ đang đọc ở đáy
-    y = viet(d, (L.get('kenh') or 'NGỤ NGÔN QUẢN TRỊ').upper(), font(True, 24), 34, NHAN)
-    y = viet(d, L['ten'], font(True, 48), y + 6, CHU, toi_da=None)
+def khung_day(im, d, dong_duoi):  # DU-04 (11/12): chữ nằm trong vùng an toàn Reels — đầu khung gọn, phụ đề ngay dưới hình, không xuống dải đáy bị che
+    y = viet(d, (L.get('kenh') or 'NGỤ NGÔN QUẢN TRỊ').upper(), font(True, 24), 52, NHAN)
+    y = viet(d, L['ten'], font(True, 46), y + 4, CHU, toi_da=None)
     kn = (L.get('khai_niem') or '')
     if kn:
         bd = L.get('ban_do'); dong = kn[0].upper() + kn[1:] + (f" · {bd['he']}" if bd and bd.get('he') else '')
-        viet(d, dong, font(True, 32), y + 8, PHU)
+        viet(d, dong, font(True, 30), y + 4, PHU)
     if dong_duoi:
-        for co in (52, 46, 40, 36):
-            if viet(ImageDraw.Draw(Image.new('RGB', (W, H))), dong_duoi, font(True, co), 0, CHU, toi_da=4) is not None: break
-        viet(d, dong_duoi, font(True, co), PY + PH + 40, CHU)
+        cao = BD['chu_day_toi_da'] - BD['chu_y']
+        for co in (50, 46, 42, 38, 34):  # chữ to nhất còn nằm gọn trong dải an toàn
+            dong = ngat(d, dong_duoi, font(True, co), W - 120)
+            if len(dong) * int(co * 1.25) <= cao: break
+        viet(d, dong_duoi, font(True, co), BD['chu_y'], CHU)
     if L.get('bq'):
-        f = font(False, 22); w = d.textlength(L['bq'], font=f); d.text(((W - w) / 2, H - 44), L['bq'], font=f, fill=NHAN)
+        f = font(False, 22); w = d.textlength(L['bq'], font=f); d.text(((W - w) / 2, BD['chu_day_toi_da'] + 14), L['bq'], font=f, fill=NHAN)
     return im
 
 # Đoạn chữ dưới theo thời gian: câu truyện giữ nguyên; lời bình tách câu, chia theo số chữ
@@ -88,7 +92,7 @@ ds.write(f"file '{f}'\n"); ds.close()
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', RA + '.k/ds.txt', '-i', VAO] + (['-i', CANH] if CANH else []) + [
                 '-filter_complex', f'[0:v]fps=24,format=yuv420p[n];[{2 if CANH else 1}:v]scale={PW}:{PH}[p];[n][p]overlay=0:{PY}:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]',
                 # bản đăng Reels: nén chất lượng cao (Facebook nén lại lần nữa, bản gửi lên càng ít vỡ thì cảnh tối càng giữ chi tiết), gắn đủ nhãn màu BT.709
-                '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-profile:v', 'high', '-x264-params', 'colorprim=bt709:transfer=bt709:colormatrix=bt709', '-pix_fmt', 'yuv420p',
+                '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', str(BD['crf']), '-maxrate', BD['maxrate'], '-bufsize', BD['bufsize'], '-profile:v', 'high', '-x264-params', 'colorprim=bt709:transfer=bt709:colormatrix=bt709', '-pix_fmt', 'yuv420p',
                 '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '160k',
                 '-movflags', '+faststart', RA], check=True)
 print('xong bản dọc', RA, len(moc), 'khung chữ')

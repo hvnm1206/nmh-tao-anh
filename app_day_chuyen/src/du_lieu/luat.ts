@@ -1,0 +1,79 @@
+// BỘ LUẬT MỘT NGUỒN (11/12/2026, sau audit: luật từng nằm ở 6 nơi, sửa một nơi là lệch nơi khác).
+// - Mọi luật của trạm 2 (kể lại truyện) và lời bình nằm ở đây. Lệnh cho người viết và lệnh cho giám khảo đều SINH RA từ danh sách này
+//   (netlify/lib/ai.mts), nên một luật không thể chỉ có ở một phía.
+// - ap: 'viet' = người viết được dặn; 'cham' = giám khảo chấm từng luật; 'ma' = mã đo. Luật nào giám khảo chấm thì người viết phải được dặn.
+// - Con số lấy từ so_lieu.json, không viết số ở đây.
+// - Máy chủ dùng bản trong mã; trình duyệt không gửi luật lên nữa. Trang "Bộ luật" chỉ để xem.
+import SO from './so_lieu.json' with { type: 'json' }
+
+export type ApLuat = 'viet' | 'cham' | 'ma'
+export type Luat = { ma: string; tram: number; noi_dung: string; ap: ApLuat[]; kiem: string; nguon: string }
+
+export const PHIEN_LUAT = '2.0-11-12'
+const T = SO.truyen, LB = SO.loi_binh, P = SO.phim
+
+export const LUAT: Luat[] = [
+  // ---------- Trạm 2 · kể lại truyện sưu tầm trong danh sách vàng ----------
+  { ma: 'TR-01', tram: 2, ap: ['viet', 'cham'], kiem: 'Giám khảo đối chiếu bản gốc', nguon: 'Chuẩn 1.1 mục 1',
+    noi_dung: 'KỂ LẠI TRUNG THÀNH bản gốc: giữ đúng nhân vật như bản gốc (người là người, vật là vật, không đổi), giữ cốt truyện, mọi tình tiết chính, lời thoại then chốt và cách kết. Không thêm tình tiết, không đổi kết, không cài ý quản trị. Những gì bản gốc vốn có (cách mở truyện, nhân vật không tên, ít đối đáp, nhân vật một chiều) thì giữ như bản gốc, không sửa cho "đúng giọng".' },
+  { ma: 'TR-02', tram: 2, ap: ['viet', 'cham'], kiem: 'Giám khảo; trượt thì máy dừng chờ anh (viết lại truyện sưu tầm không chữa được)', nguon: 'Anh Hải 07/12 (sau P-016)',
+    noi_dung: 'TRỌNG TÂM: bản kể phải để người xem THẤY RÕ trọng tâm anh Hải đã duyệt cho truyện này (ghi ở đầu vào), bằng chính tình tiết của bản gốc, không cần thuật ngữ. Không thêm tình tiết để "chứng minh" trọng tâm.' },
+  { ma: 'TR-03', tram: 2, ap: ['viet', 'cham'], kiem: 'Giám khảo đọc hiểu cả câu', nguon: 'DNA IP III.1, VII; Chuẩn 1.1',
+    noi_dung: 'Trong truyện không có thuật ngữ, mô hình hay tình huống quản trị doanh nghiệp; không câu đạo lý, không giảng giải.' },
+  { ma: 'TR-04', tram: 2, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'DNA IP III.2; giọng ngụ ngôn 04/12',
+    noi_dung: 'GIỌNG KỂ: lời Việt mộc mạc, dân dã, có nhịp kể; KỂ chứ không tả (ai làm gì, nói gì, rồi ra sao); không tả cảnh tỉ mỉ, không từ hiện đại, kỹ thuật. Lời thoại mở bằng "— ".' },
+  { ma: 'TR-05', tram: 2, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'DNA IP III.3; anh Hải 04/12, 10/12',
+    noi_dung: 'HOÀN CHỈNH, HIỂU NGAY: mở – diễn biến – kết theo nhân quả; người nghe một lần hiểu ngay chuyện gì xảy ra và vì sao, trong phạm vi câu chuyện; kết rõ, không lửng lơ.' },
+  { ma: 'TR-06', tram: 2, ap: ['viet', 'ma'], kiem: 'Mã đếm chữ (báo ở C1); chặn thật theo thời lượng phim ở trạm 3', nguon: 'Anh Hải 11/12: gọn hơn nhưng không giảm chất lượng truyện',
+    noi_dung: `ĐỘ GỌN: nhắm khoảng ${T.chu_toi_thieu}–${T.chu_muc_tieu} chữ bằng cách lược câu phụ. KHÔNG được bỏ tình tiết chính, nhân vật, lời thoại then chốt hay cách kết để cho ngắn: nếu phải chọn thì giữ đủ truyện và chấp nhận dài hơn.` },
+  { ma: 'TR-07', tram: 2, ap: ['viet', 'cham'], kiem: `Giám khảo chấm diem_hay 1–10, cần ≥ ${T.diem_hay_toi_thieu}`, nguon: 'DNA IP VI; anh Hải 03/12',
+    noi_dung: `ĐỘ HAY của bản kể (so với chính bản gốc): rõ, có nhịp, lời thoại sống, kết đọng lại; truyện vẫn hay khi bỏ hoàn toàn lời bình. Điểm ${T.diem_hay_toi_thieu}/10 trở lên mới đạt. Những gì bản gốc vốn có không bị trừ điểm.` },
+
+  // ---------- Lời bình (trạm 3, trước phân cảnh) — anh Hải 11/12 (Q1): phần đọc chỉ làm 3 việc ----------
+  { ma: 'LB-01', tram: 3, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'DNA IP; Chuẩn 1.1 mục 3a',
+    noi_dung: 'Không kể lại truyện.' },
+  { ma: 'LB-02', tram: 3, ap: ['viet', 'cham'], kiem: 'Giám khảo đối chiếu từng câu với truyện', nguon: 'Chuẩn 1.1 mục 3b',
+    noi_dung: 'Không nói sai truyện: mọi điều nói về NHÂN VẬT và DIỄN BIẾN (ai làm gì, nói gì, nghĩ gì, kết cục) phải có thật trong truyện; không gán cho nhân vật ý nghĩ, động cơ, hoàn cảnh truyện không nói (ví dụ "đông người", "ai cũng nghĩ người khác lo" khi truyện không kể thế). Phần giải nghĩa khái niệm và câu chạm việc thật nói ở dạng quy luật chung, không trình bày như chi tiết của truyện.' },
+  { ma: 'LB-03', tram: 3, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'Anh Hải 09/12 (P-020), 11/12 (Q1)',
+    noi_dung: 'VIỆC 1 — câu đầu tiên nói QUY LUẬT CHUNG mà truyện cho thấy, đúng tầm khái quát như truyện (đúng cho cả người, đội ngũ, doanh nghiệp), không mở bằng một vụ việc đơn lẻ. Câu này hiện làm tiêu đề cuối phim.' },
+  { ma: 'LB-04', tram: 3, ap: ['viet', 'cham', 'ma'], kiem: 'Mã kiểm có tên; giám khảo chấm đúng bản chất', nguon: 'Chuẩn 1.1 mục 3c; YC 21, 26',
+    noi_dung: 'VIỆC 2 — gọi NGUYÊN VĂN tên khái niệm đã chọn, và tên HỆ THỐNG MẸ nếu đầu vào có, cho thấy khái niệm là một phần của hệ thống ấy; giải nghĩa bằng lời thường, đúng bản chất, chỉ phần TRỌNG TÂM mà truyện thể hiện. Không liệt kê các phần khác của khái niệm, không kéo thêm khái niệm thứ hai.' },
+  { ma: 'LB-05', tram: 3, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'Anh Hải 11/12 (Q1)',
+    noi_dung: 'VIỆC 3 — MỘT câu chạm vào việc thật của doanh nghiệp, đội ngũ, người quản lý, để người xem tự soi việc mình. Nói ở dạng chung, không thu vào một vụ việc (một đơn hàng, một ca làm, một khách).' },
+  { ma: 'LB-06', tram: 3, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'Chuẩn 1.1 mục 3d; YC 22',
+    noi_dung: 'Không giáo điều: không "hãy…", không khẩu hiệu, không lên lớp, không quảng cáo hay mời học. Điềm đạm, sắc, câu ngắn, nói tự nhiên như người kể chuyện.' },
+  { ma: 'LB-07', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã đếm chữ', nguon: 'Anh Hải 11/12 (Q1, Q2): phim ≤ 60 giây',
+    noi_dung: `ĐỘ DÀI: phần đọc trong phim (van_ban) ${LB.chu_toi_thieu}–${LB.chu_toi_da} chữ. Câu hỏi cuối (hoi) không bắt buộc; nếu có thì một câu ≤ ${LB.hoi_chu_toi_da} chữ.` },
+  { ma: 'LB-08', tram: 3, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'Anh Hải 05/12 (YC 21), 11/12 (Q1)',
+    noi_dung: `PHẦN BÀI ĐĂNG (ung_dung, KHÔNG đọc trong phim, ${LB.ung_dung_chu[0]}–${LB.ung_dung_chu[1]} chữ): đúng bản chất khái niệm; nói khoảng cách giữa làm theo kinh nghiệm, thói quen và làm theo nguyên lý ở đúng chỗ này; vị trí của khái niệm trong Ngôi nhà quản trị (và hệ thống mẹ) để thấy không vá lẻ được; 1–2 việc làm được ngay.` },
+
+  // ---------- Trạm 3 · phân cảnh (mã kiểm) ----------
+  { ma: 'PC-01', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã so chuỗi', nguon: 'A3 dây chuyền',
+    noi_dung: 'Lời trong phân cảnh trùng nguyên văn bản chữ anh đã duyệt ở C1.' },
+  { ma: 'PC-02', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã kiểm cấu trúc', nguon: 'Visual Bible v2',
+    noi_dung: 'Lời thoại nằm ở cảnh nhân vật; cảnh dùng hết lời, đúng thứ tự; tối đa 4 nhân vật một cảnh.' },
+  { ma: 'PC-03', tram: 3, ap: ['ma'], kiem: 'Mã ước ở trạm 3; máy dựng đo thật ở trạm 4 trước khi vẽ ảnh', nguon: 'Chuẩn 1.1 mục 4e; audit 11/12',
+    noi_dung: `THỜI LƯỢNG: (1) trạm 3 ước cả phim từ số chữ, vượt ${P.giay_uoc_toi_da} giây thì dừng hỏi anh; (2) trạm 4 đọc giọng trước, máy dựng ĐO thời lượng thật, vượt ${P.giay_toi_da} giây thì KHÔNG vẽ ảnh. Cả hai trường hợp máy dừng chờ anh quyết, không tự cắt truyện.` },
+  { ma: 'PC-04', tram: 3, ap: ['ma'], kiem: 'Mã cộng tiền đã tiêu + ước tiền ảnh, giọng', nguon: 'Anh Hải 11/12 (Q3)',
+    noi_dung: `TIỀN: trần ${SO.tien.tran_usd_ca_phim} USD cho cả phim (GPT + ảnh + giọng). Ước vượt thì máy chặn cứng, không gửi vẽ.` },
+
+  // ---------- Trạm 4–6 · hình, tiếng, dựng (mã kiểm trên GitHub) ----------
+  { ma: 'HI-01', tram: 4, ap: ['viet', 'ma'], kiem: 'Câu phong cách gửi kèm mọi ảnh', nguon: 'Chuẩn 1.1 mục 2 (11/12)',
+    noi_dung: 'Phong cách HÌNH KHỐI màu trầm: mỗi nhân vật một khối chủ đạo cường điệu đặc tính loài, màu phẳng, nền một màu sẫm, chỉ vẽ thứ truyện cần, không chữ trong ảnh, không video AI. Loài vật tự nhiên, không quần áo.' },
+  { ma: 'HI-02', tram: 4, ap: ['ma'], kiem: 'Mã đo độ sáng sau khi vẽ, báo ở C2', nguon: 'Anh Hải 11/12 (P-024 tối trên Facebook)',
+    noi_dung: `TƯƠNG PHẢN: nhân vật sáng hơn nền ít nhất ${SO.hinh.tuong_phan_toi_thieu} : 1 (đo trên ảnh thật). Ảnh không đạt được nêu tên ở C2.` },
+  { ma: 'DU-01', tram: 6, ap: ['ma'], kiem: 'Mã đo sau dựng, báo ở C3', nguon: 'Chuẩn 1.1 mục 4e, 4g',
+    noi_dung: `Phim ≤ ${P.giay_toi_da} giây; bắt buộc có bản dọc 9:16 (thiếu là lỗi, không giao).` },
+  { ma: 'DU-02', tram: 6, ap: ['ma'], kiem: 'Máy dựng tự ghi mọi lần nhân vật chạm mép khung, báo ở C3', nguon: 'YC 25',
+    noi_dung: 'Nhân vật không bị cắt mép khung ở bản ngang và bản dọc (trừ lúc cố ý đi vào/ra cảnh).' },
+  { ma: 'DU-03', tram: 6, ap: ['ma'], kiem: 'Máy dựng', nguon: 'Anh Hải 11/12 (Q4)',
+    noi_dung: 'Không có nhạc nền cho đến khi anh chọn nhạc thật có giấy phép (thư mục may_2d/nhac/). Không còn màn chữ đứng yên: suốt lời bình, hình các cảnh của truyện chạy lại nhẹ phía sau.' },
+  { ma: 'DU-04', tram: 6, ap: ['ma'], kiem: 'Máy dựng bản dọc', nguon: 'Audit 11/12 (vùng an toàn Reels)',
+    noi_dung: 'Bản dọc: chữ nằm trong vùng an toàn Reels (không sát mép trên, không trong dải đáy bị giao diện che); không có bong bóng thoại lặp phụ đề.' },
+]
+
+export const luatCua = (tram: number, ap: ApLuat) => LUAT.filter((l) => l.tram === tram && l.ap.includes(ap))
+export const dongLuat = (ds: Luat[]) => ds.map((l) => `${l.ma}: ${l.noi_dung}`).join('\n')
+// Lời bình dùng luật LB-*, truyện dùng TR-*: tách theo tiền tố, cùng trạm 3 với phân cảnh
+export const luatLB = (ap: ApLuat) => LUAT.filter((l) => l.ma.startsWith('LB-') && l.ap.includes(ap))
+export const luatTR = (ap: ApLuat) => LUAT.filter((l) => l.ma.startsWith('TR-') && l.ap.includes(ap))

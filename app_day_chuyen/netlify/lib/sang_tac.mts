@@ -9,12 +9,14 @@ import { DANH_SACH_VANG, themSangTac, type TruyenVang } from '../../src/du_lieu/
 import { HAT_NHAN } from '../../src/du_lieu/hat_nhan.ts'
 import { KHAI_NIEM, timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { NV_MAP, goiGpt, type Usage } from './ai.mts'
+import SO from '../../src/du_lieu/so_lieu.json' with { type: 'json' }
+import { tienGpt } from '../../src/du_lieu/gia.ts'
 
 export const kho = () => getStore({ name: 'sang_tac', consistency: 'strong' })
-export const GIA = { vao: 2, ra: 10 } // gpt-6.2-sol, USD / 1 triệu token (bảng giá Standard chính thức, kiểm 10/12)
-export const tien = (u: Usage) => (u.prompt_tokens * GIA.vao + u.completion_tokens * GIA.ra) / 1e6
-export const NGAN_SACH_LUOT = 0.12 // trần mỗi lần bấm "Sáng tác" (thí nghiệm 2 đo ~0,03–0,04 USD/vòng)
-const CHU_TOI_DA = 110
+// Giá và ngưỡng: một nguồn ở so_lieu.json (11/12)
+export const tien = (u: Usage) => tienGpt(u)
+export const NGAN_SACH_LUOT = SO.sang_tac.usd_moi_luot // trần mỗi lần bấm "Sáng tác" (thí nghiệm 2 đo ~0,03–0,04 USD/vòng)
+const CHU_TOI_DA = SO.sang_tac.chu_toi_da_ma
 const MO_HINH = () => Netlify.env.get('SANG_TAC_MO_HINH') || 'gpt-6.2-sol'
 
 export type HatNhanHienHanh = { kn: string; hat_nhan: string; tranh_nham: string[]; duyet: boolean; nguon: 'bang' | 'anh_sua' | 'may_soan'; luc?: string }
@@ -58,7 +60,7 @@ CHUẨN CAO NHẤT (anh Hải): người đọc phải HIỂU NGAY chuyện gì 
 Hai truyện mẫu đúng giọng (CHỈ để học giọng; KHÔNG dùng lại loài vật, tình huống của mẫu):
 ${MAU}
 Luật:
-- 60–100 chữ tiếng Việt, câu ngắn, lời nói thường ngày.
+- ${SO.sang_tac.chu_viet[0]}–${SO.sang_tac.chu_viet[1]} chữ tiếng Việt, câu ngắn, lời nói thường ngày.
 - Thường là hai nhân vật đối lập. Dùng loài vật mà người Việt ai cũng biết và có sẵn tính cách trong dân gian; không dùng loài lạ phải giải thích.
 - Loài vật được nói năng và làm những việc đời thường của làng quê theo lối ngụ ngôn dân gian. KHÔNG mặc quần áo; KHÔNG đồ công sở, phố xá, máy móc hiện đại, tiền bạc, giấy tờ.
 - Một tình huống, một lựa chọn, một kết cục rõ ràng. Không tả cảnh, không chi tiết sinh học, không ẩn ý phải giải mã.
@@ -114,7 +116,7 @@ export function lyDoTruot(t: { noi_dung: string }, c: Record<string, unknown>, k
   if (c.hieu_ngay !== true) ly.push('không hiểu ngay')
   if (chu(t) > CHU_TOI_DA) ly.push(`dài ${chu(t)} chữ`)
   if (k.khop !== true) ly.push('không khớp hạt nhân')
-  if (diem(c, k) < 80) ly.push(`${diem(c, k)}/100 điểm`)
+  if (diem(c, k) < SO.sang_tac.diem_dat) ly.push(`${diem(c, k)}/100 điểm`)
   return ly
 }
 

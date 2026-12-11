@@ -1,0 +1,45 @@
+// Kiểm ĐỒNG BỘ LUẬT (11/12/2026, sau audit: luật một phía là gốc của lời bình trượt oan P-016, P-025).
+// Không tốn tiền. Chạy: npx tsx kiem/luat.mts — trượt thì không deploy.
+import { readFileSync } from 'node:fs'
+;(globalThis as any).Netlify = { env: { get: () => undefined } }
+const { LUAT, luatLB, luatTR } = await import('../src/du_lieu/luat.ts')
+const SO = (await import('../src/du_lieu/so_lieu.json', { with: { type: 'json' } })).default
+const A = await import('../netlify/lib/ai.mts')
+let ok = 0, sai = 0; const kq = (ten: string, dat: boolean, ct = '') => { dat ? ok++ : sai++; console.log(dat ? 'ĐẠT ' : 'TRƯỢT', ten, ct) }
+
+// 1. Luật nào giám khảo chấm thì người viết phải được dặn
+const motPhia = LUAT.filter((l) => l.ap.includes('cham') && !l.ap.includes('viet'))
+kq('Mọi luật giám khảo chấm đều có ở người viết', !motPhia.length, motPhia.map((l) => l.ma).join(', '))
+// 2. Lệnh sinh ra từ đúng bộ luật: người viết chứa mọi luật 'viet', giám khảo chứa mọi luật 'cham', không chứa luật ngoài danh sách
+const chua = (lenh: string, ds: { ma: string; noi_dung: string }[]) => ds.filter((l) => !lenh.includes(`${l.ma}: ${l.noi_dung}`)).map((l) => l.ma)
+kq('Lệnh người KỂ LẠI chứa nguyên văn mọi luật TR (viet)', !chua(A.HUONG_DAN_VIET, luatTR('viet')).length, chua(A.HUONG_DAN_VIET, luatTR('viet')).join(','))
+kq('Lệnh GIÁM KHẢO truyện chứa nguyên văn mọi luật TR (cham)', !chua(A.HUONG_DAN_CHAM, luatTR('cham')).length, chua(A.HUONG_DAN_CHAM, luatTR('cham')).join(','))
+kq('Lệnh người viết LỜI BÌNH chứa nguyên văn mọi luật LB (viet)', !chua(A.HUONG_DAN_LOI_BINH, luatLB('viet')).length, chua(A.HUONG_DAN_LOI_BINH, luatLB('viet')).join(','))
+kq('Lệnh GIÁM KHẢO lời bình chứa nguyên văn mọi luật LB (cham)', !chua(A.HUONG_DAN_CHAM_LB, luatLB('cham')).length, chua(A.HUONG_DAN_CHAM_LB, luatLB('cham')).join(','))
+const maLa = (lenh: string, ds: { ma: string }[], tien: string) => [...new Set(lenh.match(new RegExp(`${tien}-\\d\\d`, 'g')) ?? [])].filter((m) => !ds.some((l) => l.ma === m))
+kq('Giám khảo truyện không nhắc luật ngoài danh sách chấm', !maLa(A.HUONG_DAN_CHAM, luatTR('cham'), 'TR').length, maLa(A.HUONG_DAN_CHAM, luatTR('cham'), 'TR').join(','))
+kq('Giám khảo lời bình không nhắc luật ngoài danh sách chấm', !maLa(A.HUONG_DAN_CHAM_LB, luatLB('cham'), 'LB').length, maLa(A.HUONG_DAN_CHAM_LB, luatLB('cham'), 'LB').join(','))
+// 3. Lời bình: 3 việc (Q1) có đủ; không còn nghĩa vụ "đông người / lớn lên" trong phần đọc
+kq('Lời bình có đủ 3 việc (LB-03, LB-04, LB-05)', ['LB-03', 'LB-04', 'LB-05'].every((m) => luatLB('viet').some((l) => l.ma === m) && luatLB('cham').some((l) => l.ma === m)))
+kq('Phần đọc lời bình không còn bắt buộc nói "kinh nghiệm/lớn lên/đông người"', !/đông người, biến động|vỡ trận khi|kinh nghiệm được việc lúc nhỏ/.test(A.HUONG_DAN_LOI_BINH))
+// 4. Không còn luật cũ mâu thuẫn Chuẩn 1.1: đổi người thành vật
+kq('Không còn lệnh "chuyển người sang loài vật"', !/chuyển sang loài vật|chuyển người thành loài vật|ghi "phỏng theo"/.test(A.HUONG_DAN_VIET + LUAT.map((l) => l.noi_dung).join(' ')))
+// 5. Con số chỉ nằm ở so_lieu.json: các tệp mã không còn ngưỡng viết cứng cũ
+const TEP = ['netlify/lib/ai.mts', 'netlify/functions/may.mts', 'netlify/lib/sang_tac.mts', 'netlify/lib/chuyen.mts', 'netlify/lib/dieu_phoi.mts', 'src/du_lieu/gia.ts', 'src/du_lieu/luat.ts', '../may_2d/dung_2d.py', '../may_2d/doc_916.py']
+const CU = [/25[–-]60 chữ/, /60[–-]130/, /20[–-]70/, /20[–-]75/, /n < 20 \|\| n > 7/, /h > 25/, /CHU_TOI_DA = 1\d\d/, /< 80\)/, /vao: 2, ra: 10/, /= 1\.0 \/\/ USD/, /t \+= d \+ 0\.35/, /'-crf', '22'/, /scale=1080:1300/, /sin\(2\*PI\*55/]
+const sot = TEP.flatMap((f) => { const s = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'); return CU.filter((r) => r.test(s)).map((r) => `${f} ${r}`) })
+kq('Không còn ngưỡng/giá/khoảng nghỉ viết cứng ngoài so_lieu.json (và không còn nhạc tổng hợp)', !sot.length, sot.join(' | '))
+// 6. Mã kiểm lời bình dùng đúng ngưỡng so_lieu
+const vb = (n: number) => Array.from({ length: n }, () => 'chữ').join(' ')
+const lb = (n: number) => ({ van_ban: `Muda ${vb(n - 1)}`, hoi: '', khai_niem: 'Muda', ung_dung: '', lien_he: '' })
+const doDai = (n: number) => A.kiemLoiBinh(lb(n)).some((x: string) => x.startsWith('LB-07'))
+kq(`Mã kiểm lời bình: ${SO.loi_binh.chu_toi_da} chữ đạt, ${SO.loi_binh.chu_toi_da + 1} chữ trượt, ${SO.loi_binh.chu_toi_thieu - 1} chữ trượt`, !doDai(SO.loi_binh.chu_toi_da) && doDai(SO.loi_binh.chu_toi_da + 1) && doDai(SO.loi_binh.chu_toi_thieu - 1))
+// 7. Dây chuyền sáng tác: mỗi tiêu chí giám khảo mù có câu tương ứng trong lệnh người viết
+const ST = readFileSync(new URL('../netlify/lib/sang_tac.mts', import.meta.url), 'utf8')
+const viet = ST.slice(ST.indexOf('const VIET = `'), ST.indexOf('const NEO = `'))
+const BAN_DO: Record<string, RegExp> = { hieu_ngay: /HIỂU NGAY/, bai_giang: /KHÔNG giảng đạo lý/, thuat_ngu: /Không thuật ngữ/, lac_boi_canh: /KHÔNG mặc quần áo/, sao_chep: /Không chép truyện/, phi_logic: /kết cục rõ ràng/, ep_buoc: /Một tình huống, một lựa chọn/, moc_mac: /mộc mạc/, ket_ro: /kết cục rõ ràng/, hinh_anh: /việc đời thường/, suy_ngam: /suy ngẫm/ }
+const thieuST = Object.entries(BAN_DO).filter(([, r]) => !r.test(viet)).map(([k]) => k)
+kq('Sáng tác: mọi tiêu chí giám khảo mù có ở lệnh người viết', !thieuST.length, thieuST.join(','))
+kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet\[0\]\}/.test(viet) && /CHU_TOI_DA = SO\.sang_tac\.chu_toi_da_ma/.test(ST))
+
+console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

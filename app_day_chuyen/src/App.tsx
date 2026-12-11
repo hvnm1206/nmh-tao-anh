@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_VO, KICH_BAN_HO, anh, type Tap } from './du_lieu/mau'
-import { chayTram1, guiTram2, chonY, chayTram2, chayTram3, guiTram3, guiTram45, guiTram6, theoDoiGh, uocTram45, NGAN_SACH_TAP, dongBo, datPhim, duyet, suaLuat, traLai, useKho, congCuaTram, docGiamSat, tapDo, xoaTap, veC0, type BaoCaoGiamSat } from './kho'
+import { chayTram1, chonY, chayTram2, chayTram3, theoDoiViec, guiTram45, guiTram6, theoDoiGh, uocCaPhim, TRAN_USD, dongBo, datPhim, duyet, traLai, useKho, congCuaTram, docGiamSat, tapDo, xoaTap, veC0, veC1, type BaoCaoGiamSat } from './kho'
 import { DNA_IP, TRUYEN_MAU, BANG_LOAI } from './du_lieu/dna'
 import { ChonYTruyen, DauRa, TRUYEN_VO_CHAM } from './ManTap'
 import { KHAI_NIEM, NGUOI_XEM, capCuaNguoiXem, timKhaiNiem } from './du_lieu/khai_niem'
@@ -172,8 +172,7 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
   useEffect(() => { // mở lại trang khi máy đang chạy dở: hỏi tiếp tiến độ
     if (!tap.viec || tienDo) return
     setTienDo('Đang hỏi tiến độ máy…')
-    const p = tap.tram === 3 && truyenDuyet ? chayTram3(tap.ma, truyenDuyet, setTienDo) : tap.tram === 1 ? chayTram1(tap.ma, setTienDo) : chayTram2(tap.ma, setTienDo)
-    p.then(() => di(`/tap/${tap.ma}/${tap.tram}`)).catch((e) => setLoi(String((e as Error).message))).finally(() => setTienDo(''))
+    theoDoiViec(tap.ma, setTienDo).then(() => di(`/tap/${tap.ma}/${tap.tram}`)).catch((e) => setLoi(String((e as Error).message))).finally(() => setTienDo(''))
   }, [tap.ma]) // eslint-disable-line
   useEffect(() => { // trạm 4–6 chạy trên GitHub: hỏi tiến độ (cả khi mở lại trang)
     if (!tap.gh) return
@@ -181,7 +180,7 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
     theoDoiGh(tap.ma, setTienDo).catch((e) => setLoi(String((e as Error).message))).finally(() => setTienDo(''))
   }, [tap.ma, tap.gh]) // eslint-disable-line
   const chay = (f: () => Promise<unknown>, den?: number) => async () => { setLoi(''); setTienDo('Đang gửi việc…'); try { await f(); if (den) di(`/tap/${tap.ma}/${den}`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }
-  const uoc = tap.phan_canh?.spec && tap.phan_canh.kich_ban ? uocTram45(tap.phan_canh.spec.anh.length, Object.keys(tap.phan_canh.kich_ban.loi).length + 2) : 0
+  const uoc = tap.phan_canh?.spec && tap.phan_canh.kich_ban ? uocCaPhim(tap.chi_phi, tap.phan_canh.spec.anh.length, Object.keys(tap.phan_canh.kich_ban.loi).length + 2) : 0
   const tongChiPhi = Object.values(tap.chi_phi ?? {}).reduce((x, y) => x + y, 0)
   return (
     <>
@@ -190,11 +189,12 @@ function ManTapChiTiet({ tap, chon }: { tap: Tap; chon: number }) {
       <div className="mb-2 text-sm"><a href="#/" className="text-[var(--nau)] underline">← Tổng quan</a></div>
       <TieuDe chinh={tap.ten} phu={<>{tap.ma} · {tap.chu_de}{tongChiPhi > 0 ? ` · chi phí ${tongChiPhi.toFixed(2)} USD` : ''} · {tap.trang_thai === 'xong' ? 'Đã xong' : tap.trang_thai === 'cho_duyet' ? `Chờ anh duyệt ${cong?.ma}` : tap.tram >= 4 && !tap.gh && !tap.viec ? `Chờ anh bấm chạy trạm ${tap.tram === 6 ? 6 : '4–5'}` : `Đang ở trạm ${tap.tram}`}</>}
         phai={<div className="flex gap-2">
-          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram === 1 && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram1(tap.ma, setTienDo); di(`/tap/${tap.ma}/1`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.y_truyen ? 'Đề xuất lại 3 ý truyện' : 'Chạy trạm 1: đề xuất 3 ý truyện'}</NutChinh>}
-          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram === 2 && !tap.truyen?.dung && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram2(tap.ma, setTienDo); di(`/tap/${tap.ma}/2`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.truyen ? 'Viết lại trạm 2 (tối đa 3 lần viết + chấm, ~0,15 USD)' : 'Chạy trạm 2: viết + chấm'}</NutChinh>}
-          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram === 2 && tap.truyen && tap.truyen.ket_luan !== 'dat' && tap.y_truyen && (tap.truyen.dung ? <NutChinh disabled={!!tienDo} onClick={() => { veC0(tap.ma); di('/duyet') }}>Chọn truyện khác (C0, không tốn tiền)</NutChinh> : <NutPhu disabled={!!tienDo} onClick={() => { veC0(tap.ma); di('/duyet') }}>Chọn truyện khác (C0, không tốn tiền)</NutPhu>)}
-          {tap.trang_thai === 'dang_lam' && tap.tram === 3 && truyenDuyet && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram3(tap.ma, truyenDuyet, setTienDo); di(`/tap/${tap.ma}/3`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.phan_canh ? 'Làm lại trạm 3' : 'Chạy trạm 3: phân cảnh'}</NutChinh>}
-          {tap.trang_thai === 'dang_lam' && tap.tram === 4 && tap.phan_canh && !tap.gh && <NutChinh disabled={!!tienDo} onClick={chay(() => guiTram45(tap.ma), 4)}>{tap.thu_muc ? 'Chạy lại trạm 4–5' : uoc > NGAN_SACH_TAP ? `Duyệt chi ${uoc.toFixed(2)} USD: vẽ ảnh + đọc tiếng` : 'Chạy trạm 4–5: vẽ ảnh + đọc tiếng'}</NutChinh>}
+          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram === 1 && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram1(tap.ma, setTienDo); di(`/tap/${tap.ma}/1`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : 'Lấy truyện vàng cho khái niệm (không tốn tiền)'}</NutChinh>}
+          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram === 2 && !tap.truyen?.dung && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram2(tap.ma, setTienDo); di(`/tap/${tap.ma}/2`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.truyen ? 'Kể lại trạm 2 (tối đa 3 lần kể + chấm, ~0,15 USD)' : 'Chạy trạm 2: kể lại + chấm'}</NutChinh>}
+          {tap.trang_thai === 'dang_lam' && !tap.mau && tap.tram === 2 && tap.truyen && tap.truyen.ket_luan !== 'dat' && tap.y_truyen && (tap.truyen.dung ? <NutChinh disabled={!!tienDo} onClick={() => { void veC0(tap.ma).then(() => di('/duyet')).catch((e) => setLoi(String((e as Error).message))) }}>Chọn truyện khác (C0, không tốn tiền)</NutChinh> : <NutPhu disabled={!!tienDo} onClick={() => { void veC0(tap.ma).then(() => di('/duyet')).catch((e) => setLoi(String((e as Error).message))) }}>Chọn truyện khác (C0, không tốn tiền)</NutPhu>)}
+          {tap.trang_thai === 'dang_lam' && tap.tram === 3 && tap.phan_canh?.can_anh && !tap.viec && <><NutChinh disabled={!!tienDo} onClick={() => { void veC1(tap.ma).then(() => di('/duyet')).catch((e) => setLoi(String((e as Error).message))) }}>Về C1 xem lại truyện (phim dài quá)</NutChinh><NutPhu disabled={!!tienDo} onClick={() => { void veC0(tap.ma).then(() => di('/duyet')).catch((e) => setLoi(String((e as Error).message))) }}>Chọn truyện khác (C0)</NutPhu></>}
+          {tap.trang_thai === 'dang_lam' && tap.tram === 3 && truyenDuyet && !tap.phan_canh?.can_anh && <NutChinh disabled={!!tienDo} onClick={async () => { setLoi(''); try { await chayTram3(tap.ma, truyenDuyet, setTienDo); di(`/tap/${tap.ma}/3`) } catch (e) { setLoi(String((e as Error).message)) } setTienDo('') }}>{tienDo ? 'Đang chạy…' : tap.phan_canh ? 'Làm lại trạm 3' : 'Chạy trạm 3: phân cảnh'}</NutChinh>}
+          {tap.trang_thai === 'dang_lam' && tap.tram === 4 && tap.phan_canh && !tap.gh && <NutChinh disabled={!!tienDo} onClick={chay(() => guiTram45(tap.ma), 4)}>{tap.thu_muc ? 'Chạy lại trạm 4–5' : uoc > TRAN_USD ? `Vượt trần ${TRAN_USD} USD (ước ${uoc.toFixed(2)}) — máy sẽ chặn` : `Chạy trạm 4–5: vẽ ảnh + đọc tiếng (ước cả phim ${uoc.toFixed(2)} USD)`}</NutChinh>}
           {tap.trang_thai === 'dang_lam' && tap.tram === 6 && tap.thu_muc && !tap.gh && !tap.phim && <NutChinh disabled={!!tienDo} onClick={chay(() => guiTram6(tap.ma), 6)}>Chạy trạm 6: dựng phim</NutChinh>}
           {tap.trang_thai === 'cho_duyet' && <NutChinh onClick={() => di('/duyet')}>Đi tới duyệt {cong?.ma}</NutChinh>}
           {tap.trang_thai !== 'xong' && !tap.mau && <NutPhu disabled={!!tienDo} onClick={async () => { if (!confirm(`Xóa hẳn tập ${tap.ma} "${tap.ten}"? Không khôi phục được.${tap.gh ? ' Việc đang chạy trên GitHub vẫn chạy nốt.' : ''}`)) return; try { await xoaTap(tap.ma); di('/') } catch (e) { setLoi(String((e as Error).message)) } }}>Xóa tập</NutPhu>}
@@ -262,7 +262,7 @@ function ManDatPhim() {
   return (
     <>
       <TieuDe chinh="Đặt phim" phu="Bắt đầu bằng khái niệm quản trị muốn nói: máy chọn hoặc sáng tác truyện theo khái niệm đó, lời bình gọi đúng tên khái niệm để người xem học được một điều mới." />
-      <form className={the('max-w-3xl space-y-4 p-4 md:p-6')} onSubmit={(e) => { e.preventDefault(); if (!kn) return; try { const ma = datPhim({ ...p, nhu_cau: p.nhu_cau.trim() || `Giúp người xem hiểu và áp dụng ${kn.ten}` }); di(`/tap/${ma}/1`) } catch (er) { alert(String((er as Error).message)) } }}>
+      <form className={the('max-w-3xl space-y-4 p-4 md:p-6')} onSubmit={(e) => { e.preventDefault(); if (!kn) return; datPhim({ ...p, nhu_cau: p.nhu_cau.trim() || `Giúp người xem hiểu và áp dụng ${kn.ten}` }).then((ma) => di(`/tap/${ma}/1`)).catch((er) => alert(String((er as Error).message))) }}>
         <label className="block text-sm font-semibold">Người xem (cấp) <select className={o} value={p.nguoi_xem} onChange={(e) => setP({ ...p, nguoi_xem: e.target.value, khai_niem: '' })}>{NGUOI_XEM.map((x) => <option key={x.nhan}>{x.nhan}</option>)}</select></label>
         <label className="block text-sm font-semibold">Khái niệm quản trị muốn nói <span className="text-[var(--do)]">*</span> <span className="font-normal text-stone-500">(theo lộ trình đào tạo VTCC: nền tảng → quản lý trực tiếp → cấp trung → cấp cao → TQM, 5S, Kaizen)</span>
           <select required className={o} value={p.khai_niem} onChange={(e) => setP({ ...p, khai_niem: e.target.value })}>
@@ -297,7 +297,7 @@ function ManDuyet() {
   const daDuyet = kho.tap.flatMap((t) => t.lich_su.filter((l) => l.cong).map((l) => ({ ...l, tap: t }))).sort((a, b) => b.luc.localeCompare(a.luc))
   return (
     <>
-      <TieuDe chinh="Duyệt" phu="4 cổng: C0 ý truyện · C1 bản chữ · C2 bản nháp (ảnh tĩnh ghép tiếng) · C3 phim. Chưa duyệt cổng thì trạm sau bị khóa. Trả lại thì tập về trạm trước, giữ ghi chú." />
+      <TieuDe chinh="Duyệt" phu="4 cổng: C0 chọn truyện · C1 bản chữ · C2 bản nháp (ảnh tĩnh ghép tiếng) · C3 phim. Chưa duyệt cổng thì trạm sau bị khóa. Trả lại thì tập về trạm trước, giữ ghi chú." />
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         {TRAM.filter((t) => t.cong).map((t) => (
           <div key={t.so} className={the('p-4')}>
@@ -307,7 +307,7 @@ function ManDuyet() {
           </div>
         ))}
       </div>
-      {ds.length === 0 ? <Trong>Không có tập nào chờ duyệt. Đặt phim → trên trang tập bấm "Chạy trạm 1–2" → truyện đạt luật sẽ hiện ở đây chờ C1.</Trong> : (
+      {ds.length === 0 ? <Trong>Không có tập nào chờ duyệt. Đặt phim → máy lấy truyện vàng ngay → anh chọn truyện ở C0 → truyện kể lại đạt luật hiện ở đây chờ C1.</Trong> : (
         <div className="space-y-6">
           {ds.map((t) => {
             const cong = congCuaTram(t.tram)!
@@ -319,14 +319,9 @@ function ManDuyet() {
                   <label className="flex-1 text-sm font-semibold">Ghi chú (bắt buộc khi trả lại; ở C0 là ghi chú gửi kèm ý đã chọn)
                     <input className="mt-1 w-full rounded-lg border border-[var(--vien)] px-3 py-2 text-sm" value={ghi[t.ma] ?? ''} onChange={(e) => setGhi({ ...ghi, [t.ma]: e.target.value })} />
                   </label>
-                  <NutPhu disabled={!(ghi[t.ma] ?? '').trim()} onClick={async () => { traLai(t.ma, ghi[t.ma]); if (cong.ma === 'C0' || cong.ma === 'C1') { di(`/tap/${t.ma}/${cong.ma === 'C0' ? 1 : 2}`); return } const truyen = t.truyen ?? (t.mau === 'vo' ? TRUYEN_VO_CHAM : undefined); if (cong.ma !== 'C1' && truyen) { try { await guiTram3(t.ma, truyen) } catch { /* nút trên trang tập */ } di(`/tap/${t.ma}/3`) } }}>Trả lại</NutPhu>
-                  {cong.ma === 'C0' ? <NutChinh disabled={(chonYs[t.ma] ?? -1) < 0} onClick={async () => { chonY(t.ma, chonYs[t.ma], ghi[t.ma] ?? ''); try { await guiTram2(t.ma) } catch { /* nút trên trang tập */ } di(`/tap/${t.ma}/2`) }}>Chọn ý {(chonYs[t.ma] ?? -1) + 1 || ''} → máy viết luôn</NutChinh> :
-                  <NutChinh onClick={async () => {
-                    duyet(t.ma, ghi[t.ma] ?? '')
-                    const truyen = t.truyen ?? (t.mau === 'vo' ? TRUYEN_VO_CHAM : undefined)
-                    if (cong.ma === 'C1' && truyen) { try { await guiTram3(t.ma, truyen) } catch { /* trang tập sẽ cho chạy lại */ } di(`/tap/${t.ma}/3`) }
-                    if (cong.ma === 'C2') { try { await guiTram6(t.ma) } catch { /* trang tập có nút chạy lại */ } di(`/tap/${t.ma}/6`) }
-                  }}>Duyệt {cong.ma}{cong.ma === 'C1' ? ' → máy phân cảnh luôn' : cong.ma === 'C2' ? ' → máy dựng phim luôn' : ''}</NutChinh>}
+                  <NutPhu disabled={!(ghi[t.ma] ?? '').trim() || !!t.mau} onClick={() => { void traLai(t.ma, ghi[t.ma]).then((d) => di(`/tap/${t.ma}/${d.tap?.tram ?? t.tram}`)).catch((e) => alert(String((e as Error).message))) }}>Trả lại</NutPhu>
+                  {cong.ma === 'C0' ? <NutChinh disabled={(chonYs[t.ma] ?? -1) < 0} onClick={() => { void chonY(t.ma, chonYs[t.ma], ghi[t.ma] ?? '').then(() => di(`/tap/${t.ma}/2`)).catch((e) => alert(String((e as Error).message))) }}>Chọn truyện {(chonYs[t.ma] ?? -1) + 1 || ''} → máy làm luôn</NutChinh> :
+                  <NutChinh disabled={!!t.mau || (cong.ma === 'C3' && !!t.phim?.kiem?.length)} onClick={() => { void duyet(t.ma, ghi[t.ma] ?? '').then((d) => di(`/tap/${t.ma}/${d.tap?.tram ?? t.tram}`)).catch((e) => alert(String((e as Error).message))) }}>{cong.ma === 'C3' && t.phim?.kiem?.length ? 'Cổng tự kiểm chưa đạt — không duyệt được' : `Duyệt ${cong.ma}${cong.ma === 'C1' ? ' → máy làm lời bình + phân cảnh luôn' : cong.ma === 'C2' ? ' → máy dựng phim luôn' : ''}`}</NutChinh>}
                 </div>
               </div>
             )
@@ -411,25 +406,21 @@ function ManThuVien() {
 // ---------------- Bộ luật ----------------
 function ManLuat() {
   const kho = useKho()
-  const [sua, setSua] = useState<string | null>(null)
-  const [nd, setNd] = useState('')
+  const ap = (x: string) => ({ viet: 'người viết', cham: 'giám khảo', ma: 'mã đo' } as Record<string, string>)[x] ?? x
   return (
     <>
-      <TieuDe chinh="Bộ luật" phu="Luật là dữ liệu nằm trong máy, không phải lời dặn trong chat. Mỗi trạm kiểm theo luật của mình. Bước A: sửa được nội dung, lưu trong trình duyệt; Bước B: lưu CSDL, có phiên bản và chấm lại mẫu thử khi luật đổi." />
+      <TieuDe chinh="Bộ luật" phu="Một nguồn duy nhất (11/12): luật nằm trong mã (src/du_lieu/luat.ts), con số ở so_lieu.json. Lệnh cho người viết và giám khảo đều sinh ra từ danh sách này, nên không bên nào có luật bên kia không biết. Trang này chỉ để xem; sửa luật là việc trong phiên Claude, có bộ kiểm chạy trước khi deploy." />
       <div className="space-y-6">
         {TRAM.map((t) => (
           <div key={t.so}>
             <h2 className="mb-2 text-sm font-bold">Trạm {t.so} · {t.ten}</h2>
             <div className={the('divide-y divide-[var(--vien)]')}>
+              {kho.luat.filter((l) => l.tram === t.so).length === 0 && <div className="px-4 py-3 text-sm text-stone-500">Không có luật riêng.</div>}
               {kho.luat.filter((l) => l.tram === t.so).map((l) => (
-                <div key={l.ma} className="grid grid-cols-1 items-start gap-2 px-4 py-3 text-sm md:grid-cols-[80px_1fr_200px_80px] md:gap-4">
+                <div key={l.ma} className="grid grid-cols-1 items-start gap-2 px-4 py-3 text-sm md:grid-cols-[80px_1fr_220px] md:gap-4">
                   <span className="font-mono text-xs font-bold text-[var(--nau)]">{l.ma}</span>
-                  {sua === l.ma ? (
-                    <div><textarea rows={3} className="w-full rounded-lg border border-[var(--nau)] px-3 py-2 text-sm" value={nd} onChange={(e) => setNd(e.target.value)} />
-                      <div className="mt-2 flex gap-2"><NutChinh onClick={() => { suaLuat(l.ma, nd); setSua(null) }}>Lưu</NutChinh><NutPhu onClick={() => setSua(null)}>Hủy</NutPhu></div></div>
-                  ) : <div><div>{l.noi_dung}</div><div className="mt-1 text-xs text-stone-500">Nguồn: {l.nguon}</div></div>}
-                  <span className="text-xs text-stone-600">{l.kiem}</span>
-                  {sua !== l.ma && <button className="text-xs text-[var(--nau)] underline" onClick={() => { setSua(l.ma); setNd(l.noi_dung) }}>Sửa</button>}
+                  <div><div>{l.noi_dung}</div><div className="mt-1 text-xs text-stone-500">Nguồn: {l.nguon}</div></div>
+                  <span className="text-xs text-stone-600">Áp cho: {l.ap.map(ap).join(', ')}<br />{l.kiem}</span>
                 </div>
               ))}
             </div>

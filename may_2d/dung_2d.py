@@ -7,6 +7,9 @@ import json, os, shutil, subprocess, sys, wave, numpy as np
 TAP, RA = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 GM = os.environ.get('GIVEMOTION', '/home/claude/goc/may_phim/cong_cu/givemotion/src/cli.js')
 DAY = os.path.dirname(os.path.abspath(__file__)); FPS = 24
+# Một nguồn số liệu (11/12): khoảng nghỉ, khung dọc… đọc từ app_day_chuyen/src/du_lieu/so_lieu.json — app ước thời lượng bằng đúng các số này
+SO = json.load(open(os.path.join(DAY, '..', 'app_day_chuyen', 'src', 'du_lieu', 'so_lieu.json'), encoding='utf-8'))
+NGHI, BD = SO['doc']['nghi'], SO['ban_doc']
 K = json.load(open(os.path.join(TAP, 'kich_ban.json'), encoding='utf-8'))
 TS = os.path.join(TAP, 'tai_san'); OUT = RA + '.dung'; shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/a')
 
@@ -71,26 +74,28 @@ def giong(ten):  # cắt lặng đầu/cuối, đổi cao độ theo vai (giữ 
 # Lịch thời gian: mỗi cảnh nối tiếp, mỗi câu cách nhau một nhịp ngắn
 # Mở đầu (tùy chọn, K['mo_dau'] = {'loi': mã}): phát trước một câu móc của nhân vật (thường là câu hỏi then chốt) ở cận cảnh,
 # để người xem có tiếng nói và nhân vật ngay giây đầu; không tốn thêm ảnh hay giọng vì dùng lại câu sẵn có.
+# 11/12: bỏ câu móc đọc lặp ở đầu phim (tốn 3–4 giây, câu đó đọc hai lần); tên truyện hiện trên cảnh đầu ~3,5 giây.
 t, loi, canh = 0.0, [], []
-DS_CANH = list(K['canh']); MO = K.get('mo_dau')
-if MO:
-    goc_canh = next(c for c in K['canh'] if MO['loi'] in c['loi'])
-    DS_CANH.insert(0, dict(goc_canh, loi=[MO['loi']], gan=True, mo_dau=True,
-                           nv=[dict(n, dong=[]) for n in goc_canh.get('nv', [])]))
+DS_CANH = list(K['canh'])
 for ci, c in enumerate(DS_CANH):
-    bd = t; t += (0.25 if c.get('mo_dau') else 1.2) if ci == 0 else 0.45
+    bd = t; t += NGHI['dau'] if ci == 0 else NGHI['giua_canh']
     for ma in c['loi']:
         L = K['loi'][ma]; d, mo = giong(ma)
         loi.append({'ma': ma, 'ai': L['ai'], 'chu': L['chu'], 'bd': round(t, 3), 'kt': round(t + d, 3), 'mo': mo, 'rung': L.get('rung', False), 'long': L.get('long', False), 'canh': ci})
-        t += d + 0.35
-    t += 0.4; canh.append(dict(c, bd=round(bd, 3), kt=round(t, 3)))
-TD_KT = round(canh[0]['kt'] + 0.6, 3) if MO else 3.9  # dải tên truyện hiện suốt đoạn mở đầu
+        t += d + NGHI['giua_cau']
+    t += NGHI['cuoi_canh']; canh.append(dict(c, bd=round(bd, 3), kt=round(t, 3)))
+TD_KT = 3.6
 # Kênh (tùy chọn, K['kenh'] = {'ten', 'ban_quyen'}): mặc định là NMH Ngụ ngôn Quản trị. Thẻ cuối (K['the']) tùy chọn: phim không lời bình thì không có.
 KENH = K.get('kenh') or {}; K.setdefault('the', {'nhom': '', 'tieu_de': '', 'hoi': '', 'loi': []}); CO_THE = bool(K['the'].get('loi'))
-the = dict(K['the'], bd=round(t, 3) if CO_THE else 1e6); t += 1.0 if CO_THE else 0; am_the = []; dai_the = []
+the = dict(K['the'], bd=round(t, 3) if CO_THE else 1e6); t += NGHI['truoc_binh'] if CO_THE else 0; am_the = []; dai_the = []
 for ma in the['loi']:
-    d, _ = giong(ma); am_the.append((ma, t)); dai_the.append(d); t += d + 0.7
-tong = round(t + (2.0 if CO_THE else 1.2), 3); the['tong'] = tong; the['t1'] = am_the[0][1] if am_the else 1e6; the['t2'] = am_the[-1][1] if am_the else 1e6
+    d, _ = giong(ma); am_the.append((ma, t)); dai_the.append(d); t += d + NGHI['giua_binh']
+tong = round(t + NGHI['cuoi'], 3); the['tong'] = tong
+# Lời bình chạy trên nền các cảnh của truyện chiếu lại (mỗi cảnh ≥ 2,5 giây), không còn màn đứng yên
+MON = None
+if CO_THE:
+    _dai = tong - the['bd']; _m = max(1, min(len(canh), int(_dai // 2.5))); _ds = sorted({round(i * (len(canh) - 1) / max(1, _m - 1)) for i in range(_m)}) if _m > 1 else [len(canh) - 1]
+    MON = {'bd': the['bd'], 'dt': round(_dai / len(_ds), 3), 'ds': _ds}; the['t1'] = am_the[0][1] if am_the else 1e6; the['t2'] = am_the[-1][1] if am_the else 1e6
 # Chuẩn 1.1 (f): lời bình đọc trên nền cảnh cuối, chữ hiện từng câu theo lúc đọc (không còn màn chữ đứng yên).
 # Mỗi tệp đọc được tách câu, chia thời gian theo số chữ; câu hỏi (tệp cuối) hiện kiểu riêng.
 import re as _re
@@ -108,6 +113,8 @@ for k, ((ma, b), d) in enumerate(zip(am_the, dai_the)):
     for x in cs:
         dd = d * len(x) / n; the['cau'].append({'bd': round(b, 3), 'kt': round(b + dd, 3), 'chu': x, 'hoi': k == len(am_the) - 1 and len(am_the) > 1}); b += dd
 
+if '--chi-do' in sys.argv:  # 11/12: đo thời lượng THẬT từ giọng đã đọc, trước khi vẽ ảnh (không cần ảnh)
+    print(json.dumps({'tong': tong})); sys.exit()
 rng = np.random.default_rng(7); chop = {}
 for ma in K['nv']:  # lịch chớp mắt riêng cho từng nhân vật
     s, ds = rng.uniform(0.6, 2.0), []
@@ -120,7 +127,8 @@ for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
 # Dòng bản quyền: chủ sở hữu là anh Phạm Hải (NMH chưa đăng ký pháp nhân; anh Hải chốt 05/12/2026)
 import datetime
 BAN_QUYEN = KENH.get('ban_quyen') or f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
-D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten'], 'khong_bong_doc': bool(K.get('khong_bong_doc'))}  # tùy chọn: bản dọc đã có phụ đề lớn bên dưới thì bỏ bong bóng che hình (mặc định giữ như cũ)
+D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten'], 'mon': MON, 'cat_y': BD['cat_y'],
+     'khong_bong_doc': K.get('khong_bong_doc', True)}  # 11/12 DU-04: bản dọc đã có phụ đề lớn bên dưới → bỏ bong bóng (trước đây lặp đúng câu phụ đề)
 MAU = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__TONG__', f'{tong:.3f}')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(D, ensure_ascii=False)))
 open(OUT + '/index_doc.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(dict(D, doc=True), ensure_ascii=False)))  # bản dọc: cùng cảnh, không chữ
@@ -152,7 +160,7 @@ with open(OUT + '/cat_doc.txt', 'w') as f:
     for i in range(int(tong * 10) + 1):
         t = i / 10; x = tam_doc(t)
         x0 = x if x0 is None else x0 + (x - x0) * 0.25  # làm mượt để khung không giật
-        f.write(f"{t:.2f} crop x {int(min(1920 - CW, max(0, x0 - CW / 2)))};\n")
+        f.write(f"{t:.2f} crop x {int(min(1920 - CW, max(0, x0 - CW / 2)))};\n")  # bản dọc luôn giữa khung (tam_doc = 960)
 print(f'tong {tong:.1f}s, {len(canh)} cảnh, {len(loi)} câu')
 # Lịch chữ cho bản dọc 9:16 (may_2d/doc_916.py): mỗi câu đọc + thời điểm.
 chu_the = [f"{K['the'].get('tieu_de', '')} {K['the'].get('doan', '')}".strip(), K['the'].get('hoi', '')]
@@ -163,25 +171,28 @@ json.dump({'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'canh_doc': None if '--khon
 if '--chi-trang' in sys.argv: sys.exit()
 
 # Hình: GiveMotion dựng trang thành video (không tiếng)
-chay('node', GM, 'render', OUT + '/index.html', '--no-cache', '-o', OUT + '/hinh.mp4')
+MEP = []
+def dung_trang(trang, ra):  # GiveMotion dựng trang; trang tự ghi 'MEP {…}' mỗi lần nhân vật ra ngoài khung nhìn thấy (DU-02)
+    r = subprocess.run(['node', GM, 'render', trang, '--no-cache', '--verbose', '-o', ra], capture_output=True, text=True)
+    for dong in (r.stderr or '').splitlines():
+        if 'MEP {' in dong: MEP.append(json.loads(dong.split('MEP ', 1)[1]))
+    if r.returncode: print(r.stdout[-3000:], r.stderr[-3000:]); raise SystemExit(f'GiveMotion lỗi khi dựng {trang}')
+dung_trang(OUT + '/index.html', OUT + '/hinh.mp4')
 if '--khong-doc' not in sys.argv:
-    chay('node', GM, 'render', OUT + '/index_doc.html', '--no-cache', '-o', OUT + '/hinh_doc.mp4')
-    chay('ffmpeg', '-loglevel', 'error', '-y', '-i', OUT + '/hinh_doc.mp4', '-vf', f"sendcmd=f={OUT}/cat_doc.txt,crop={CW}:1080:{(1920 - CW) // 2}:0,scale=1080:1300", '-an',
-         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', RA + '.canh_doc.mp4')  # bản trung gian: nén nhẹ để bản dọc cuối không vỡ hai lần
+    dung_trang(OUT + '/index_doc.html', OUT + '/hinh_doc.mp4')
+    chay('ffmpeg', '-loglevel', 'error', '-y', '-i', OUT + '/hinh_doc.mp4', '-vf', f"sendcmd=f={OUT}/cat_doc.txt,crop={CW}:{BD['cat_cao']}:{(1920 - CW) // 2}:{BD['cat_y']},scale=1080:{2 * round(BD['cat_cao'] * 1080 / CW / 2)}", '-an',
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', RA + '.canh_doc.mp4')  # (khung cắt: xem CAT_DOC)  # bản trung gian: nén nhẹ để bản dọc cuối không vỡ hai lần
 
-# Tiếng: các câu đặt đúng giây, nhạc nền tổng hợp -32 LUFS tự hạ khi có lời, tổng -14 LUFS
-chay('ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
-     f"aevalsrc='0.05*sin(2*PI*55*t)*(0.6+0.4*sin(2*PI*0.07*t))+0.035*sin(2*PI*82.4*t)*(0.6+0.4*sin(2*PI*0.05*t+1))+0.025*sin(2*PI*110*t)*(0.5+0.5*sin(2*PI*0.09*t+2))':s=48000:d={tong:.2f}",
-     '-af', f'lowpass=f=900,afade=t=in:d=3,afade=t=out:st={tong - 4:.2f}:d=4', OUT + '/nhac.wav')
+# Tiếng: các câu đặt đúng giây; tổng -14 LUFS. 11/12 (anh Hải, Q4): BỎ nhạc nền soạn bằng mã ("nhà quê", "hở ra là chèn")
+# cho đến khi anh chọn nhạc thật có giấy phép.
 cau = [(l['ma'], l['bd']) for l in loi] + am_the
 ins, fl = [], []
 for i, (ma, bd) in enumerate(cau):
     ins += ['-i', f'{OUT}/a/{ma}.wav']; fl.append(f'[{i}:a]adelay={int(bd * 1000)}:all=1[v{i}]')
-n = len(cau); ins += ['-i', OUT + '/nhac.wav', '-i', OUT + '/hinh.mp4']
-fl.append(''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad,atrim=0:{tong:.3f},asplit=2[gong][khoa]')
-fl.append(f'[{n}:a]loudnorm=I=-32:TP=-9,aresample=48000[nhac]')
-fl.append('[nhac][khoa]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[nhacg]')
-fl.append('[gong][nhacg]amix=inputs=2:normalize=0,alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
-chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', f'{n + 1}:v', '-map', '[out]',
+n = len(cau); ins += ['-i', OUT + '/hinh.mp4']
+fl.append(''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad,atrim=0:{tong:.3f},alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
+chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', f'{n}:v', '-map', '[out]',
      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{tong:.3f}', '-movflags', '+faststart', RA)
+json.dump({'tong': tong, 'mep': MEP}, open(RA + '.kiem.json', 'w'), ensure_ascii=False)
+print('mép khung:', 'không có' if not MEP else MEP)
 print('xong', RA)

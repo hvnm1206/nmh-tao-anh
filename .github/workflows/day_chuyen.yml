@@ -39,12 +39,20 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
         run: |
+          pip install -q numpy pillow  # đo tương phản sau khi vẽ (may_2d/do_tuong_phan.py)
           mkdir -p "$D/tai_san"
           # ảnh nhân vật đã có trong thư viện 2D: chép sang để không vẽ lại
           python3 -c "import json,shutil,os,sys; d=sys.argv[1]; [shutil.copy(f'tap_2d_ho/tai_san/{t}.png', f'{d}/tai_san/{t}.png') for t in json.load(open(f'{d}/spec.json')).get('chep_tu_tap_2d_ho',[]) if os.path.exists(f'tap_2d_ho/tai_san/{t}.png') and not os.path.exists(f'{d}/tai_san/{t}.png')]" "$D"
           # kho nhân vật theo kênh (spec "kho": {"thu_muc": "bo_nha_mit", "anh": [...]}): chép ảnh đã có, không vẽ lại
           python3 -c "import json,shutil,os,sys; d=sys.argv[1]; k=json.load(open(f'{d}/spec.json')).get('kho') or {}; [shutil.copy(f'{k[\"thu_muc\"]}/{t}.png', f'{d}/tai_san/{t}.png') for t in k.get('anh',[]) if os.path.exists(f'{k[\"thu_muc\"]}/{t}.png') and not os.path.exists(f'{d}/tai_san/{t}.png')]" "$D"
-          set -o pipefail; node tao_tai_san.mjs "$D" 2>&1 | tee "$D/log_tai_san.txt"
+          set -o pipefail
+          # 11/12: đọc giọng TRƯỚC, đo thời lượng phim THẬT bằng chính máy dựng; quá trần thì DỪNG, không vẽ ảnh (không tốn tiền ảnh cho phim quá dài)
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          CHI=giong node tao_tai_san.mjs "$D" 2>&1 | tee "$D/log_tai_san.txt"
+          python3 may_2d/dung_2d.py "$D" /tmp/do.mp4 --chi-do 2>>"$D/log_tai_san.txt" | tail -1 > /tmp/do.json
+          if python3 -c "import json,sys; so=json.load(open('app_day_chuyen/src/du_lieu/so_lieu.json')); t=json.load(open('/tmp/do.json'))['tong']; print('đo thật', t, 'giây'); sys.exit(0 if t <= so['phim']['giay_toi_da'] else 1)"; then
+            CHI=anh node tao_tai_san.mjs "$D" 2>&1 | tee -a "$D/log_tai_san.txt"
+          else cp /tmp/do.json "$D/tai_san/qua_dai.json"; echo "DỪNG: phim đo thật quá trần, không vẽ ảnh" | tee -a "$D/log_tai_san.txt"; fi
       # ---------- Trạm 6 ----------
       - name: Cài máy dựng
         if: inputs.buoc == 'dung'
@@ -64,10 +72,10 @@ jobs:
           ffprobe -v error -show_entries format=duration -of csv=p=0 "/tmp/${{ inputs.thu_muc }}.mp4" > /tmp/thoi_luong
           gh release view phim >/dev/null 2>&1 || gh release create phim --title "Phim dây chuyền" --notes "MP4 do workflow day_chuyen dựng"
           gh release upload phim "/tmp/${{ inputs.thu_muc }}.mp4" --clobber
-          # Bản dọc 9:16 cho reels (phim ngang ở giữa, tên truyện + câu hỏi ở trên, chữ lớn ở dưới)
-          if python3 may_2d/doc_916.py "/tmp/${{ inputs.thu_muc }}.mp4" /tmp/goc.mp4.thoi_gian.json "/tmp/${{ inputs.thu_muc }}-doc.mp4" >> "$D/log_dung.txt" 2>&1; then
-            gh release upload phim "/tmp/${{ inputs.thu_muc }}-doc.mp4" --clobber && echo ok > /tmp/co_doc
-          else echo "CẢNH BÁO: bản dọc 9:16 lỗi, bản ngang vẫn giao" | tee -a "$D/log_dung.txt"; fi
+          # Bản dọc 9:16 cho reels — BẮT BUỘC (Chuẩn 1.1 mục 4g; 11/12: lỗi bản dọc là lỗi cả bước, không "vẫn giao")
+          python3 may_2d/doc_916.py "/tmp/${{ inputs.thu_muc }}.mp4" /tmp/goc.mp4.thoi_gian.json "/tmp/${{ inputs.thu_muc }}-doc.mp4" 2>&1 | tee -a "$D/log_dung.txt"
+          gh release upload phim "/tmp/${{ inputs.thu_muc }}-doc.mp4" --clobber && echo ok > /tmp/co_doc
+          cp /tmp/goc.mp4.kiem.json "$D/kiem_dung.json" 2>/dev/null || true
       - name: Ghi kết quả
         if: always()
         run: |
@@ -80,6 +88,8 @@ jobs:
           if B == 'tai_san':
               spec = json.load(open(os.path.join(D, 'spec.json')))
               can = [a['ten'] + '.png' for a in spec['anh']] + [g['ten'] + '.wav' for g in spec['giong']]
+              qd = os.path.join(ts, 'qua_dai.json')
+              if os.path.exists(qd): r['qua_dai'] = round(json.load(open(qd))['tong'], 1); can = [g['ten'] + '.wav' for g in spec['giong']]  # dừng vì dài: chỉ cần đủ giọng
               thieu = [x for x in can if not os.path.exists(os.path.join(ts, x))]
               nk = json.load(open(os.path.join(ts, 'nhat_ky.json'))) if os.path.exists(os.path.join(ts, 'nhat_ky.json')) else []
               r.update(thieu=thieu, so_anh=sum(1 for x in nk if x['loai'] == 'anh'), so_giong=sum(1 for x in nk if x['loai'] == 'giong'),
@@ -88,9 +98,24 @@ jobs:
               def _u(u): d = u.get('input_tokens_details') or {}; return u.get('output_tokens', 0) * 30e-6 + d.get('image_tokens', 0) * 8e-6 + d.get('text_tokens', 0) * 5e-6
               r['usd'] = round(sum(_u(u) for u in r['usage_anh'] if u) + r['ky_tu_giong'] * 30e-6, 4)
               if thieu: r['trang_thai'] = 'loi'; r['loi'] = 'Thiếu ' + ', '.join(thieu[:8]) + (' …' if len(thieu) > 8 else '') + ' — xem log_tai_san.txt'
+              # HI-02 (11/12): đo tương phản nhân vật / nền trên ảnh thật, báo ở C2
+              if ok and 'qua_dai' not in r:
+                  import subprocess
+                  try: r['tuong_phan'] = json.loads(subprocess.run(['python3', 'may_2d/do_tuong_phan.py', D], capture_output=True, text=True, check=True).stdout)
+                  except Exception as e: r['tuong_phan'] = []; r['canh_bao'] = 'Không đo được tương phản: ' + str(e)[:200]
           else:
               r.update(phim='https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/' + os.environ['TM'] + '.mp4', thoi_luong=float(os.environ['TL'] or 0))
               if os.path.exists('/tmp/co_doc'): r['phim_doc'] = 'https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/' + os.environ['TM'] + '-doc.mp4'
+              # Cổng tự kiểm sau dựng (DU-01, DU-02): số liệu đọc từ so_lieu.json; lỗi nào cũng hiện ở C3 và chặn duyệt
+              SO = json.load(open('app_day_chuyen/src/du_lieu/so_lieu.json', encoding='utf-8'))
+              kiem = []
+              if r['thoi_luong'] > SO['phim']['giay_toi_da']: kiem.append(f"DU-01: phim {r['thoi_luong']:.1f} giây > {SO['phim']['giay_toi_da']} giây")
+              if ok and 'phim_doc' not in r: kiem.append('DU-01: thiếu bản dọc 9:16')
+              kd = os.path.join(D, 'kiem_dung.json')
+              mep = json.load(open(kd)).get('mep', []) if os.path.exists(kd) else None
+              if mep is None and ok: kiem.append('DU-02: máy dựng không ghi được kết quả kiểm mép khung')
+              for m in mep or []: kiem.append(f"DU-02: bản {'dọc' if m['ban'] == 'doc' else 'ngang'}, cảnh {m['canh']}, nhân vật {m['nv']} chạm/ra ngoài mép khung lúc {m['giay']} giây")
+              r.update(kiem=kiem, mep=mep or [])
           if r['trang_thai'] == 'loi' and 'loi' not in r:
               lg = os.path.join(D, 'log_' + B + '.txt')
               r['loi'] = 'Bước ' + B + ' lỗi. ' + (open(lg, encoding='utf-8', errors='ignore').read()[-600:] if os.path.exists(lg) else 'Xem nhật ký workflow.')

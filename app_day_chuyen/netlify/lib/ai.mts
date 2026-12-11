@@ -335,7 +335,7 @@ ${TRUYEN_MAU}
 CHUẨN 1.1 (anh Hải 04/12) — LỜI BÌNH LINH HOẠT: không có công thức bắt buộc. Độ dài, số câu, có câu hỏi hay không là tùy truyện; mẫu tham chiếu là lời bình "Con nhện và dòng suối" ở trên. Mỗi truyện một cách nói riêng, đừng lặp một khuôn.
 BẮT BUỘC:
 (a) Không kể lại truyện.
-(b) Không nói sai điều truyện kể: mọi chi tiết nhắc tới phải có thật trong bản truyện đã duyệt; không suy thêm điều truyện không nói.
+(b) Không nói sai điều truyện kể: mọi điều nói về NHÂN VẬT và DIỄN BIẾN của truyện (ai làm gì, nói gì, nghĩ gì, kết cục) phải có thật trong bản truyện đã duyệt; không gán cho nhân vật ý nghĩ hay động cơ truyện không nói. Còn phần giải nghĩa cơ chế của khái niệm (theo định nghĩa trong danh mục) và phần chạm vào doanh nghiệp, đội ngũ là lời của người bình, nói ở dạng quy luật chung, không phải chi tiết truyện.
 (c) BẮT BUỘC NÓI TÊN KHÁI NIỆM trong phần đọc (van_ban) — anh Hải 04/12: người xem phải nghe được tên (ví dụ Thuyết cửa sổ vỡ, Kaizen, Reaching Out, tháp nhu cầu Maslow) để thấy giá trị và tự tra cứu thêm. Nói NGUYÊN VĂN tên đã chọn ở phiếu, dùng đúng bản chất, nói bằng lời thường nó ứng vào truyện ra sao.
 (d) Không giáo điều, không "hãy…", không khẩu hiệu, không lên lớp.
 (e) NGÔI NHÀ QUẢN TRỊ (anh Hải 05/12). Người xem là chủ, quản lý doanh nghiệp Việt. Chẩn đoán của anh Hải: họ thiếu nền tảng quản trị, vận hành theo thói quen và kinh nghiệm; có hiệu quả nhưng có giới hạn, vỡ trận khi tăng trưởng nóng; coi nhẹ nguyên tắc, nguyên lý nên thiếu chiến lược dài hạn bền vững; không thấy lãng phí chìm; khó hình thành văn hóa. Thông điệp xuyên suốt cả bộ phim: từ quản lý bằng kinh nghiệm sang quản trị bằng nguyên lý và hệ thống.
@@ -391,7 +391,7 @@ export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string,
   const hm = heMe(kn?.id), tg = tangCua(kn?.id)
   const dauVao = [`PHIẾU ĐẶT PHIM: ${nhuCau}`, kn ? `KHÁI NIỆM BẮT BUỘC (đã chọn ở phiếu): ${moTaKhaiNiem(kn)}\nPhần đọc (van_ban) BẮT BUỘC nói nguyên văn cụm "${kn.ten}"; khai_niem = "${kn.ten}". Tôn trọng phần lưu ý (nếu có).` : '',
     tg ? `VỊ TRÍ TRÊN NGÔI NHÀ QUẢN TRỊ: ${tg.nhan} — câu hỏi: ${tg.hoi}; dấu hiệu doanh nghiệp đang yếu ở đây: ${tg.yeu}.` : '',
-    hm ? `HỆ THỐNG MẸ: ${hm.he} (${hm.day_du}); vị trí của khái niệm: ${hm.vai}. Phần đọc BẮT BUỘC nói cụm "${hm.he}" theo quy tắc (e).` : '', tt ? dongTrongTam(tt) : `Ý NGHĨA ĐÃ NÊU KHI CHỌN TRUYỆN: ${truyen.co_che ?? ''}`, '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
+    hm ? `HỆ THỐNG MẸ: ${hm.he} (${hm.day_du}); vị trí của khái niệm: ${hm.vai}. Phần đọc BẮT BUỘC nói cụm "${hm.he}" theo quy tắc (e).` : '', tt ? dongTrongTam(tt) : '', truyen.co_che ? `Ý NGHĨA ANH HẢI ĐÃ DUYỆT Ở C1: ${truyen.co_che}` : '', '', `TRUYỆN ĐÃ DUYỆT — ${truyen.ten} (${truyen.nguon}):`, truyen.ban_chu,
     gopY ? `\nLẦN TRƯỚC CHƯA ĐẠT:\n${gopY}` : ''].filter((x) => x !== '').join('\n')
   const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'khai_niem', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, khai_niem: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }
   const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
@@ -403,18 +403,23 @@ export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string,
 const HUONG_DAN_CHAM_LB = `Bạn là giám khảo LỜI BÌNH của IP "NMH Ngụ ngôn Quản trị". Chấm nghiêm như biên tập viên, theo DNA và Chuẩn 1.1 (anh Hải 04/12): lời bình LINH HOẠT, không có công thức; đừng trừ điểm vì thiếu câu hỏi, thiếu ví dụ bối cảnh hay vì cấu trúc khác lời bình mẫu.
 Tiêu chí (phần đọc trong phim = van_ban + hoi):
 1 KHÔNG KỂ LẠI TRUYỆN.
-2 KHÔNG NÓI SAI TRUYỆN: đối chiếu từng chi tiết với bản truyện; nhắc điều truyện không có, hoặc suy thêm điều truyện không nói là trượt.
+2 KHÔNG NÓI SAI TRUYỆN: đối chiếu từng điều nói về NHÂN VẬT và DIỄN BIẾN của truyện (ai làm gì, nói gì, nghĩ gì, kết cục) với bản truyện; nhắc sự việc truyện không có, hoặc khẳng định nhân vật nghĩ/muốn điều truyện không nói, là trượt. KHÔNG trừ điểm phần giải nghĩa cơ chế của khái niệm đúng như ĐỊNH NGHĨA KHÁI NIỆM ở đầu vào (ví dụ vì sao người ta hành xử như vậy), khi nó được nói ở dạng quy luật chung chứ không gán thành sự việc trong truyện.
 3 NÓI TÊN ĐÚNG MỘT KHÁI NIỆM: phần đọc nói rõ tên khái niệm (thiếu tên trong phần đọc là trượt), dùng đúng bản chất, khớp với diễn biến chính của truyện (không gán ghép), giải thích bằng lời thường đủ để người chưa học quản trị hiểu. Nếu đầu vào có TRỌNG TÂM: phần đọc chỉ giải nghĩa đúng phần đó; liệt kê hay giải nghĩa các phần khác của khái niệm mà truyện không có, hoặc kéo thêm khái niệm thứ hai, là trượt.
 4 KHÔNG GIÁO ĐIỀU: không "hãy…", không khẩu hiệu, không lên lớp; điềm đạm, sắc, có chiều sâu.
 5 ỨNG DỤNG (ung_dung, không đọc trong phim): đúng bản chất, có việc làm được ngay.
 6 GIỮ TẦM Ý NGHĨA (anh Hải 09/12): câu đầu của phần đọc phải nói quy luật chung của truyện, đúng tầm khái quát như truyện; lời bình mở bằng hoặc thu gọn vào một tình huống đơn lẻ (một đơn hàng, một ca làm, một khách, một vụ việc) khiến người xem chỉ thấy một trường hợp hẹp là trượt. Ví dụ doanh nghiệp nếu có chỉ được điểm qua, không thay cho quy luật.
 ${TRUYEN_MAU}
+BẮT BUỘC CỦA NGƯỜI VIẾT, KHÔNG PHẢI LỖI (mã đã kiểm riêng): nói tên khái niệm; nói tên HỆ THỐNG MẸ ghi ở đầu vào và cho thấy khái niệm là một phần của nó; chạm vào doanh nghiệp, đội ngũ, lúc đông người hay lớn lên theo Ngôi nhà quản trị; giải nghĩa theo Ý NGHĨA ANH HẢI ĐÃ DUYỆT ở cổng C1. Không được đòi bỏ những phần này; chỉ chấm chúng có đúng bản chất và đúng mức không.
 Trả dat (true chỉ khi đạt cả 6 tiêu chí), nhan_xet (2–3 câu, chỉ thẳng chỗ cần sửa và sửa thế nào).`
 
 export async function chamLoiBinh(truyen: Truyen, lb: LoiBinh, nhuCau?: string) {
   const tt = trongTamCua(truyen)
   const moHinh = Netlify.env.get('GIAM_KHAO_MO_HINH') || 'gpt-6.2-sol'
   const s = { type: 'object', additionalProperties: false, required: ['dat', 'nhan_xet'], properties: { dat: { type: 'boolean' }, nhan_xet: { type: 'string' } } }
-  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_CHAM_LB, `${nhuCau ? `PHIẾU: ${nhuCau}\n\n` : ''}${tt ? `KHÁI NIỆM: ${lb.khai_niem}\n${dongTrongTam(tt)}\n\n` : ''}TRUYỆN:\n${truyen.ban_chu}\n\nLỜI BÌNH (đọc trong phim):\n${lb.van_ban}\nCâu hỏi: ${lb.hoi}\n\nỨNG DỤNG (bài đăng, tài liệu):\n${lb.ung_dung}\n${lb.lien_he}`, 'cham_loi_binh', s)
+  // 11/12 (P-025 trượt 3 lần oan): giám khảo trước đây không thấy định nghĩa khái niệm, hệ thống mẹ và ý nghĩa anh duyệt ở C1 — nên đánh trượt đúng những thứ người viết bị bắt buộc phải nói. Nay giám khảo nhận cùng ngữ cảnh với người viết.
+  const kn = KHAI_NIEM.find((k) => k.ten.normalize('NFC').toLowerCase() === (lb.khai_niem ?? '').normalize('NFC').toLowerCase()), hm = heMe(kn?.id), tg = tangCua(kn?.id)
+  const ngCanh = [kn ? `ĐỊNH NGHĨA KHÁI NIỆM (danh mục): ${moTaKhaiNiem(kn)}` : '', tg ? `VỊ TRÍ TRÊN NGÔI NHÀ QUẢN TRỊ: ${tg.nhan}` : '', hm ? `HỆ THỐNG MẸ (bắt buộc nói tên): ${hm.he} (${hm.day_du}); vị trí của khái niệm: ${hm.vai}` : '',
+    truyen.co_che ? `Ý NGHĨA ANH HẢI ĐÃ DUYỆT Ở C1: ${truyen.co_che}` : '', tt ? dongTrongTam(tt) : ''].filter(Boolean).join('\n')
+  const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_CHAM_LB, `${nhuCau ? `PHIẾU: ${nhuCau}\n\n` : ''}KHÁI NIỆM: ${lb.khai_niem}\n${ngCanh}\n\nTRUYỆN:\n${truyen.ban_chu}\n\nLỜI BÌNH (đọc trong phim):\n${lb.van_ban}\nCâu hỏi: ${lb.hoi}\n\nỨNG DỤNG (bài đăng, tài liệu):\n${lb.ung_dung}\n${lb.lien_he}`, 'cham_loi_binh', s)
   return { ...(ket as { dat: boolean; nhan_xet: string }), usage }
 }

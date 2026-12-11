@@ -174,10 +174,24 @@ if '--chi-trang' in sys.argv: sys.exit()
 # Hình: GiveMotion dựng trang thành video (không tiếng)
 MEP = []
 def dung_trang(trang, ra):  # GiveMotion dựng trang; trang tự ghi 'MEP {…}' mỗi lần nhân vật ra ngoài khung nhìn thấy (DU-02)
-    r = subprocess.run(['node', GM, 'render', trang, '--no-cache', '--verbose', '-o', ra], capture_output=True, text=True)
-    for dong in (r.stderr or '').splitlines():
+    # 12/12: GiveMotion (Chrome không giao diện) thỉnh thoảng treo trên máy GitHub, không in gì. Mỗi lần dựng có hạn giờ;
+    # quá hạn thì giết cả nhóm tiến trình (kể cả Chrome con), in phần nhật ký đã có để tìm gốc, rồi dựng lại (dựng không tốn tiền).
+    import signal, tempfile, time
+    han = int(os.environ.get('HAN_DUNG_GIAY', '480'))
+    for lan in (1, 2):
+        nk = tempfile.TemporaryFile('w+')
+        p = subprocess.Popen(['node', GM, 'render', trang, '--no-cache', '--verbose', '-o', ra], stdout=nk, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+        bd = time.time()
+        try: ma = p.wait(timeout=han)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL); p.wait(); ma = None
+        nk.seek(0); log = nk.read(); nk.close()
+        print(f'GiveMotion {os.path.basename(trang)} lần {lan}: {"TREO quá " + str(han) + " s" if ma is None else "mã " + str(ma)} sau {time.time() - bd:.0f} s', flush=True)
+        if ma == 0: break
+        print(log[-3000:], flush=True)
+        if ma is not None or lan == 2: raise SystemExit(f'GiveMotion lỗi khi dựng {trang}')
+    for dong in log.splitlines():
         if 'MEP {' in dong: MEP.append(json.loads(dong.split('MEP ', 1)[1]))
-    if r.returncode: print(r.stdout[-3000:], r.stderr[-3000:]); raise SystemExit(f'GiveMotion lỗi khi dựng {trang}')
 dung_trang(OUT + '/index.html', OUT + '/hinh.mp4')
 if '--khong-doc' not in sys.argv:
     dung_trang(OUT + '/index_doc.html', OUT + '/hinh_doc.mp4')

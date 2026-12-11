@@ -62,7 +62,9 @@ jobs:
           cd may_2d/givemotion && npm ci --omit=dev --no-audit --no-fund
       - name: Dựng phim
         if: inputs.buoc == 'dung'
+        timeout-minutes: 25  # 12/12: treo thì báo lỗi sớm; điều phối tự chạy lại dung một lần
         env:
+          PYTHONUNBUFFERED: '1'
           GIVEMOTION: ${{ github.workspace }}/may_2d/givemotion/src/cli.js
           GH_TOKEN: ${{ github.token }}
         run: |

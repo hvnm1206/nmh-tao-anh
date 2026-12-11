@@ -1,0 +1,26 @@
+# Chỉ VẼ ẢNH cho một thư mục phim/<thu_muc> (không đọc giọng, không dựng) — dùng để vẽ thử/duyệt nhân vật.
+name: ve_anh
+on:
+  workflow_dispatch:
+    inputs:
+      thu_muc: { description: 'Thư mục trong phim/', required: true }
+permissions:
+  contents: write
+jobs:
+  ve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vẽ
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TM: ${{ inputs.thu_muc }}
+        run: |
+          [[ "$TM" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "thư mục không hợp lệ"; exit 1; }
+          set +e; CHI=anh node tao_tai_san.mjs "phim/$TM" > "phim/$TM/log_ve.txt" 2>&1; KQ=$?; set -e
+          cat "phim/$TM/log_ve.txt"
+          git config user.name "nmh-bot"; git config user.email "nmh-bot@users.noreply.github.com"
+          git add "phim/$TM"; git commit -qm "ve_anh: $TM (kq $KQ)" || true
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+          exit $KQ

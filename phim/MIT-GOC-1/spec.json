@@ -11,8 +11,14 @@
    "ten": "mit_goc",
    "size": "1024x1024",
    "background": "transparent",
-   "tu": "mit",
-   "prompt": "Use the reference ONLY for the chibi art style (thick clean dark outlines, flat colours, big head, huge eyes, rosy blush, teal collar). Redraw the dog MÍT, a male Cardigan Welsh Corgi, with these EXACT markings, which REPLACE the reference's colours: TRICOLOUR BLUE MERLE coat. Body base silver-grey with small dark grey marbling flecks, and ONE LARGE SOLID BLACK SADDLE PATCH across the back and side, plus a black patch on the shoulder and back of the neck. Warm TAN / light-brown points on the cheeks, above the eyes (eyebrow spots), on the outer front legs, thighs and around the hips. Face: a clear WHITE BLAZE stripe from the forehead down the middle to a white muzzle; the rest of the face is tan and dark (darker around the eyes); black nose; warm BROWN eyes. Ears: very large, upright, slightly rounded tips, pink inside, dark brown-black outside. White chest and white front legs/paws with tan streaks. Tail: LONG and bushy, grey merle with a long WHITE TIP, carried up and curved. Legs a little longer and body leaner than a typical chubby corgi. Teal collar with a small gold tag. Pose: standing, three-quarter view facing toward the LEFT, happy open mouth with pink tongue out. Full body, entire figure visible with a small margin. Isolated on a transparent background: no ground, no shadow, no background, no other characters, no text."
+   "tu": [
+    "mit",
+    "anh_that_1",
+    "anh_that_2",
+    "anh_that_3"
+   ],
+   "prompt": "REFERENCE IMAGES: image 1 = art style ONLY (chibi cartoon style, line weight, teal collar). Images 2, 3, 4 = PHOTOS of the REAL dog MÍT. Draw MÍT as a chibi cartoon in the art style of image 1, but his coat, colours and markings must COPY THE PHOTOS exactly: tricolour blue merle Cardigan Welsh Corgi — white blaze down the middle of the face to a white muzzle, tan cheeks and eyebrow spots, darker brindle/black around the eyes, very large upright ears (outside dark brown/black, inside pink), warm brown eyes, black nose; silver-grey merle body with dark flecks and a LARGE BLACK SADDLE patch on the back and side, black on the shoulder/neck, tan on thighs and outer legs, white chest and white front legs with tan streaks, long bushy grey merle tail with a long WHITE TIP carried up. Lean body, legs a bit longer than a typical chubby corgi. Keep the teal collar with a small gold tag from image 1. Pose: sitting, front three-quarter view, happy open mouth with pink tongue out (like photo 2). Full body with a small margin. Transparent background: no ground, no shadow, no background, no other characters, no text.",
+   "quality": "high"
   }
  ],
  "giong": []

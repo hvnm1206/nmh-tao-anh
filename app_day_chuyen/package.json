@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "kiem": "tsx kiem/luat.mts && tsx kiem/danh_muc.mts && tsx kiem/sang_tac.mts && tsx kiem/day_chuyen.mts"
+    "kiem": "npx -y tsx kiem/luat.mts && npx -y tsx kiem/danh_muc.mts && npx -y tsx kiem/sang_tac.mts && npx -y tsx kiem/day_chuyen.mts"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.12",

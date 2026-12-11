@@ -9,7 +9,11 @@ export default async (req: Request, ctx: Context) => {
   const range = req.headers.get('range'); if (range) h.range = range
   const r = await fetch(`https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/${ten}`, { headers: h, redirect: 'follow' })
   if (!r.ok && r.status !== 206) return new Response('Không tìm thấy phim', { status: r.status === 404 ? 404 : 502 })
-  const ra = new Headers({ 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=3600', 'Content-Disposition': `${new URL(req.url).searchParams.has('tai') ? 'attachment' : 'inline'}; filename="${ten}"` }) // ?tai=1: trình duyệt tải về thay vì phát
+  const u = new URL(req.url), coBan = /^\w{1,40}$/.test(u.searchParams.get('v') ?? '')
+  const ra = new Headers({ 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=3600', 'Content-Disposition': `${u.searchParams.has('tai') ? 'attachment' : 'inline'}; filename="${ten}"` }) // ?tai=1: trình duyệt tải về thay vì phát
+  // 11/12: đường có ?v=<lần dựng> là bản cố định → CDN của Netlify giữ lâu, dùng chung mọi vùng (durable); máy chủ gọi trước một lần khi phim dựng xong,
+  // nên điện thoại tải thẳng từ CDN, không qua hàm này (hàm bị giới hạn thời gian — nghi phạm "kẹt" khi tải trên 4G)
+  if (coBan && r.status === 200) ra.set('Netlify-CDN-Cache-Control', 'public, durable, max-age=31536000, immutable')
   for (const k of ['content-length', 'content-range', 'etag', 'last-modified']) { const v = r.headers.get(k); if (v) ra.set(k, v) }
   return new Response(req.method === 'HEAD' ? null : r.body, { status: r.status, headers: ra })
 }

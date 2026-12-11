@@ -1,0 +1,21 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/THU-HK-HXB/tai_san/trau_xe.png 19.5s {"input_tokens":309,"input_tokens_details":{"image_tokens":0,"text_tokens":309},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1441}
+tạo phim/THU-HK-HXB/tai_san/bo_xe.png 21.2s {"input_tokens":1867,"input_tokens_details":{"image_tokens":1536,"text_tokens":331},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2999}
+tạo phim/THU-HK-HXB/tai_san/trau_lo.png 18.1s {"input_tokens":1794,"input_tokens_details":{"image_tokens":1536,"text_tokens":258},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2926}
+tạo phim/THU-HK-HXB/tai_san/bo_ke.png 19.5s {"input_tokens":1801,"input_tokens_details":{"image_tokens":1536,"text_tokens":265},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2933}
+tạo phim/THU-HK-HXB/tai_san/nen_doc.png 12.2s {"input_tokens":259,"input_tokens_details":{"image_tokens":0,"text_tokens":259},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1391}
+tạo phim/THU-HK-HXB/tai_san/c_buoc.png 22.2s {"input_tokens":3382,"input_tokens_details":{"image_tokens":3072,"text_tokens":310},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4514}
+tạo phim/THU-HK-HXB/tai_san/c_bung.png 22.9s {"input_tokens":1831,"input_tokens_details":{"image_tokens":1536,"text_tokens":295},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2963}
+tạo phim/THU-HK-HXB/tai_san/c_ve.png 20.8s {"input_tokens":1816,"input_tokens_details":{"image_tokens":1536,"text_tokens":280},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2948}
+giọng phim/THU-HK-HXB/tai_san/l01.wav Achird
+giọng phim/THU-HK-HXB/tai_san/l02.wav Achird
+giọng phim/THU-HK-HXB/tai_san/l03.wav Achird
+giọng phim/THU-HK-HXB/tai_san/l04.wav Charon
+giọng phim/THU-HK-HXB/tai_san/l05.wav Achird
+giọng phim/THU-HK-HXB/tai_san/l06.wav Achird
+giọng phim/THU-HK-HXB/tai_san/l07.wav Puck
+giọng phim/THU-HK-HXB/tai_san/l08.wav Achird
+giọng phim/THU-HK-HXB/tai_san/l09.wav Achird
+giọng phim/THU-HK-HXB/tai_san/l10.wav Achird
+giọng phim/THU-HK-HXB/tai_san/t01.wav Rasalgethi

@@ -1,0 +1,151 @@
+{
+ "phong_cach": "Vietnamese 'den keo quan' (Mid-Autumn revolving paper lantern) shadow-puppet style for adult viewers. Characters are flat SILHOUETTES cut from dark brown-black paper: crisp clean cut edges, a small cut-out hole for the eye and a few decorative cut lines, and visible round brass paper-fastener pins at the joints (neck, shoulders, hips, knees) like a jointed paper puppet. Backgrounds look like the inside of a glowing paper lantern: warm amber-orange light, layered cut-paper hills, trees, houses and bamboo in deepening flat shades of orange, amber and brown, subtle paper texture. Exactly ONE accent color is allowed: the story's key object, when the description says so, is bright vermilion red; nothing else is red. Animals are REAL animals of their species in natural posture (four-legged animals stand on four legs), no clothes. Humans, if any, are also dark cut-paper silhouette puppets whose outline shows clothing of the story's time and place. Simple, bold, readable shapes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "bharunda",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: Exactly one Bharunda in a jointed cut-paper silhouette, standing naturally on one pair of long wading legs. One rounded bird torso faces screen right with its right flank visible; one broad breast supports exactly two necks above a single belly, with one pair of folded wings and one short tapered tail. The shorter, thicker first neck curves toward screen left, showing the first head's left cheek and blunt crown. The taller, slimmer second neck rises on screen right, showing the second head's right cheek and a single swept crest feather. Both heads have straight wader beaks. Only the tall crested head speaks, so only its beak opens in the speaking asset. The two necks are separately articulated above the shared torso. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), as a jointed cut-paper silhouette puppet, strict side view (profile) facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bharunda_co_hai_gian",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "bharunda",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: co_hai_gian. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "bo_ho_mat",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A sandy freshwater lakeshore in the Indian subcontinent, made of layered cut paper backlit by warm lantern light. A low flat stone bearing a small glistening dab of honey sits in the left foreground. The lower middle is open level sand for the bird silhouette, with pale water behind it and reeds and distant tamarinds farther back. No characters or lettering. Lantern-lit layered cut-paper background in warm amber, orange and brown, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "bo_ho_re_say",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A nearby bend of the same Indian freshwater lakeshore in cut paper, with muted lantern light over the background water. In the right foreground, just below the standing bird's beak height, a little poison in bright vermilion red rests on a low flat stone beside an exposed reed root. Leave the lower middle open and level, with a clear path toward the stone. No characters or lettering. Lantern-lit layered cut-paper background in warm amber, orange and brown, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bharunda"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A wide, single full-frame cut-paper shadow scene at a freshwater lake in the Indian subcontinent. One Bharunda stands on the sandy foreground shore, its body facing screen right with its right flank visible. Two distinct necks rise from one broad breast above one rounded belly and one pair of bird legs. The shorter, thicker first neck bends toward screen left, showing the first head's left cheek; the taller, slimmer second neck rises at screen right, showing the second head's right cheek. Open water behind both heads makes their outlines easy to read. Reeds frame the shore, with tamarind trees across the lake in soft lantern light. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bharunda"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single full-frame cut-paper shadow scene low on the sandy shore of an Indian freshwater lake. Bharunda pauses mid-step with its one rounded body facing screen right and its right flank visible. The shorter first neck bends down toward screen left, showing its left cheek above a small glistening dab of honey on a low stone in the left foreground. The taller second neck stays upright on screen right, its right cheek visible against the pale water. Both necks join the same broad breast. Soft lantern light catches the stone and the reed tips in the background. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bharunda"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). A single still cut-paper shadow scene on the sandy edge of the same Indian freshwater lake. In the foreground Bharunda lies lifeless on its side with its right flank visible, its one rounded belly resting on the sand and its one pair of bird legs motionless. Both necks lie limp and remain visibly joined to the same broad breast. The shorter first head rests toward screen left with its left cheek visible; the taller second head rests toward screen right with its right cheek visible. Both eyes are closed. Pale lantern light over the water outlines the fallen bird; reeds and exposed roots recede into the background. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Bên một cái hồ có loài chim gọi là Bharunda.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Mỗi con có hai cổ mà chỉ có một bụng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Một hôm, một con chim đang thong thả đi quanh hồ thì cổ thứ nhất tìm được chút mật ngọt.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Cổ thứ hai nói:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "bharunda",
+   "text": "Chia cho tôi một nửa.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.04,
+    "toc_do": 0.96,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Cổ thứ nhất không chịu chia.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Cổ thứ hai nổi giận, kiếm đâu được ít thuốc độc, bèn nuốt vào.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Hai cổ chung một bụng, nên cả con chim chết.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Khi cùng sống nhờ một kết quả chung, phần thắng của bên này có thể là cái thua của cả hai. Đó là mặt trái của tối ưu cục bộ: mỗi bộ phận chỉ lo giành phần hơn cho mình. Nếu vẫn lấy phần hơn ấy làm thước đo, đổi bên thắng cũng không cứu được kết quả chung.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

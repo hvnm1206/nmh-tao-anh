@@ -1,0 +1,224 @@
+{
+ "ten": "Chim một thân hai đầu",
+ "toc_do": 1,
+ "nv": {
+  "bharunda": {
+   "thuong": [
+    "bharunda",
+    null,
+    null
+   ],
+   "co_hai_gian": [
+    "bharunda_co_hai_gian",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Bên một cái hồ có loài chim gọi là Bharunda."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Mỗi con có hai cổ mà chỉ có một bụng."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Một hôm, một con chim đang thong thả đi quanh hồ thì cổ thứ nhất tìm được chút mật ngọt."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Cổ thứ hai nói:"
+  },
+  "l05": {
+   "ai": "bharunda",
+   "chu": "Chia cho tôi một nửa."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Cổ thứ nhất không chịu chia."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Cổ thứ hai nổi giận, kiếm đâu được ít thuốc độc, bèn nuốt vào."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Hai cổ chung một bụng, nên cả con chim chết."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_ho_mat",
+   "loi": [
+    "l04",
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "bharunda",
+     "x": 960,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "lac_dau",
+       "tre": 0.5
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_ho_re_say",
+   "loi": [
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "bharunda",
+     "x": 960,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "buoc_toi",
+       "tre": 2
+      },
+      {
+       "luc": "l07",
+       "kieu": "cui",
+       "tre": 4
+      }
+     ],
+     "bieu": "co_hai_gian"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "mo_dau": {
+  "loi": "l05"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Khi cùng sống nhờ một kết quả chung, phần thắng của bên này có thể là cái thua của cả hai.",
+  "doan": "Đó là mặt trái của tối ưu cục bộ: mỗi bộ phận chỉ lo giành phần hơn cho mình. Nếu vẫn lấy phần hơn ấy làm thước đo, đổi bên thắng cũng không cứu được kết quả chung.",
+  "lien_he": "Liên hệ quản trị: tối ưu cục bộ — Local optimization (tư duy hệ thống)",
+  "hoi": "",
+  "khai_niem": "tối ưu cục bộ",
+  "ban_do": {
+   "vi": "C",
+   "nhan": "Móng C · Lãnh đạo, văn hóa và tư duy",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

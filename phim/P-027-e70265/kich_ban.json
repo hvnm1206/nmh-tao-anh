@@ -1,0 +1,268 @@
+{
+ "ten": "Vạch nước trên cọc",
+ "toc_do": 1,
+ "moc": "Trăm gáo nước đi đâu?",
+ "nv": {
+  "vit": {
+   "thuong": [
+    "vit",
+    null,
+    null
+   ],
+   "khoe": [
+    "vit_khoe",
+    null,
+    null
+   ]
+  },
+  "co": {
+   "thuong": [
+    "co",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Vịt tát vũng nước để lấy chỗ trồng khoai."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Cò cắm một cái cọc xuống vũng, khía một vạch ngang mặt nước."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Đến trưa, Vịt khoe:"
+  },
+  "l04": {
+   "ai": "vit",
+   "chu": "“Tao tát được trăm gáo rồi."
+  },
+  "l05": {
+   "ai": "vit",
+   "chu": "Chắc sắp cạn.”"
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Cò chỉ cái cọc."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Nước vẫn ngang vạch cũ."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Hai đứa nhìn theo dòng nước mới thấy Vịt đổ gáo nào ra rãnh, nước lại theo rãnh chảy về vũng."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Vịt đổi sang đổ bên kia bờ."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Mới mấy gáo, vạch trên cọc đã lộ ra."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "vit",
+    "co"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_vung_trua",
+   "loi": [
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "vit",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "gat_dau",
+       "tre": 0.8
+      }
+     ],
+     "bieu": "khoe"
+    },
+    {
+     "id": "co",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": [
+    "nong"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "vit",
+    "co"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "vit",
+    "co"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "vit"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "vit"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Tiến triển được đo bằng kết quả, không phải bằng công sức bỏ ra.",
+  "doan": "Trong quản lý theo mục tiêu, OKR dùng kết quả đo được để biết đã tiến gần mục tiêu đến đâu. Đội ngũ có thể báo đã làm nhiều mà kết quả vẫn đứng yên.",
+  "lien_he": "Liên hệ quản trị: OKR · một cách làm của quản lý theo mục tiêu (từ mục tiêu công ty xuống mục tiêu, kế hoạch, báo cáo của từng người) — Objectives and Key Results (Andy Grove, John Doerr)",
+  "hoi": "",
+  "khai_niem": "OKR",
+  "ban_do": {
+   "vi": "V2",
+   "nhan": "Vòng vận hành 2/5 · Triển khai mục tiêu, kế hoạch",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "quản lý theo mục tiêu"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

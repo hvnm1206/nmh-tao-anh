@@ -1,0 +1,193 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "vit",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural domestic duck in a standing profile facing frame-right, with its right side visible. Its dominant shape is one exaggerated low, wide, pale buff oval that emphasizes a duck's buoyant body. A short neck leads to a broad, flattened, muted apricot bill. Tiny dot eye, short simple legs with webbed feet, and a small upturned tail. Natural bird silhouette; no clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "vit_khoe",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "vit",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: khoe. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "co",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural rice-field stork in a standing profile facing frame-left, with its left side visible. One elongated pale ivory teardrop is the dominant shape, emphasizing the narrow, high-bodied silhouette. A slim S-curved neck, a long straight pointed stone-beige bill and a tiny dot eye distinguish it from the duck. Simple thin legs, stylized shorter than life but still distinctly longer than the duck's, with natural bird feet. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bo_vung_trua",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A solid deep dark olive-slate background for a small rural Vietnamese garden plot at noon, with no characters. Leave a broad open stretch of simple earth in the lower center for the two birds. Immediately behind this open space sits the shallow puddle; its upright warm golden-ochre stake is just off center, fully visible between the two standing positions. Make the stake the brightest element and place its horizontal notch exactly at the current waterline. The unadorned near bank lies in the foreground, with a short stretch of the runoff furrow at foreground left; the opposite bank sits behind the puddle. Keep all key features in the central area away from the edges. No text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "vit",
+    "co"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square illustration in a muted geometric style, with a solid deep dark olive-green background. At the edge of a small rural Vietnamese garden plot, a shallow puddle and two birds form a compact central group filling most of the frame, clear of all four edges. At center-left, the pale buff duck faces frame-right, its right side visible, lifting a muted light clay dipper by its short handle in its bill. At center-right, the ivory stork faces frame-left, its left side visible, using its bill tip to score a horizontal notch on the wooden stake it has just set upright in the puddle. The stake is slightly forward of the stork, with the notch exactly at the waterline. A low earthen rim and a narrow runoff furrow on the near-left side are the only ground features needed. Soft daylight; the warm golden-ochre stake is the brightest element. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "vit",
+    "co"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square illustration in a muted geometric style, with a solid deep dark indigo-slate background. At the same shallow puddle in a rural Vietnamese garden plot, frame the stake and both birds tightly in the central region, away from every edge. The stork stands back-right facing frame-left, its visible left side angled toward the foreground; its long bill points down to the stake at center foreground without touching it. The duck stands at center-left facing frame-right, its visible right side toward the stake. Plain noon light makes the thin waterline legible precisely where it meets the old horizontal notch, with no gap between them. The warm golden-ochre stake is brighter than the birds, the soil and the water. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "vit",
+    "co"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square illustration in a muted geometric style, with a solid deep dark slate-teal background. Use a slightly elevated view of the same rural Vietnamese garden puddle. The action is grouped in the center and fills most of the image without approaching the edges. The duck, center-left, faces frame-right with its right side visible and tips the muted light clay dipper into the near-left foreground furrow. Show the actual wet route as a continuous shallow trickle: it lands in the furrow, follows its bend across the foreground and ripples back into the central puddle through an opening in the low rim. The stork stands just behind and to the right of the puddle facing frame-left, its left side visible; both birds' eyes follow the returning trickle in front of them. The warm golden-ochre stake beside the reentry point is the brightest element, its notch still at the waterline. Restrained noon reflections. No text or arrows. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "vit"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square illustration in a muted geometric style, with a solid deep dark plum-slate background. Keep the same rural Vietnamese puddle, both banks and the duck compact in the central area, clear of all edges. The old furrow remains in the left foreground. Across the puddle, the duck stands on the opposite bank at center-right, faces frame-right and shows its right side. From the dipper held in its bill, a small stream falls onto dry ground on the outer right side of that bank, slightly in front of the duck. The stream spreads into a damp patch on the far side of a low earthen ridge rather than running back into the puddle. Under restrained daylight, the warm golden-ochre stake in the puddle at center-left remains the brightest element. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "vit"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square illustration in a muted geometric style, with a solid deep dark rust-brown background. In the same rural Vietnamese garden plot, a close view of the wooden stake and the receded puddle fills the central area, well away from all four edges. The warm golden-ochre stake in the center foreground is the single brightest element. A clear band of exposed wood separates the old horizontal notch from the lower waterline, and a small area of newly exposed mud rings the shallower puddle. In the right midground, the pale buff duck on the opposite bank faces frame-right with its right side visible, the emptied dipper held low in its bill. Soft raking light makes the notch and the gap below it easy to read. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Vịt tát vũng nước để lấy chỗ trồng khoai.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Cò cắm một cái cọc xuống vũng, khía một vạch ngang mặt nước.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Đến trưa, Vịt khoe:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "vit",
+   "text": "“Tao tát được trăm gáo rồi.",
+   "google": {
+    "giong": "Zubenelgenubi",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "vit",
+   "text": "Chắc sắp cạn.”",
+   "google": {
+    "giong": "Zubenelgenubi",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Cò chỉ cái cọc.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Nước vẫn ngang vạch cũ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Hai đứa nhìn theo dòng nước mới thấy Vịt đổ gáo nào ra rãnh, nước lại theo rãnh chảy về vũng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Vịt đổi sang đổ bên kia bờ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Mới mấy gáo, vạch trên cọc đã lộ ra.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Tiến triển được đo bằng kết quả, không phải bằng công sức bỏ ra. Trong quản lý theo mục tiêu, OKR dùng kết quả đo được để biết đã tiến gần mục tiêu đến đâu. Đội ngũ có thể báo đã làm nhiều mà kết quả vẫn đứng yên.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

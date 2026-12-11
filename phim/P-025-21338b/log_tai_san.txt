@@ -1,0 +1,26 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-025-21338b/tai_san/nong_dan.png 16.6s {"input_tokens":479,"input_tokens_details":{"image_tokens":0,"text_tokens":479},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1928}
+tạo phim/P-025-21338b/tai_san/nong_dan_lo_lang.png 19.4s {"input_tokens":1412,"input_tokens_details":{"image_tokens":1024,"text_tokens":388},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2861}
+tạo phim/P-025-21338b/tai_san/karpych.png 16.7s {"input_tokens":491,"input_tokens_details":{"image_tokens":0,"text_tokens":491},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1940}
+tạo phim/P-025-21338b/tai_san/klimych.png 16.2s {"input_tokens":480,"input_tokens_details":{"image_tokens":0,"text_tokens":480},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1929}
+tạo phim/P-025-21338b/tai_san/foka.png 15.4s {"input_tokens":490,"input_tokens_details":{"image_tokens":0,"text_tokens":490},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1939}
+tạo phim/P-025-21338b/tai_san/san_o_liu.png 17.0s {"input_tokens":481,"input_tokens_details":{"image_tokens":0,"text_tokens":481},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1613}
+tạo phim/P-025-21338b/tai_san/san_cham.png 20.8s {"input_tokens":475,"input_tokens_details":{"image_tokens":0,"text_tokens":475},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1607}
+tạo phim/P-025-21338b/tai_san/c01.png 21.6s {"input_tokens":475,"input_tokens_details":{"image_tokens":0,"text_tokens":475},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1607}
+tạo phim/P-025-21338b/tai_san/c02.png 22.0s {"input_tokens":445,"input_tokens_details":{"image_tokens":0,"text_tokens":445},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1577}
+tạo phim/P-025-21338b/tai_san/c07.png 25.2s {"input_tokens":4667,"input_tokens_details":{"image_tokens":4096,"text_tokens":571},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":5799}
+giọng phim/P-025-21338b/tai_san/l01.wav Achird
+giọng phim/P-025-21338b/tai_san/l02.wav Achird
+giọng phim/P-025-21338b/tai_san/l03.wav Achird
+giọng phim/P-025-21338b/tai_san/l04.wav Umbriel
+giọng phim/P-025-21338b/tai_san/l05.wav Achird
+giọng phim/P-025-21338b/tai_san/l06.wav Sadachbia
+giọng phim/P-025-21338b/tai_san/l07.wav Achird
+giọng phim/P-025-21338b/tai_san/l08.wav Schedar
+giọng phim/P-025-21338b/tai_san/l09.wav Achird
+giọng phim/P-025-21338b/tai_san/l10.wav Puck
+giọng phim/P-025-21338b/tai_san/l11.wav Puck
+giọng phim/P-025-21338b/tai_san/l12.wav Achird
+giọng phim/P-025-21338b/tai_san/l13.wav Achird
+giọng phim/P-025-21338b/tai_san/t01.wav Rasalgethi

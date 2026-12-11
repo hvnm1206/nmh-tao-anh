@@ -9,7 +9,7 @@ export default async (req: Request, ctx: Context) => {
   const range = req.headers.get('range'); if (range) h.range = range
   const r = await fetch(`https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/${ten}`, { headers: h, redirect: 'follow' })
   if (!r.ok && r.status !== 206) return new Response('Không tìm thấy phim', { status: r.status === 404 ? 404 : 502 })
-  const ra = new Headers({ 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=3600', 'Content-Disposition': `inline; filename="${ten}"` })
+  const ra = new Headers({ 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=3600', 'Content-Disposition': `${new URL(req.url).searchParams.has('tai') ? 'attachment' : 'inline'}; filename="${ten}"` }) // ?tai=1: trình duyệt tải về thay vì phát
   for (const k of ['content-length', 'content-range', 'etag', 'last-modified']) { const v = r.headers.get(k); if (v) ra.set(k, v) }
   return new Response(req.method === 'HEAD' ? null : r.body, { status: r.status, headers: ra })
 }

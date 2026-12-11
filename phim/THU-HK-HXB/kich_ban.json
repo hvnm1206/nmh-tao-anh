@@ -80,36 +80,46 @@
    "nv": [
     {
      "id": "bo",
-     "x": 560,
-     "h": 430,
+     "x": 520,
+     "h": 300,
      "huong": "phai",
+     "nhin": "phai",
      "dong": [
       {
        "luc": "l01",
-       "kieu": "vao_trai",
-       "tre": 0
+       "kieu": "buoc_toi",
+       "tre": 0.3
+      },
+      {
+       "luc": "l02",
+       "kieu": "buoc_toi",
+       "tre": 0.2
       }
-     ],
-     "nhin": "phai"
+     ]
     },
     {
      "id": "trau",
-     "x": 1330,
-     "h": 470,
+     "x": 1360,
+     "h": 330,
      "huong": "phai",
+     "nhin": "phai",
      "dong": [
       {
        "luc": "l01",
-       "kieu": "vao_trai",
-       "tre": 0.5
+       "kieu": "buoc_toi",
+       "tre": 0.1
+      },
+      {
+       "luc": "l02",
+       "kieu": "buoc_toi",
+       "tre": 0.1
       },
       {
        "luc": "l02",
        "kieu": "giat_minh",
-       "tre": 1.6
+       "tre": 2.2
       }
-     ],
-     "nhin": "phai"
+     ]
     }
    ],
    "hieu_ung": []
@@ -124,16 +134,17 @@
    "nv": [
     {
      "id": "bo",
-     "x": 560,
-     "h": 430,
+     "x": 670,
+     "h": 300,
      "huong": "phai",
      "nhin": "phai"
     },
     {
      "id": "trau",
-     "x": 1330,
-     "h": 470,
+     "x": 1510,
+     "h": 330,
      "huong": "phai",
+     "nhin": "phai",
      "bieu": "lo",
      "dong": [
       {
@@ -141,8 +152,7 @@
        "kieu": "gat_dau",
        "tre": 1.8
       }
-     ],
-     "nhin": "phai"
+     ]
     }
    ],
    "hieu_ung": []
@@ -174,7 +184,7 @@
     {
      "id": "bo",
      "x": 700,
-     "h": 430,
+     "h": 380,
      "huong": "phai",
      "bieu": "ke",
      "dong": [

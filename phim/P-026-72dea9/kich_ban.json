@@ -1,0 +1,238 @@
+{
+ "ten": "Khoai dưới đất",
+ "toc_do": 1,
+ "nv": {
+  "khi": {
+   "thuong": [
+    "khi",
+    null,
+    null
+   ]
+  },
+  "khi_ban": {
+   "thuong": [
+    "khi_ban",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Đàn lợn ra bãi đào khoai sót."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Đất cứng, chúng lấy mõm ủi từng luống."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Đàn khỉ đang hái sung, thấy lợn lôi lên mấy củ to thì bỏ cây chạy xuống."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Một con bảo:"
+  },
+  "l05": {
+   "ai": "khi",
+   "chu": "“Thôi ăn sung làm gì, đào khoai đi!”"
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Cả đàn lấy tay cào đất."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Lợn đào được đủ khoai ăn no mà khỉ mới moi trơ một cái rễ."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Lúc khỉ quay lên cây, chim đã rỉa hết quả chín."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ],
+   "nv_trong_tranh": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "la"
+   ],
+   "nv_trong_tranh": [
+    "khi"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "me_luong",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "khi",
+     "x": 640,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "buoc_toi",
+       "tre": 0.4
+      }
+     ]
+    },
+    {
+     "id": "khi_ban",
+     "x": 1280,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "gat_dau",
+       "tre": 1.7
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "bui"
+   ],
+   "nv_trong_tranh": [
+    "khi"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "khi"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Thấy người khác được lợi mà vội bỏ sở trường, dễ mất cả hai.",
+  "doan": "Trong quản trị chiến lược, năng lực cốt lõi là nền tảng: cái mình làm giỏi, người khác khó bắt chước. Chạy theo ngành nóng dễ làm mảng đang nuôi doanh nghiệp hụt người.",
+  "lien_he": "Liên hệ quản trị: năng lực cốt lõi · nền tảng của quản trị chiến lược (chọn hướng đi dài hạn và cách thắng) — Core competence (C. K. Prahalad, Gary Hamel, 1990)",
+  "hoi": "",
+  "khai_niem": "năng lực cốt lõi",
+  "ban_do": {
+   "vi": "V1",
+   "nhan": "Vòng vận hành 1/5 · Định hướng",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "quản trị chiến lược"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

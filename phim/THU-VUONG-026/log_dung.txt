@@ -3,6 +3,8 @@ giọng loi_binh: Rasalgethi gốc 134 Hz → 134 Hz (mục tiêu -), cao độ 
 giọng khi: Puck gốc 156 Hz → 204 Hz (mục tiêu 204), cao độ ×1.31
 KIỂM PHÂN BIỆT GIỌNG: đạt
 tong 39.0s, 5 cảnh, 8 câu
+GiveMotion index.html lần 1: mã 0 sau 48 s
+GiveMotion index_doc.html lần 1: mã 0 sau 34 s
 mép khung: không có
 xong /tmp/goc.mp4
 xong bản dọc /tmp/THU-VUONG-026-doc.mp4 12 khung chữ

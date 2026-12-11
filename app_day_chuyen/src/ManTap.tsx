@@ -262,7 +262,7 @@ export function PhimXem({ tap }: { tap: TapT }) {
           <div><b>Độ dài:</b> {Math.floor(tap.phim.thoi_luong / 60)}:{String(Math.round(tap.phim.thoi_luong % 60)).padStart(2, '0')} · 720p</div>
           <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
           {tap.phim.doc && <LuuVaoMay url={tap.phim.doc} ten={`${tap.ma}-doc.mp4`} />}
-          <div><a className="underline" href={phatPhim(tap.phim.url) + '?tai=1'} download>Tải MP4 ngang</a>{tap.phim.doc && <> · <a className="underline" href={phatPhim(tap.phim.doc) + '?tai=1'} download>Tải MP4 dọc</a></>} · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
+          <div><a className="underline" href={phatPhim(tap.phim.url) + '?tai=1'} target="_blank" rel="noopener">Tải MP4 ngang</a>{tap.phim.doc && <> · <a className="underline" href={phatPhim(tap.phim.doc) + '?tai=1'} target="_blank" rel="noopener">Tải MP4 dọc</a></>} · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
           <VietLaiLoiBinh ma={tap.ma} />
           {lb?.ung_dung && <div className="border-t border-[var(--vien)] pt-2"><b>Gợi ý chú thích bài đăng:</b> {lb.ung_dung}</div>}
           <LoiDang tap={tap} />

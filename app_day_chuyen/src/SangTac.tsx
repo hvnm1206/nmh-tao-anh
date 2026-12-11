@@ -90,7 +90,10 @@ export function ManSangTac() {
     try { await gui({ hanh_dong: 'duyet_hat_nhan', kn, hat_nhan: suaHn }); await tai() } catch (e) { setLoi((e as Error).message) }
   }
 
-  const nhan = (id: string) => { const h = d?.hat_nhan[id]; return h?.duyet ? ' ✓' : h ? ' · hạt nhân chờ duyệt' : ' · chưa có hạt nhân' }
+  // Số truyện từng khái niệm (anh Hải 11/12: không chỉ viết cho chủ đề còn thiếu, mà bổ sung cả chủ đề đã có)
+  const dem = (id: string) => ({ suu: DANH_SACH_VANG.filter((v) => v.kn === id && v.loai !== 'sang_tac').length, st: (d?.kho ?? []).filter((v) => v.kn === id).length })
+  const nhanHn = (id: string) => { const h = d?.hat_nhan[id]; return h?.duyet ? 'hạt nhân ✓' : h ? 'hạt nhân chờ duyệt' : 'chưa có hạt nhân' }
+  const nhan = (id: string) => { const c = dem(id); return ` · ${c.suu + c.st} truyện (${c.suu} sưu tầm, ${c.st} sáng tác) · ${nhanHn(id)}` }
   const o = 'mt-1 w-full rounded-lg border border-[var(--vien)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--nau)]'
   const k = timKhaiNiem(kn)
   const suuTam = DANH_SACH_VANG.filter((v) => v.kn === kn && v.loai !== 'sang_tac').length
@@ -101,7 +104,8 @@ export function ManSangTac() {
       {loi && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{loi}</div>}
       {!d ? <Trong>Đang tải…</Trong> : (
         <div className="max-w-3xl space-y-5">
-          <div className={the('space-y-3 p-4')}>
+          <BangChuDe dem={dem} nhanHn={nhanHn} chon={(id) => { setKn(id); document.getElementById('chon-kn')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }} kn={kn} />
+          <div id="chon-kn" className={the('space-y-3 p-4')}>
             <label className="block text-sm font-semibold">Khái niệm quản trị
               <select className={o} value={kn} onChange={(e) => setKn(e.target.value)}>
                 <option value="">— Chọn khái niệm —</option>
@@ -203,6 +207,41 @@ function TheTruyen({ b, t, i, xong }: { b: Ban; t: BanTruyen; i: number; xong: (
           <div><b>Nhận xét:</b> {c.nhan_xet}</div>
         </div>
       )}
+    </div>
+  )
+}
+
+// Bảng mọi chủ đề kèm số truyện đang có — bấm một dòng để chọn khái niệm đó
+function BangChuDe({ dem, nhanHn, chon, kn }: { dem: (id: string) => { suu: number; st: number }; nhanHn: (id: string) => string; chon: (id: string) => void; kn: string }) {
+  const [loc, setLoc] = useState<'tat_ca' | 'trong' | 'it'>('tat_ca')
+  const tong = (id: string) => { const c = dem(id); return c.suu + c.st }
+  const qua = (id: string) => loc === 'tat_ca' || (loc === 'trong' ? tong(id) === 0 : tong(id) <= 2)
+  const soTrong = KHAI_NIEM.filter((x) => tong(x.id) === 0).length, soIt = KHAI_NIEM.filter((x) => tong(x.id) <= 2).length
+  const tatCa = KHAI_NIEM.reduce((a, x) => a + tong(x.id), 0)
+  const nut = (ma: typeof loc, chu: string) => <button onClick={() => setLoc(ma)} className={`rounded-full px-3 py-1 text-xs font-semibold ${loc === ma ? 'bg-[var(--nau)] text-white' : 'bg-stone-100 text-stone-700'}`}>{chu}</button>
+  return (
+    <div className={the('p-4')}>
+      <div className="mb-1 text-base font-bold">Các chủ đề và số truyện đang có</div>
+      <div className="mb-3 text-xs text-stone-600">{KHAI_NIEM.length} khái niệm · {tatCa} truyện · {soTrong} khái niệm chưa có truyện. Bấm một dòng để sáng tác thêm cho khái niệm đó.</div>
+      <div className="mb-3 flex flex-wrap gap-2">{nut('tat_ca', 'Tất cả')}{nut('trong', `Chưa có truyện (${soTrong})`)}{nut('it', `Ít truyện ≤ 2 (${soIt})`)}</div>
+      {[...new Set(KHAI_NIEM.map((x) => x.nhom))].map((nh) => {
+        const ds = KHAI_NIEM.filter((x) => x.nhom === nh && qua(x.id))
+        if (!ds.length) return null
+        return (
+          <details key={nh} open={loc !== 'tat_ca'} className="border-t border-[var(--vien)] py-2">
+            <summary className="cursor-pointer text-sm font-semibold">{nh} <span className="font-normal text-stone-500">· {KHAI_NIEM.filter((x) => x.nhom === nh).reduce((a, x) => a + tong(x.id), 0)} truyện</span></summary>
+            <div className="mt-1">
+              {ds.map((x) => { const c = dem(x.id), t = c.suu + c.st
+                return (
+                  <button key={x.id} onClick={() => chon(x.id)} className={`flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm ${kn === x.id ? 'bg-[#f6efe0]' : 'hover:bg-stone-50'}`}>
+                    <span className={`w-9 shrink-0 rounded-md py-1 text-center text-sm font-bold ${t === 0 ? 'bg-red-100 text-red-800' : t <= 2 ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}`}>{t}</span>
+                    <span className="min-w-0 flex-1"><span className="block">{Hoa(x.ten)}</span><span className="block text-xs text-stone-500">{c.suu} sưu tầm · {c.st} sáng tác · {nhanHn(x.id)}</span></span>
+                  </button>
+                ) })}
+            </div>
+          </details>
+        )
+      })}
     </div>
   )
 }

@@ -7,29 +7,36 @@ import type { Tap as TapT } from './du_lieu/mau'
 // Phim trong bản phát hành GitHub phát qua /xem-phim/<tên> của app (đúng nhãn video/mp4, tua được) — Safari iPhone mới phát được.
 // Lưu bản dọc thẳng vào Ảnh trên điện thoại (bảng Chia sẻ của iPhone có "Lưu video"), để mở Facebook là chọn được ngay.
 // Link tải thường chỉ vào mục Tệp/Tải về của Safari, Facebook không thấy.
-function LuuVaoMay({ url, ten }: { url: string; ten: string }) {
-  // iPhone chỉ mở bảng Chia sẻ khi navigator.share được gọi NGAY trong cú bấm. Trước đây bấm xong mới tải phim (vài giây)
-  // nên Safari hết "cú bấm" và lặng lẽ từ chối → nút không phản ứng, nhất là phim dài. Nay tải sẵn khi mở trang, bấm là chia sẻ ngay.
+function LuuVaoMay({ url, ten, nhan, tuDong }: { url: string; ten: string; nhan: string; tuDong: boolean }) {
+  // iPhone (app mở từ màn hình chính) KHÔNG tải được file qua link: trang tải trắng hoặc kẹt, không quay về được.
+  // Cách chạy chắc: tải phim vào app trước, rồi bấm là mở bảng Chia sẻ ngay (chọn "Lưu video" → vào Ảnh).
+  // navigator.share phải được gọi ngay trong cú bấm, nên phim phải sẵn trước khi bấm.
   const [tep, setTep] = useState<File | null>(null)
-  const [tt, setTt] = useState('Đang chuẩn bị phim…')
-  useEffect(() => {
-    let huy = false; setTep(null); setTt('Đang chuẩn bị phim…')
+  const [dangTai, setDangTai] = useState(false)
+  const [tt, setTt] = useState('')
+  const tai = () => {
+    if (dangTai || tep) return
+    setDangTai(true); setTt('')
     fetch(phatPhim(url)).then(r => { if (!r.ok) throw new Error('máy chủ trả ' + r.status); return r.blob() })
-      .then(b => { if (!huy) { setTep(new File([b], ten, { type: 'video/mp4' })); setTt('') } })
-      .catch(e => { if (!huy) setTt('Không tải được phim: ' + (e as Error).message + '. Dùng link "Tải MP4 dọc" bên dưới.') })
-    return () => { huy = true }
-  }, [url, ten])
-  const luu = () => {
-    if (!tep) return
+      .then(b => setTep(new File([b], ten, { type: 'video/mp4' })))
+      .catch(e => setTt('Không tải được phim: ' + (e as Error).message + '. Bấm lại để thử lần nữa.'))
+      .finally(() => setDangTai(false))
+  }
+  useEffect(() => { setTep(null); if (tuDong) tai() }, [url]) // eslint-disable-line react-hooks/exhaustive-deps
+  const bam = () => {
+    if (!tep) { tai(); return }
     if (navigator.canShare?.({ files: [tep] })) {
-      navigator.share({ files: [tep] }).then(() => setTt('Đã mở bảng Chia sẻ.')).catch(e => setTt((e as Error).name === 'AbortError' ? '' : 'Lỗi: ' + (e as Error).message + ' — bấm lại nút.'))
+      navigator.share({ files: [tep] }).catch(e => { if ((e as Error).name !== 'AbortError') setTt('Lỗi: ' + (e as Error).message + ' — bấm lại nút.') })
       return
     }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(tep); a.download = ten; a.click(); setTt('Máy này không có bảng Chia sẻ: phim đã tải về mục Tải về.')
+    const a = document.createElement('a'); a.href = URL.createObjectURL(tep); a.download = ten; document.body.appendChild(a); a.click(); a.remove()
+    setTt('Đã tải về mục Tải về của máy.')
   }
-  return <div className="mb-2"><button onClick={luu} disabled={!tep} className="w-full rounded-lg bg-[var(--nau)] px-4 py-3 text-base font-semibold text-white disabled:opacity-60 md:w-auto">{tep ? 'Lưu bản dọc vào điện thoại (để đăng Reels)' : 'Đang chuẩn bị phim…'}</button>
-    <div className="mt-1 text-xs text-stone-600">{tt || 'Bấm nút, chọn "Lưu video": phim vào mục Ảnh, mở Facebook đăng Reels là thấy.'}</div></div>
+  const chu = tep ? nhan : dangTai ? 'Đang chuẩn bị phim…' : nhan.replace('Lưu', 'Chuẩn bị')
+  return <div className="mb-2"><button onClick={bam} disabled={dangTai} className="w-full rounded-lg bg-[var(--nau)] px-4 py-3 text-base font-semibold text-white disabled:opacity-60 md:w-auto">{chu}</button>
+    {tt && <div className="mt-1 text-xs text-stone-600">{tt}</div>}</div>
 }
+
 const phatPhim = (url: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.mp4)$/); return m ? `/xem-phim/${m[1]}` : url }
 import { timKhaiNiem } from './du_lieu/khai_niem'
 import { knHieuLuc, vangCua } from './du_lieu/danh_sach_vang'
@@ -261,8 +268,10 @@ export function PhimXem({ tap }: { tap: TapT }) {
         <div className={the('h-fit space-y-2 p-4 text-sm')}>
           <div><b>Độ dài:</b> {Math.floor(tap.phim.thoi_luong / 60)}:{String(Math.round(tap.phim.thoi_luong % 60)).padStart(2, '0')} · 720p</div>
           <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
-          {tap.phim.doc && <LuuVaoMay url={tap.phim.doc} ten={`${tap.ma}-doc.mp4`} />}
-          <div><a className="underline" href={phatPhim(tap.phim.url) + '?tai=1'} target="_blank" rel="noopener">Tải MP4 ngang</a>{tap.phim.doc && <> · <a className="underline" href={phatPhim(tap.phim.doc) + '?tai=1'} target="_blank" rel="noopener">Tải MP4 dọc</a></>} · <a className="underline" target="_blank" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
+          {tap.phim.doc && <LuuVaoMay url={tap.phim.doc} ten={`${tap.ma}-doc.mp4`} nhan="Lưu bản dọc vào điện thoại (đăng Reels)" tuDong />}
+          <LuuVaoMay url={tap.phim.url} ten={`${tap.ma}.mp4`} nhan="Lưu bản ngang vào điện thoại" tuDong={false} />
+          <div className="text-xs text-stone-600">Bấm nút, chọn "Lưu video": phim vào mục Ảnh. Trên máy tính: phim tải về mục Tải về.</div>
+          <div><a className="underline" target="_blank" rel="noopener" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
           <VietLaiLoiBinh ma={tap.ma} />
           {lb?.ung_dung && <div className="border-t border-[var(--vien)] pt-2"><b>Gợi ý chú thích bài đăng:</b> {lb.ung_dung}</div>}
           <LoiDang tap={tap} />

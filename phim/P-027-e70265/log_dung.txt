@@ -1,0 +1,10 @@
+giọng ke: Achird gốc 169 Hz → 169 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 140 Hz → 140 Hz (mục tiêu -), cao độ ×1.00
+giọng vit: Zubenelgenubi gốc 144 Hz → 138 Hz (mục tiêu 138), cao độ ×0.96
+KIỂM PHÂN BIỆT GIỌNG: đạt
+tong 40.7s, 6 cảnh, 10 câu
+GiveMotion index.html lần 1: mã 0 sau 58 s
+GiveMotion index_doc.html lần 1: mã 0 sau 34 s
+mép khung: không có
+xong /tmp/goc.mp4
+xong bản dọc /tmp/P-027-e70265-doc.mp4 14 khung chữ

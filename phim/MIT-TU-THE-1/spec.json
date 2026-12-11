@@ -1,0 +1,126 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "anh": [
+  {
+   "ten": "mit_dung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: standing on all four legs, three-quarter view facing LEFT, happy open mouth. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_ngoi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: sitting upright, front three-quarter view, calm attentive face, mouth closed. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_nam_sap",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: lying down on his belly, front legs stretched forward, chin up, relaxed. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_ngu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: curled up asleep on his side, eyes closed, peaceful. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_ngoi_cho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: sitting facing AWAY toward the right, head turned slightly back, ears up, waiting and watching (as if waiting at a door). Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_gai",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: sitting and scratching behind his ear with a hind leg, eyes squeezed, itchy face. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_cao_cua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: standing on hind legs, front paws raised scratching at something on the RIGHT edge, whining face. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_nam_chan",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: lying stretched flat across the ground sideways like blocking a doorway, head resting on paws, eyes open, stubborn. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_chay",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: running fast toward the LEFT, ears back, tongue out, all legs in mid-stride. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_vui",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: bouncing happily, tail wagging, big open smile, sparkles. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_lo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: standing, ears slightly back, worried eyes, small sweat drop. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_buon",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: lying down, chin on the floor, sad droopy eyes looking up, ears still UPRIGHT shape but lowered slightly. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_so",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: crouched low, trembling, ears flattened back, tail tucked, scared eyes. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_ngui",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: head down sniffing the ground, nose to the floor, tail up, focused. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  },
+  {
+   "ten": "mit_an",
+   "size": "1024x1024",
+   "background": "transparent",
+   "quality": "medium",
+   "tu": "mit_goc",
+   "prompt": "Reference image = MÍT, the character model. Draw EXACTLY the same dog: same face markings (white blaze, tan cheeks, dark around eyes), same huge upright ears (dark outside, pink inside), brown eyes, same tricolour blue merle coat with the large black saddle, tan thighs, white chest and front legs, long bushy grey merle tail with white tip, teal collar with gold tag, same chibi cartoon art style and line weight. Do NOT change his design. Pose: eating from an orange dog bowl, head down in the bowl. Full body with a small margin. ONE single dog, ONE single pose, one panel. Transparent background: no ground, no shadow, no background, no other objects or characters unless stated, no text."
+  }
+ ],
+ "giong": []
+}

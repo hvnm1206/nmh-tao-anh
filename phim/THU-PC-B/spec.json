@@ -1,0 +1,22 @@
+{
+ "ghi_chu": "Thử phong cách 'Nỉ đất sét thu nhỏ' (anh Hải 11/12/2026 08:09: 'Phải sáng tạo đi'). 2 ảnh: nhân vật + cảnh đầy đủ, cùng đề với THU-DKQ-01 để so. Không dựng phim.",
+ "phong_cach": "Handmade miniature stop-motion diorama for adult viewers: characters are puppets sculpted from soft felt and matte clay with visible stitching and fingerprint texture, props and scenery handcrafted from felt, yarn, wood and paper, shot like a real tabletop miniature set with soft warm studio light, gentle shallow depth of field. Charming, tactile, warm earthy palette with fresh green accents. Not glossy plastic, not CGI-perfect. Animals are REAL animals of their species in natural posture (four-legged animals stand on four legs), no clothes, but with a lively readable expression. Clear bold silhouettes readable on a phone screen. No text, no letters, no logo, no watermark, not a photo.",
+ "anh": [
+  {
+   "ten": "trau",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: an adult Vietnamese water buffalo with wide crescent horns, three-quarter side view facing RIGHT, standing naturally on four legs, calm proud expression. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "trau"
+   ],
+   "prompt": "Single full-frame illustration of one continuous rich scene (no panels, no grid, no borders). A lively Vietnamese village road on a market morning: bamboo groves, a pond with ducks, tiled-roof houses, a banyan tree, a few villagers with conical hats carrying baskets in the background, chickens by the roadside. In the foreground the buffalo from the reference, facing right, pulls a small two-wheeled wooden cart loaded high with round orange pumpkins; the ropes over the pumpkins hang loose and one pumpkin is about to roll off. Strong depth: foreground, middle ground, background. Same character design as the reference."
+  }
+ ],
+ "giong": []
+}

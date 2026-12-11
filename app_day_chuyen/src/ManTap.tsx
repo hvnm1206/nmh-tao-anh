@@ -26,7 +26,7 @@ function LuuVaoMay({ url, run, ten, nhan }: { url: string; run: string; ten: str
       let co = 0
       for (;;) { const { value, done } = await doc.read(); if (done) break; khuc.push(value); co += value.length; if (tong) setPhan(Math.round((co / tong) * 100)) }
       if (tong && co < tong) throw new Error(`tải thiếu (${co}/${tong} byte)`)
-      setTep(new File(khuc as BlobPart[], ten, { type: 'video/mp4' }))
+      setTep(new File(khuc as BlobPart[], ten, { type: ten.endsWith('.jpg') ? 'image/jpeg' : 'video/mp4' }))
       setTt(`Đã sẵn sàng (${(co / 1e6).toFixed(1)} MB). Bấm lần nữa để lưu.`)
     } catch (e) { setTt('Không tải được phim: ' + (e as Error).message + '. Bấm lại để thử lần nữa.') }
     finally { setPhan(null) }
@@ -46,7 +46,7 @@ function LuuVaoMay({ url, run, ten, nhan }: { url: string; run: string; ten: str
     {tt && <div className="mt-1 text-xs text-stone-600">{tt}</div>}</div>
 }
 
-const phatPhim = (url: string, run?: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.mp4)$/); return m ? `/xem-phim/${m[1]}${run ? `?v=${run}` : ''}` : url }
+const phatPhim = (url: string, run?: string) => { const m = url.match(/github\.com\/hvnm1206\/nmh-tao-anh\/releases\/download\/phim\/([\w-]+\.(?:mp4|jpg))$/); return m ? `/xem-phim/${m[1]}${run ? `?v=${run}` : ''}` : url }
 
 // Bảng tương phản nhân vật/nền (đo trên ảnh thật sau trạm 4, luật HI-02)
 function TuongPhan({ ds }: { ds: { anh: string; nen: string; ti_le: number; dat: boolean }[] }) {
@@ -297,6 +297,7 @@ export function PhimXem({ tap }: { tap: TapT }) {
           <div><b>Độ dài:</b> {Math.floor(tap.phim.thoi_luong / 60)}:{String(Math.round(tap.phim.thoi_luong % 60)).padStart(2, '0')} · 720p</div>
           <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
           {tap.phim.doc && <LuuVaoMay url={tap.phim.doc} run={tap.phim.run} ten={`${tap.ma}-doc.mp4`} nhan="Lưu bản dọc vào điện thoại (đăng Reels)" />}
+          {tap.phim.bia && <LuuVaoMay url={tap.phim.bia} run={tap.phim.run} ten={`${tap.ma}-bia.jpg`} nhan="Lưu ảnh bìa Reels (chọn làm ảnh bìa khi đăng)" />}
           <LuuVaoMay url={tap.phim.url} run={tap.phim.run} ten={`${tap.ma}.mp4`} nhan="Lưu bản ngang vào điện thoại" />
           <div className="text-xs text-stone-600">Bấm lần 1: app tải phim (hiện %). Bấm lần 2: bảng Chia sẻ mở, chọn "Lưu video" → phim vào mục Ảnh. Trên máy tính: phim tải về mục Tải về.</div>
           <div><a className="underline" target="_blank" rel="noopener" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>

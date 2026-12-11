@@ -1,6 +1,8 @@
 {
   "_": "NGUỒN SỐ LIỆU DUY NHẤT của dây chuyền (11/12/2026). App, máy chủ, máy dựng (may_2d) và bộ kiểm đều đọc tệp này. Đổi con số nào thì đổi ở đây, không viết số ở nơi khác.",
   "phim": {
+    "moc_chu_toi_da": 12,
+    "_moc": "Câu móc chữ to ở 3 giây đầu (12/12, sau số liệu Facebook: 72% người xem bỏ đi trong 3 giây đầu ở cả hai phim P-026 và Con gà và viên ngọc).",
     "giay_toi_da": 60,
     "giay_uoc_toi_da": 60,
     "_giay_uoc_toi_da": "Trạm 3 ƯỚC thời lượng (từ số chữ): vượt số này thì dừng hỏi anh ngay, chưa tốn tiền ảnh. Cổng thật ở trạm 4: đọc giọng trước, máy dựng ĐO thời lượng thật; quá giay_toi_da thì không vẽ ảnh."
@@ -8,7 +10,7 @@
   "doc": {
     "giay_moi_chu": 0.255,
     "_giay_moi_chu": "Đo 16 phim P-010→P-025 (giọng Google Chirp3-HD, tốc độ gốc): trung bình 0,251 s/chữ; dựng lại P-021/22/25 ngày 11/12: 0,239–0,252. Chỉ để ước sớm; thời lượng thật được đo ở trạm 4 trước khi vẽ ảnh.",
-    "nghi": { "dau": 0.5, "giua_canh": 0.3, "giua_cau": 0.3, "cuoi_canh": 0.2, "truoc_binh": 0.6, "giua_binh": 0.4, "cuoi": 1.5 },
+    "nghi": { "dau": 0.2, "giua_canh": 0.3, "giua_cau": 0.3, "cuoi_canh": 0.2, "truoc_binh": 0.6, "giua_binh": 0.4, "cuoi": 1.5 },
     "_nghi": "Khoảng nghỉ (giây) máy dựng chèn. Trước 11/12: 1.2/0.45/0.35/0.4/1.0/0.7/2.0 → 11–20 giây im lặng mỗi phim."
   },
   "truyen": {

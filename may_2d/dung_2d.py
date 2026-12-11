@@ -84,7 +84,8 @@ for ci, c in enumerate(DS_CANH):
         loi.append({'ma': ma, 'ai': L['ai'], 'chu': L['chu'], 'bd': round(t, 3), 'kt': round(t + d, 3), 'mo': mo, 'rung': L.get('rung', False), 'long': L.get('long', False), 'canh': ci})
         t += d + NGHI['giua_cau']
     t += NGHI['cuoi_canh']; canh.append(dict(c, bd=round(bd, 3), kt=round(t, 3)))
-TD_KT = 3.6
+TD_KT = 6.4  # 12/12: tên truyện hiện sau câu móc (giây 3,0 → 6,4)
+MOC = (K.get('moc') or '').strip()
 # Kênh (tùy chọn, K['kenh'] = {'ten', 'ban_quyen'}): mặc định là NMH Ngụ ngôn Quản trị. Thẻ cuối (K['the']) tùy chọn: phim không lời bình thì không có.
 KENH = K.get('kenh') or {}; K.setdefault('the', {'nhom': '', 'tieu_de': '', 'hoi': '', 'loi': []}); CO_THE = bool(K['the'].get('loi'))
 the = dict(K['the'], bd=round(t, 3) if CO_THE else 1e6); t += NGHI['truoc_binh'] if CO_THE else 0; am_the = []; dai_the = []
@@ -127,7 +128,7 @@ for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
 # Dòng bản quyền: chủ sở hữu là anh Phạm Hải (NMH chưa đăng ký pháp nhân; anh Hải chốt 05/12/2026)
 import datetime
 BAN_QUYEN = KENH.get('ban_quyen') or f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
-D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten'], 'mon': MON, 'cat_y': BD['cat_y'],
+D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten'], 'mon': MON, 'moc': MOC or K['ten'], 'moc_rieng': bool(MOC), 'cat_y': BD['cat_y'],
      'khong_bong_doc': K.get('khong_bong_doc', True)}  # 11/12 DU-04: bản dọc đã có phụ đề lớn bên dưới → bỏ bong bóng (trước đây lặp đúng câu phụ đề)
 MAU = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__TONG__', f'{tong:.3f}')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(D, ensure_ascii=False)))

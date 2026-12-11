@@ -57,6 +57,11 @@ export const LUAT: Luat[] = [
   { ma: 'PC-04', tram: 3, ap: ['ma'], kiem: 'Mã cộng tiền đã tiêu + ước tiền ảnh, giọng', nguon: 'Anh Hải 11/12 (Q3)',
     noi_dung: `TIỀN: trần ${SO.tien.tran_usd_ca_phim} USD cho cả phim (GPT + ảnh + giọng). Ước vượt thì máy chặn cứng, không gửi vẽ.` },
 
+  { ma: 'PC-05', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã đếm chữ câu móc', nguon: 'Anh Hải 11/12 23:24 (số liệu Facebook: 72% người xem bỏ đi trong 3 giây đầu)',
+    noi_dung: `CÂU MÓC (moc): một câu ≤ ${P.moc_chu_toi_da} chữ hiện chữ to trên hình ngay khung đầu phim (Reels tự phát không tiếng): nêu tình huống gây tò mò của chính truyện bằng lời mộc mạc; không lộ kết, không thuật ngữ quản trị, không câu đạo lý; không trùng nguyên văn tên truyện.` },
+  { ma: 'PC-06', tram: 3, ap: ['viet'], kiem: 'Câu tả ảnh', nguon: 'Anh Hải 11/12 23:24 (dọc là chính, Reels)',
+    noi_dung: 'TRANH KHỔ VUÔNG: cảnh "tranh" vẽ khổ vuông, chủ thể và nhân vật nằm gọn ở vùng giữa, chiếm phần lớn khung; bản dọc dùng tranh phủ kín vùng hình, bản ngang để hai bên mờ.' },
+
   // ---------- Trạm 4–6 · hình, tiếng, dựng (mã kiểm trên GitHub) ----------
   { ma: 'HI-01', tram: 4, ap: ['viet', 'ma'], kiem: 'Câu phong cách gửi kèm mọi ảnh', nguon: 'Chuẩn 1.1 mục 2 (11/12)',
     noi_dung: 'Phong cách HÌNH KHỐI màu trầm: mỗi nhân vật một khối chủ đạo cường điệu đặc tính loài, màu phẳng, nền một màu sẫm, chỉ vẽ thứ truyện cần, không chữ trong ảnh, không video AI. Loài vật tự nhiên, không quần áo.' },
@@ -69,7 +74,7 @@ export const LUAT: Luat[] = [
   { ma: 'DU-03', tram: 6, ap: ['ma'], kiem: 'Máy dựng', nguon: 'Anh Hải 11/12 (Q4)',
     noi_dung: 'Không có nhạc nền cho đến khi anh chọn nhạc thật có giấy phép (thư mục may_2d/nhac/). Không còn màn chữ đứng yên: suốt lời bình, hình các cảnh của truyện chạy lại nhẹ phía sau.' },
   { ma: 'DU-04', tram: 6, ap: ['ma'], kiem: 'Máy dựng bản dọc', nguon: 'Audit 11/12 (vùng an toàn Reels)',
-    noi_dung: 'Bản dọc: chữ nằm trong vùng an toàn Reels (không sát mép trên, không trong dải đáy bị giao diện che); không có bong bóng thoại lặp phụ đề.' },
+    noi_dung: 'Bản dọc là bản chính (Reels): chữ nằm trong vùng an toàn Reels (không sát mép trên, không trong dải đáy bị giao diện che); không có bong bóng thoại lặp phụ đề; khung đầu là câu móc chữ to trên hình; máy xuất kèm ảnh bìa dọc.' },
 ]
 
 export const luatCua = (tram: number, ap: ApLuat) => LUAT.filter((l) => l.tram === tram && l.ap.includes(ap))

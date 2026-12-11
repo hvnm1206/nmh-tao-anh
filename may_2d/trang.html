@@ -50,7 +50,7 @@ function hop(img) { // khung bao phần có hình (bỏ nền trong suốt) đ�
 gm.wait(Promise.all(D.anh.map(n => new Promise((ok, er) => { const i = new Image(); i.onload = () => { I[n] = i; ok(); }; i.onerror = () => er(new Error(n)); i.src = 'a/' + n + '.png'; })))
   .then(() => { for (const nv of Object.values(D.nv)) for (const b of Object.values(nv)) B[b[0]] = hop(I[b[0]]); }));
 // thẻ quản trị
-$('td').querySelector('b').textContent = D.ten; if (D.td_kt > 3.9) { $('td').style.top = 'auto'; $('td').style.bottom = '60px'; } // có đoạn mở đầu: bong bóng thoại ở trên nên tên truyện xuống dưới
+$('td').querySelector('b').textContent = D.ten; // tên truyện luôn ở trên; 12/12: hiện sau câu móc
 $('bq').textContent = D.bq || ''; if (D.doc) document.body.classList.add('doc'); // bản dọc: chữ do doc_916 vẽ lớn bên ngoài khung cảnh
 const LB = $('lb'), LBc = LB.querySelector('.c'), LBbd = LB.querySelector('.bd'); LB.querySelector('.k').textContent = D.the.khai_niem ? D.the.khai_niem[0].toUpperCase() + D.the.khai_niem.slice(1) : '';
 // Ngôi nhà quản trị: mái (khách hàng, kết quả) – vòng vận hành 5 bước – móng 3 khối; viên gạch của phim này sáng lên
@@ -165,9 +165,30 @@ function hieuUng(ds, s, a) {
     if (h === 'nang') { ctx.fillStyle = 'rgba(255,214,140,' + (.08 + .04 * Math.sin(s * .9)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
     if (h === 'nong') { ctx.fillStyle = 'rgba(255,110,30,' + (.06 + .03 * Math.sin(s * 3)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
     ctx.restore(); } }
+function veMoc(chu, a) {
+  const dd = !!D.doc, W = dd ? 800 : 1500, cx = 960, co = dd ? 64 : 76; ctx.save(); ctx.globalAlpha = a; ctx.font = `900 ${co}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tu = chu.split(/\s+/), dong = []; let d0 = '';
+  for (const w of tu) { const th = d0 ? d0 + ' ' + w : w; if (ctx.measureText(th).width > W && d0) { dong.push(d0); d0 = w; } else d0 = th; } if (d0) dong.push(d0);
+  const lh = co * 1.18, H = dong.length * lh, y0 = dd ? CAT_Y + 60 : 100; // neo trên cùng vùng hình: không che chủ thể ở giữa tranh
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; const bw = Math.min(W, Math.max(...dong.map((x) => ctx.measureText(x).width))) + 70; ctx.beginPath(); ctx.roundRect(cx - bw / 2, y0 - 30, bw, H + 60, 28); ctx.fill();
+  ctx.fillStyle = '#ffe9b8'; dong.forEach((x, k) => ctx.fillText(x, cx, y0 + lh * (k + .5))); ctx.restore();
+}
 function veCanh(c, t, a) {
   ctx.save(); ctx.globalAlpha = a; const s = t - c.bd, p = cl((t - c.bd) / (c.kt - c.bd));
-  if (c.kieu === 'tranh' && D.doc) { // bản dọc: tranh vẽ cho khung ngang, cắt dọc sẽ mất chủ thể → giữ trọn bề ngang tranh trong khung dọc, nền mờ phủ trên dưới
+  const vuong = c.kieu === 'tranh' && I[c.anh].width / I[c.anh].height < 1.2; // 12/12: tranh vẽ khổ VUÔNG (dọc là chính, Reels)
+  if (vuong) { const img = I[c.anh], m = c.may, e = ez(p), reo = (c.hieu_ung || []).includes('reo') ? Math.abs(Math.sin(s * 7)) : 0;
+    const z = (1 + .05 * e) * (1 + .015 * (1 - ez(s / .7))) * (1 + .012 * reo), px = cl(lp(m[2], m[3], e), -1, 1), py = cl(lp(m[4], m[5], e), -1, 1);
+    if (D.doc) { // bản dọc: tranh vuông phủ kín vùng hình (896×900 từ y=CAT_Y) — hình chiếm gần trọn màn hình điện thoại
+      const S = 900 * z, cx = 960, cy = CAT_Y + 450;
+      ctx.save(); ctx.beginPath(); ctx.rect(512, CAT_Y, 896, 1080 - CAT_Y); ctx.clip();
+      ctx.drawImage(img, cx - S / 2 + px * (S - 896) / 2, cy - S / 2 + py * (S - 900) / 2 - 6 * reo, S, S); ctx.restore();
+    } else { // bản ngang: tranh vuông cao trọn khung, hai bên là chính tranh đó làm mờ
+      ctx.save(); ctx.filter = 'blur(30px) brightness(.45)'; phu(img, 1.9, 0, 0); ctx.restore();
+      const S = 1080 * z; ctx.save(); ctx.beginPath(); ctx.rect(420, 0, 1080, 1080); ctx.clip();
+      ctx.drawImage(img, 960 - S / 2 + px * (S - 1080) / 2, 540 - S / 2 + py * (S - 1080) / 2 - 6 * reo, S, S); ctx.restore();
+    }
+  }
+  else if (c.kieu === 'tranh' && D.doc) { // bản dọc: tranh vẽ cho khung ngang, cắt dọc sẽ mất chủ thể → giữ trọn bề ngang tranh trong khung dọc, nền mờ phủ trên dưới
     const img = I[c.anh], m = c.may, e = ez(p), reo = (c.hieu_ung || []).includes('reo') ? Math.abs(Math.sin(s * 7)) : 0;
     ctx.save(); ctx.filter = 'blur(26px) brightness(.5)'; phu(img, 1.25, 0, 0); ctx.restore();
     const BW = 896, BH = BW * img.height / img.width, x0 = 960 - BW / 2, y0 = 540 - BH / 2;
@@ -213,7 +234,9 @@ gm.onFrame(t => {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // Reels: khung đầu phải có hình và tên truyện ngay, không mở bằng màn đen (người xem quyết định lướt trong 1–3 giây)
   ctx.fillStyle = 'rgba(0,0,0,' + cl(0.42 * sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, 1080);
-  $('td').style.opacity = sm(t, .1, .4) * (1 - sm(t, D.td_kt - .5, D.td_kt));
+  // Câu móc (12/12, PC-05): chữ to giữa hình ngay từ khung đầu tiên (Reels tự phát không tiếng; khung đầu cũng là ảnh bìa tự động), tắt dần ở giây ~2,6
+  if (D.moc && t < 3.1) { const a = 1 - sm(t, 2.5, 3.1); veMoc(D.moc, a); }
+  $('td').style.opacity = D.moc_rieng ? sm(t, 3.0, 3.4) * (1 - sm(t, D.td_kt - .5, D.td_kt)) : 0; // câu móc chiếm 3 giây đầu; tên truyện hiện sau (phim cũ không có câu móc: tên truyện chính là câu móc)
   // lời kể: phụ đề dưới; lời nhân vật: bong bóng trên đầu người nói
   const l = D.loi.find(l => t >= l.bd - .1 && t < l.kt + .35);
   $('pd').textContent = l && l.ai === 'ke' ? l.chu : '';
@@ -221,7 +244,7 @@ gm.onFrame(t => {
   if (n && cc._M && t < cc.kt && !(D.doc && D.khong_bong_doc)) {
     const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + ((n._x ?? n.x) - M.cx) * M.z, dsc = cc._doc ? cc._doc.sc[n.id] : 1, hy = 540 + (CY + (n._y || 0) - Math.min(n.h, b.h * 1000 / b.w) * dsc - 50 - M.cy) * M.z;
     bb.classList.toggle('long', !!l.long); bs.textContent = l.chu; const w = bb.offsetWidth, h = bb.offsetHeight;
-    const x = D.doc ? cl(hx - w / 2, KD.l - 12, KD.r + 12 - w) : cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, t < D.td_kt && !D.doc ? 230 : 24, 1080 - h - 40); // tên truyện đang hiện ở trên: bong bóng không đè lên
+    const x = D.doc ? cl(hx - w / 2, KD.l - 12, KD.r + 12 - w) : cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, t < D.td_kt && !D.doc ? 340 : 24, 1080 - h - 40); // câu móc rồi tên truyện đang hiện ở trên: bong bóng không đè lên
     const p = sm(t, l.bd - .1, l.bd + .12), q = 1 - sm(t, l.kt + .15, l.kt + .35);
     bb.style.left = x + 'px'; bb.style.top = y + 'px'; du.style.left = cl(hx - x - 17, 40, w - 74) + 'px';
     bb.style.opacity = p * q; bb.style.transform = 'scale(' + (.6 + .4 * p + (p < 1 ? .06 * Math.sin(p * 3.14) : 0)) + ')';

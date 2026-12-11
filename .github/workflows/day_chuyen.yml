@@ -75,6 +75,8 @@ jobs:
           # Bản dọc 9:16 cho reels — BẮT BUỘC (Chuẩn 1.1 mục 4g; 11/12: lỗi bản dọc là lỗi cả bước, không "vẫn giao")
           python3 may_2d/doc_916.py "/tmp/${{ inputs.thu_muc }}.mp4" /tmp/goc.mp4.thoi_gian.json "/tmp/${{ inputs.thu_muc }}-doc.mp4" 2>&1 | tee -a "$D/log_dung.txt"
           gh release upload phim "/tmp/${{ inputs.thu_muc }}-doc.mp4" --clobber && echo ok > /tmp/co_doc
+          # Ảnh bìa dọc (12/12): khung câu móc của bản dọc — anh chọn làm ảnh bìa Reels thay cho khung tối Facebook tự lấy
+          ffmpeg -loglevel error -y -ss 0.6 -i "/tmp/${{ inputs.thu_muc }}-doc.mp4" -frames:v 1 -q:v 3 "/tmp/${{ inputs.thu_muc }}-bia.jpg" && gh release upload phim "/tmp/${{ inputs.thu_muc }}-bia.jpg" --clobber && echo ok > /tmp/co_bia
           cp /tmp/goc.mp4.kiem.json "$D/kiem_dung.json" 2>/dev/null || true
       - name: Ghi kết quả
         if: always()
@@ -106,6 +108,7 @@ jobs:
           else:
               r.update(phim='https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/' + os.environ['TM'] + '.mp4', thoi_luong=float(os.environ['TL'] or 0))
               if os.path.exists('/tmp/co_doc'): r['phim_doc'] = 'https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/' + os.environ['TM'] + '-doc.mp4'
+              if os.path.exists('/tmp/co_bia'): r['phim_bia'] = 'https://github.com/hvnm1206/nmh-tao-anh/releases/download/phim/' + os.environ['TM'] + '-bia.jpg'
               # Cổng tự kiểm sau dựng (DU-01, DU-02): số liệu đọc từ so_lieu.json; lỗi nào cũng hiện ở C3 và chặn duyệt
               SO = json.load(open('app_day_chuyen/src/du_lieu/so_lieu.json', encoding='utf-8'))
               kiem = []

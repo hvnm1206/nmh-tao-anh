@@ -150,7 +150,7 @@ export type Tap = {
   thu_muc?: string // phim/<thu_muc> trong repo nmh-tao-anh (trạm 4–6)
   gh?: 'tai_san' | 'dung' // việc đang chạy trên GitHub
   tai_san?: { so_anh: number; so_giong: number; run: string; chi_phi_uoc: number; tuong_phan?: { anh: string; nen: string; ti_le: number; dat: boolean }[] }
-  phim?: { url: string; thoi_luong: number; run: string; doc?: string; kiem?: string[]; mep?: string[] } // kiem: lỗi cổng tự kiểm sau dựng (rỗng = đạt)
+  phim?: { url: string; thoi_luong: number; run: string; doc?: string; bia?: string; kiem?: string[]; mep?: string[] } // kiem: lỗi cổng tự kiểm sau dựng (rỗng = đạt)
   chi_phi?: Record<string, number> // USD theo trạm: t12, t3 (đo thật), t45 (ước)
   ma: string
   ten: string

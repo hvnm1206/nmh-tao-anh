@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 const { LUAT, luatLB, luatTR } = await import('../src/du_lieu/luat.ts')
 const SO = (await import('../src/du_lieu/so_lieu.json', { with: { type: 'json' } })).default
 const A = await import('../netlify/lib/ai.mts')
+const vb = (n: number) => Array.from({ length: n }, () => 'chữ').join(' ')
 let ok = 0, sai = 0; const kq = (ten: string, dat: boolean, ct = '') => { dat ? ok++ : sai++; console.log(dat ? 'ĐẠT ' : 'TRƯỢT', ten, ct) }
 
 // 1. Luật nào giám khảo chấm thì người viết phải được dặn
@@ -19,6 +20,10 @@ kq('Lệnh GIÁM KHẢO lời bình chứa nguyên văn mọi luật LB (cham)',
 const maLa = (lenh: string, ds: { ma: string }[], tien: string) => [...new Set(lenh.match(new RegExp(`${tien}-\\d\\d`, 'g')) ?? [])].filter((m) => !ds.some((l) => l.ma === m))
 kq('Giám khảo truyện không nhắc luật ngoài danh sách chấm', !maLa(A.HUONG_DAN_CHAM, luatTR('cham'), 'TR').length, maLa(A.HUONG_DAN_CHAM, luatTR('cham'), 'TR').join(','))
 kq('Giám khảo lời bình không nhắc luật ngoài danh sách chấm', !maLa(A.HUONG_DAN_CHAM_LB, luatLB('cham'), 'LB').length, maLa(A.HUONG_DAN_CHAM_LB, luatLB('cham'), 'LB').join(','))
+const pcThieu = LUAT.filter((l) => l.ma.startsWith('PC-') && l.ap.includes('viet') && ['PC-05', 'PC-06'].includes(l.ma)).filter((l) => !A.HUONG_DAN_PHAN_CANH.includes(`${l.ma}: ${l.noi_dung}`)).map((l) => l.ma)
+kq('Lệnh PHÂN CẢNH chứa nguyên văn luật câu móc (PC-05) và tranh vuông (PC-06)', !pcThieu.length, pcThieu.join(','))
+const pcMa = (moc: string) => A.kiemCauTruc({ loi: [], canh: [], nhan_vat: [], boi_canh: [], moc, the: { nhom: '', tieu_de: '', doan: '', lien_he: '', hoi: '' } } as any).some((x: string) => x.startsWith('PC-05'))
+kq(`Mã kiểm câu móc: ${SO.phim.moc_chu_toi_da} chữ đạt, ${SO.phim.moc_chu_toi_da + 1} chữ trượt, rỗng trượt`, !pcMa(vb(SO.phim.moc_chu_toi_da)) && pcMa(vb(SO.phim.moc_chu_toi_da + 1)) && pcMa(''))
 // 3. Lời bình: 3 việc (Q1) có đủ; không còn nghĩa vụ "đông người / lớn lên" trong phần đọc
 kq('Lời bình có đủ 3 việc (LB-03, LB-04, LB-05)', ['LB-03', 'LB-04', 'LB-05'].every((m) => luatLB('viet').some((l) => l.ma === m) && luatLB('cham').some((l) => l.ma === m)))
 kq('Phần đọc lời bình không còn bắt buộc nói "kinh nghiệm/lớn lên/đông người"', !/đông người, biến động|vỡ trận khi|kinh nghiệm được việc lúc nhỏ/.test(A.HUONG_DAN_LOI_BINH))
@@ -30,7 +35,6 @@ const CU = [/25[–-]60 chữ/, /60[–-]130/, /20[–-]70/, /20[–-]75/, /n < 
 const sot = TEP.flatMap((f) => { const s = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'); return CU.filter((r) => r.test(s)).map((r) => `${f} ${r}`) })
 kq('Không còn ngưỡng/giá/khoảng nghỉ viết cứng ngoài so_lieu.json (và không còn nhạc tổng hợp)', !sot.length, sot.join(' | '))
 // 6. Mã kiểm lời bình dùng đúng ngưỡng so_lieu
-const vb = (n: number) => Array.from({ length: n }, () => 'chữ').join(' ')
 const lb = (n: number) => ({ van_ban: `Muda ${vb(n - 1)}`, hoi: '', khai_niem: 'Muda', ung_dung: '', lien_he: '' })
 const doDai = (n: number) => A.kiemLoiBinh(lb(n)).some((x: string) => x.startsWith('LB-07'))
 kq(`Mã kiểm lời bình: ${SO.loi_binh.chu_toi_da} chữ đạt, ${SO.loi_binh.chu_toi_da + 1} chữ trượt, ${SO.loi_binh.chu_toi_thieu - 1} chữ trượt`, !doDai(SO.loi_binh.chu_toi_da) && doDai(SO.loi_binh.chu_toi_da + 1) && doDai(SO.loi_binh.chu_toi_thieu - 1))

@@ -218,7 +218,7 @@ export async function traLai(ma: string, ghiChu: string) {
 }
 
 // ---------------- Trạm 4–6 (GitHub) ----------------
-export const tenPhim = (url?: string) => url?.match(/\/([\w-]+\.mp4)$/)?.[1]
+export const tenPhim = (url?: string) => url?.match(/\/([\w-]+\.(?:mp4|jpg))$/)?.[1]
 
 // Kết quả GitHub: chỉ áp khi tập đang chờ đúng bước đó
 export function apKetQuaGh(t: Tap, buoc: 'tai_san' | 'dung', k: any): Tap | null {
@@ -237,7 +237,7 @@ export function apKetQuaGh(t: Tap, buoc: 'tai_san' | 'dung', k: any): Tap | null
       lich_su: ls(t, { tu: 4, den: 5, ghi_chu: `Trạm 4–5 xong: vẽ mới ${k.so_anh} ảnh, đọc ${k.so_giong} câu (${k.usd != null ? 'thật ' + k.usd.toFixed(2) : 'ước ' + uoc.toFixed(2)} USD ảnh + giọng). ${kem.length ? `TƯƠNG PHẢN KÉM ở ${kem.length} chỗ (xem C2).` : 'Tương phản đạt.'} Chờ C2.` }) }
   }
   const kiem = (k.kiem ?? []) as string[]
-  return { ...t, gh: undefined, tram: 6, trang_thai: 'cho_duyet', phim: { url: k.phim, thoi_luong: k.thoi_luong ?? 0, run: k.run, doc: k.phim_doc, kiem, mep: k.mep ?? [] } as any,
+  return { ...t, gh: undefined, tram: 6, trang_thai: 'cho_duyet', phim: { url: k.phim, thoi_luong: k.thoi_luong ?? 0, run: k.run, doc: k.phim_doc, bia: k.phim_bia, kiem, mep: k.mep ?? [] } as any,
     lich_su: ls(t, { tu: 6, den: 6, ghi_chu: `Trạm 6 xong: phim ${Math.round(k.thoi_luong ?? 0)} giây. ${kiem.length ? `CỔNG TỰ KIỂM CHƯA ĐẠT: ${kiem.join('; ')}` : 'Cổng tự kiểm đạt.'} Chờ C3.` }) }
 }
 
@@ -251,7 +251,7 @@ export async function dongBoGh(ma: string, goc?: string) {
   const moi = await suaTap(ma, (x) => apKetQuaGh(x, buoc, k))
   if (buoc === 'tai_san' && k?.qua_dai != null) await danhDauQuaDai(ma, t.thu_muc)
   // Phim mới dựng xong: gọi trước một lần để CDN của app giữ sẵn bản dọc (lần anh bấm Lưu là lấy từ CDN, không qua hàm)
-  if (buoc === 'dung' && k?.trang_thai === 'xong' && goc) for (const u of [k.phim_doc, k.phim]) { const ten = tenPhim(u); if (ten) await fetch(`${goc}/xem-phim/${ten}?v=${k.run}`).then((r) => r.arrayBuffer()).catch(() => {}) }
+  if (buoc === 'dung' && k?.trang_thai === 'xong' && goc) for (const u of [k.phim_bia, k.phim_doc, k.phim]) { const ten = tenPhim(u); if (ten) await fetch(`${goc}/xem-phim/${ten}?v=${k.run}`).then((r) => r.arrayBuffer()).catch(() => {}) }
   return { tap: moi, k }
 }
 

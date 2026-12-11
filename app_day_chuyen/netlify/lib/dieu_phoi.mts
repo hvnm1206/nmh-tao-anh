@@ -58,7 +58,7 @@ export async function dieuPhoi(): Promise<BaoCao> {
           if (buoc === 'tai_san' && k.qua_dai != null) await danhDauQuaDai(ma, tm)
           if (moi && !moi.gh) nhat(ma, `Ghi kết quả ${tenTram}`)
           if (k.trang_thai === 'loi') canh(ma, `${tenTram} lỗi: ${String(k.loi ?? '').slice(0, 200)}`)
-          if (buoc === 'dung' && k.trang_thai === 'xong' && goc) for (const u of [k.phim_doc, k.phim]) { const ten = String(u ?? '').match(/\/([\w-]+\.mp4)$/)?.[1]; if (ten) await fetch(`${goc}/xem-phim/${ten}?v=${k.run}`).then((r) => r.arrayBuffer()).catch(() => {}) }
+          if (buoc === 'dung' && k.trang_thai === 'xong' && goc) for (const u of [k.phim_bia, k.phim_doc, k.phim]) { const ten = String(u ?? '').match(/\/([\w-]+\.(?:mp4|jpg))$/)?.[1]; if (ten) await fetch(`${goc}/xem-phim/${ten}?v=${k.run}`).then((r) => r.arrayBuffer()).catch(() => {}) }
         } else if (thay(`gh:${tm}:${buoc}:${k?.run ?? '-'}`) > TREO_GH) {
           await suaTap(ma, (t) => (t.gh === buoc ? { ...t, gh: undefined, lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: t.tram, den: t.tram, ghi_chu: `${tenTram} quá 45 phút chưa xong. Anh bấm chạy lại (ảnh/tiếng đã có không tốn tiền lần hai).` }] } : null))
           canh(ma, `${tenTram} quá 45 phút chưa xong.`)

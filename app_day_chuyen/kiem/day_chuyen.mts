@@ -36,7 +36,7 @@ function traGpt(ten: string, b: any): object {
     const cs = ban.split(/(?<=\.)\s+/).filter(Boolean)
     const loi = cs.map((c, i) => ({ ma: `l${i}`, ai: 'ke', chu: c }))
     const canh = Array.from({ length: Math.ceil(loi.length / 2) }, (_, i) => ({ kieu: 'tranh', loi: loi.slice(i * 2, i * 2 + 2).map((l) => l.ma), nen: '', mo_ta_anh: 'scene', nv_trong_tranh: [], nv: [], hieu_ung: [] }))
-    return { loi, canh, nhan_vat: [], boi_canh: [], the: { nhom: 'LỜI BÌNH', tieu_de: 't', doan: 'd', lien_he: '', hoi: '' } }
+    return { loi, canh, nhan_vat: [], boi_canh: [], moc: 'Củ khoai to nhất nằm dưới chân ai?', the: { nhom: 'LỜI BÌNH', tieu_de: 't', doan: 'd', lien_he: '', hoi: '' } }
   }
   throw new Error('schema lạ ' + ten)
 }

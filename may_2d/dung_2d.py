@@ -169,18 +169,27 @@ if '--khong-doc' not in sys.argv:
     chay('ffmpeg', '-loglevel', 'error', '-y', '-i', OUT + '/hinh_doc.mp4', '-vf', f"sendcmd=f={OUT}/cat_doc.txt,crop={CW}:1080:{(1920 - CW) // 2}:0,scale=1080:1300", '-an',
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', RA + '.canh_doc.mp4')
 
-# Tiếng: các câu đặt đúng giây, nhạc nền tổng hợp -32 LUFS tự hạ khi có lời, tổng -14 LUFS
-chay('ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
-     f"aevalsrc='0.05*sin(2*PI*55*t)*(0.6+0.4*sin(2*PI*0.07*t))+0.035*sin(2*PI*82.4*t)*(0.6+0.4*sin(2*PI*0.05*t+1))+0.025*sin(2*PI*110*t)*(0.5+0.5*sin(2*PI*0.09*t+2))':s=48000:d={tong:.2f}",
-     '-af', f'lowpass=f=900,afade=t=in:d=3,afade=t=out:st={tong - 4:.2f}:d=4', OUT + '/nhac.wav')
+# Tiếng: các câu đặt đúng giây + NHẠC NỀN THẬT (may_2d/nhac/*.ogg, soạn bằng tao_nhac.py: sáo trúc, đàn tranh, mõ — 11/12/2026).
+# Bài nhạc: kich_ban["nhac"] nếu có (nhe | vui | tram), không thì chọn ổn định theo tên thư mục. Lặp cho đủ dài, vào/ra êm.
+# Mức: nhạc -24 LUFS khi không có lời, tự hạ mạnh khi có lời (sidechain), tổng -14 LUFS.
+import hashlib
+_NHAC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nhac')
+_ds_nhac = sorted(f[:-4] for f in os.listdir(_NHAC_DIR) if f.endswith('.ogg')) if os.path.isdir(_NHAC_DIR) else []
+_chon = K.get('nhac') if K.get('nhac') in _ds_nhac else (_ds_nhac[int(hashlib.md5(os.path.basename(os.path.normpath(TAP)).encode()).hexdigest(), 16) % len(_ds_nhac)] if _ds_nhac else None)
+if _chon:
+    print('nhạc nền:', _chon)
+    chay('ffmpeg', '-y', '-loglevel', 'error', '-stream_loop', '-1', '-i', f'{_NHAC_DIR}/{_chon}.ogg', '-t', f'{tong:.2f}',
+         '-af', f'aresample=48000,afade=t=in:d=1.5,afade=t=out:st={max(0, tong - 3):.2f}:d=3', '-ac', '1', OUT + '/nhac.wav')
+else:  # không có tệp nhạc: im lặng (không còn tiếng ù tổng hợp cũ)
+    chay('ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f'anullsrc=r=48000:cl=mono', '-t', f'{tong:.2f}', OUT + '/nhac.wav')
 cau = [(l['ma'], l['bd']) for l in loi] + am_the
 ins, fl = [], []
 for i, (ma, bd) in enumerate(cau):
     ins += ['-i', f'{OUT}/a/{ma}.wav']; fl.append(f'[{i}:a]adelay={int(bd * 1000)}:all=1[v{i}]')
 n = len(cau); ins += ['-i', OUT + '/nhac.wav', '-i', OUT + '/hinh.mp4']
 fl.append(''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad,atrim=0:{tong:.3f},asplit=2[gong][khoa]')
-fl.append(f'[{n}:a]loudnorm=I=-32:TP=-9,aresample=48000[nhac]')
-fl.append('[nhac][khoa]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[nhacg]')
+fl.append(f'[{n}:a]loudnorm=I=-24:TP=-6,aresample=48000[nhac]')
+fl.append('[nhac][khoa]sidechaincompress=threshold=0.015:ratio=10:attack=15:release=600:makeup=1[nhacg]')
 fl.append('[gong][nhacg]amix=inputs=2:normalize=0,alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
 chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', f'{n + 1}:v', '-map', '[out]',
      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{tong:.3f}', '-movflags', '+faststart', RA)

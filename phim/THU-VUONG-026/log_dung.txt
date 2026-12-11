@@ -1,0 +1,8 @@
+giọng ke: Achird gốc 168 Hz → 168 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 134 Hz → 134 Hz (mục tiêu -), cao độ ×1.00
+giọng khi: Puck gốc 156 Hz → 204 Hz (mục tiêu 204), cao độ ×1.31
+KIỂM PHÂN BIỆT GIỌNG: đạt
+tong 39.0s, 5 cảnh, 8 câu
+mép khung: không có
+xong /tmp/goc.mp4
+xong bản dọc /tmp/THU-VUONG-026-doc.mp4 12 khung chữ

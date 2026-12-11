@@ -1,0 +1,19 @@
+{
+ "phong_cach": "Cute chibi cartoon style for viral Vietnamese short comedy clips (original characters, not any existing franchise): thick clean dark outlines, flat bright colours with one soft shade, big heads and small bodies, huge expressive eyes, rosy pink blush on cheeks, exaggerated funny facial expressions with simple comic marks (sweat drops, anger vein, sparkles) when the emotion calls for it. Simple, readable, adorable. Not 3D, not realistic. No text, no letters, no logo, no watermark.",
+ "kho": {
+  "thu_muc": "nha_mit_chibi",
+  "anh": [
+   "mit"
+  ]
+ },
+ "anh": [
+  {
+   "ten": "mit_goc",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "mit",
+   "prompt": "Use the reference ONLY for the chibi art style (thick clean dark outlines, flat colours, big head, huge eyes, rosy blush, teal collar). Redraw the dog MÍT, a male Cardigan Welsh Corgi, with these EXACT markings, which REPLACE the reference's colours: TRICOLOUR BLUE MERLE coat. Body base silver-grey with small dark grey marbling flecks, and ONE LARGE SOLID BLACK SADDLE PATCH across the back and side, plus a black patch on the shoulder and back of the neck. Warm TAN / light-brown points on the cheeks, above the eyes (eyebrow spots), on the outer front legs, thighs and around the hips. Face: a clear WHITE BLAZE stripe from the forehead down the middle to a white muzzle; the rest of the face is tan and dark (darker around the eyes); black nose; warm BROWN eyes. Ears: very large, upright, slightly rounded tips, pink inside, dark brown-black outside. White chest and white front legs/paws with tan streaks. Tail: LONG and bushy, grey merle with a long WHITE TIP, carried up and curved. Legs a little longer and body leaner than a typical chubby corgi. Teal collar with a small gold tag. Pose: standing, three-quarter view facing toward the LEFT, happy open mouth with pink tongue out. Full body, entire figure visible with a small margin. Isolated on a transparent background: no ground, no shadow, no background, no other characters, no text."
+  }
+ ],
+ "giong": []
+}

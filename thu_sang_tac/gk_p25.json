@@ -1,0 +1,105 @@
+{
+ "truyen": {
+  "ten": "Người nông dân gặp nạn",
+  "chu_de": "Hiệu ứng người ngoài cuộc (Bystander effect)",
+  "co_che": "Nhiều người cùng nghe lời cầu cứu, nhưng mỗi người góp một lời khuyên và không ai giúp bằng việc làm. Truyện không nói họ chờ người khác ra tay; lời bình có thể dùng tình huống này để soi vào sự phân tán trách nhiệm: khi lời kêu gọi gửi đến cả nhóm mà không ai được giao đích danh, mỗi người dễ nghĩ người khác sẽ lo. Trong doanh nghiệp, khi có việc cần xử lý ngay, hãy gọi tên người phụ trách bước đầu, nói rõ việc cần làm và xác nhận họ đã nhận việc.",
+  "nguon": "Ivan Krylov, «Крестьянин в беде» (Người nông dân gặp nạn), kể lại từ nguyên văn tiếng Nga trên Wikisource.",
+  "vai": "Người nông dân, kẻ trộm, bạn Karpých, ông thông gia Klimých, hàng xóm Foka, họ hàng và bạn bè.",
+  "ban_chu": "Một đêm thu, kẻ trộm lẻn vào vét sạch kho của người nông dân. Tối còn giàu, sáng dậy anh đã trắng tay.\n\nAnh gọi họ hàng, bạn bè, hàng xóm đến:\n\n— Bà con có cách nào giúp tôi qua cơn này không?\n\nBạn Karpých bảo:\n\n— Ai bảo anh đi khoe mình giàu!\n\nÔng thông gia Klimých dặn:\n\n— Lần sau nhớ dựng kho sát nhà.\n\nHàng xóm Foka gạt đi:\n\n— Xa gần gì! Phải nuôi chó dữ. Chó nhà tôi vừa đẻ, anh cứ sang chọn một con, còn hơn để tôi dìm chúng.\n\nHọ hàng, bè bạn góp cho anh cả nghìn lời khuyên. Còn giúp một tay thì chẳng có lấy một người.",
+  "ly_do_hop_chu_de": "Lời cầu cứu được cả nhóm nghe thấy và ai cũng lên tiếng, nhưng việc cần giúp vẫn không ai làm. Nghịch lý ấy mở đường để chủ doanh nghiệp phân biệt giữa nhiều người biết việc và có người thực sự đứng ra lo việc.",
+  "khai_niem": "nguoi_ngoai_cuoc",
+  "kho_id": "kry-gap-nan",
+  "dung": false,
+  "cham": [
+   {
+    "ma": "TR-01",
+    "dat": true,
+    "bang_chung": "Một đêm thu, kẻ trộm lẻn vào vét sạch kho của người nông dân.",
+    "ly_do": "Bản dự thi khai báo rõ đây là truyện sưu tầm của Ivan Krylov, có nhan đề tiếng Nga và nơi tra cứu."
+   },
+   {
+    "ma": "TR-02",
+    "dat": true,
+    "bang_chung": "Họ hàng, bè bạn góp cho anh cả nghìn lời khuyên. Còn giúp một tay thì chẳng có lấy một người.",
+    "ly_do": "Sự chênh lệch giữa lời khuyên và việc làm có thể soi vào chuyện trách nhiệm trong tổ chức. Bản kể không gán cho các nhân vật ý nghĩ rằng sẽ có người khác lo."
+   },
+   {
+    "ma": "TR-03",
+    "dat": true,
+    "bang_chung": "Tối còn giàu, sáng dậy anh đã trắng tay.\n\nHọ hàng, bè bạn góp cho anh cả nghìn lời khuyên. Còn giúp một tay thì chẳng có lấy một người.",
+    "ly_do": "Bản kể ghi nguồn và nhất quán với tuyến tình tiết được khai báo: mất của, cầu cứu, nhận lời khuyên mà không được giúp. Đánh giá này là sơ bộ vì hồ sơ không kèm nguyên văn tiếng Nga để đối chiếu từng tình tiết và cách kết."
+   },
+   {
+    "ma": "TR-04",
+    "dat": true,
+    "bang_chung": "Anh gọi họ hàng, bạn bè, hàng xóm đến:\n\n— Bà con có cách nào giúp tôi qua cơn này không?",
+    "ly_do": "Chuyện dùng chất liệu đời sống, giữ các vai người như khai báo. Mất của dẫn đến cầu cứu, rồi sự lệch nhau giữa điều anh cần và điều bà con đáp làm nảy sinh xung đột."
+   },
+   {
+    "ma": "TR-05",
+    "dat": true,
+    "bang_chung": "— Lần sau nhớ dựng kho sát nhà.",
+    "ly_do": "Đây là lời dặn đề phòng trộm trong hoàn cảnh cụ thể, không phải lời giảng hay thuật ngữ quản trị."
+   },
+   {
+    "ma": "TR-06",
+    "dat": true,
+    "bang_chung": "Tối còn giàu, sáng dậy anh đã trắng tay.",
+    "ly_do": "Câu kể mộc mạc, có nhịp và đưa chuyện đi thẳng tới hậu quả. Bản kể không sa vào tả cảnh hay chêm lời răn."
+   },
+   {
+    "ma": "TR-07",
+    "dat": true,
+    "bang_chung": "Họ hàng, bè bạn góp cho anh cả nghìn lời khuyên. Còn giúp một tay thì chẳng có lấy một người.",
+    "ly_do": "Mạch mất trộm, cầu cứu, nhận lời khuyên rồi không được giúp rất dễ theo dõi; kết nói rõ kết quả của lời cầu cứu. Độ dài 119 chữ nằm trong khoảng quy định."
+   },
+   {
+    "ma": "TR-08",
+    "dat": true,
+    "bang_chung": "Chó nhà tôi vừa đẻ, anh cứ sang chọn một con, còn hơn để tôi dìm chúng.",
+    "ly_do": "Foka có nét riêng: lời mời vừa có vẻ giúp người, vừa tiện giải quyết việc nhà mình. Truyện để lời nói tự bộc lộ nhân vật, không phán xét thay người đọc."
+   },
+   {
+    "ma": "TR-09",
+    "dat": true,
+    "bang_chung": "Họ hàng, bè bạn góp cho anh cả nghìn lời khuyên. Còn giúp một tay thì chẳng có lấy một người.",
+    "ly_do": "Cái chua của câu chuyện vẫn rõ khi bỏ lời bình: lời qua tiếng lại rất rôm rả mà cảnh ngộ người cầu cứu chẳng đổi. Truyện không khóa người đọc vào một cách giải thích vì sao bà con không giúp."
+   },
+   {
+    "ma": "TR-11",
+    "dat": true,
+    "bang_chung": "Bạn Karpých bảo:\n\n— Ai bảo anh đi khoe mình giàu!\n\nÔng thông gia Klimých dặn:\n\n— Lần sau nhớ dựng kho sát nhà.",
+    "ly_do": "Tên và vai giúp phân biệt người nói; một người trách việc đã qua, một người dặn chuyện lần sau. Cả hai lời đáp đều làm rõ khoảng cách với lời cầu cứu trước mắt."
+   },
+   {
+    "ma": "TR-10",
+    "dat": true,
+    "bang_chung": "Anh gọi họ hàng, bạn bè, hàng xóm đến:\n\n— Bà con có cách nào giúp tôi qua cơn này không?\n\nHọ hàng, bè bạn góp cho anh cả nghìn lời khuyên. Còn giúp một tay thì chẳng có lấy một người.",
+    "ly_do": "Lời cầu cứu hướng tới cả nhóm, nhiều người đáp nhưng không ai thực sự ra tay: tình huống đủ rõ để lời bình liên hệ với hiệu ứng người ngoài cuộc. Sự phân tán trách nhiệm là một cách lý giải, không phải động cơ đã được truyện xác nhận."
+   }
+  ],
+  "diem_hay": 8,
+  "nhan_xet_hay": "Bản kể gọn, có nhịp dân dã: Karpých trách, Klimých dặn, Foka gạt lời rồi mời sang bắt chó. Hai câu cuối đặt «cả nghìn lời khuyên» cạnh «chẳng có lấy một người», có cái chua của truyện mẫu, dù sức nặng của đoạn kết nằm ở lời tổng kết hơn là ở một hành động cuối.",
+  "ket_luan": "dat",
+  "nhan_xet": "Bản kể gọn, kết rõ và cho thấy đúng trọng tâm: nhiều lời khuyên, không một việc giúp qua cơn nạn. Đạt trên hồ sơ hiện có; riêng độ trung thành với nguyên tác cần xác nhận bằng bản tiếng Nga.",
+  "so_chu": 119,
+  "lan": 1,
+  "chi_phi_usd": 0.040875999999999996,
+  "mo_hinh": "gpt-6.2-sol",
+  "luc": "2026-12-11T13:01"
+ },
+ "dung": {
+  "van_ban": "Việc càng nhiều người cùng thấy, càng dễ có chuyện ai cũng góp lời mà chẳng ai ra tay. Đó là hiệu ứng người ngoài cuộc: mỗi người dễ nghĩ sẽ có người khác lo. Trong làm việc nhóm, chỗ hở ấy càng lộ khi đội ngũ lớn lên và việc chung nhiều thêm.",
+  "hoi": "",
+  "khai_niem": "hiệu ứng người ngoài cuộc",
+  "ung_dung": "Khi một vấn đề được nêu trong cuộc họp hoặc nhóm chat, đừng dừng ở chỗ mọi người đã góp ý. Với việc cần xử lý, chốt ngay một người nhận bước đầu tiên, nói rõ bước đó là gì và khi nào cần báo lại. Người được gọi tên xác nhận mình nhận việc hoặc nói ngay nếu không thể nhận. Với những việc hay lặp lại, thống nhất trước ai là đầu mối để lần sau cả nhóm không phải đợi xem ai sẽ lên tiếng.",
+  "lien_he": "Liên hệ quản trị: hiệu ứng người ngoài cuộc · vấn đề của làm việc nhóm (mục tiêu chung, vai trò riêng, hợp lực) — Bystander effect (John Darley, Bibb Latané)"
+ },
+ "sai": {
+  "van_ban": "Việc càng nhiều người cùng thấy, càng dễ có chuyện ai cũng góp lời mà chẳng ai ra tay. Đó là hiệu ứng người ngoài cuộc, một vấn đề của làm việc nhóm: trong truyện, ông thông gia Klimých đã định bắt kẻ trộm nhưng sợ hàng xóm cười nên thôi, còn Foka thì tự tay dựng lại kho cho người nông dân.",
+  "hoi": "",
+  "khai_niem": "hiệu ứng người ngoài cuộc",
+  "ung_dung": "Khi một vấn đề được nêu trong cuộc họp hoặc nhóm chat, đừng dừng ở chỗ mọi người đã góp ý. Với việc cần xử lý, chốt ngay một người nhận bước đầu tiên, nói rõ bước đó là gì và khi nào cần báo lại. Người được gọi tên xác nhận mình nhận việc hoặc nói ngay nếu không thể nhận. Với những việc hay lặp lại, thống nhất trước ai là đầu mối để lần sau cả nhóm không phải đợi xem ai sẽ lên tiếng.",
+  "lien_he": "Liên hệ quản trị: hiệu ứng người ngoài cuộc · vấn đề của làm việc nhóm (mục tiêu chung, vai trò riêng, hợp lực) — Bystander effect (John Darley, Bibb Latané)"
+ }
+}

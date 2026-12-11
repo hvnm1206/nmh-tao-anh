@@ -1,0 +1,22 @@
+{
+ "ghi_chu": "Thử 'Mảng phẳng trầm + điểm son' (anh Hải 11/12 08:27: đối tượng quản lý, chủ DN; xem để suy ngẫm, làm tài liệu giảng dạy; không đặc tả, không màu mè).",
+ "phong_cach": "Modern minimalist flat illustration with no outlines: simple solid shapes in a calm muted palette (charcoal, warm grey, stone beige, soft sage) on an off-white ground, subtle paper grain, clean geometric simplification, the accent color is vermilion red. Audience: managers and business owners; the image is a quiet, thoughtful illustration also used as a teaching slide. MINIMAL: show only what the story needs, generous empty space (at least half the frame calm and empty), no decorative clutter, no crowds, no background detail beyond a single simple horizon or ground line. Exactly ONE accent color, used only on the story's key object; everything else in the restrained palette. Animals are real animals of their species in natural posture, no clothes, with a subtle readable expression. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "anh": [
+  {
+   "ten": "trau",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: an adult Vietnamese water buffalo with wide crescent horns, side view facing RIGHT, standing naturally on four legs, calm steady expression. Isolated, no ground, no background."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "trau"
+   ],
+   "prompt": "Single full-frame illustration, one continuous scene. Wide calm empty space. A thin ground line runs across the lower third. The buffalo from the reference, facing right, pulls a small two-wheeled wooden cart loaded with pumpkins along the line; the ropes over the load hang loose. One pumpkin at the back is tipping off the edge of the cart — that single pumpkin is the only vermilion red thing in the image; the other pumpkins are in the muted palette. Nothing else in the scene. Same character design as the reference."
+  }
+ ],
+ "giong": []
+}

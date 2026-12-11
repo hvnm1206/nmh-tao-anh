@@ -1,0 +1,185 @@
+{
+ "ghi_chu": "Phim thử phong cách hình khối, màu trầm (anh Hải 11/12 08:53: 'Thử đi. Màu trầm ok hơn'). Truyện 'Hai xe bí' (sáng tác, anh duyệt 10/12).",
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette only: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white; pumpkins are a muted burnt orange. Each scene has ONE muted solid background color and only the few props the story needs, on a simple ground plane. Meaning comes from body language and action. Animals are their real species, no clothes. Harness: a simple wooden yoke rests on the neck behind the head, two wooden shafts run back to the cart; nothing in the mouth. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "anh": [
+  {
+   "ten": "trau_xe",
+   "size": "1536x1024",
+   "background": "transparent",
+   "prompt": "Full body character with its cart: a Vietnamese water buffalo whose whole body is one huge heavy rounded block in slate grey, enormous sweeping crescent horns in stone beige much wider than its body, small head, small dot eyes, four short stubby legs, thin tufted tail, pulling a small two-wheeled wooden cart piled high with round burnt-orange pumpkins held by ropes. Side view, buffalo facing RIGHT at the front, cart behind on the left. Calm steady expression. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bo_xe",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": [
+    "trau_xe"
+   ],
+   "prompt": "Full body character with its cart, SAME art style, scale and cart design as the reference: a Vietnamese yellow cow whose body is one long lean low rectangle in warm ochre with high bony hips, thin long legs, small short horns, big droopy ears, small dot eyes, long thin tufted tail, pulling a small two-wheeled wooden cart piled high with round burnt-orange pumpkins held by ropes. Side view, cow facing RIGHT at the front, cart behind on the left. Relaxed careless half-closed eyes. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "trau_lo",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": [
+    "trau_xe"
+   ],
+   "prompt": "The SAME buffalo and cart from the reference: identical shape, colors, horns, cart, size and position. Change ONLY the expression: brows knitted, concerned eyes, mouth slightly open as if speaking seriously. Isolated, no background."
+  },
+  {
+   "ten": "bo_ke",
+   "size": "1536x1024",
+   "background": "transparent",
+   "tu": [
+    "bo_xe"
+   ],
+   "prompt": "The SAME cow and cart from the reference: identical shape, colors, horns, cart, size and position. Change ONLY the expression: lazy smug half-closed eyes, one brow raised, mouth slightly open as if saying something dismissive. Isolated, no background."
+  },
+  {
+   "ten": "nen_doc",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background only, no characters, no carts: solid muted dusty-sage background; a simple flat dirt road starts level in the lower third and slopes gently down toward the right; one small raised bump across the road on the left; a few minimal flat grass tufts. Calm and empty."
+  },
+  {
+   "ten": "c_buoc",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "trau_xe",
+    "bo_xe"
+   ],
+   "prompt": "Single full-frame scene on a solid muted stone-beige background with a simple road sloping down to the right. In the foreground left, the buffalo from the reference has stopped beside its cart and is pulling a new rope tight over the pumpkins with its horns, focused. Further down the slope on the right, the cow from the reference keeps walking away with its cart, ropes visibly slack, not looking back. Same character designs as the references."
+  },
+  {
+   "ten": "c_bung",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "bo_xe"
+   ],
+   "prompt": "Single full-frame scene on a solid muted slate-blue-grey background. A bumpy downhill road with two potholes ends at the edge of a ravine on the right. The cow from the reference stands frozen beside its cart, eyes wide, watching: the rope has snapped and burnt-orange pumpkins are bouncing and rolling off the road down into the ravine. The cart is almost empty. Same character design as the reference."
+  },
+  {
+   "ten": "c_ve",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "trau_xe"
+   ],
+   "prompt": "Single full-frame scene on a solid muted faded-terracotta background. A few simple flat village house shapes with tiled roofs and a bamboo clump on the right. The buffalo from the reference, facing right, calmly arrives pulling its cart still fully loaded with burnt-orange pumpkins, ropes tight. Quiet satisfied expression. Same character design as the reference."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Trâu và Bò mỗi đứa kéo một xe bí xuống dốc.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Mới qua cái gờ đầu dốc, dây buộc bí trên cả hai xe đã chùng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Trâu bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "trau",
+   "text": "Dưới kia còn lắm ổ gà. Dây mà bung thì cả xe bí lăn xuống khe.",
+   "google": {
+    "giong": "Charon",
+    "toc_do": 0.92,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Trâu dừng lại buộc thêm dây.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Bò bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "bo",
+   "text": "Tuột hẳn rồi tính.",
+   "google": {
+    "giong": "Puck",
+    "toc_do": 1.05,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Qua hai ổ gà, dây xe Bò bung.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Bò đứng nhìn bí lăn xuống khe.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Còn Trâu kéo nguyên xe bí về làng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Rủi ro rẻ nhất là lúc nó mới chớm. Dây chùng là dấu hiệu sớm. Quản trị rủi ro là thấy dấu hiệu thì xử lý ngay, khi cái giá còn chỉ là vài vòng dây, chứ không đợi đến lúc mất cả xe hàng.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

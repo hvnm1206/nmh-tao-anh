@@ -1,0 +1,297 @@
+{
+ "ten": "Hai xe bí",
+ "toc_do": 1,
+ "nv": {
+  "trau": {
+   "thuong": [
+    "trau_xe",
+    null,
+    null
+   ],
+   "lo": [
+    "trau_lo",
+    null,
+    null
+   ]
+  },
+  "bo": {
+   "thuong": [
+    "bo_xe",
+    null,
+    null
+   ],
+   "ke": [
+    "bo_ke",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Trâu và Bò mỗi đứa kéo một xe bí xuống dốc."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Mới qua cái gờ đầu dốc, dây buộc bí trên cả hai xe đã chùng."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Trâu bảo:"
+  },
+  "l04": {
+   "ai": "trau",
+   "chu": "Dưới kia còn lắm ổ gà. Dây mà bung thì cả xe bí lăn xuống khe."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Trâu dừng lại buộc thêm dây."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Bò bảo:"
+  },
+  "l07": {
+   "ai": "bo",
+   "chu": "Tuột hẳn rồi tính."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Qua hai ổ gà, dây xe Bò bung."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Bò đứng nhìn bí lăn xuống khe."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Còn Trâu kéo nguyên xe bí về làng."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "nen_doc",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 560,
+     "h": 430,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "vao_trai",
+       "tre": 0
+      }
+     ],
+     "nhin": "phai"
+    },
+    {
+     "id": "trau",
+     "x": 1330,
+     "h": 470,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "vao_trai",
+       "tre": 0.5
+      },
+      {
+       "luc": "l02",
+       "kieu": "giat_minh",
+       "tre": 1.6
+      }
+     ],
+     "nhin": "phai"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "nen_doc",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 560,
+     "h": 430,
+     "huong": "phai",
+     "nhin": "phai"
+    },
+    {
+     "id": "trau",
+     "x": 1330,
+     "h": 470,
+     "huong": "phai",
+     "bieu": "lo",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "gat_dau",
+       "tre": 1.8
+      }
+     ],
+     "nhin": "phai"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_buoc",
+   "loi": [
+    "l05"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    -0.1,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "nen_doc",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "bo",
+     "x": 700,
+     "h": 430,
+     "huong": "phai",
+     "bieu": "ke",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "lac_dau",
+       "tre": 0.1
+      },
+      {
+       "luc": "l07",
+       "kieu": "ra_phai",
+       "tre": 1.3
+      }
+     ],
+     "nhin": "phai"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_bung",
+   "loi": [
+    "l08",
+    "l09"
+   ],
+   "may": [
+    1.05,
+    1.15,
+    0.2,
+    0.5,
+    0,
+    0.2
+   ],
+   "hieu_ung": [
+    "reo"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c_ve",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1.12,
+    1,
+    0.3,
+    0,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Rủi ro rẻ nhất là lúc nó mới chớm.",
+  "doan": "Dây chùng là dấu hiệu sớm. Quản trị rủi ro là thấy dấu hiệu thì xử lý ngay, khi cái giá còn chỉ là vài vòng dây, chứ không đợi đến lúc mất cả xe hàng.",
+  "lien_he": "Liên hệ quản trị: quản trị rủi ro — Risk management (ISO 31000)",
+  "hoi": "",
+  "khai_niem": "quản trị rủi ro",
+  "ban_do": {
+   "vi": "V4",
+   "nhan": "Vòng V4 · Kiểm soát kết quả",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

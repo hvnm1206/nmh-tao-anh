@@ -1,0 +1,357 @@
+{
+ "ten": "Người nông dân gặp nạn",
+ "toc_do": 1,
+ "nv": {
+  "nong_dan": {
+   "thuong": [
+    "nong_dan",
+    null,
+    null
+   ],
+   "lo_lang": [
+    "nong_dan_lo_lang",
+    null,
+    null
+   ]
+  },
+  "karpych": {
+   "thuong": [
+    "karpych",
+    null,
+    null
+   ]
+  },
+  "klimych": {
+   "thuong": [
+    "klimych",
+    null,
+    null
+   ]
+  },
+  "foka": {
+   "thuong": [
+    "foka",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Một đêm thu, kẻ trộm lẻn vào vét sạch kho của người nông dân."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Tối còn giàu, sáng dậy anh đã trắng tay."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Anh gọi họ hàng, bạn bè, hàng xóm đến:"
+  },
+  "l04": {
+   "ai": "nong_dan",
+   "chu": "Bà con có cách nào giúp tôi qua cơn này không?"
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Bạn Karpých bảo:"
+  },
+  "l06": {
+   "ai": "karpych",
+   "chu": "Ai bảo anh đi khoe mình giàu!"
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Ông thông gia Klimých dặn:"
+  },
+  "l08": {
+   "ai": "klimych",
+   "chu": "Lần sau nhớ dựng kho sát nhà."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Hàng xóm Foka gạt đi:"
+  },
+  "l10": {
+   "ai": "foka",
+   "chu": "Xa gần gì! Phải nuôi chó dữ."
+  },
+  "l11": {
+   "ai": "foka",
+   "chu": "Chó nhà tôi vừa đẻ, anh cứ sang chọn một con, còn hơn để tôi dìm chúng."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Họ hàng, bè bạn góp cho anh cả nghìn lời khuyên."
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Còn giúp một tay thì chẳng có lấy một người."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "la_vang"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l02"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_o_liu",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "nv": [
+    {
+     "id": "nong_dan",
+     "x": 460,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "buoc_toi",
+       "tre": 0.2
+      }
+     ],
+     "bieu": "lo_lang"
+    },
+    {
+     "id": "karpych",
+     "x": 1000,
+     "h": 480,
+     "huong": "trai",
+     "dong": []
+    },
+    {
+     "id": "klimych",
+     "x": 1290,
+     "h": 700,
+     "huong": "trai",
+     "dong": []
+    },
+    {
+     "id": "foka",
+     "x": 1560,
+     "h": 600,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_cham",
+   "loi": [
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "nong_dan",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "lo_lang"
+    },
+    {
+     "id": "karpych",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "lac_dau",
+       "tre": 0.1
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_o_liu",
+   "loi": [
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "nong_dan",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "lo_lang"
+    },
+    {
+     "id": "klimych",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "gat_dau",
+       "tre": 0.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_cham",
+   "loi": [
+    "l09",
+    "l10",
+    "l11"
+   ],
+   "nv": [
+    {
+     "id": "nong_dan",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [],
+     "bieu": "lo_lang"
+    },
+    {
+     "id": "foka",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "lac_dau",
+       "tre": 0.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l12",
+    "l13"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "la_vang"
+   ]
+  }
+ ],
+ "mo_dau": {
+  "loi": "l06"
+ },
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Việc chung có thể được nhiều người bàn mà vẫn chẳng ai ra tay.",
+  "doan": "Đó là một biểu hiện của hiệu ứng người ngoài cuộc: lời nhờ gửi cả nhóm, mỗi người dễ nghĩ người khác sẽ lo. Lúc ít người còn dễ xoay xở; đội ngũ càng đông, làm việc nhóm càng cần rõ ai đứng ra xử lý.",
+  "lien_he": "Liên hệ quản trị: hiệu ứng người ngoài cuộc · vấn đề của làm việc nhóm (mục tiêu chung, vai trò riêng, hợp lực) — Bystander effect (John Darley, Bibb Latané)",
+  "hoi": "",
+  "khai_niem": "hiệu ứng người ngoài cuộc",
+  "ban_do": {
+   "vi": "A",
+   "nhan": "Móng A · Tổ chức và đội ngũ",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "làm việc nhóm"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

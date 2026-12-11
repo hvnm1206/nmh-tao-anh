@@ -1,0 +1,220 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. Harness for draft animals: a simple wooden yoke on the neck behind the head, wooden shafts back to the cart, nothing in the mouth. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "nong_dan",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult Russian farmer standing in a three-quarter view facing screen right. His dominant shape is a long, slightly tapered block formed by a pale oatmeal linen tunic. Simple short legs, muted clay trousers, light gray felt boots, dot eyes and a soft rounded hairline. Plain nineteenth-century Russian peasant clothing, clearly lighter than the dark backdrop., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nong_dan_lo_lang",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "nong_dan",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: lo_lang. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "karpych",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult Russian villager standing in a three-quarter view facing screen left. His dominant shape is a narrow wedge formed by a light flax tunic, broadest at one raised shoulder and tapering toward the waist. A pointed nose and straight fringe sharpen the silhouette. Simple short legs, stone-beige trousers, felt boots and dot eyes. Plain nineteenth-century Russian peasant clothing, clearly lighter than the dark backdrop., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "klimych",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One middle-aged Russian villager standing in a three-quarter view facing screen left. His dominant shape is a broad rounded barrel formed by a light stone-gray wool coat, with a close-cropped pale ash beard marking his square jaw. Simple short legs, plain felt boots and dot eyes. Plain nineteenth-century Russian peasant clothing, clearly lighter than the dark backdrop., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "foka",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult Russian villager standing in a three-quarter view facing screen left. His dominant shape is a squat trapezoid formed by a pale sage belted tunic, wide at the hem. A broad nose and a short straw-colored mustache mark the face. Simple short legs, sand-colored trousers, felt boots and dot eyes. Plain nineteenth-century Russian peasant clothing, clearly lighter than the dark backdrop., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "san_o_liu",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Solid deep dark olive-green background for a quiet autumn morning in a nineteenth-century Russian farmyard. The open timber granary sits left of center in the background, with its pale weathered sill visible. A flattened golden-ochre grain sack lies at the sill, the brightest and warmest object. Diffuse morning light, simple packed earth and a clear stretch of ground across the lower center for the cast. Keep the key props well away from the edges. No people, no lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "san_cham",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Solid deep dark indigo-slate background for the same nineteenth-century Russian farmyard in cool morning shade. Keep the open timber granary left of center in the background and the flattened golden-ochre grain sack at its sill as the warmest and brightest object. The pale sill catches a small edge of daylight. Keep the key props well away from the edges and leave the lower center of the bare yard open for the cast. No people, no lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame autumn night scene at a timber granary in a nineteenth-century Russian village, against a solid deep dark indigo-slate background. Within the central area, well clear of every edge, a lone thief in a pale stone-gray peasant coat slips through the open doorway with a bulging sack in muted flax. A flattened, empty golden-ochre grain sack lies inside the threshold, the warmest and brightest object. A narrow stroke of cool moonlight outlines the thief and the plain timber sill. Bare packed earth, bold geometric masses, no lettering."
+  },
+  {
+   "ten": "c02",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame view from the yard into a stripped timber granary in a nineteenth-century Russian village at autumn dawn. Solid deep dark slate-teal background. Center the open doorway well inside the frame; soft dawn light exposes the pale board floor and bare shelf. A single flattened golden-ochre grain sack at the threshold catches the light, warmer and brighter than everything else. No people, no lettering, no decoration."
+  },
+  {
+   "ten": "c07",
+   "size": "1536x1024",
+   "background": "opaque",
+   "tu": [
+    "nong_dan",
+    "karpych",
+    "klimych",
+    "foka"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen). One full-frame autumn scene in a nineteenth-century Russian farmyard against a solid deep dark rust-brown background. Keep the whole composition within the middle of the frame, clear of all four edges. At center-left in the foreground, the farmer in pale oatmeal linen faces screen right beside his open timber granary. The flattened golden-ochre grain sack at the sill is the brightest and warmest object. Across a strip of bare ground at center-right, Karpých in pale flax, Klimých in light stone gray and Foka in pale sage face the farmer; their hands stay by their own bodies, and no one crosses the gap. Soft overcast light, simple geometric shapes, no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Một đêm thu, kẻ trộm lẻn vào vét sạch kho của người nông dân.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Tối còn giàu, sáng dậy anh đã trắng tay.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Anh gọi họ hàng, bạn bè, hàng xóm đến:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "nong_dan",
+   "text": "Bà con có cách nào giúp tôi qua cơn này không?",
+   "google": {
+    "giong": "Umbriel",
+    "cao_do": 1.02,
+    "toc_do": 0.98,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Bạn Karpých bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "karpych",
+   "text": "Ai bảo anh đi khoe mình giàu!",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.2,
+    "toc_do": 0.83,
+    "hz": 214
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Ông thông gia Klimých dặn:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "klimych",
+   "text": "Lần sau nhớ dựng kho sát nhà.",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 0.9,
+    "toc_do": 1.11,
+    "hz": 115
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Hàng xóm Foka gạt đi:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "foka",
+   "text": "Xa gần gì! Phải nuôi chó dữ.",
+   "google": {
+    "giong": "Puck",
+    "cao_do": 1.4,
+    "toc_do": 0.71,
+    "hz": 281
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "foka",
+   "text": "Chó nhà tôi vừa đẻ, anh cứ sang chọn một con, còn hơn để tôi dìm chúng.",
+   "google": {
+    "giong": "Puck",
+    "cao_do": 1.4,
+    "toc_do": 0.71,
+    "hz": 281
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Họ hàng, bè bạn góp cho anh cả nghìn lời khuyên.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Còn giúp một tay thì chẳng có lấy một người.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Việc chung có thể được nhiều người bàn mà vẫn chẳng ai ra tay. Đó là một biểu hiện của hiệu ứng người ngoài cuộc: lời nhờ gửi cả nhóm, mỗi người dễ nghĩ người khác sẽ lo. Lúc ít người còn dễ xoay xở; đội ngũ càng đông, làm việc nhóm càng cần rõ ai đứng ra xử lý.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

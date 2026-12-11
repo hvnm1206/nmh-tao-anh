@@ -1,0 +1,56 @@
+[
+ {
+  "loai": "anh",
+  "ten": "trau",
+  "giay": 16.971,
+  "usage": {
+   "input_tokens": 204,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 204
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1653
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c01",
+  "giay": 19.965,
+  "usage": {
+   "input_tokens": 1243,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 219
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 2375
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c02",
+  "giay": 20.474,
+  "usage": {
+   "input_tokens": 2784,
+   "input_tokens_details": {
+    "image_tokens": 2560,
+    "text_tokens": 224
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 3916
+  }
+ }
+]

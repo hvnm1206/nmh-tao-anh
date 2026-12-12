@@ -27,7 +27,7 @@ body.doc #bb{max-width:820px}
 #the.co_doan .h{top:520px}
 #the .l{position:absolute;left:140px;bottom:90px;font-size:26px;font-weight:800;letter-spacing:.2em;color:#8a7a63}
 #nh{position:absolute;left:44px;top:34px;font:800 24px Inter,sans-serif;color:#fff;text-shadow:0 2px 6px #000;opacity:.8;letter-spacing:.12em}
-body.doc #pd,body.doc #td,body.doc #nh,body.doc #bq,body.doc #lb .n,body.doc #lb .k,body.doc #lb .c{display:none!important}
+body.doc #pd,body.doc #td,body.doc #nh,body.doc #bq,body.doc #the,body.doc #lb .n,body.doc #lb .k,body.doc #lb .c{display:none!important}
 body.doc #lb .bd{left:660px;top:250px;transform:scale(1.12);transform-origin:50% 0}
 #bq{position:absolute;right:40px;top:32px;font:600 20px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.38);padding:4px 12px;border-radius:6px;opacity:.85}</style></head>
 <body><main><section data-duration="__TONG__"></section></main><canvas id="cv" width="1920" height="1080"></canvas>
@@ -247,7 +247,7 @@ gm.onFrame(t => {
   const l = D.loi.find(l => t >= l.bd - .1 && t < l.kt + .35);
   $('pd').textContent = l && l.ai === 'ke' ? l.chu : '';
   const cc = l && D.canh[l.canh], n = cc && cc.nv && cc.nv.find(n => n.id === l.ai);
-  if (n && cc._M && t < cc.kt && !(D.doc && D.khong_bong_doc)) {
+  if (n && cc._M && t < cc.kt && !D.doc) {  // 13/12: bản dọc KHÔNG BAO GIỜ có bong bóng (phụ đề đã nằm trong vùng an toàn; bong bóng không được đo vùng an toàn)
     const M = cc._M, b = B[D.nv[n.id][bieu(cc, n, t)][0]], hx = 960 + ((n._x ?? n.x) - M.cx) * M.z, dsc = cc._doc ? cc._doc.sc[n.id] : 1, hy = 540 + (CY + (n._y || 0) - Math.min(n.h, b.h * 1000 / b.w) * dsc - 50 - M.cy) * M.z;
     bb.classList.toggle('long', !!l.long); bs.textContent = l.chu; const w = bb.offsetWidth, h = bb.offsetHeight;
     const x = D.doc ? cl(hx - w / 2, KD.l - 12, KD.r + 12 - w) : cl(hx - w / 2, 30, 1890 - w), y = cl(hy - h - 26, t < D.td_kt && !D.doc ? 340 : 24, 1080 - h - 40); // câu móc rồi tên truyện đang hiện ở trên: bong bóng không đè lên

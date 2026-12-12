@@ -2,9 +2,12 @@
 // duyet=true chỉ khi anh Hải đã duyệt dòng đó trong chat. Hạt nhân anh duyệt/sửa trong app nằm ở Blobs "sang_tac" (đè lên bảng này).
 // tranh_nham: id khái niệm (giám khảo đọc mô tả trong khai_niem.ts) hoặc một dòng chữ thường.
 export type Dong = { kn: string; hat_nhan: string; hop: 'de' | 'vua' | 'kho'; tranh_nham: string[]; duyet: boolean }
-export const NGAY_DUYET = '10/12/2026 10:26 — anh Hải: "Đồng ý" (3 dòng thử: cua_so_vo, pygmalion, chi_phi_chim). 22 dòng còn lại CHƯA duyệt.'
+export const NGAY_DUYET = '13/12/2026 00:22 — anh Hải: "Chọn" (khong_the_bac_bo, động cơ B, HT-001). 10/12/2026 10:26 — anh Hải: "Đồng ý" (3 dòng thử: cua_so_vo, pygmalion, chi_phi_chim). 22 dòng còn lại CHƯA duyệt.'
 
 export const HAT_NHAN: Dong[] = [
+  // Động cơ B — từ hiện tượng HT-001 (src/du_lieu/hien_tuong.ts).
+  { kn: 'khong_the_bac_bo', hop: 'vua', tranh_nham: ['thien_kien_song_sot', 'xac_nhan', 'Kẻ lừa đảo bị vạch mặt, tham thì thâm (bài học trừng phạt chung chung)'], duyet: true, hat_nhan: 'Kẻ bán bí quyết luôn có sẵn lời giải thích: ai thành công là nhờ bí quyết, ai thất bại là vì chưa đủ quyết tâm và phải học thêm; một lời hứa không bao giờ có thể sai thì cũng không bao giờ được kiểm chứng.' },
+  { kn: 'thien_kien_song_sot', hop: 'vua', tranh_nham: ['xac_nhan', 'Tham lam, muốn làm giàu nhanh nói chung', 'Kẻ lừa đảo bị vạch mặt'], duyet: false, hat_nhan: 'Cả bầy chỉ nhìn thấy những kẻ làm theo một cách rồi thành công được đem ra khoe, không ai thấy những kẻ làm y hệt mà thất bại đã lặng lẽ biến mất; vì thế cả bầy tin cách ấy chắc chắn dẫn tới thành công.' },
   { kn: 'noi_quy_y_thuc', hop: 'de', tranh_nham: ['thuyet_xy'], duyet: false, hat_nhan: 'Lệnh cấm chỉ giữ được khi có kẻ canh; chỉ khi mỗi con tự hiểu vì sao phải giữ thì lúc vắng kẻ canh mới không ai phạm.' },
   { kn: 'pdca', hop: 'vua', tranh_nham: ['bon_buoc_cai_tien'], duyet: false, hat_nhan: 'Làm một lần rồi thôi, không xem lại kết quả để sửa cách làm, thì lần sau hỏng đúng chỗ cũ; kẻ biết làm – xem – sửa – làm lại thì mỗi lần một khá hơn.' },
   { kn: 'bon_buoc_cai_tien', hop: 'vua', tranh_nham: ['pdca', 'thien_kien_hien_trang', 'kaizen'], duyet: false, hat_nhan: 'Kẻ chịu ngồi nhìn kỹ từng việc mình vẫn làm hằng ngày thì thấy ra chỗ thừa, chỗ vụng rồi đổi cách, và vượt lên; kẻ cứ làm theo lối cũ thì tụt lại dù vẫn chăm như xưa.' },

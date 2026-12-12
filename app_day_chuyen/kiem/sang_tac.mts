@@ -42,7 +42,8 @@ const { napKhoSangTac } = await import('../netlify/lib/sang_tac.mts')
 const { yTuKhoVang: yTuKho, docTap } = await import('../netlify/lib/chuyen.mts')
 const { vangTheoKhaiNiem, vangCua, DANH_SACH_VANG } = await import('../src/du_lieu/danh_sach_vang.ts')
 const { soanLoiDang } = await import('../src/loi_dang.ts')
-const { HAT_NHAN } = await import('../src/du_lieu/hat_nhan.ts')
+const { HAT_NHAN, NGAY_DUYET } = await import('../src/du_lieu/hat_nhan.ts')
+const { HIEN_TUONG } = await import('../src/du_lieu/hien_tuong.ts')
 const { timKhaiNiem } = await import('../src/du_lieu/khai_niem.ts')
 const { getStore } = await import('@netlify/blobs')
 
@@ -55,8 +56,10 @@ const getKho = async (q = '') => (await khoFn(new Request(`http://x/api/sang-tac
 const post = (body: object, ma = true) => khoFn(new Request('http://x/api/sang-tac-kho', { method: 'POST', headers: H(ma), body: JSON.stringify(body) }))
 
 // 0. Dữ liệu hạt nhân
-kq('Bảng hạt nhân: 25 khái niệm có trong danh mục, không trùng', HAT_NHAN.length === 25 && new Set(HAT_NHAN.map((d) => d.kn)).size === 25 && HAT_NHAN.every((d) => timKhaiNiem(d.kn)))
-kq('Đúng 3 hạt nhân đã duyệt (cửa sổ vỡ, Pygmalion, chi phí chìm)', HAT_NHAN.filter((d) => d.duyet).map((d) => d.kn).sort().join() === 'chi_phi_chim,cua_so_vo,pygmalion')
+kq(`Bảng hạt nhân: ${HAT_NHAN.length} khái niệm đều có trong danh mục, không trùng`, HAT_NHAN.length > 0 && new Set(HAT_NHAN.map((d) => d.kn)).size === HAT_NHAN.length && HAT_NHAN.every((d) => timKhaiNiem(d.kn)))
+// 13/12: không đếm cứng số dòng; mỗi hạt nhân đã duyệt phải có dấu vết lần anh duyệt trong NGAY_DUYET
+kq('Mỗi hạt nhân duyet=true đều có ghi lần anh duyệt (NGAY_DUYET)', HAT_NHAN.filter((d) => d.duyet).every((d) => NGAY_DUYET.includes(d.kn)))
+kq('Mọi hiện tượng động cơ B có nguồn URL; cơ chế được chọn trỏ tới khái niệm có trong danh mục và có hạt nhân', HIEN_TUONG.every((h) => h.nguon.length > 0 && h.nguon.every((n) => /^https:\/\//.test(n.url)) && !!timKhaiNiem(h.chon) && HAT_NHAN.some((d) => d.kn === h.chon) && h.co_che.some((c) => c.kn === h.chon)))
 
 // 1. Khóa và cổng hạt nhân
 goi = 0

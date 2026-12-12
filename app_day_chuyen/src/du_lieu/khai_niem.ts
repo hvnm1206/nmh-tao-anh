@@ -99,6 +99,10 @@ export const KHAI_NIEM: KhaiNiem[] = [
   { id: 'chi_phi_chim', nhom: 'Mở rộng', ten: 'bẫy chi phí chìm', goc: 'Sunk cost fallacy', cap: TAT_CA, mo_ta: 'Cứ theo tiếp một việc vì đã lỡ bỏ nhiều công sức, tiền bạc, dù nhìn về phía trước thì dừng lại mới là lựa chọn đúng.' },
   { id: 'quan_tri_rui_ro', nhom: 'Mở rộng', ten: 'quản trị rủi ro', goc: 'Risk management (ISO 31000)', cap: QL, mo_ta: 'Nhận ra trước điều có thể đi sai, ước khả năng xảy ra và mức thiệt hại, rồi chuẩn bị cách phòng hoặc cách ứng phó.' },
   { id: 'xac_nhan', nhom: 'Mở rộng', ten: 'thiên kiến xác nhận', goc: 'Confirmation bias', cap: TAT_CA, mo_ta: 'Người ta dễ tìm và tin những dấu hiệu khớp với điều mình đã nghĩ sẵn, và bỏ qua dấu hiệu trái chiều.' },
+  // ---------- Động cơ B (13/12): khái niệm bóc ra từ hiện tượng đời sống (src/du_lieu/hien_tuong.ts). Lời bình theo cách a (anh duyệt 13/12 00:15):
+  // gọi tên khái niệm gốc và ngành của nó, rồi một câu chạm vào việc quản trị. ----------
+  { id: 'khong_the_bac_bo', nhom: 'Hiện tượng đời sống', ten: 'tính không thể bác bỏ', goc: 'Falsifiability (Karl Popper, 1934) — triết học khoa học; nguồn: hiện tượng HT-001 "Dạy làm giàu"', cap: TAT_CA, mo_ta: 'Một lời hứa hay lời giải thích mà kết quả nào cũng khớp (thành công là nhờ nó, thất bại là lỗi người làm) thì không bao giờ sai, nên cũng không bao giờ được kiểm chứng và không ai học được gì từ kết quả.', luu_y: 'Không có nghĩa mọi lời khuyên đều vô giá trị; lời khuyên tốt nói trước được khi nào nó sai.' },
+  { id: 'thien_kien_song_sot', nhom: 'Hiện tượng đời sống', ten: 'thiên kiến sống sót', goc: 'Survivorship bias (Abraham Wald, 1943) — tâm lý học hành vi; nguồn: hiện tượng HT-001 "Dạy làm giàu"', cap: TAT_CA, mo_ta: 'Người ta chỉ thấy những kẻ thành công được đem ra trưng, không thấy những kẻ làm y hệt mà thất bại đã lặng lẽ biến mất, nên tưởng cách làm kia chắc chắn dẫn tới thành công.', luu_y: 'Không có nghĩa người thành công không có tài; chỉ là chỉ nhìn họ thì không biết cách làm ấy đúng hay chỉ gặp may.' },
 ]
 
 // ===== NGÔI NHÀ QUẢN TRỊ (anh Hải duyệt hướng 05/12 12:38) =====
@@ -159,6 +163,8 @@ export const VI_TRI: Record<string, { vi: string; he?: HeMe }> = {
   thuyet_xy: { vi: 'B' }, pygmalion: { vi: 'B' }, reaching_out: { vi: 'B' }, y_thuc_hoan_thanh: { vi: 'B' }, vong_anh_huong: { vi: 'B' },
   // MÓNG C Lãnh đạo, văn hóa và tư duy
   lanh_dao_quan_ly: { vi: 'C' }, tu_duy_he_thong: { vi: 'C' }, toi_uu_cuc_bo: { vi: 'C' }, tu_duy_nhom: { vi: 'C' }, thien_kien_hien_trang: { vi: 'C' }, chi_phi_chim: { vi: 'C' }, xac_nhan: { vi: 'C' },
+  khong_the_bac_bo: { vi: 'C', he: { he: 'triết học khoa học', day_du: 'cách phân biệt điều kiểm chứng được với điều không thể kiểm chứng', vai: 'một tiêu chí nền tảng' } },
+  thien_kien_song_sot: { vi: 'C', he: { he: 'tâm lý học hành vi', day_du: 'ngành nghiên cứu vì sao con người phán đoán lệch khỏi lý trí', vai: 'một thiên kiến kinh điển' } },
   cua_so_vo: { vi: 'C', he: v(HN, 'lý do phải có') }, an_toan_tam_ly: { vi: 'C' }, noi_quy_y_thuc: { vi: 'C' },
 }
 export const viTri = (id?: string) => (id ? VI_TRI[id] : undefined)

@@ -1,0 +1,371 @@
+{
+ "ten": "Đôi thùng nước",
+ "toc_do": 1,
+ "moc": "Dê dạy Trâu gánh nước, nhưng có dám gánh thử?",
+ "nv": {
+  "de": {
+   "thuong": [
+    "de",
+    null,
+    null
+   ],
+   "venh_mat": [
+    "de_venh_mat",
+    null,
+    null
+   ]
+  },
+  "trau": {
+   "thuong": [
+    "trau",
+    null,
+    null
+   ],
+   "dut_khoat": [
+    "trau_dut_khoat",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Dê bảo biết cách gánh nước qua bờ ruộng mà không sánh ra ngoài."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Trâu đổi một bó rơm lấy lời dạy:"
+  },
+  "l03": {
+   "ai": "de",
+   "chu": "“Cứ bước đều, đừng nhìn xuống chân.”"
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Chuyến đầu, Trâu đưa được hai thùng đầy về sân."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Dê bảo:"
+  },
+  "l06": {
+   "ai": "de",
+   "chu": "“Ấy là nhờ ta.”"
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Chuyến sau, nước sánh mất nửa thùng."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Dê bảo:"
+  },
+  "l09": {
+   "ai": "de",
+   "chu": "“Anh chưa quyết bụng."
+  },
+  "l10": {
+   "ai": "de",
+   "chu": "Đem thêm rơm, ta dạy tiếp.”"
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Trâu đặt gánh xuống:"
+  },
+  "l12": {
+   "ai": "trau",
+   "chu": "“Chuyến nào đầy anh cũng nhận công, chuyến nào vơi anh cũng đòi rơm."
+  },
+  "l13": {
+   "ai": "trau",
+   "chu": "Thôi, anh gánh thử một chuyến đi.”"
+  },
+  "l14": {
+   "ai": "ke",
+   "chu": "Dê bỏ về."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ],
+   "nv_trong_tranh": [
+    "de",
+    "trau"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "doi_rom",
+   "loi": [
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "trau",
+     "x": 640,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "buoc_toi",
+       "tre": 0.5
+      }
+     ]
+    },
+    {
+     "id": "de",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "gat_dau",
+       "tre": 0.4
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l04"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "nang"
+   ],
+   "nv_trong_tranh": [
+    "trau"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_day",
+   "loi": [
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "trau",
+     "x": 640,
+     "h": 700,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "de",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "gat_dau",
+       "tre": 0.6
+      }
+     ],
+     "bieu": "venh_mat"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l07"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "trau"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_doi_rom",
+   "loi": [
+    "l08",
+    "l09",
+    "l10"
+   ],
+   "nv": [
+    {
+     "id": "trau",
+     "x": 640,
+     "h": 700,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "de",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "lac_dau",
+       "tre": 0.3
+      }
+     ],
+     "bieu": "venh_mat"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_dat_ganh",
+   "loi": [
+    "l11",
+    "l12",
+    "l13"
+   ],
+   "nv": [
+    {
+     "id": "trau",
+     "x": 640,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l11",
+       "kieu": "cui",
+       "tre": 0.4
+      }
+     ],
+     "bieu": "dut_khoat"
+    },
+    {
+     "id": "de",
+     "x": 1280,
+     "h": 480,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c08",
+   "loi": [
+    "l14"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "de",
+    "trau"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Nếu kết quả nào cũng bênh được lời dạy, thì không kết quả nào kiểm chứng được nó.",
+  "doan": "Trong triết học khoa học, đó là tính không thể bác bỏ. Ở doanh nghiệp, người nhận công rồi đổ lỗi có dám tự làm thử việc mình dạy không?",
+  "lien_he": "Liên hệ quản trị: tính không thể bác bỏ · một tiêu chí nền tảng của triết học khoa học (cách phân biệt điều kiểm chứng được với điều không thể kiểm chứng) — Falsifiability (Karl Popper, 1934) — triết học khoa học; nguồn: hiện tượng HT-001 \"Dạy làm giàu\"",
+  "hoi": "",
+  "khai_niem": "tính không thể bác bỏ",
+  "ban_do": {
+   "vi": "C",
+   "nhan": "Móng C · Lãnh đạo, văn hóa và tư duy",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "triết học khoa học"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

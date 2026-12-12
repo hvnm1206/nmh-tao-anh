@@ -1,0 +1,252 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "de",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult domestic goat standing naturally on all fours, facing frame-left with its left flank visible. The dominant shape is a compact upright wedge of warm ivory, accentuating the high shoulders and narrow chest of a goat. A tapered muzzle, two swept-back horns, a short lifted tail, simple short legs with cloven hooves, and small dot eyes define the silhouette. Use muted light tones that stand out against a dark ground. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "de_venh_mat",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "de",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: venh_mat. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "trau",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult Vietnamese water buffalo standing naturally on all fours, facing frame-right with its right flank visible. The dominant shape is a massive rounded block of pale stone-beige, exaggerating the buffalo's broad barrel and heavy shoulders. Wide crescent horns, a blunt muzzle, a thin tufted tail, short sturdy legs with cloven hooves, and small dot eyes give a clear species silhouette. Use muted light tones that stand out against a dark ground. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "trau_dut_khoat",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "trau",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: dut_khoat. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "doi_rom",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A Vietnamese rice bund widening at the edge of a simple farmyard, against a solid deep dark slate-teal background. A single muted pale-straw bundle sits just behind the center of the clear lower acting area. A wooden yoke with paired bright honey-gold pails rests farther back near the bund, still grouped near the frame center. The paired pails are the brightest elements, clearly brighter than the straw. Keep a wide strip of bare, lighter earth open at lower center for two animals. No characters or lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "san_day",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A plain packed-earth Vietnamese farmyard at the end of a rice bund, against a solid deep dark umber-brown background. At center just behind the lower acting strip, a low wooden yoke connects two bright honey-gold pails, both filled to their rims with still water in a slightly elevated view. The paired pails are the brightest elements. Use simple lighter earth and leave the lower center empty for two animals. No characters or lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "san_doi_rom",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A tight view of the same plain Vietnamese farmyard, against a solid deep dark plum-slate background. A low line of lighter packed earth meets the solid field of color, with only the mouth of the rice bund in the background. Leave the entire lower center clear for the two animals and the load that has just arrived; do not add a stationary load or a second bundle of straw. No characters or lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "san_dat_ganh",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A Vietnamese farmyard with a simple pale clay surface against a solid deep dark blue-green background. A wooden yoke lies on the ground immediately behind the clear lower acting strip, with both bright honey-gold pails upright. From a slightly elevated viewpoint, the viewer can see that the pail on frame-right is half full and the one on frame-left is full. Keep the load compact near the center and make the paired pails the brightest elements. Leave ample bare ground at lower center for two animals. No characters or lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "de",
+    "trau"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. A single square composition at the edge of a Vietnamese rice field. Use a solid deep dark olive-green background and a simple earthen bund receding behind the central group. The cream goat stands on the viewer's right facing frame-left, muzzle raised toward the pale stone-beige water buffalo. The buffalo stands on the viewer's left facing frame-right, its visible right flank in the foreground. A wooden carrying yoke and its two pails rest between them in the foreground; the paired pails are bright honey-gold, the strongest light and warm accent in the image. Broad, soft morning light defines the two geometric bodies. Keep both animals and the load compact in the center, filling most of the square with clear space at all four edges. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "trau"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. A single square composition where a Vietnamese rice bund opens into a small packed-earth farmyard, with a solid deep dark moss-green background. In clear morning light, a pale stone-beige water buffalo walks on all fours toward frame-right, stepping onto the yard. The wooden yoke lies across its withers. The bright honey-gold pail on the buffalo's visible right side hangs in the foreground; the matching pail on its hidden left side hangs in the background, with its rim visible beyond the shoulder. A slightly elevated view shows both pails filled to the brim with level, still water. The paired pails are the brightest elements. Keep the buffalo and entire load compact in the middle, filling most of the square with space at every edge. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "trau"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. A single square composition on a narrow raised bund in Vietnamese rice fields, with a solid deep dark indigo-slate background. In cool lateral light, the pale stone-beige water buffalo is mid-stride on all fours facing frame-right, with its right flank visible. The yoke has tilted: the bright honey-gold pail on the visible right side swings into the foreground, its angled rim showing that only half the water remains. A few muted pale-blue droplets fall below that rim. The matching pail on the hidden left side is in the background beyond the shoulder, still upright and full. The paired pails are the brightest elements; the simple earthen bund is clearly lighter than the backdrop. Keep the buffalo, load and falling water compact in the center, occupying most of the square and well clear of all edges. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c08",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "de",
+    "trau"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. A single square composition in a Vietnamese farmyard beside a rice bund, with a solid deep dark rust-brown background. The cream goat walks away on all fours toward frame-left along the background path, with its left flank visible and its gaze forward. In the middle of the yard, the stone-beige water buffalo remains standing, facing frame-right with its right flank visible; the untouched wooden yoke and its paired bright honey-gold pails lie in the foreground within that line of sight. The pails catch the last warm light and remain the brightest elements. Keep the departing goat, the buffalo and the abandoned load grouped inside the central area, filling most of the square without approaching any edge. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Dê bảo biết cách gánh nước qua bờ ruộng mà không sánh ra ngoài.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Trâu đổi một bó rơm lấy lời dạy:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "de",
+   "text": "“Cứ bước đều, đừng nhìn xuống chân.”",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Chuyến đầu, Trâu đưa được hai thùng đầy về sân.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Dê bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "de",
+   "text": "“Ấy là nhờ ta.”",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Chuyến sau, nước sánh mất nửa thùng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Dê bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "de",
+   "text": "“Anh chưa quyết bụng.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "de",
+   "text": "Đem thêm rơm, ta dạy tiếp.”",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Trâu đặt gánh xuống:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "trau",
+   "text": "“Chuyến nào đầy anh cũng nhận công, chuyến nào vơi anh cũng đòi rơm.",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.2,
+    "toc_do": 0.85,
+    "hz": 214
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "trau",
+   "text": "Thôi, anh gánh thử một chuyến đi.”",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.2,
+    "toc_do": 0.85,
+    "hz": 214
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Dê bỏ về.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Nếu kết quả nào cũng bênh được lời dạy, thì không kết quả nào kiểm chứng được nó. Trong triết học khoa học, đó là tính không thể bác bỏ. Ở doanh nghiệp, người nhận công rồi đổ lỗi có dám tự làm thử việc mình dạy không?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

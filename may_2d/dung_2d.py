@@ -13,12 +13,24 @@ NGHI, BD = SO['doc']['nghi'], SO['ban_doc']
 K = json.load(open(os.path.join(TAP, 'kich_ban.json'), encoding='utf-8'))
 TS = os.path.join(TAP, 'tai_san'); OUT = RA + '.dung'; shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/a')
 
-def chay(*a): subprocess.run(a, check=True)
+def chay(*a, han=300):
+    # 12/12: trên máy GitHub, bước sau dựng hình đôi khi treo không in gì (11/12 09:05, 12/12 00:03, 12/12 08:20 P-028).
+    # ffmpeg mặc định đọc stdin để nhận phím lệnh; tiến trình chạy nền với stdin là ống mở có thể kẹt. Gốc: tắt hẳn stdin (-nostdin, DEVNULL).
+    # Thêm hạn giờ + in rõ lệnh nào để nếu còn treo thì biết ngay chỗ, và chạy lại một lần (không tốn tiền).
+    import time
+    if a and a[0] == 'ffmpeg' and '-nostdin' not in a: a = (a[0], '-nostdin') + tuple(a[1:])
+    for lan in (1, 2):
+        bd = time.time()
+        try:
+            subprocess.run(a, check=True, stdin=subprocess.DEVNULL, timeout=han); print(f'{a[0]} xong sau {time.time() - bd:.0f} s', flush=True); return
+        except subprocess.TimeoutExpired:
+            print(f'{a[0]} TREO quá {han} s (lần {lan}): {" ".join(map(str, a))[:300]}', flush=True)
+    raise SystemExit(f'{a[0]} treo hai lần')
 
 SPEC = json.load(open(os.path.join(TAP, 'spec.json'), encoding='utf-8')) if os.path.exists(os.path.join(TAP, 'spec.json')) else {}
 
 def f0_cau(path):  # cao độ (Hz) từng khung có tiếng của một tệp giọng
-    x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-ac', '1', '-ar', '24000', '-f', 's16le', '-'], capture_output=True, check=True).stdout, np.int16).astype(float)
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', path, '-ac', '1', '-ar', '24000', '-f', 's16le', '-'], capture_output=True, check=True, stdin=subprocess.DEVNULL, timeout=120).stdout, np.int16).astype(float)
     sr, n, o = 24000, 1024, []
     for i in range(0, len(x) - n, n // 2):
         s = x[i:i + n]
@@ -180,7 +192,7 @@ def dung_trang(trang, ra):  # GiveMotion dựng trang; trang tự ghi 'MEP {…}
     han = int(os.environ.get('HAN_DUNG_GIAY', '480'))
     for lan in (1, 2):
         nk = tempfile.TemporaryFile('w+')
-        p = subprocess.Popen(['node', GM, 'render', trang, '--no-cache', '--verbose', '-o', ra], stdout=nk, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+        p = subprocess.Popen(['node', GM, 'render', trang, '--no-cache', '--verbose', '-o', ra], stdin=subprocess.DEVNULL, stdout=nk, stderr=subprocess.STDOUT, text=True, start_new_session=True)
         bd = time.time()
         try: ma = p.wait(timeout=han)
         except subprocess.TimeoutExpired:

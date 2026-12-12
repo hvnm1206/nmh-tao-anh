@@ -69,16 +69,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          python3 may_2d/dung_2d.py "$D" /tmp/goc.mp4 2>&1 | tee "$D/log_dung.txt"
-          ffmpeg -loglevel error -y -i /tmp/goc.mp4 -vf scale=1280:720:out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -preset medium -crf 20 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 160k -movflags +faststart "/tmp/${{ inputs.thu_muc }}.mp4"
+          python3 may_2d/dung_2d.py "$D" /tmp/goc.mp4 < /dev/null 2>&1 | tee "$D/log_dung.txt"
+          timeout 300 ffmpeg -nostdin -loglevel error -y -i /tmp/goc.mp4 -vf scale=1280:720:out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -preset medium -crf 20 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 160k -movflags +faststart "/tmp/${{ inputs.thu_muc }}.mp4"
           ffprobe -v error -show_entries format=duration -of csv=p=0 "/tmp/${{ inputs.thu_muc }}.mp4" > /tmp/thoi_luong
           gh release view phim >/dev/null 2>&1 || gh release create phim --title "Phim dây chuyền" --notes "MP4 do workflow day_chuyen dựng"
           gh release upload phim "/tmp/${{ inputs.thu_muc }}.mp4" --clobber
           # Bản dọc 9:16 cho reels — BẮT BUỘC (Chuẩn 1.1 mục 4g; 11/12: lỗi bản dọc là lỗi cả bước, không "vẫn giao")
-          python3 may_2d/doc_916.py "/tmp/${{ inputs.thu_muc }}.mp4" /tmp/goc.mp4.thoi_gian.json "/tmp/${{ inputs.thu_muc }}-doc.mp4" 2>&1 | tee -a "$D/log_dung.txt"
+          echo "lên release bản ngang xong"; python3 may_2d/doc_916.py "/tmp/${{ inputs.thu_muc }}.mp4" /tmp/goc.mp4.thoi_gian.json "/tmp/${{ inputs.thu_muc }}-doc.mp4" 2>&1 | tee -a "$D/log_dung.txt"
           gh release upload phim "/tmp/${{ inputs.thu_muc }}-doc.mp4" --clobber && echo ok > /tmp/co_doc
           # Ảnh bìa dọc (12/12): khung câu móc của bản dọc — anh chọn làm ảnh bìa Reels thay cho khung tối Facebook tự lấy
-          ffmpeg -loglevel error -y -ss 0.6 -i "/tmp/${{ inputs.thu_muc }}-doc.mp4" -frames:v 1 -q:v 3 "/tmp/${{ inputs.thu_muc }}-bia.jpg" && gh release upload phim "/tmp/${{ inputs.thu_muc }}-bia.jpg" --clobber && echo ok > /tmp/co_bia
+          timeout 300 ffmpeg -nostdin -loglevel error -y -ss 0.6 -i "/tmp/${{ inputs.thu_muc }}-doc.mp4" -frames:v 1 -q:v 3 "/tmp/${{ inputs.thu_muc }}-bia.jpg" && gh release upload phim "/tmp/${{ inputs.thu_muc }}-bia.jpg" --clobber && echo ok > /tmp/co_bia
           cp /tmp/goc.mp4.kiem.json "$D/kiem_dung.json" 2>/dev/null || true
       - name: Ghi kết quả
         if: always()

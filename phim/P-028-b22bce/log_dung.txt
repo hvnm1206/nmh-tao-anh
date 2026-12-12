@@ -2,6 +2,21 @@ giọng ke: Achird gốc 161 Hz → 161 Hz (mục tiêu -), cao độ ×1.00
 giọng loi_binh: Rasalgethi gốc 142 Hz → 142 Hz (mục tiêu -), cao độ ×1.00
 giọng kien_dau_dan: Despina gốc 235 Hz → 270 Hz (mục tiêu 270), cao độ ×1.15
 KIỂM PHÂN BIỆT GIỌNG: đạt
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
 tong 39.3s, 7 cảnh, 8 câu
-GiveMotion index.html lần 1: mã 0 sau 65 s
+GiveMotion index.html lần 1: mã 0 sau 62 s
 GiveMotion index_doc.html lần 1: mã 0 sau 30 s
+ffmpeg xong sau 7 s
+ffmpeg xong sau 1 s
+mép khung: không có
+xong /tmp/goc.mp4
+doc_916: ghép bản dọc…
+xong bản dọc /tmp/P-028-b22bce-doc.mp4 12 khung chữ

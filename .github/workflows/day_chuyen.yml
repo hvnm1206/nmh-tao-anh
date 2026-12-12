@@ -116,10 +116,14 @@ jobs:
               kiem = []
               if r['thoi_luong'] > SO['phim']['giay_toi_da']: kiem.append(f"DU-01: phim {r['thoi_luong']:.1f} giây > {SO['phim']['giay_toi_da']} giây")
               if ok and 'phim_doc' not in r: kiem.append('DU-01: thiếu bản dọc 9:16')
+              ld = os.path.join(D, 'log_dung.txt')
+              for dong in (open(ld, encoding='utf-8', errors='replace').read().splitlines() if os.path.exists(ld) else []):
+                if 'VÙNG AN TOÀN:' in dong: kiem.append('DU-04: ' + dong.split('VÙNG AN TOÀN:', 1)[1].strip()[:300])
               kd = os.path.join(D, 'kiem_dung.json')
               mep = json.load(open(kd)).get('mep', []) if os.path.exists(kd) else None
               if mep is None and ok: kiem.append('DU-02: máy dựng không ghi được kết quả kiểm mép khung')
               for m in mep or []: kiem.append(f"DU-02: bản {'dọc' if m['ban'] == 'doc' else 'ngang'}, cảnh {m['canh']}, nhân vật {m['nv']} chạm/ra ngoài mép khung lúc {m['giay']} giây")
+              for a in (json.load(open(kd)).get('atv', []) if os.path.exists(kd) else []): kiem.append(f"DU-04: bản dọc, {a['chu']} ra ngoài vùng an toàn Reels (khung {a['hop']})")
               r.update(kiem=kiem, mep=mep or [])
           if r['trang_thai'] == 'loi' and 'loi' not in r:
               lg = os.path.join(D, 'log_' + B + '.txt')

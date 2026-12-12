@@ -140,7 +140,7 @@ for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
 # Dòng bản quyền: chủ sở hữu là anh Phạm Hải (NMH chưa đăng ký pháp nhân; anh Hải chốt 05/12/2026)
 import datetime
 BAN_QUYEN = KENH.get('ban_quyen') or f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
-D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten'], 'mon': MON, 'moc': MOC or K['ten'], 'moc_rieng': bool(MOC), 'cat_y': BD['cat_y'],
+D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten'], 'mon': MON, 'moc': MOC or K['ten'], 'moc_rieng': bool(MOC), 'cat_y': BD['cat_y'], 'at_doc': dict(BD['an_toan'], hinh_y=BD['hinh_y']),
      'khong_bong_doc': K.get('khong_bong_doc', True)}  # 11/12 DU-04: bản dọc đã có phụ đề lớn bên dưới → bỏ bong bóng (trước đây lặp đúng câu phụ đề)
 MAU = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__TONG__', f'{tong:.3f}')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(D, ensure_ascii=False)))
@@ -184,7 +184,7 @@ json.dump({'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'canh_doc': None if '--khon
 if '--chi-trang' in sys.argv: sys.exit()
 
 # Hình: GiveMotion dựng trang thành video (không tiếng)
-MEP = []
+MEP, ATV = [], []
 def dung_trang(trang, ra):  # GiveMotion dựng trang; trang tự ghi 'MEP {…}' mỗi lần nhân vật ra ngoài khung nhìn thấy (DU-02)
     # 12/12: GiveMotion (Chrome không giao diện) thỉnh thoảng treo trên máy GitHub, không in gì. Mỗi lần dựng có hạn giờ;
     # quá hạn thì giết cả nhóm tiến trình (kể cả Chrome con), in phần nhật ký đã có để tìm gốc, rồi dựng lại (dựng không tốn tiền).
@@ -204,6 +204,7 @@ def dung_trang(trang, ra):  # GiveMotion dựng trang; trang tự ghi 'MEP {…}
         if ma is not None or lan == 2: raise SystemExit(f'GiveMotion lỗi khi dựng {trang}')
     for dong in log.splitlines():
         if 'MEP {' in dong: MEP.append(json.loads(dong.split('MEP ', 1)[1]))
+        if 'ATV {' in dong: ATV.append(json.loads(dong.split('ATV ', 1)[1]))
 dung_trang(OUT + '/index.html', OUT + '/hinh.mp4')
 if '--khong-doc' not in sys.argv:
     dung_trang(OUT + '/index_doc.html', OUT + '/hinh_doc.mp4')
@@ -220,6 +221,7 @@ n = len(cau); ins += ['-i', OUT + '/hinh.mp4']
 fl.append(''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad,atrim=0:{tong:.3f},alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
 chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', f'{n}:v', '-map', '[out]',
      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{tong:.3f}', '-movflags', '+faststart', RA)
-json.dump({'tong': tong, 'mep': MEP}, open(RA + '.kiem.json', 'w'), ensure_ascii=False)
+json.dump({'tong': tong, 'mep': MEP, 'atv': ATV}, open(RA + '.kiem.json', 'w'), ensure_ascii=False)
+print('vùng an toàn câu móc:', 'đạt' if not ATV else ATV)
 print('mép khung:', 'không có' if not MEP else MEP)
 print('xong', RA)

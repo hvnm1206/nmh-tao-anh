@@ -37,7 +37,7 @@ body.doc #lb .bd{left:660px;top:250px;transform:scale(1.12);transform-origin:50%
 <div id="lb"><div class="n">LỜI BÌNH</div><div class="k"></div><div class="bd"></div><div class="c"></div></div>
 <div id="the" style="display:none"><div class="n"></div><h1></h1><div class="y"></div><div class="d"></div><div class="lh"></div><div class="h"></div><div class="l">NMH · NGỤ NGÔN QUẢN TRỊ</div></div>
 <script>{
-const D = __D__, I = {}, B = {}, CY = 1035, CAT_Y = D.cat_y ?? 0, MEP = new Set(); let IM = false;
+const D = __D__, I = {}, B = {}, CY = 1035, CAT_Y = D.cat_y ?? 0, MEP = new Set(); let IM = false, ATV = false;
 // Tên kênh lấy từ kịch bản (D.kenh); mặc định giữ chữ của Ngụ ngôn Quản trị
 if (D.kenh) { const k = D.kenh.toUpperCase(); document.getElementById('nh').textContent = k; document.querySelector('#td i').textContent = k; document.querySelector('#the .l').textContent = k; }
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), $ = id => document.getElementById(id);
@@ -53,6 +53,9 @@ gm.wait(Promise.all(D.anh.map(n => new Promise((ok, er) => { const i = new Image
 $('td').querySelector('b').textContent = D.ten; // tên truyện luôn ở trên; 12/12: hiện sau câu móc
 $('bq').textContent = D.bq || ''; if (D.doc) document.body.classList.add('doc'); // bản dọc: chữ do doc_916 vẽ lớn bên ngoài khung cảnh
 const LB = $('lb'), LBc = LB.querySelector('.c'), LBbd = LB.querySelector('.bd'); LB.querySelector('.k').textContent = D.the.khai_niem ? D.the.khai_niem[0].toUpperCase() + D.the.khai_niem.slice(1) : '';
+if (D.doc && D.at_doc) { const AT = D.at_doc, k = 1080 / 896, sc = 1.12, w = 600 * sc, h = 245 * sc, top = CAT_Y + (AT.tren + 8 - AT.hinh_y) / k;  // 13/12: Ngôi nhà ở bản dọc nằm trong vùng an toàn Reels
+  LBbd.style.top = top + 'px'; const sx0 = (960 - w / 2 - 512) * k, sx1 = (960 + w / 2 - 512) * k, sy0 = AT.hinh_y + (top - CAT_Y) * k, sy1 = sy0 + h * k;
+  if (sx0 < AT.le || sx1 > 1080 - AT.le || sy0 < AT.tren || sy1 > AT.duoi) console.log('ATV ' + JSON.stringify({ chu: 'Ngôi nhà quản trị', hop: [sx0, sy0, sx1, sy1].map(Math.round) })); }
 // Ngôi nhà quản trị: mái (khách hàng, kết quả) – vòng vận hành 5 bước – móng 3 khối; viên gạch của phim này sáng lên
 if (D.the.ban_do) { const bd = D.the.ban_do, W = 600, X = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const chu = (t, cx, cy, w, co, dam) => { const ws = t.split(' '); let a = t, b = ''; if (t.length * co * .56 > w - 12) { let k = 1, best = 1e9; for (let i = 1; i < ws.length; i++) { const d = Math.abs(ws.slice(0, i).join(' ').length - ws.slice(i).join(' ').length); if (d < best) { best = d; k = i; } } a = ws.slice(0, k).join(' '); b = ws.slice(k).join(' '); }
@@ -166,12 +169,15 @@ function hieuUng(ds, s, a) {
     if (h === 'nong') { ctx.fillStyle = 'rgba(255,110,30,' + (.06 + .03 * Math.sin(s * 3)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
     ctx.restore(); } }
 function veMoc(chu, a) {
-  const dd = !!D.doc, W = dd ? 800 : 1500, cx = 960, co = dd ? 64 : 76; ctx.save(); ctx.globalAlpha = a; ctx.font = `900 ${co}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  // 13/12: bản dọc đặt câu móc theo vùng an toàn Reels (so_lieu ban_doc.an_toan) — khung cắt 896 rộng phóng thành 1080 (k), đặt ở hinh_y
+  const dd = !!D.doc, AT = D.at_doc, k = 1080 / 896, W = dd ? (1080 - 2 * (AT.le + 16)) / k - 70 : 1500, cx = 960, co = dd ? 60 : 76; ctx.save(); ctx.globalAlpha = a; ctx.font = `900 ${co}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const tu = chu.split(/\s+/), dong = []; let d0 = '';
   for (const w of tu) { const th = d0 ? d0 + ' ' + w : w; if (ctx.measureText(th).width > W && d0) { dong.push(d0); d0 = w; } else d0 = th; } if (d0) dong.push(d0);
-  const lh = co * 1.18, H = dong.length * lh, y0 = dd ? CAT_Y + 60 : 100; // neo trên cùng vùng hình: không che chủ thể ở giữa tranh
+  const lh = co * 1.18, H = dong.length * lh, y0 = dd ? CAT_Y + 30 + (AT.tren + 16 - AT.hinh_y) / k : 100; // neo ngay dưới mép trên vùng an toàn: không che chủ thể ở giữa tranh
   ctx.fillStyle = 'rgba(0,0,0,.55)'; const bw = Math.min(W, Math.max(...dong.map((x) => ctx.measureText(x).width))) + 70; ctx.beginPath(); ctx.roundRect(cx - bw / 2, y0 - 30, bw, H + 60, 28); ctx.fill();
-  ctx.fillStyle = '#ffe9b8'; dong.forEach((x, k) => ctx.fillText(x, cx, y0 + lh * (k + .5))); ctx.restore();
+  ctx.fillStyle = '#ffe9b8'; dong.forEach((x, j) => ctx.fillText(x, cx, y0 + lh * (j + .5))); ctx.restore();
+  if (dd && !ATV) { const sx0 = (cx - bw / 2 - 512) * k, sx1 = (cx + bw / 2 - 512) * k, sy0 = AT.hinh_y + (y0 - 30 - CAT_Y) * k, sy1 = sy0 + (H + 60) * k;  // tự kiểm: khung câu móc trên màn dọc
+    if (sx0 < AT.le || sx1 > 1080 - AT.le || sy0 < AT.tren || sy1 > AT.duoi) { ATV = true; console.log('ATV ' + JSON.stringify({ chu: 'câu móc', hop: [sx0, sy0, sx1, sy1].map(Math.round) })) } }
 }
 function veCanh(c, t, a) {
   ctx.save(); ctx.globalAlpha = a; const s = t - c.bd, p = cl((t - c.bd) / (c.kt - c.bd));

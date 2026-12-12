@@ -1,0 +1,165 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "kien_dau_dan",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural wingless female worker ant in a level six-legged standing pose, facing viewer-left with its left flank visible. In muted geometric style, one exaggerated elongated teardrop abdomen is the dominant mass, joined by a pinched waist to a small thorax and compact head. The body is pale sand-beige, clearly lighter than a dark ground, with six short simplified jointed legs, two elbowed antennae, small mandibles, and a dot eye. Match the other worker's proportions and neutral face, but make this ant slightly larger. No clothes or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "kien_nghe",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural wingless female worker ant in a level six-legged standing pose, facing viewer-right with its right flank visible. Match the lead ant's geometric design and neutral face: one exaggerated elongated teardrop abdomen is the dominant mass, with a pinched waist, small thorax, compact head, pale sand-beige body, six short simplified jointed legs, two elbowed antennae, small mandibles, and a dot eye. Make this worker only slightly smaller than the lead ant. No clothes or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chan_vai_loi_vong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A ground-level rural Vietnamese packed-earth courtyard setting against one solid deep dark umber background. A simple unglazed stone-beige jar foot rises behind the lower central standing area, with the low gap's entrance just right of center and its passage extending toward viewer-left beneath the base. The longer clear strip curves through the foreground toward viewer-left. Leave the lower center open for two workers to face each other, the listener at center-left and the leader at center-right. Near the curve, outside the standing space, one of the set-down rice grains catches the light in bright warm rice-gold, the strongest highlight. Keep the jar foot and grain away from all four edges. No characters, no text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1024x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square image at ant height on packed earth in a rural Vietnamese courtyard, against a solid deep dark olive-green background. Center the broad base of an unglazed stone-beige storage jar and a short file of pale sand-beige worker ants carrying rice. Keep the jar and the whole file well inside all four edges. The jar rises in the background; in the center-right foreground the first carrier noses toward a low gap under its raised clay foot. The gap runs leftward under the foot, with a tiny opening visible at center-left. A clear longer route curves around the jar in the foreground. Every ant matches the same reference worker design, sex, shape, and neutral face, with only slight size differences. One grain carried near the gap is bright warm rice-gold, the strongest highlight; the other grains are muted ivory. Soft side light keeps the ants and clay distinct. No text."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "kien_dau_dan"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square image on packed earth in a rural Vietnamese courtyard, against a solid deep dark slate-teal background. Center the stone-beige jar foot and the short waiting file, keeping them large and clear of all four edges. The worker ants stand empty-jawed beside grains laid on the ground. At the front of the file, the slightly larger lead ant faces viewer-left, its left flank visible in the foreground, holding one bright warm rice-gold grain in its mandibles at the center-right entrance to the low gap. The jar body rises behind the ant; the gap continues toward center-left. All workers share the lead ant's reference sex, body design, and neutral face; only their size varies slightly. The laid-down grains are muted ivory, and the test grain catches the strongest light. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "kien_dau_dan"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square ground-level close-up on packed earth in a rural Vietnamese courtyard, against a solid deep dark indigo-slate background. The low stone-beige jar foot, the wedged grain, and the pale sand-beige lead ant fill the central area with clear margins. The lead ant is completely out at the center-left exit, facing viewer-left with its left flank visible in the foreground and all six feet clear of the clay lip. Behind the ant along the passage toward viewer-right, the test grain stands tilted and visibly pinched between the earth and the underside of the foot. The jar body rises in the background. A narrow shaft of light makes the warm rice-gold grain the brightest object. No other ants and no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "kien_dau_dan"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square ground-level image on packed earth in a rural Vietnamese courtyard, against a solid deep dark charcoal-plum background. Frame the instant after the lead ant has backed out to the original entrance: the pale sand-beige ant stands in the center-right foreground, facing viewer-left with its left flank visible, all six feet outside the gap. It holds the freed grain just clear of the clay lip in its mandibles. The empty low passage extends leftward from the entrance beneath the stone-beige jar foot, and the jar rises in the background. The ant, grain, and foot are large in the central area, clear of all four edges. Grazing light makes the warm rice-gold grain the brightest object. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "kien_dau_dan"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square image of a rural Vietnamese packed-earth courtyard, against a solid deep dark moss-green background. In the central area, a file of pale sand-beige worker ants with rice in their mandibles curves around the entire visible front of a stone-beige storage jar, staying out of the low gap at its foot. The file arcs from viewer-right across the foreground toward viewer-left, with the slightly larger lead ant at the leftward end, facing viewer-left and showing its left flank. The jar sits behind the file. Keep the arc and jar comfortably within all four edges. All ants match the same worker reference sex, shape, and neutral face, varying only slightly in size. Let one warm rice-gold grain stand out in soft light; the others are muted ivory. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square close-up of a low ant nest entrance in packed earth in a rural Vietnamese courtyard, against a solid deep dark rust-brown background. A single pale sand-beige worker matching the colony reference carries the last grain through the opening at center-left. It faces viewer-left with its left flank visible in the foreground; its head and mandibles are just past the entrance lip, with the bright warm rice-gold grain still visible inside the opening. The ant and the low nest mound fill the central area well away from the edges. Simple warm side light on the entrance makes the final grain the brightest object. No other ants, no jar, and no text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Đàn kiến tha gạo về tổ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Một con bảo đi vòng qua cái vại thì xa, cứ chui qua khe dưới chân vại cho chóng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Kiến đầu đàn bảo cả hàng đặt gạo xuống, để nó vác thử một hạt.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Nó lọt qua, nhưng hạt gạo mắc lại.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Nó lùi ra, nhấc hạt gạo lên:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "kien_dau_dan",
+   "text": "“Đi vòng thôi. Chạy được thì chạy.”",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Cả hàng nối đuôi nhau quanh vại.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Chẳng mấy chốc, hạt gạo cuối cùng cũng vào tổ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Một lối tắt chưa qua thử nghiệm có thể làm mất nhiều công hơn. Ở bước định hướng chiến lược của quản trị chiến lược, thử nhỏ giúp kiểm tra hướng đi. Trong doanh nghiệp, cách làm nhanh trên giấy chưa chắc đáng để cả đội dồn sức.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

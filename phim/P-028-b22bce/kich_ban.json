@@ -1,0 +1,267 @@
+{
+ "ten": "Khe chân vại",
+ "toc_do": 1,
+ "moc": "Kiến thấy lối tắt ngay dưới chân vại.",
+ "nv": {
+  "kien_dau_dan": {
+   "thuong": [
+    "kien_dau_dan",
+    null,
+    null
+   ]
+  },
+  "kien_nghe": {
+   "thuong": [
+    "kien_nghe",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Đàn kiến tha gạo về tổ."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Một con bảo đi vòng qua cái vại thì xa, cứ chui qua khe dưới chân vại cho chóng."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Kiến đầu đàn bảo cả hàng đặt gạo xuống, để nó vác thử một hạt."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Nó lọt qua, nhưng hạt gạo mắc lại."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Nó lùi ra, nhấc hạt gạo lên:"
+  },
+  "l06": {
+   "ai": "kien_dau_dan",
+   "chu": "“Đi vòng thôi. Chạy được thì chạy.”"
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Cả hàng nối đuôi nhau quanh vại."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Chẳng mấy chốc, hạt gạo cuối cùng cũng vào tổ."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "kien_dau_dan"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l04"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "kien_dau_dan"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "loi": [
+    "l05"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "kien_dau_dan"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "chan_vai_loi_vong",
+   "loi": [
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "kien_dau_dan",
+     "x": 640,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "gat_dau",
+       "tre": 0.3
+      }
+     ]
+    },
+    {
+     "id": "kien_nghe",
+     "x": 1280,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "gat_dau",
+       "tre": 1.8
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l07"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "kien_dau_dan"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Một lối tắt chưa qua thử nghiệm có thể làm mất nhiều công hơn.",
+  "doan": "Ở bước định hướng chiến lược của quản trị chiến lược, thử nhỏ giúp kiểm tra hướng đi. Trong doanh nghiệp, cách làm nhanh trên giấy chưa chắc đáng để cả đội dồn sức.",
+  "lien_he": "Liên hệ quản trị: định hướng chiến lược · việc đầu tiên của quản trị chiến lược (chọn hướng đi dài hạn và cách thắng) — Làm đúng việc trước khi làm việc cho đúng (Peter Drucker: effectiveness và efficiency)",
+  "hoi": "",
+  "khai_niem": "định hướng chiến lược",
+  "ban_do": {
+   "vi": "V1",
+   "nhan": "Vòng vận hành 1/5 · Định hướng",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "quản trị chiến lược"
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

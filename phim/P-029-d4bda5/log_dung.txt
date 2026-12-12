@@ -1,0 +1,29 @@
+giọng ke: Achird gốc 149 Hz → 149 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 140 Hz → 140 Hz (mục tiêu -), cao độ ×1.00
+giọng de: Despina gốc 226 Hz → 270 Hz (mục tiêu 270), cao độ ×1.19
+giọng trau: Sadachbia gốc 164 Hz → 214 Hz (mục tiêu 214), cao độ ×1.30
+KIỂM PHÂN BIỆT GIỌNG: đạt
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 48.0s, 8 cảnh, 14 câu
+GiveMotion index.html lần 1: mã 0 sau 85 s
+GiveMotion index_doc.html lần 1: mã 0 sau 53 s
+ffmpeg xong sau 12 s
+ffmpeg xong sau 1 s
+mép khung: không có
+xong /tmp/goc.mp4
+doc_916: ghép bản dọc…
+xong bản dọc /tmp/P-029-d4bda5-doc.mp4 18 khung chữ

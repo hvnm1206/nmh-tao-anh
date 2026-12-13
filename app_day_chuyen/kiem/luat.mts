@@ -60,8 +60,18 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   kq(`Truyện kể gọn đủ tình tiết (133 chữ) qua cổng thời lượng, lời bình còn ${u.ngan_sach_lb} chữ`, u.giay <= SO.phim.giay_uoc_toi_da && u.ngan_sach_lb >= SO.loi_binh.chu_toi_thieu, `${u.giay}`)
   const dai = vb(200)
   kq('Truyện 200 chữ một đoạn: trượt cổng thời lượng', TL.uocTuTruyen(dai).giay > SO.phim.giay_uoc_toi_da)
-  const nhat = Array.from({ length: 40 }, (_, i) => vb(60 + i * 3)).every((x) => (TL.uocTuTruyen(x).giay <= SO.phim.giay_uoc_toi_da) === (TL.nganSachLoiBinh(x) >= SO.loi_binh.chu_toi_thieu))
-  kq('Cổng trạm 2 nhất quán với ngân sách lời bình trạm 3 (qua cổng ⇔ còn đủ chỗ cho lời bình ngắn nhất)', nhat)
+  // quét dày: tổng chữ × số câu × số đoạn, gồm cả các ca nằm ĐÚNG tại trần (ngân sách thô = đúng số chữ tối thiểu) — chỗ dễ lệch do sai số số thực
+  const mau = (w: number[], soDoan: number) => { const c = w.map((n) => vb(n) + '.'); const per = Math.ceil(c.length / soDoan); return Array.from({ length: soDoan }, (_, i) => c.slice(i * per, i * per + per).join(' ')).filter(Boolean).join('\n\n') }
+  let lech = '', tranDung = 0
+  for (let tong = 40; tong <= 260; tong++) for (let soCau = 1; soCau <= 30; soCau++) for (let soDoan = 1; soDoan <= Math.min(6, soCau); soDoan++) {
+    const base = Math.floor(tong / soCau); if (base < 1) continue
+    const x = mau(Array.from({ length: soCau }, (_, i) => base + (i < tong - base * soCau ? 1 : 0)), soDoan), g = TL.uocChiTruyen(x).giay
+    const tho = (SO.phim.giay_uoc_toi_da - SO.phim.du_phong_giay - g - SO.doc.nghi.truoc_binh - 2 * SO.doc.nghi.giua_binh) / SO.doc.giay_moi_chu
+    if (Math.abs(tho - SO.loi_binh.chu_toi_thieu) < 1e-6) tranDung++
+    if (!lech && (TL.uocTuTruyen(x).giay <= SO.phim.giay_uoc_toi_da) !== (TL.nganSachLoiBinh(x) >= SO.loi_binh.chu_toi_thieu)) lech = `${tong} chữ, ${soCau} câu, ${soDoan} đoạn`
+  }
+  const nhat = !lech && tranDung > 0
+  kq('Cổng trạm 2 nhất quán với ngân sách lời bình trạm 3 (qua cổng ⇔ còn đủ chỗ cho lời bình ngắn nhất), quét ~19.000 cấu hình, có ca đúng tại trần', nhat, `${lech} (ca tại trần: ${tranDung})`)
   const lbN = (n: number, h: number) => ({ van_ban: vb(n), hoi: vb(h), khai_niem: '', ung_dung: '', lien_he: '' })
   kq('LB-07 mã: vượt ngân sách chữ của phim thì trượt, trong ngân sách thì không báo ngân sách', A.kiemLoiBinh(lbN(40, 10) as any, 45).some((x: string) => x.includes('ngân sách')) && !A.kiemLoiBinh(lbN(30, 10) as any, 45).some((x: string) => x.includes('ngân sách')))
 }

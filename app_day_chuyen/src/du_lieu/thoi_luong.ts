@@ -30,19 +30,19 @@ export const uocChiTruyen = (banChu: string) => uocGiay({ canh: chiaTruyen(banCh
 // Số chữ tối đa cho lời bình (đoạn đọc + câu hỏi) để cả phim ≤ trần, không vượt mức tối đa của lời bình
 export function nganSachLoiBinh(banChu: string) {
   const g = uocChiTruyen(banChu).giay
-  return Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - g - NGHI_BINH) / S))
+  return Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - g - NGHI_BINH) / S + 1e-9))  // +1e-9: chống sai số số thực ngay tại trần
 }
 export function uocTuTruyen(banChu: string) {
   const r = uocChiTruyen(banChu), chuTruyen = r.chu
   const giay = r.giay + NGHI_BINH + L.chu_toi_thieu * S + DU_PHONG // truyện + lời bình NGẮN NHẤT + dự phòng
   return { giay, chu: chuTruyen + L.chu_toi_thieu, nghi: r.nghi + NGHI_BINH + DU_PHONG, chu_truyen: chuTruyen, ngan_sach_lb: nganSachLoiBinh(banChu),
-    ngan_sach_chu: Math.max(0, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - r.nghi - NGHI_BINH) / S) - L.chu_toi_thieu) }
+    ngan_sach_chu: Math.max(0, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - r.nghi - NGHI_BINH) / S + 1e-9) - L.chu_toi_thieu) }
 }
 
 // Ngân sách lời bình CHÍNH XÁC sau khi đã chia cảnh (trạm 3): cảnh thật, không cần dự phòng
 export function nganSachLoiBinhTuKichBan(kb: { loi: Record<string, { chu: string }>; canh: { loi: string[] }[] }) {
   const g = uocTuKichBan(kb, {}).giay
-  return Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - g - NGHI_BINH) / S))
+  return Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - g - NGHI_BINH) / S + 1e-9))
 }
 // Số giây hiện cho anh: LÀM TRÒN LÊN để khớp điều kiện chặn "> trần" (không bao giờ hiện "60 > 60")
 export const giayHien = (g: number) => Math.ceil(g - 1e-9)

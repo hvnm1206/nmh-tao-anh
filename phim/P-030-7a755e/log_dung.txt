@@ -1,0 +1,23 @@
+giọng ke: Achird gốc 169 Hz → 169 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 141 Hz → 141 Hz (mục tiêu -), cao độ ×1.00
+giọng de: Achernar gốc 242 Hz → 250 Hz (mục tiêu 250), cao độ ×1.03
+giọng lon: Iapetus gốc 121 Hz → 127 Hz (mục tiêu 127), cao độ ×1.05
+KIỂM PHÂN BIỆT GIỌNG: đạt
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 38.8s, 7 cảnh, 10 câu
+GiveMotion index.html lần 1: mã 0 sau 43 s
+GiveMotion index_doc.html lần 1: mã 0 sau 28 s
+ffmpeg xong sau 7 s
+ffmpeg TREO quá 300 s (lần 1): ffmpeg -nostdin -y -loglevel error -i /tmp/goc.mp4.dung/a/l01.wav -i /tmp/goc.mp4.dung/a/l02.wav -i /tmp/goc.mp4.dung/a/l03.wav -i /tmp/goc.mp4.dung/a/l04.wav -i /tmp/goc.mp4.dung/a/l05.wav -i /tmp/goc.mp4.dung/a/l06.wav -i /tmp/goc.mp4.dung/a/l07.wav -i /tmp/goc.mp4.dung/a/l08.wav -i /tmp/goc.mp4.d
+ffmpeg TREO quá 300 s (lần 2): ffmpeg -nostdin -y -loglevel error -i /tmp/goc.mp4.dung/a/l01.wav -i /tmp/goc.mp4.dung/a/l02.wav -i /tmp/goc.mp4.dung/a/l03.wav -i /tmp/goc.mp4.dung/a/l04.wav -i /tmp/goc.mp4.dung/a/l05.wav -i /tmp/goc.mp4.dung/a/l06.wav -i /tmp/goc.mp4.dung/a/l07.wav -i /tmp/goc.mp4.dung/a/l08.wav -i /tmp/goc.mp4.d
+ffmpeg treo hai lần

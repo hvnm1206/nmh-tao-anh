@@ -149,7 +149,7 @@ function TruyenMayXem({ t }: { t: TruyenMay }) {
         <h3 className="mb-3 text-xl font-bold">{t.ten}</h3>
         <div className="space-y-3 whitespace-pre-line font-serif text-[15px] leading-7">{t.ban_chu.split(/\n\s*\n/).map((d, i) => <p key={i}>{d}</p>)}</div>
         <p className="mt-3 text-xs text-stone-500">{t.so_chu} chữ · {t.lan ? `kể lần ${t.lan}` : 'nguyên văn truyện sáng tác đã duyệt'} · {t.mo_hinh} · chi phí trạm 2: {t.chi_phi_usd.toFixed(3)} USD</p>
-        {t.uoc_giay != null && <p className={`mt-1 text-xs ${t.uoc_giay > GIAY_UOC_TOI_DA ? 'font-semibold text-red-700' : 'text-stone-600'}`}>Ước phim khi có lời bình dài nhất: ~{t.uoc_giay} giây {t.uoc_giay > GIAY_UOC_TOI_DA ? `— có thể vượt ${GIAY_TOI_DA} giây; nếu trạm 3 báo dài, máy dừng hỏi anh (không tự cắt truyện).` : `(trần ${GIAY_TOI_DA} giây).`}</p>}
+        {t.uoc_giay != null && <p className={`mt-1 text-xs ${t.uoc_giay > GIAY_UOC_TOI_DA ? 'font-semibold text-red-700' : 'text-stone-600'}`}>Ước phim khi có lời bình dài nhất: ~{t.uoc_giay} giây {t.uoc_giay > GIAY_UOC_TOI_DA ? `— quá ${GIAY_UOC_TOI_DA} giây nên C1 không duyệt được. Bấm "Kể gọn lại (giữ đủ tình tiết)": máy kể gọn hơn, giữ đủ tình tiết (~0,03 USD); không gọn được thì máy báo chọn truyện khác.` : `(trần ${GIAY_TOI_DA} giây).`}</p>}
         <div className="mt-4 rounded-lg bg-[#f6efe0] p-3 text-xs text-[#4a2e14]"><b>Chủ đề:</b> {t.chu_de}<br /><b>Cơ chế:</b> {t.co_che}<br /><b>Vì sao hợp chủ đề:</b> {t.ly_do_hop_chu_de}</div>
       </div>
       <div className="space-y-3">

@@ -1,743 +1,747 @@
 [
  {
-  "ten": "Bệnh thành tích trong giáo dục: chạy theo điểm số và tỷ lệ đẹp",
-  "linh_vuc": "Giáo dục phổ thông Việt Nam; đo lường giáo dục và thiết kế cơ chế đánh giá",
-  "mo_ta": "Điểm số và tỷ lệ đạt chuẩn có ích khi cho biết học sinh đã học được gì. Vấn đề nảy sinh khi cùng những con số ấy quyết định thi đua, xếp loại hoặc cơ hội tuyển sinh: người trong cuộc có thể tìm cách nâng điểm trên giấy, dồn công cho học sinh sát ngưỡng đỗ, hoặc thu hẹp nội dung dạy vào phần được tính điểm. Đây là ba hành vi khác nhau; hai hành vi sau không mặc nhiên là gian lận. Góc phim đáng phát triển nhất là sự chênh lệch giữa học sinh cần được giúp nhất và học sinh mà việc giúp đỡ làm tỷ lệ tăng nhanh nhất. ([dantri.com.vn](https://dantri.com.vn/giao-duc/bo-gddt-yeu-cau-cham-dut-tinh-trang-nang-diem-lam-dep-hoc-ba-20260920092759061.htm))",
-  "muc_quan_tam": "Đến 13/12/2026: mức quan tâm công khai khá cao trong nghị sự giáo dục, nhưng chưa đo được mức quan tâm của toàn xã hội. Vấn đề đã được nêu trong chỉ thị ngày 08/09/2006, được thảo luận tại Quốc hội ngày 21/04/2026 và được đưa vào chương trình hành động của Bộ GD&ĐT tháng 9/2026. Ngày 12/12/2026, Báo Điện tử Chính phủ đăng một đề xuất của chuyên gia về chuẩn hóa điểm học bạ; đó không phải chính sách đã ban hành. Các mốc cho thấy vấn đề lâu năm vẫn được bàn tới, không chứng minh mức quan tâm hay tần suất hành vi đang tăng. Những bài cùng đưa tin về một quyết định chỉ được tính là một mốc. ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=15760&pageid=27160))",
+  "ten": "Bệnh thành tích trong giáo dục: khi điểm số và tỷ lệ đẹp lấn át việc học",
+  "linh_vuc": "Giáo dục phổ thông; đo lường giáo dục; chính sách công",
+  "mo_ta": "Hiện tượng xảy ra khi áp lực đạt điểm cao, tỷ lệ khá–tốt hoặc tỷ lệ tốt nghiệp làm thay đổi cách dạy, phân bổ hỗ trợ hoặc đánh giá học sinh, đến mức con số có thể đẹp lên mà năng lực không tiến bộ tương xứng. Cần phân biệt ba việc: học tốt hơn thật, làm tốt hơn trên một dạng bài cụ thể, và can thiệp trái quy định vào kết quả. Điểm cao hay tỷ lệ đỗ cao tự nó không chứng minh việc chạy theo thành tích. ([nber.org](https://www.nber.org/system/files/working_papers/w8968/w8968.pdf#page=2))",
+  "muc_quan_tam": "Đáng kể trong nghị trường, báo chí và chính sách giáo dục Việt Nam năm 2026. Vấn đề được nêu tại Quốc hội ngày 21/04, được đề cập trực tiếp trong Chỉ thị 37/CT-TTg ngày 20/10, và tiếp tục được bàn khi Bộ giải thích mục đích của đề kiểm tra chung ngày 29/10. Đây là các dấu hiệu vấn đề được quan tâm và có phản ứng chính sách, không phải bằng chứng mức quan tâm của công chúng hay tần suất hành vi đang tăng. Đến 13/12/2026, các nguồn đã đọc chưa cung cấp chuỗi dữ liệu so sánh qua thời gian để kết luận xu hướng. Nghịch lý: một chỉ số được đặt ra để làm rõ chất lượng có thể kém tin cậy hơn khi người được đánh giá chịu áp lực phải làm chỉ số ấy tăng. ([thanhnien.vn](https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm))",
   "nguon": [
    {
     "id": "N1",
-    "tieu_de": "Chỉ thị số 33/2006/CT-TTg về chống tiêu cực và khắc phục bệnh thành tích trong giáo dục",
-    "don_vi": "Cổng Thông tin điện tử Chính phủ",
-    "url": "https://vanban.chinhphu.vn/default.aspx?docid=15760&pageid=27160",
-    "ngay_dang": "",
-    "ngay_su_kien": "2006-09-08",
-    "that": true
-   },
-   {
-    "id": "N2",
-    "tieu_de": "ĐBQH: Vì “vòng xoáy” thi đua, nhiều giáo viên phải “làm đẹp, tô hồng” báo cáo",
-    "don_vi": "Đài Tiếng nói Việt Nam (VOV)",
-    "url": "https://vov.gov.vn/dbqh-vi-vong-xoay-thi-dua-nhieu-giao-vien-phai-lam-dep-to-hong-bao-cao-dtnew-1140976",
+    "tieu_de": "'Học sinh mất niềm vui học, giáo viên kiệt sức vì bệnh hình thức'",
+    "don_vi": "Báo Thanh Niên",
+    "url": "https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm",
     "ngay_dang": "2026-04-21",
     "ngay_su_kien": "2026-04-21",
     "that": true
    },
    {
+    "id": "N2",
+    "tieu_de": "Quyết định số 54/2026/QĐ-UBND về cơ sở giáo dục chất lượng cao",
+    "don_vi": "UBND thành phố Hà Nội",
+    "url": "https://datafiles.hanoi.gov.vn/gov-hni/6249/VanBan/2026/5/8/QDPQ-54-2026.pdf",
+    "ngay_dang": "",
+    "ngay_su_kien": "2026-05-07",
+    "that": true
+   },
+   {
     "id": "N3",
-    "tieu_de": "Chương trình hành động tăng cường kỷ cương, xây dựng văn hóa trung thực, liêm chính, thực chất trong các hoạt động giáo dục",
-    "don_vi": "Báo Điện tử Chính phủ – Chuyên trang Xây dựng chính sách, pháp luật",
-    "url": "https://xaydungchinhsach.chinhphu.vn/chuong-trinh-hanh-dong-tang-cuong-ky-cuong-xay-dung-van-hoa-trung-thuc-liem-chinh-va-thuc-chat-trong-cac-hoat-dong-giao-duc-119260920105244676.htm",
-    "ngay_dang": "2026-09-22",
-    "ngay_su_kien": "2026-09-18",
+    "tieu_de": "Chỉ thị của Thủ tướng về tăng cường phòng, chống gian lận thi cử, kiểm tra, đánh giá trong giáo dục và đào tạo",
+    "don_vi": "Cục Quản lý chất lượng, Bộ Giáo dục và Đào tạo",
+    "url": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/chi-thi-cua-thu-tuong-ve-tang-cuong-phong-chong-gian-lan-thi-cu-kiem-tra-danh-gia-trong-giao-duc-va-dao-tao-302.html",
+    "ngay_dang": "2026-10-20",
+    "ngay_su_kien": "2026-10-20",
     "that": true
    },
    {
     "id": "N4",
-    "tieu_de": "Bộ GD&ĐT yêu cầu chấm dứt tình trạng nâng điểm, làm đẹp học bạ",
-    "don_vi": "Báo Dân trí",
-    "url": "https://dantri.com.vn/giao-duc/bo-gddt-yeu-cau-cham-dut-tinh-trang-nang-diem-lam-dep-hoc-ba-20260920092759061.htm",
-    "ngay_dang": "2026-09-20",
-    "ngay_su_kien": "2026-09-18",
+    "tieu_de": "Bộ GD và ĐT: Kiểm tra chung giúp nhận diện dấu hiệu 'làm đẹp điểm số'",
+    "don_vi": "Báo VnExpress",
+    "url": "https://vnexpress.net/bo-gd-va-dt-kiem-tra-chung-giup-nhan-dien-dau-hieu-lam-dep-diem-so-5138514.html",
+    "ngay_dang": "2026-10-29",
+    "ngay_su_kien": "2026-10-29",
     "that": true
    },
    {
     "id": "N5",
-    "tieu_de": "Đề xuất chuẩn hóa điểm học bạ theo từng trường THPT",
-    "don_vi": "Báo Điện tử Chính phủ",
-    "url": "https://baochinhphu.vn/de-xuat-chuan-hoa-diem-hoc-ba-theo-tung-truong-thpt-102261212164649092.htm",
-    "ngay_dang": "2026-12-12",
-    "ngay_su_kien": "",
+    "tieu_de": "Left Behind By Design: Proficiency Counts and Test-Based Accountability — Derek Neal và Diane Whitmore Schanzenbach",
+    "don_vi": "National Bureau of Economic Research",
+    "url": "https://www.nber.org/system/files/working_papers/w13293/w13293.pdf",
+    "ngay_dang": "2007-08",
+    "ngay_su_kien": "1996 và 2002: hai đợt thay đổi chính sách được nghiên cứu",
     "that": true
    },
    {
     "id": "N6",
-    "tieu_de": "Left Behind by Design: Proficiency Counts and Test-Based Accountability",
-    "don_vi": "The Review of Economics and Statistics (MIT Press); bản bài báo lưu tại Đại học Chicago",
-    "url": "https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/6/3381/files/2022/01/RESTAT2010.pdf",
-    "ngay_dang": "2010-05",
-    "ngay_su_kien": "1996 và 2002",
+    "tieu_de": "Accountability, Incentives and Behavior: The Impact of High-Stakes Testing in the Chicago Public Schools — Brian A. Jacob",
+    "don_vi": "National Bureau of Economic Research",
+    "url": "https://www.nber.org/system/files/working_papers/w8968/w8968.pdf",
+    "ngay_dang": "2002-06",
+    "ngay_su_kien": "Năm học 1996–1997: triển khai chính sách được nghiên cứu",
     "that": true
    },
    {
     "id": "N7",
-    "tieu_de": "Accountability, Incentives and Behavior: The Impact of High-Stakes Testing in the Chicago Public Schools",
-    "don_vi": "National Bureau of Economic Research (NBER), bản nghiên cứu số 8968",
-    "url": "https://www.nber.org/system/files/working_papers/w8968/w8968.pdf",
-    "ngay_dang": "2002-06",
-    "ngay_su_kien": "Năm học 1996–1997",
+    "tieu_de": "The Impact of No Child Left Behind on Student Achievement — Thomas Dee và Brian Jacob",
+    "don_vi": "National Bureau of Economic Research",
+    "url": "https://www.nber.org/system/files/working_papers/w15531/w15531.pdf",
+    "ngay_dang": "2009-11",
+    "ngay_su_kien": "2002: ban hành đạo luật được nghiên cứu",
     "that": true
-   },
-   {
-    "id": "N8",
-    "tieu_de": "The Impact of No Child Left Behind on Student Achievement",
-    "don_vi": "Journal of Policy Analysis and Management; bản bài báo do tác giả lưu trữ",
-    "url": "https://tom-dee.github.io/files/jpam2011.pdf",
-    "ngay_dang": "2011",
-    "ngay_su_kien": "",
-    "that": false
-   },
-   {
-    "id": "N9",
-    "tieu_de": "Xét học bạ trong tuyển sinh đại học: Thực tiễn, vấn đề và giải pháp từ kinh nghiệm quốc tế",
-    "don_vi": "Tạp chí Giáo dục",
-    "url": "https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/6484",
-    "ngay_dang": "2026-07-07",
-    "ngay_su_kien": "",
-    "that": false
    }
   ],
   "thong_tin": [
    {
-    "noi_dung": "Chỉ thị năm 2006 yêu cầu không áp đặt một cách hình thức các chỉ tiêu về kết quả thi, lên lớp và tốt nghiệp không phù hợp thực tiễn. Đây là bằng chứng về việc vấn đề đã được nhận diện trong chính sách, không phải số đo mức độ vi phạm. ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=15760&pageid=27160))",
+    "noi_dung": "Ngày 21/04/2026, vấn đề áp lực thành tích trong giáo dục được nêu tại Quốc hội. Việc phát biểu được ghi nhận; bản thân phát biểu không phải là phép đo mức độ phổ biến. ([thanhnien.vn](https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm))",
     "loai": "su_kien_xac_minh",
     "nguon_ids": [
      "N1"
     ]
    },
    {
-    "noi_dung": "Tại phiên thảo luận ngày 21/04/2026, một đại biểu Quốc hội cho rằng việc gắn thi đua với các tỷ lệ tạo áp lực làm đẹp báo cáo. Nguồn xác nhận phát biểu, không xác nhận độc lập mức độ phổ biến được nêu trong phát biểu. ([vov.gov.vn](https://vov.gov.vn/dbqh-vi-vong-xoay-thi-dua-nhieu-giao-vien-phai-lam-dep-to-hong-bao-cao-dtnew-1140976))",
+    "noi_dung": "Đại biểu phát biểu cho rằng áp lực thi đua và báo cáo có thể làm học sinh mất hứng thú học, giáo viên kiệt sức và xã hội giảm niềm tin. Đây là nhận định được báo dẫn, không phải kết quả đo lường tác động. ([thanhnien.vn](https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm))",
     "loai": "y_kien",
+    "nguon_ids": [
+     "N1"
+    ]
+   },
+   {
+    "noi_dung": "Quyết định 54/2026/QĐ-UBND của Hà Nội đặt mức tối thiểu 90% học sinh có kết quả học tập mức khá, tốt như một trong nhiều tiêu chí đối với trường trung học chất lượng cao. Văn bản chứng minh có ngưỡng công nhận, không chứng minh trường nào đã làm đẹp điểm. ([datafiles.hanoi.gov.vn](https://datafiles.hanoi.gov.vn/gov-hni/6249/VanBan/2026/5/8/QDPQ-54-2026.pdf#page=12))",
+    "loai": "su_kien_xac_minh",
     "nguon_ids": [
      "N2"
     ]
    },
    {
-    "noi_dung": "Chương trình hành động tháng 9/2026 của Bộ GD&ĐT yêu cầu chấm dứt nâng điểm làm đẹp học bạ và đổi mới cách đánh giá thi đua. Bản công bố và bài báo cùng phản ánh một quyết định, không phải hai quan sát độc lập về sai phạm. ([xaydungchinhsach.chinhphu.vn](https://xaydungchinhsach.chinhphu.vn/chuong-trinh-hanh-dong-tang-cuong-ky-cuong-xay-dung-van-hoa-trung-thuc-liem-chinh-va-thuc-chat-trong-cac-hoat-dong-giao-duc-119260920105244676.htm))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N3",
-     "N4"
-    ]
-   },
-   {
-    "noi_dung": "Từ kỳ xét tốt nghiệp THPT năm 2025, kết quả học tập ba năm THPT chiếm 50% trọng số trong công thức tính điểm xét tốt nghiệp, thay vì 30% trước đó. Việc tăng trọng số không tự nó chứng minh học bạ bị làm đẹp nhiều hơn. ([baochinhphu.vn](https://baochinhphu.vn/de-xuat-chuan-hoa-diem-hoc-ba-theo-tung-truong-thpt-102261212164649092.htm))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N5"
-    ]
-   },
-   {
-    "noi_dung": "Đề xuất dùng phân bố điểm thi tốt nghiệp của từng trường để chuẩn hóa điểm học bạ là ý kiến chuyên gia. Bài báo ngày 12/12/2026 không xác nhận phương án này đã được ban hành hay chứng minh hiệu quả. ([baochinhphu.vn](https://baochinhphu.vn/de-xuat-chuan-hoa-diem-hoc-ba-theo-tung-truong-thpt-102261212164649092.htm))",
-    "loai": "y_kien",
-    "nguon_ids": [
-     "N5"
-    ]
-   },
-   {
-    "noi_dung": "Trong dữ liệu Chicago, Neal và Schanzenbach ghi nhận điểm tăng rõ ở nhóm giữa phân bố thành tích ban đầu, nhưng không ghi nhận mức tăng tương tự ở nhóm yếu nhất sau hai đợt thay đổi cơ chế đánh giá. Đây là kết quả tại địa bàn nghiên cứu, không phải ước tính cho Việt Nam. ([bpb-us-w2.wpmucdn.com](https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/6/3381/files/2022/01/RESTAT2010.pdf#page=1))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N6"
-    ]
-   },
-   {
-    "noi_dung": "Các nguồn đã đọc không cung cấp chuỗi kiểm tra đại diện, dùng tiêu chí nhất quán qua nhiều năm để kết luận việc làm đẹp điểm đang tăng hay giảm trên toàn quốc. Tỷ lệ tốt nghiệp cao, hoặc chênh lệch giữa một môn thi và tỷ lệ tốt nghiệp chung, không đủ để suy ra gian lận. ([dantri.com.vn](https://dantri.com.vn/giao-duc/bo-gddt-yeu-cau-cham-dut-tinh-trang-nang-diem-lam-dep-hoc-ba-20260920092759061.htm))",
-    "loai": "du_lieu_chua_du",
-    "nguon_ids": [
-     "N4",
-     "N5",
-     "N9"
-    ]
-   }
-  ],
-  "tra_loi": [
-   {
-    "so": 1,
-    "tra_loi": "Hiện tượng có thể xuất hiện khi điểm vừa phản hồi việc học, vừa quyết định quyền lợi. Nếu một tỷ lệ ảnh hưởng đến xếp loại hoặc thi đua, nâng tỷ lệ có thể đem lại lợi ích ngay cả khi việc học chưa tiến bộ tương xứng. Chỉ đạo ở Việt Nam và nghiên cứu tại Mỹ cho thấy vì sao cần xem xét cách gắn quyền lợi với chỉ số, nhưng không cho biết nguyên nhân của mọi trường hợp ở Việt Nam. ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=15760&pageid=27160))",
-    "nguon_ids": [
-     "N1",
-     "N4",
-     "N7"
-    ]
-   },
-   {
-    "so": 2,
-    "tra_loi": "Nhiều người có thể đi đến cùng một cách làm mà không cần bàn bạc: nếu các trường đều được đánh giá theo số học sinh qua ngưỡng, mỗi trường đều có lý do để ưu tiên những em chỉ thiếu một chút. Nghiên cứu Chicago hỗ trợ cách giải thích này qua kết quả theo nhóm học lực; chưa có căn cứ để nói đa số trường Việt Nam làm vậy. ([bpb-us-w2.wpmucdn.com](https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/6/3381/files/2022/01/RESTAT2010.pdf#page=1))",
-    "nguon_ids": [
-     "N6"
-    ]
-   },
-   {
-    "so": 3,
-    "tra_loi": "Tùy vai trò, điều người ta có thể tìm kiếm là cơ hội tốt nghiệp hoặc xét tuyển, kết quả xếp loại thuận lợi, hoặc tránh bất lợi trong thi đua. Mong con có thêm cơ hội hay muốn học sinh qua chuẩn không đồng nghĩa với muốn làm sai lệch điểm. Đây là suy luận từ các quyền lợi gắn với kết quả, không phải kết luận về động cơ từng người. ([vov.gov.vn](https://vov.gov.vn/dbqh-vi-vong-xoay-thi-dua-nhieu-giao-vien-phai-lam-dep-to-hong-bao-cao-dtnew-1140976))",
-    "nguon_ids": [
-     "N2",
-     "N4",
-     "N5"
-    ]
-   },
-   {
-    "so": 4,
-    "tra_loi": "Nếu cách chấm thi đua được lặp lại và chỉ ghi nhận tỷ lệ cuối kỳ, những cách làm nâng tỷ lệ nhanh có thể được giữ lại hoặc bắt chước, nhất là khi phần học bị bỏ sót không được đo. Đây là giả thuyết về cách hành vi lan truyền; chưa có dữ liệu theo dõi các trường để xác nhận nó ở Việt Nam. ([vov.gov.vn](https://vov.gov.vn/dbqh-vi-vong-xoay-thi-dua-nhieu-giao-vien-phai-lam-dep-to-hong-bao-cao-dtnew-1140976))",
-    "nguon_ids": [
-     "N2",
-     "N7"
-    ]
-   },
-   {
-    "so": 5,
-    "tra_loi": "Nếu học sinh sát ngưỡng được phụ đạo và học tốt hơn, các em hưởng lợi thật, còn trường có thể cải thiện tỷ lệ. Nếu điểm chỉ được nâng trên giấy, lợi ích có thể thuộc về hồ sơ được cộng lợi thế và đơn vị được xếp loại thuận lợi; người dùng điểm để tuyển sinh hoặc để quyết định ai cần hỗ trợ lại nhận thông tin kém tin cậy hơn. ([bpb-us-w2.wpmucdn.com](https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/6/3381/files/2022/01/RESTAT2010.pdf#page=1))",
-    "nguon_ids": [
-     "N4",
-     "N6",
-     "N9"
-    ]
-   },
-   {
-    "so": 6,
-    "tra_loi": "Trước mắt, điểm thi hoặc tỷ lệ đạt có thể tăng. Về lâu dài, nếu phần tăng chỉ đến từ luyện đúng dạng đề hoặc nới cách chấm, điểm cao có thể che phần kiến thức còn thiếu và làm học bạ kém hữu ích khi xét tuyển. Nghiên cứu Chicago thấy điểm bài thi có hệ quả cao tăng mà bài thi khác không tăng tương ứng; đó không phải phép đo hậu quả dài hạn tại Việt Nam. ([nber.org](https://www.nber.org/system/files/working_papers/w8968/w8968.pdf#page=2))",
-    "nguon_ids": [
-     "N7",
-     "N9"
-    ]
-   },
-   {
-    "so": 7,
-    "tra_loi": "Có một vòng tự củng cố khả dĩ: tỷ lệ được làm đẹp, người quản lý tin đó là mức thực và dùng nó làm mốc kỳ sau, rồi người từng báo cáo đẹp lại chịu áp lực giữ mốc. Họ có thể tiếp tục vì báo đúng ở kỳ sau dễ bị đọc thành sa sút. Chưa có dữ liệu nối báo cáo, quyết định giao chỉ tiêu và kết quả đối chiếu qua nhiều kỳ để xác nhận vòng này. ([vov.gov.vn](https://vov.gov.vn/dbqh-vi-vong-xoay-thi-dua-nhieu-giao-vien-phai-lam-dep-to-hong-bao-cao-dtnew-1140976))",
-    "nguon_ids": [
-     "N2",
-     "N4"
-    ]
-   },
-   {
-    "so": 8,
-    "tra_loi": "Có thể mâu thuẫn: một đơn vị muốn đạt tỷ lệ năm nay, trong khi lợi ích chung đòi hỏi biết chính xác học sinh nào còn cần giúp. Nếu thời gian phụ đạo có hạn, giúp một em tiến bộ nhiều nhưng vẫn dưới ngưỡng không làm tỷ lệ nhúc nhích, còn giúp một em sát ngưỡng tiến bộ ít hơn có thể làm tỷ lệ tăng. Mâu thuẫn này có thể xảy ra ngay cả khi mọi điểm đều được chấm trung thực. ([bpb-us-w2.wpmucdn.com](https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/6/3381/files/2022/01/RESTAT2010.pdf#page=1))",
-    "nguon_ids": [
-     "N6"
-    ]
-   },
-   {
-    "so": 9,
-    "tra_loi": "Có. Cách đặt ngưỡng, trọng số của học bạ và việc gắn kết quả với thi đua có thể làm thay đổi hành vi mà không cần giả định người làm giáo dục kém tận tâm. Một tỷ lệ chỉ đếm số người qua ngưỡng, chẳng hạn, không ghi nhận người dưới ngưỡng đã tiến bộ bao nhiêu. ([vanban.chinhphu.vn](https://vanban.chinhphu.vn/default.aspx?docid=15760&pageid=27160))",
-    "nguon_ids": [
-     "N1",
-     "N4",
-     "N5",
-     "N6"
-    ]
-   },
-   {
-    "so": 10,
-    "tra_loi": "Có: điểm cao có thể phản ánh học sinh học tốt hơn; tỷ lệ tốt nghiệp và điểm một môn cũng trả lời hai câu hỏi khác nhau. Nghiên cứu của Dee và Jacob về chính sách đánh giá ở Mỹ tìm thấy tiến bộ toán lớp 4 trên thước đo quốc gia, nhưng không tìm thấy bằng chứng cải thiện đọc lớp 4. Vì vậy, không nên mặc định mọi mức tăng điểm là ảo; cần xem tiến bộ có xuất hiện trên phép đo khác phù hợp với năng lực cần đánh giá hay không. ([baochinhphu.vn](https://baochinhphu.vn/de-xuat-chuan-hoa-diem-hoc-ba-theo-tung-truong-thpt-102261212164649092.htm))",
-    "nguon_ids": [
-     "N5",
-     "N8"
-    ]
-   }
-  ],
-  "co_che": [
-   {
-    "ma": "C1",
-    "ten": "Chỉ số được cải thiện nhưng không còn phản ánh đúng việc học",
-    "nhom": "nghich_ly",
-    "bang_chung": "co_bang_chung",
-    "can_cu": "Jacob ghi nhận điểm bài thi có hệ quả cao tăng mà bài thi khác không tăng tương ứng. Tại Việt Nam, chương trình hành động yêu cầu ngăn nâng điểm làm đẹp học bạ; đó là bằng chứng về phản ứng chính sách, không phải phép đo tần suất hay bằng chứng rằng hai bối cảnh có cùng hành vi. ([nber.org](https://www.nber.org/system/files/working_papers/w8968/w8968.pdf#page=2))",
-    "nguon_ids": [
-     "N4",
-     "N7"
-    ]
-   },
-   {
-    "ma": "C2",
-    "ten": "Ngưỡng đạt làm lệch việc phân bổ hỗ trợ",
-    "nhom": "kinh_te",
-    "bang_chung": "co_bang_chung",
-    "can_cu": "Khi chỉ đếm số người qua ngưỡng, cùng một mức tiến bộ có giá trị khác nhau đối với tỷ lệ chung. Tại Chicago, kết quả tăng rõ hơn ở nhóm giữa so với nhóm yếu nhất, phù hợp với cơ chế ưu tiên người có khả năng qua ngưỡng; chưa có kết quả tương đương cho Việt Nam trong các nguồn đã đọc. ([bpb-us-w2.wpmucdn.com](https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/6/3381/files/2022/01/RESTAT2010.pdf#page=1))",
-    "nguon_ids": [
-     "N6"
-    ]
-   },
-   {
-    "ma": "C3",
-    "ten": "Nội dung được tính điểm lấn thời gian của nội dung không được tính",
-    "nhom": "hanh_vi",
-    "bang_chung": "co_bang_chung",
-    "can_cu": "Nghiên cứu Chicago ghi nhận sự dịch chuyển khỏi các môn ít hệ quả trong cơ chế đánh giá, như khoa học và khoa học xã hội. Khác C2, cơ chế này giải thích việc thời gian chuyển giữa nội dung dạy, không phải giữa các nhóm học sinh; nó vẫn có thể xảy ra khi điểm phần được dạy tăng thật. ([nber.org](https://www.nber.org/system/files/working_papers/w8968/w8968.pdf#page=2))",
-    "nguon_ids": [
-     "N7"
-    ]
-   },
-   {
-    "ma": "C4",
-    "ten": "Kết quả đã làm đẹp trở thành mốc phải giữ",
-    "nhom": "vong_phan_hoi",
-    "bang_chung": "gia_thuyet_ai",
-    "can_cu": "Nếu cấp quản lý lấy tỷ lệ báo cáo năm trước làm mức tối thiểu năm sau, báo cáo cao hơn thực tế có thể khiến chính đơn vị báo cáo khó quay lại mức trung thực. Phát biểu tại Quốc hội và chương trình hành động nêu áp lực chỉ tiêu, nhưng không chứng minh chuỗi phản hồi qua từng kỳ. ([vov.gov.vn](https://vov.gov.vn/dbqh-vi-vong-xoay-thi-dua-nhieu-giao-vien-phai-lam-dep-to-hong-bao-cao-dtnew-1140976))",
-    "nguon_ids": [
-     "N2",
-     "N4"
-    ]
-   },
-   {
-    "ma": "C5",
-    "ten": "Sợ chịu bất lợi nếu báo đúng trong khi nơi khác được đánh giá bằng số đẹp",
-    "nhom": "xa_hoi",
-    "bang_chung": "gia_thuyet_ai",
-    "can_cu": "Nếu người trong cuộc tin rằng các đơn vị được so theo tỷ lệ mà không đối chiếu cách chấm, họ có thể lo báo đúng sẽ khiến tập thể mình bị xếp thấp. Đây là giả thuyết về kỳ vọng giữa các đơn vị và nỗi lo bị đánh giá bất lợi, không phải bằng chứng rằng giáo viên mặc nhiên đồng tình hay các trường phối hợp với nhau. ([vov.gov.vn](https://vov.gov.vn/dbqh-vi-vong-xoay-thi-dua-nhieu-giao-vien-phai-lam-dep-to-hong-bao-cao-dtnew-1140976))",
-    "nguon_ids": [
-     "N2",
-     "N4"
-    ]
-   }
-  ],
-  "hat_nhan": [
-   {
-    "cau": "Khi trường chỉ được tính số em qua mức đỗ, người dạy dễ dồn giờ phụ đạo cho những em còn thiếu một chút, vì giúp các em yếu nhất tiến bộ nhiều vẫn có thể không làm tỷ lệ đỗ tăng.",
-    "co_che_ma": "C2",
-    "ten_khai_niem": "Ưu tiên học sinh sát ngưỡng đạt",
-    "nganh": "Kinh tế học giáo dục",
-    "day_du_nganh": "Nghiên cứu cách nguồn lực và quy tắc đánh giá ảnh hưởng đến cơ hội học tập.",
-    "vai": "Một cơ chế phân bổ hỗ trợ do cách tính tỷ lệ đạt chuẩn.",
-    "vi": "V4",
-    "cau_cham_quan_tri": "Khi bộ phận chăm sóc khách hàng chỉ được tính số hồ sơ xử lý đúng hạn, họ có lý do ưu tiên hồ sơ sắp đến hạn hơn hồ sơ đã trễ nhưng cần được gỡ vướng nhất.",
-    "trung_voi": "",
-    "loi": []
-   },
-   {
-    "cau": "Khi nhà trường được khen vì điểm cao ở vài môn, người dạy dễ dành thêm giờ cho những môn đó, khiến học sinh có ít thời gian học những phần vẫn cần nhưng không được tính.",
-    "co_che_ma": "C3",
-    "ten_khai_niem": "Thu hẹp chương trình do áp lực kiểm tra",
-    "nganh": "Đo lường và đánh giá giáo dục",
-    "day_du_nganh": "Nghiên cứu bài đánh giá đo được gì và việc sử dụng kết quả ảnh hưởng thế nào đến dạy học.",
-    "vai": "Một hệ quả hành vi của việc gắn quyền lợi với kết quả kiểm tra.",
-    "vi": "V3",
-    "cau_cham_quan_tri": "Khi chỉ thời gian giao hàng được dùng để xếp loại, đội vận hành có thể dành thêm công cho việc giao nhanh mà bớt thời gian hướng dẫn khách sử dụng.",
-    "trung_voi": "",
-    "loi": []
-   },
-   {
-    "cau": "Khi điểm cao quyết định trường có được khen hay không, người chấm có thể nới tay để trường được khen, khiến bảng điểm đẹp hơn mà học sinh không nhất thiết hiểu bài hơn.",
-    "co_che_ma": "C1",
-    "ten_khai_niem": "Định luật Goodhart",
-    "nganh": "Kinh tế học",
-    "day_du_nganh": "Nghiên cứu cách con người và tổ chức phản ứng với quy tắc, quyền lợi và giới hạn nguồn lực.",
-    "vai": "Một nguyên lý về sự suy giảm giá trị của thước đo khi nó trở thành mục tiêu.",
-    "vi": "V4",
-    "cau_cham_quan_tri": "Khi tiền thưởng chỉ dựa vào tỷ lệ khiếu nại đã đóng, một đơn vị có thể đóng hồ sơ trước khi giải quyết xong vấn đề của khách.",
-    "trung_voi": "goodhart",
-    "loi": []
-   }
-  ],
-  "diem": {
-   "quan_tam": 15,
-   "chieu_sau": 22,
-   "pho_quat": 18,
-   "thanh_phim": 19,
-   "lau_dai": 14,
-   "ly_do": "Tổng 88/100. Chủ đề có mặt trong nghị sự nhưng thiếu dữ liệu đại diện về mức quan tâm và chiều hướng của hành vi. Cơ chế sát ngưỡng đủ sâu và dễ thành phim: cùng một giờ phụ đạo, giúp người cần nhất và giúp người làm tỷ lệ tăng nhanh nhất có thể là hai lựa chọn khác nhau, dù không ai sửa điểm. Xung đột này cũng xuất hiện ở những tổ chức dùng tỷ lệ vượt ngưỡng để đánh giá kết quả, nên đề tài không phụ thuộc vào một vụ việc thời sự. ([xaydungchinhsach.chinhphu.vn](https://xaydungchinhsach.chinhphu.vn/chuong-trinh-hanh-dong-tang-cuong-ky-cuong-xay-dung-van-hoa-trung-thuc-liem-chinh-va-thuc-chat-trong-cac-hoat-dong-giao-duc-119260920105244676.htm))"
-  },
-  "loai_tru": [
-   {
-    "dieu": "khong_du_can_cu",
-    "co": false,
-    "ly_do": "Đủ căn cứ để nghiên cứu hiện tượng và xây dựng một câu chuyện về cơ chế sát ngưỡng. Không đủ căn cứ để ước lượng mức phổ biến, kết luận xu hướng tại Việt Nam hoặc khẳng định vòng tự củng cố đã xảy ra. ([dantri.com.vn](https://dantri.com.vn/giao-duc/bo-gddt-yeu-cau-cham-dut-tinh-trang-nang-diem-lam-dep-hoc-ba-20260920092759061.htm))"
-   },
-   {
-    "dieu": "khong_ro_hat_nhan",
-    "co": false,
-    "ly_do": "C2 có quan hệ nhân quả rõ: cách đếm người qua ngưỡng làm thay đổi việc ai được ưu tiên hỗ trợ."
-   },
-   {
-    "dieu": "nguy_co_cong_kich",
-    "co": true,
-    "ly_do": "Có nguy cơ quy kết nghề giáo hoặc coi điểm cao là dấu hiệu gian lận. Khi dựng phim, nên để nhân vật chấm điểm trung thực và đặt xung đột ở cách phân bổ thời gian dưới một quy tắc đánh giá."
-   },
-   {
-    "dieu": "khong_doc_lap",
-    "co": false,
-    "ly_do": "Xung đột giữa nhu cầu học tập và số lượt qua ngưỡng đủ để đứng thành truyện riêng, không cần dựa vào vụ sai phạm có thật hoặc giải thích Goodhart."
-   },
-   {
-    "dieu": "trung_lap",
-    "co": true,
-    "ly_do": "C1 trùng mã goodhart và không được phát triển thành mục khái niệm mới. Có thể giữ đề tài nếu lấy C2 làm trục: trọng tâm là việc một ngưỡng cứng làm thay đổi ai nhận được hỗ trợ, ngay cả khi số liệu hoàn toàn trung thực."
-   }
-  ],
-  "ma": "THU-1",
-  "dau_vao": "Bệnh thành tích trong giáo dục: chạy theo điểm số và tỷ lệ đẹp",
-  "tao_luc": "2026-12-13T04:29:40.032Z",
-  "mo_hinh": "gpt-6.2-sol",
-  "usd": 0.2718,
-  "so_lan_tim": 6,
-  "cau_tim": [
-   "Việt Nam bệnh thành tích giáo dục 2026 2025 điểm số tỷ lệ đẹp Bộ Giáo dục không giao chỉ tiêu tốt nghiệp khảo sát",
-   "Việt Nam \"làm đẹp học bạ\" Bộ trưởng tháng 11 2026 bệnh thành tích nâng điểm",
-   "\"Đề xuất chuẩn hóa điểm học bạ theo từng trường THPT\" 2026 tháng 12 baochinhphu Bộ dự thảo tuyển sinh",
-   "Dee Jacob 2011 impact no child left behind student achievement math reading NBER 15531",
-   "",
-   "",
-   "2758/QĐ-BGDĐT ngày 2026 18 tháng 9 trung thực liêm chính quyết định",
-   "ratchet effect targets prior performance empirical target setting ratcheting Bouwens Kroos 2011 managerial accounting journal"
-  ],
-  "giay": 112,
-  "tong_diem": 88,
-  "dat": false,
-  "ly_do_khong_dat": [
-   "NC-07 loại: nguy_co_cong_kich — Có nguy cơ quy kết nghề giáo hoặc coi điểm cao là dấu hiệu gian lận. Khi dựng phim, nên để nhân vật chấm điểm trung thực và đặt xung đột ở cách phân bổ thời gian dưới một quy tắc đánh giá.",
-   "NC-07 loại: trung_lap — C1 trùng mã goodhart và không được phát triển thành mục khái niệm mới. Có thể giữ đề tài nếu lấy C2 làm trục: trọng tâm là việc một ngưỡng cứng làm thay đổi ai nhận được hỗ trợ, ngay cả khi số liệu hoàn toàn trung thực."
-  ],
-  "trich_dan": [
-   "https://dantri.com.vn/giao-duc/bo-gddt-yeu-cau-cham-dut-tinh-trang-nang-diem-lam-dep-hoc-ba-20260920092759061.htm",
-   "https://vanban.chinhphu.vn/default.aspx?docid=15760&pageid=27160",
-   "https://vov.gov.vn/dbqh-vi-vong-xoay-thi-dua-nhieu-giao-vien-phai-lam-dep-to-hong-bao-cao-dtnew-1140976",
-   "https://xaydungchinhsach.chinhphu.vn/chuong-trinh-hanh-dong-tang-cuong-ky-cuong-xay-dung-van-hoa-trung-thuc-liem-chinh-va-thuc-chat-trong-cac-hoat-dong-giao-duc-119260920105244676.htm",
-   "https://baochinhphu.vn/de-xuat-chuan-hoa-diem-hoc-ba-theo-tung-truong-thpt-102261212164649092.htm",
-   "https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/6/3381/files/2022/01/RESTAT2010.pdf#page=1",
-   "https://www.nber.org/system/files/working_papers/w8968/w8968.pdf#page=2"
-  ],
-  "ghi_chu": [
-   "NC-02: nguồn N8 (https://tom-dee.github.io/files/jpam2011.pdf) không có trong trích dẫn thật của công cụ tìm — gạch",
-   "NC-02: nguồn N9 (https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/6484) không có trong trích dẫn thật của công cụ tìm — gạch"
-  ]
- },
- {
-  "ten": "Doanh nghiệp đổ xô mua công cụ AI vì sợ tụt hậu?",
-  "linh_vuc": "Kinh tế công nghệ, xã hội học tổ chức và quản trị doanh nghiệp",
-  "mo_ta": "Việc dùng AI trong doanh nghiệp đang tăng ở những thị trường có dữ liệu theo dõi. Nhưng dùng AI, trả tiền mua công cụ và mua vì sợ tụt hậu là ba việc khác nhau. Khảo sát lãnh đạo cho thấy áp lực theo kịp công nghệ là có thật; chưa có đủ dữ liệu để kết luận đó là động cơ chính của làn sóng mua AI. Mâu thuẫn đáng khai thác là quyết định mua có thể được công bố ngay, còn giá trị chỉ lộ ra khi công cụ đi vào công việc. ([ec.europa.eu](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2))",
-  "muc_quan_tam": "Cao, nhưng cần tách ba xu hướng. Thứ nhất, tỷ lệ dùng AI tăng: trong nhóm doanh nghiệp EU có từ 10 người làm việc trở lên thuộc phạm vi khảo sát, tỷ lệ tăng từ 13,5% năm 2024 lên 20,0% năm 2025; bảng hỏi 2025 có thêm một nhóm công nghệ AI. Tại Mỹ, trong giai đoạn 14/12/2025–03/05/2026, tỷ lệ dùng AI dao động khoảng 17–20%, tăng ở nhóm doanh nghiệp có từ 20 lao động nhưng không thay đổi có ý nghĩa thống kê ở nhóm nhỏ hơn. Thứ hai, lo ngại của công chúng Mỹ về tốc độ AI tăng: 72% người trưởng thành cho rằng AI tiến quá nhanh vào tháng 10/2026, so với 63% tháng 2/2026. Thứ ba, chưa có chuỗi dữ liệu tương đương để nói việc mua vì sợ tụt hậu đang tăng. Hai xu hướng đầu dựa trên khảo sát qua nhiều kỳ, không phải số lần một tin xuất hiện; chúng không đại diện riêng cho Việt Nam. ([ec.europa.eu](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2))",
-  "nguon": [
-   {
-    "id": "N1",
-    "tieu_de": "20% of EU enterprises use AI technologies",
-    "don_vi": "Eurostat",
-    "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
-    "ngay_dang": "2025-12-11",
-    "ngay_su_kien": "2024 và 2025",
-    "that": true
-   },
-   {
-    "id": "N2",
-    "tieu_de": "Large Firms With at Least 20 Employees Biggest AI Users",
-    "don_vi": "U.S. Census Bureau",
-    "url": "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html",
-    "ngay_dang": "2026-05-26",
-    "ngay_su_kien": "2025-12-14 đến 2026-05-03",
-    "that": true
-   },
-   {
-    "id": "N3",
-    "tieu_de": "IBM Study: CEOs Double Down on AI While Navigating Enterprise Hurdles",
-    "don_vi": "IBM Institute for Business Value, phối hợp với Oxford Economics; công bố qua IBM Newsroom",
-    "url": "https://newsroom.ibm.com/2025-05-06-ibm-study-ceos-double-down-on-ai-while-navigating-enterprise-hurdles",
-    "ngay_dang": "2025-05-06",
-    "ngay_su_kien": "2025-02 đến 2025-04",
-    "that": true
-   },
-   {
-    "id": "N4",
-    "tieu_de": "CEO confidence in revenue outlook hits five-year low – as AI becomes a defining divide between leaders and laggards: PwC 2026 Global CEO Survey",
-    "don_vi": "PwC",
-    "url": "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html",
-    "ngay_dang": "2026-01-19",
-    "ngay_su_kien": "2025-09-30 đến 2025-11-10",
-    "that": true
-   },
-   {
-    "id": "N5",
-    "tieu_de": "Americans’ Views of AI Turned More Negative in 2026",
-    "don_vi": "Pew Research Center",
-    "url": "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/",
-    "ngay_dang": "2026-12-09",
-    "ngay_su_kien": "2026-10-12 đến 2026-10-18",
-    "that": true
-   },
-   {
-    "id": "N6",
-    "tieu_de": "The Microstructure of AI Diffusion: Evidence from Firms, Business Functions, and Worker Tasks",
-    "don_vi": "Center for Economic Studies, U.S. Census Bureau",
-    "url": "https://www2.census.gov/ces/wp/2026/CES-WP-26-25R.pdf",
-    "ngay_dang": "2026-10",
-    "ngay_su_kien": "2025-11 đến 2026-01",
-    "that": true
-   },
-   {
-    "id": "N7",
-    "tieu_de": "Generative AI at Work",
-    "don_vi": "The Quarterly Journal of Economics, Oxford University Press",
-    "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
-    "ngay_dang": "2025-02-04",
-    "ngay_su_kien": "",
-    "that": false
-   },
-   {
-    "id": "N8",
-    "tieu_de": "The Iron Cage Revisited: Institutional Isomorphism and Collective Rationality in Organizational Fields",
-    "don_vi": "American Sociological Review, American Sociological Association; bản lưu trên trang của đồng tác giả",
-    "url": "https://woodypowell.com/wp-content/uploads/2018/03/DiMaggioPowellThe-Iron-Cage-Revisited1983.pdf",
-    "ngay_dang": "1983-04",
-    "ngay_su_kien": "",
-    "that": true
-   },
-   {
-    "id": "N9",
-    "tieu_de": "Institutionalized Organizations: Formal Structure as Myth and Ceremony",
-    "don_vi": "American Journal of Sociology, University of Chicago Press",
-    "url": "https://www.journals.uchicago.edu/doi/pdf/10.1086/226550",
-    "ngay_dang": "1977-09-01",
-    "ngay_su_kien": "",
-    "that": true
-   },
-   {
-    "id": "N10",
-    "tieu_de": "A Real Options Logic for Initiating Technology Positioning Investments",
-    "don_vi": "Academy of Management Review, Academy of Management",
-    "url": "https://journals.aom.org/doi/10.5465/AMR.1997.9711022113",
-    "ngay_dang": "1997-10-01",
-    "ngay_su_kien": "",
-    "that": false
-   }
-  ],
-  "thong_tin": [
-   {
-    "noi_dung": "Eurostat ghi nhận tỷ lệ sử dụng AI tăng ở gần như mọi nước EU từ 2024 đến 2025. Đây là số liệu sử dụng công nghệ, không phải số hợp đồng mua hay giá trị chi tiêu. ([ec.europa.eu](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N1"
-    ]
-   },
-   {
-    "noi_dung": "Khảo sát IBM với 2.000 CEO cho thấy 64% người trả lời thừa nhận nguy cơ tụt hậu thúc đẩy đầu tư vào một số công nghệ trước khi hiểu rõ giá trị. Câu hỏi không chỉ nói về AI; đây là lời tự báo cáo trong khảo sát do một nhà cung cấp công nghệ công bố. ([newsroom.ibm.com](https://newsroom.ibm.com/2025-05-06-ibm-study-ceos-double-down-on-ai-while-navigating-enterprise-hurdles))",
+    "noi_dung": "Chỉ thị 37/CT-TTg ngày 20/10/2026 yêu cầu không dùng riêng tỷ lệ khá, giỏi, tỷ lệ tốt nghiệp hoặc kết quả thi làm căn cứ đánh giá, xếp loại, khen thưởng; đồng thời nghiêm cấm gây sức ép hoặc can thiệp trái quy định nhằm nâng kết quả. Yêu cầu này không đồng nghĩa với việc cấm mọi tiêu chí định lượng. ([vqa.moet.gov.vn](https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/chi-thi-cua-thu-tuong-ve-tang-cuong-phong-chong-gian-lan-thi-cu-kiem-tra-danh-gia-trong-giao-duc-va-dao-tao-302.html))",
     "loai": "su_kien_xac_minh",
     "nguon_ids": [
      "N3"
     ]
    },
    {
-    "noi_dung": "Trong khảo sát PwC với 4.454 CEO, 42% nêu việc theo kịp thay đổi công nghệ, kể cả AI, là mối quan tâm hàng đầu; 56% cho biết chưa thấy lợi ích tài chính đáng kể từ AI. Hai tỷ lệ không cho biết những người lo tụt hậu có phải chính là những người chưa thấy lợi ích hay không. ([pwc.com](https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html))",
+    "noi_dung": "Nghiên cứu ở Chicago ghi nhận điểm bài thi dùng để đánh giá trường tăng mạnh hơn bài thi cấp bang ít gắn hệ quả. Một nghiên cứu khác về Chicago ghi nhận kết quả cải thiện rõ ở nhóm giữa, nhưng không thấy cải thiện tương tự ở nhóm có kết quả ban đầu thấp nhất. Hai nghiên cứu có bối cảnh chồng lấn và không đo mức độ hiện tượng tại Việt Nam. ([nber.org](https://www.nber.org/system/files/working_papers/w8968/w8968.pdf#page=2))",
     "loai": "su_kien_xac_minh",
     "nguon_ids": [
-     "N4"
-    ]
-   },
-   {
-    "noi_dung": "Bản nghiên cứu tháng 10/2026 dựa trên BTOS cho thấy 57% doanh nghiệp Mỹ có dùng AI trong kỳ tham chiếu triển khai ở không quá ba chức năng. Nghiên cứu cũng ghi nhận có nơi nhân viên dùng AI dù doanh nghiệp chưa chính thức áp dụng, và có nơi tình trạng ngược lại. N2 và N6 cùng dựa trên BTOS, không phải hai xác nhận hoàn toàn độc lập. ([census.gov](https://www.census.gov/library/stories/2026/05/ai-use-businesses.html?_bhlid=411d89446e321fad3c2af130afa228b90db5cf20&trk=article-ssr-frontend-pulse_little-text-block))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N2",
+     "N5",
      "N6"
     ]
    },
    {
-    "noi_dung": "Một nghiên cứu về triển khai theo đợt với dữ liệu của 5.172 nhân viên hỗ trợ khách hàng ước tính công cụ AI làm số vấn đề giải quyết mỗi giờ tăng trung bình khoảng 15%; tác động khác nhau giữa các nhóm nhân viên. Kết quả này không phải mức hoàn vốn và không đại diện cho mọi công việc. ([doi.org](https://doi.org/10.1093%2Fqje%2Fqjae044?utm_source=openai))",
-    "loai": "du_lieu_chua_du",
+    "noi_dung": "Một nghiên cứu so sánh giữa các bang của Hoa Kỳ ước tính chính sách đánh giá trường theo kết quả thi giúp cải thiện điểm toán trên bài đánh giá quốc gia ở lớp 4 và lớp 8, nhưng không tìm thấy bằng chứng về cải thiện điểm đọc ở hai khối này. Đây là bằng chứng đối trọng với nhận định rằng gắn trách nhiệm với điểm thi chỉ tạo ra điểm đẹp. ([nber.org](https://www.nber.org/system/files/working_papers/w15531/w15531.pdf#page=2))",
+    "loai": "su_kien_xac_minh",
     "nguon_ids": [
      "N7"
     ]
    },
    {
-    "noi_dung": "Chưa có dữ liệu trong các nguồn đã đọc nối cùng một quyết định mua với động cơ ban đầu, mức sử dụng sau đó và kết quả kinh doanh. Vì vậy chưa thể định lượng tỷ lệ mua vì sợ tụt hậu hoặc kết luận áp lực ấy gây ra hiệu quả thấp. ([ec.europa.eu](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2))",
-    "loai": "du_lieu_chua_du",
+    "noi_dung": "Nếu tỷ lệ cao năm trước trở thành mức tối thiểu không chính thức của năm sau, đơn vị từng ưu tiên làm đẹp số có thể chịu thêm áp lực duy trì cách làm đó. Đây là giả thuyết về vòng lặp, chưa được kiểm chứng bằng dữ liệu theo dõi các trường. ([thanhnien.vn](https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm))",
+    "loai": "gia_thuyet",
     "nguon_ids": [
      "N1",
+     "N2"
+    ]
+   },
+   {
+    "noi_dung": "Các nguồn đã đọc chưa đủ để ước tính bao nhiêu trường ở Việt Nam thay đổi cách đánh giá vì áp lực thành tích, tỷ lệ này tăng hay giảm, hoặc việc rà soát theo Chỉ thị 37/CT-TTg đã làm thay đổi hành vi đến đâu. Chênh lệch giữa các kết quả kiểm tra là dấu hiệu để xác minh, không phải kết luận nâng điểm. ([vqa.moet.gov.vn](https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/chi-thi-cua-thu-tuong-ve-tang-cuong-phong-chong-gian-lan-thi-cu-kiem-tra-danh-gia-trong-giao-duc-va-dao-tao-302.html))",
+    "loai": "du_lieu_chua_du",
+    "nguon_ids": [
      "N3",
-     "N4",
-     "N6"
+     "N4"
     ]
    }
   ],
   "tra_loi": [
    {
     "so": 1,
-    "tra_loi": "Hai động lực có thể cùng tồn tại: AI tạo lợi ích đo được ở một số công việc, trong khi người ra quyết định lo mất lợi thế nếu đợi đến lúc giá trị đã rõ. Nghiên cứu tại bộ phận hỗ trợ khách hàng xác nhận vế thứ nhất trong một bối cảnh cụ thể; khảo sát lãnh đạo hỗ trợ vế thứ hai nhưng chưa đo được nó gây ra bao nhiêu quyết định mua AI. ([doi.org](https://doi.org/10.1093%2Fqje%2Fqjae044?utm_source=openai))",
+    "tra_loi": "Hiện tượng có thể xuất hiện khi điểm và tỷ lệ vừa dùng để phản ánh việc học, vừa quyết định sự công nhận hoặc khen thưởng. Nếu cải thiện con số dễ hơn cải thiện năng lực trong cùng kỳ báo cáo, hai mục đích bắt đầu xung đột. ([datafiles.hanoi.gov.vn](https://datafiles.hanoi.gov.vn/gov-hni/6249/VanBan/2026/5/8/QDPQ-54-2026.pdf#page=12))",
     "nguon_ids": [
+     "N2",
      "N3",
-     "N4",
-     "N7"
+     "N6"
     ]
    },
    {
     "so": 2,
-    "tra_loi": "Khi khó tự đánh giá một công nghệ mới, việc doanh nghiệp khác đã triển khai có thể trở thành căn cứ để hành động. Tuy nhiên, nhiều doanh nghiệp cũng có thể cùng phản ứng với một cơ hội năng suất mà không hề bắt chước nhau. Dữ liệu hiện có không tách được hai đường này. ([woodypowell.com](https://woodypowell.com/wp-content/uploads/2018/03/DiMaggioPowellThe-Iron-Cage-Revisited1983.pdf))",
+    "tra_loi": "Nhiều người có thể phản ứng giống nhau mà không cần bàn bạc: cùng một quy tắc khiến họ có lý do ưu tiên việc được tính vào kết quả. Chẳng hạn, nếu chỉ đếm người qua ngưỡng, giúp một em vừa đủ vượt ngưỡng làm tỷ lệ tăng, còn giúp một em tiến bộ nhiều nhưng vẫn dưới ngưỡng thì không. ([nber.org](https://www.nber.org/system/files/working_papers/w13293/w13293.pdf#page=2))",
     "nguon_ids": [
-     "N2",
-     "N7",
-     "N8"
+     "N5",
+     "N6"
     ]
    },
    {
     "so": 3,
-    "tra_loi": "Họ có thể tìm kiếm hiệu quả công việc, cơ hội học sớm hoặc bằng chứng cho thấy mình đang phản ứng trước thay đổi. Ba mục tiêu tạo ra ba quyết định khác nhau: triển khai ở việc đã có căn cứ, thử nhỏ để học, hoặc công bố đã triển khai khi giá trị vận hành còn chưa rõ. Mục tiêu thứ ba là giả thuyết, không phải động cơ đã xác minh của một doanh nghiệp cụ thể. ([pwc.com](https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html))",
+    "tra_loi": "Nhà trường có thể muốn đạt hoặc giữ công nhận; người dạy có thể muốn tránh để lớp bị đánh giá thấp; học sinh có thể muốn đủ điều kiện lên lớp hoặc có kết quả phục vụ tuyển sinh. Đây là lợi ích có thể giải thích hành vi, không phải động cơ đã được đo của từng người. Mong muốn học tốt hơn hoàn toàn có thể tồn tại song song. ([thanhnien.vn](https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm))",
     "nguon_ids": [
-     "N4",
-     "N7",
-     "N9",
-     "N10"
+     "N1",
+     "N2",
+     "N6"
     ]
    },
    {
     "so": 4,
-    "tra_loi": "Sự lan rộng không chỉ đi qua quyết định mua của lãnh đạo. Dữ liệu Mỹ ghi nhận cả việc nhân viên tự dùng công cụ khi doanh nghiệp chưa chính thức áp dụng. Một kênh lan truyền khác, chưa được đo trực tiếp, là doanh nghiệp nhìn thấy nhau công bố triển khai dễ hơn nhìn thấy kết quả thực tế của nhau. ([www2.census.gov](https://www2.census.gov/ces/wp/2026/CES-WP-26-25R.pdf))",
+    "tra_loi": "Quy tắc lặp lại qua các kỳ có thể tái tạo cùng một cách ứng phó ở nhiều nơi; thiếu một phép đo đối chiếu phù hợp cũng khiến người quản lý khó phân biệt học tốt hơn với làm tốt hơn trên đúng bài được tính. Chưa có bằng chứng trong các nguồn đã đọc rằng các trường Việt Nam đang bắt chước nhau hoặc hành vi đang lan rộng. ([datafiles.hanoi.gov.vn](https://datafiles.hanoi.gov.vn/gov-hni/6249/VanBan/2026/5/8/QDPQ-54-2026.pdf#page=12))",
     "nguon_ids": [
-     "N6",
-     "N8"
+     "N2",
+     "N4",
+     "N6"
     ]
    },
    {
     "so": 5,
-    "tra_loi": "Khi có hợp đồng trả phí, nhà cung cấp có doanh thu mà không cần chờ bên mua hoàn vốn. Người lao động cũng có thể hưởng lợi trực tiếp: trong nghiên cứu hỗ trợ khách hàng, nhóm ít kinh nghiệm hoặc có kỹ năng ban đầu thấp hơn cải thiện nhiều hơn. Còn lợi ích ròng của doanh nghiệp phải tính sau chi phí và không suy ra được chỉ từ số lượt dùng. ([doi.org](https://doi.org/10.1093%2Fqje%2Fqjae044?utm_source=openai))",
+    "tra_loi": "Trong ngắn hạn, đơn vị đạt chỉ tiêu có thể thuận lợi hơn khi được xét công nhận; học sinh sát ngưỡng có thể nhận thêm thời gian hỗ trợ. Việc hỗ trợ này có thể đem lại tiến bộ thật cho các em; vấn đề công bằng nảy sinh nếu học sinh ở xa ngưỡng bị bỏ qua dù cần giúp hơn. ([datafiles.hanoi.gov.vn](https://datafiles.hanoi.gov.vn/gov-hni/6249/VanBan/2026/5/8/QDPQ-54-2026.pdf#page=12))",
     "nguon_ids": [
-     "N4",
-     "N7"
+     "N2",
+     "N5"
     ]
    },
    {
     "so": 6,
-    "tra_loi": "Trước mắt, mua hoặc thử công cụ tạo quyền truy cập và cơ hội học; một phép thử nhỏ còn giữ được quyền dừng. Về lâu dài, doanh nghiệp chỉ có lợi nếu cải thiện công việc đủ bù chi phí tích hợp, đào tạo và vận hành. Nếu mở rộng trước khi kiểm chứng, một khoản dễ phê duyệt ban đầu có thể trở thành chi phí định kỳ; chưa có căn cứ coi đó là kết cục chung. ([pwc.com](https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html))",
+    "tra_loi": "Lợi ích trước mắt là điểm tăng hoặc đạt tỷ lệ ngay trong kỳ xét. Về lâu dài, nếu mức tăng không lặp lại trên nhiệm vụ tương đương, người dùng điểm có thể đánh giá quá cao năng lực, còn học sinh vẫn thiếu hỗ trợ ở phần chưa được đo. Nghiên cứu Chicago ghi nhận chênh lệch mức tăng giữa hai bài thi, chứ không theo dõi hậu quả suốt đời của học sinh. ([thanhnien.vn](https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm))",
     "nguon_ids": [
-     "N4",
-     "N7",
-     "N10"
+     "N1",
+     "N6"
     ]
    },
    {
     "so": 7,
-    "tra_loi": "Có hai vòng khả dĩ, chưa được đo trọn vẹn. Giữa các doanh nghiệp: càng nhiều nơi công bố dùng, việc chưa dùng càng dễ bị xem là chậm, thúc đẩy thêm nơi tham gia. Bên trong doanh nghiệp đã dùng: nếu một nhóm thu được kết quả tốt, kết quả đó giúp họ xin nguồn lực mở rộng và tạo thêm cơ hội tìm ứng dụng hữu ích. Vòng thứ nhất có thể chạy dù hiệu quả chưa rõ; vòng thứ hai cần kết quả đủ tốt để tiếp tục. ([woodypowell.com](https://woodypowell.com/wp-content/uploads/2018/03/DiMaggioPowellThe-Iron-Cage-Revisited1983.pdf))",
+    "tra_loi": "Có một vòng tự củng cố hợp lý nhưng chưa được xác nhận: tỷ lệ cao giúp đơn vị được nhìn nhận tốt; tỷ lệ ấy trở thành mốc kỳ vọng; kỳ sau, nếu chấm sát năng lực làm tỷ lệ giảm, mức giảm có thể bị hiểu là chất lượng đi xuống. Người đã tham gia có lý do tiếp tục vì công bố kết quả thấp hơn có thể khiến họ mất lợi ích đang có, ngay cả khi số liệu mới trung thực hơn. ([thanhnien.vn](https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm))",
     "nguon_ids": [
-     "N6",
-     "N7",
-     "N8"
+     "N1",
+     "N2"
     ]
    },
    {
     "so": 8,
-    "tra_loi": "Có thể mâu thuẫn nếu người phê duyệt được ghi nhận ngay vì hành động nhanh, còn người trực tiếp làm việc phải gánh phần kiểm tra, sửa lỗi và đổi quy trình sau đó. Đây là giả thuyết về cách phân bổ lợi ích và gánh nặng, không phải cáo buộc người phê duyệt cố tình đẩy trách nhiệm. ([oup.silverchair-cdn.com](https://oup.silverchair-cdn.com/article-minimal/7990658))",
+    "tra_loi": "Có, khi lợi ích cá nhân hoặc của đơn vị phụ thuộc vào đạt mốc, còn lợi ích chung là biết đúng ai cần giúp và phân bổ thời gian dạy công bằng. Hai lợi ích không nhất thiết đối lập: nếu điểm tăng vì học sinh hiểu bài hơn và làm được cả nhiệm vụ khác, cả hai phía đều hưởng lợi. ([nber.org](https://www.nber.org/system/files/working_papers/w13293/w13293.pdf#page=2))",
     "nguon_ids": [
-     "N7",
-     "N9"
-    ]
-   },
-   {
-    "so": 9,
-    "tra_loi": "Có. Nếu ngân sách mua phần mềm được duyệt riêng, còn thời gian đào tạo, tích hợp và đánh giá nằm ở những bộ phận khác, tổ chức có thể mua nhanh hơn khả năng đưa công cụ vào việc. Dữ liệu xác nhận rằng áp dụng chính thức và sử dụng trong công việc không luôn đi cùng nhau; cách chia ngân sách nêu trên là một giả thuyết cần kiểm tra tại từng nơi. ([www2.census.gov](https://www2.census.gov/ces/wp/2026/CES-WP-26-25R.pdf))",
-    "nguon_ids": [
+     "N5",
      "N6",
      "N7"
     ]
    },
    {
-    "so": 10,
-    "tra_loi": "Có. Mua sớm có thể là một phép thử hợp lý nếu khoản chi nhỏ, có mục tiêu đo được và có quyền dừng. Dấu hiệu phân biệt với mua theo đám đông là quyết định mở rộng có thay đổi theo kết quả thử hay không: thử không đạt mà vẫn mở rộng vì đối thủ đã làm thì phù hợp hơn với giả thuyết bắt chước. ([josephmahoney.web.illinois.edu](https://josephmahoney.web.illinois.edu/BA545_Fall%202013/McGrath%20%281997%29.pdf?utm_source=openai#page=17))",
+    "so": 9,
+    "tra_loi": "Có. Hệ thống quyết định cách tính tỷ lệ, kết quả nào được dùng để công nhận hay khen thưởng, và có dữ liệu đối chiếu hay không. Chỉ thị 37/CT-TTg nhắm trực tiếp vào cách dùng chỉ số trong thi đua; tiêu chí công nhận trường chất lượng cao ở Hà Nội là một mục đích đánh giá khác. Thiết kế quy tắc giải thích vì sao áp lực có thể lặp lại, nhưng không thay cho việc xác minh trách nhiệm trong từng vụ. ([datafiles.hanoi.gov.vn](https://datafiles.hanoi.gov.vn/gov-hni/6249/VanBan/2026/5/8/QDPQ-54-2026.pdf#page=12))",
     "nguon_ids": [
-     "N7",
-     "N8",
-     "N10"
+     "N2",
+     "N3",
+     "N4"
+    ]
+   },
+   {
+    "so": 10,
+    "tra_loi": "Có. Điểm cao có thể phản ánh việc dạy và học tốt hơn, còn hai phép đo có thể chênh nhau vì đo nội dung khác nhau. Nghiên cứu Hoa Kỳ tìm thấy cải thiện về toán trên bài đánh giá quốc gia, dù không tìm thấy cải thiện về đọc. Muốn phân biệt tiến bộ thật với làm đẹp số, cần đối chiếu bằng nhiệm vụ đo cùng năng lực, xem tiến bộ theo nhóm học sinh và xác minh cách chấm trước khi quy kết. ([vnexpress.net](https://vnexpress.net/bo-gd-va-dt-kiem-tra-chung-giup-nhan-dien-dau-hieu-lam-dep-diem-so-5138514.html))",
+    "nguon_ids": [
+     "N4",
+     "N5",
+     "N6",
+     "N7"
     ]
    }
   ],
   "co_che": [
    {
     "ma": "C1",
-    "ten": "Bắt chước tổ chức khác khi chưa biết cách tự đánh giá",
-    "nhom": "xa_hoi",
-    "bang_chung": "gia_thuyet_ai",
-    "can_cu": "Lý thuyết đồng hình do bắt chước giải thích vì sao bất định có thể làm các tổ chức chọn giống nhau. Khảo sát IBM cho thấy áp lực theo kịp, nhưng không theo dõi doanh nghiệp nào mua sau khi quan sát doanh nghiệp nào. ([woodypowell.com](https://woodypowell.com/wp-content/uploads/2018/03/DiMaggioPowellThe-Iron-Cage-Revisited1983.pdf))",
+    "ten": "Thước đo mất sức phản ánh khi trở thành mục tiêu",
+    "nhom": "nghich_ly",
+    "bang_chung": "co_bang_chung",
+    "can_cu": "Ở Chicago, mức tăng mạnh trên bài thi gắn với đánh giá trường không đi kèm mức tăng tương đương trên bài thi cấp bang ít gắn hệ quả. Đây là bằng chứng rằng có thể mất khả năng suy rộng từ điểm sang năng lực, không phải bằng chứng sửa điểm. ([nber.org](https://www.nber.org/system/files/working_papers/w8968/w8968.pdf#page=2))",
     "nguon_ids": [
-     "N3",
-     "N8"
+     "N6"
     ]
    },
    {
     "ma": "C2",
-    "ten": "Tách việc được công nhận là đã triển khai khỏi việc thay đổi cách làm",
-    "nhom": "loi_ich",
-    "bang_chung": "gia_thuyet_ai",
-    "can_cu": "Lý thuyết tổ chức phân biệt hình thức chính thức với thực hành hằng ngày. BTOS ghi nhận hai lớp này có thể lệch nhau, nhưng chưa cho biết độ lệch xuất phát từ mong muốn được công nhận, độ trễ triển khai hay nguyên nhân khác. ([journals.uchicago.edu](https://www.journals.uchicago.edu/doi/pdf/10.1086/226550?utm_source=openai))",
+    "ten": "Dồn hỗ trợ cho người dễ vượt ngưỡng",
+    "nhom": "kinh_te",
+    "bang_chung": "co_bang_chung",
+    "can_cu": "Khi chỉ tính số người vượt chuẩn, một bước tiến nhỏ qua ngưỡng có giá trị với tỷ lệ hơn một bước tiến lớn chưa tới ngưỡng. Kết quả phân nhóm ở Chicago phù hợp với cơ chế này; nghiên cứu không trực tiếp đo số giờ hỗ trợ từng em. ([nber.org](https://www.nber.org/system/files/working_papers/w13293/w13293.pdf#page=2))",
     "nguon_ids": [
-     "N6",
-     "N9"
+     "N5"
     ]
    },
    {
     "ma": "C3",
-    "ten": "Thử nhỏ để giữ quyền mở rộng hoặc dừng",
-    "nhom": "kinh_te",
-    "bang_chung": "gia_thuyet_ai",
-    "can_cu": "Lý thuyết quyền chọn thực giải thích vì sao khoản đầu tư có thể đáng làm trước khi biết hết giá trị, miễn là bước đầu không buộc doanh nghiệp cam kết bước tiếp theo. Chưa biết bao nhiêu thương vụ AI được thiết kế theo cách này. ([journals.aom.org](https://journals.aom.org/doi/pdf/10.5465/amr.1997.9711022113?utm_source=openai))",
+    "ten": "Dịch chuyển công sức sang phần việc được chấm",
+    "nhom": "hanh_vi",
+    "bang_chung": "co_bang_chung",
+    "can_cu": "Sau thay đổi chính sách ở Chicago, điểm khoa học và khoa học xã hội vẫn tăng nhưng chậm hơn toán và đọc. Kết quả phù hợp với việc dịch chuyển ưu tiên giữa các môn, không chứng minh rằng điểm tuyệt đối ở môn ít được tính đã giảm. ([nber.org](https://www.nber.org/system/files/working_papers/w8968/w8968.pdf#page=2))",
     "nguon_ids": [
-     "N10"
+     "N6"
     ]
    },
    {
     "ma": "C4",
-    "ten": "Công cụ và năng lực sử dụng bổ trợ cho nhau",
-    "nhom": "nhan_qua",
+    "ten": "Quyền công nhận tạo hệ quả cho con số",
+    "nhom": "quyen_luc",
     "bang_chung": "co_bang_chung",
-    "can_cu": "Nghiên cứu thực địa cho thấy cùng một công cụ tạo mức cải thiện khác nhau giữa các nhóm nhân viên. Nghiên cứu BTOS cũng thấy độ sâu triển khai và đầu tư vận hành đi cùng kết quả kinh doanh tốt hơn; bằng chứng thứ hai là tương quan, không chứng minh riêng tác động của đào tạo hay tích hợp. ([doi.org](https://doi.org/10.1093%2Fqje%2Fqjae044?utm_source=openai))",
+    "can_cu": "Quyết định của Hà Nội cho thấy cấp quản lý có thẩm quyền công nhận và xem xét thu hồi công nhận, với tỷ lệ học tập là một tiêu chí trong bộ tiêu chí. Bằng chứng xác nhận cấu trúc khuyến khích, chưa xác nhận trường phản ứng ra sao. ([datafiles.hanoi.gov.vn](https://datafiles.hanoi.gov.vn/gov-hni/6249/VanBan/2026/5/8/QDPQ-54-2026.pdf#page=12))",
     "nguon_ids": [
-     "N6",
-     "N7"
+     "N2"
     ]
    },
    {
     "ma": "C5",
-    "ten": "Việc tham gia hôm nay tạo áp lực tham gia ngày mai",
+    "ten": "Kết quả đẹp hôm nay nâng kỳ vọng ngày mai",
     "nhom": "vong_phan_hoi",
     "bang_chung": "gia_thuyet_ai",
-    "can_cu": "Nếu công bố triển khai dễ quan sát hơn kết quả, mỗi quyết định tham gia có thể làm tăng sức ép lên bên chưa tham gia. Chưa có dữ liệu theo thời gian nối các công bố với quyết định mua của những doanh nghiệp quan sát chúng. ([woodypowell.com](https://woodypowell.com/wp-content/uploads/2018/03/DiMaggioPowellThe-Iron-Cage-Revisited1983.pdf))",
+    "can_cu": "Nếu kết quả cũ được dùng như mức phải giữ, nỗi lo mất công nhận hoặc bị nhìn nhận là sa sút có thể khiến người đã ưu tiên con số tiếp tục làm vậy. Chưa có dữ liệu theo dõi từng trường để xác nhận mắt xích này. ([thanhnien.vn](https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm))",
     "nguon_ids": [
-     "N3",
-     "N8"
-    ]
-   },
-   {
-    "ma": "C6",
-    "ten": "Quyền phê duyệt và gánh nặng triển khai ở hai nơi",
-    "nhom": "quyen_luc",
-    "bang_chung": "gia_thuyet_ai",
-    "can_cu": "Nếu người có quyền mua được đánh giá theo tốc độ còn nhóm vận hành phải chịu chi phí kiểm tra và sửa quy trình, mỗi bên có lý do để chọn một nhịp khác nhau. Các nguồn cho thấy có khoảng cách giữa áp dụng và sử dụng, không xác nhận cấu trúc quyền hạn là nguyên nhân phổ biến. ([www2.census.gov](https://www2.census.gov/ces/wp/2026/CES-WP-26-25R.pdf))",
-    "nguon_ids": [
-     "N6",
-     "N7"
+     "N1",
+     "N2"
     ]
    }
   ],
   "hat_nhan": [
    {
-    "cau": "Khi chưa biết một công cụ mới có ích cho mình không, các doanh nghiệp làm theo nơi đã mua trước, khiến cả ngành có thể chọn giống nhau trước khi biết lựa chọn ấy có hiệu quả hay không.",
+    "cau": "Khi nhà trường được đánh giá bằng điểm thi, người dạy có thể tập cho học sinh làm đúng dạng bài được chấm, khiến điểm tăng mà các em chưa chắc làm tốt một bài khác đo cùng kiến thức.",
     "co_che_ma": "C1",
-    "ten_khai_niem": "Đồng hình thể chế do bắt chước",
-    "nganh": "Xã hội học tổ chức",
-    "day_du_nganh": "Nghiên cứu cách môi trường xã hội định hình hành vi của tổ chức.",
-    "vai": "Một cơ chế kinh điển giải thích vì sao các tổ chức trở nên giống nhau.",
-    "vi": "V1",
-    "cau_cham_quan_tri": "Đối thủ đã mua được dùng làm lý do chọn công cụ, dù chưa ai biết nó giải quyết việc gì ở doanh nghiệp mình.",
-    "trung_voi": "",
-    "loi": []
-   },
-   {
-    "cau": "Khi được công nhận là đã đổi mới dễ hơn chứng minh công việc tốt lên, doanh nghiệp có thể công bố đã đưa công cụ mới vào dùng mà vẫn để công việc hằng ngày diễn ra như cũ.",
-    "co_che_ma": "C2",
-    "ten_khai_niem": "Tách rời giữa cấu trúc chính thức và thực hành",
-    "nganh": "Xã hội học tổ chức",
-    "day_du_nganh": "Nghiên cứu cách các tổ chức đáp ứng kỳ vọng xã hội và vận hành trong thực tế.",
-    "vai": "Một khái niệm trung tâm của lý thuyết thể chế về tổ chức.",
+    "ten_khai_niem": "Định luật Goodhart",
+    "nganh": "Kinh tế học",
+    "day_du_nganh": "Nghiên cứu cách con người lựa chọn và phản ứng trước các quy tắc khuyến khích.",
+    "vai": "Một nguyên lý về việc chỉ số có thể mất giá trị đo lường khi trở thành mục tiêu.",
     "vi": "V4",
-    "cau_cham_quan_tri": "Báo cáo có thể ghi đã triển khai vì tài khoản đã được cấp, dù công cụ chưa được đưa vào quy trình làm việc.",
-    "trung_voi": "",
+    "cau_cham_quan_tri": "Khi đội hỗ trợ được đánh giá bằng số yêu cầu đã đóng, số ấy có thể tăng dù khách hàng vẫn phải quay lại vì vấn đề cũ.",
+    "trung_voi": "goodhart",
     "loi": []
    },
    {
-    "cau": "Doanh nghiệp chưa biết công cụ mới có đáng tiền hay không có thể mua một đợt thử nhỏ để học, rồi chỉ bỏ thêm tiền nếu kết quả cho thấy đáng mở rộng.",
-    "co_che_ma": "C3",
-    "ten_khai_niem": "Quyền chọn thực",
-    "nganh": "Tài chính doanh nghiệp",
-    "day_du_nganh": "Nghiên cứu cách doanh nghiệp phân bổ vốn và định giá quyết định đầu tư.",
-    "vai": "Một khung định giá quyền mở rộng, trì hoãn hoặc dừng đầu tư khi còn bất định.",
+    "cau": "Khi nhà trường chỉ được ghi nhận số em vượt mức yêu cầu, người dạy có thể dồn giờ giúp những em gần đạt nhất, còn những em cần nhiều thời gian hơn lại được giúp ít hơn.",
+    "co_che_ma": "C2",
+    "ten_khai_niem": "Ưu tiên học sinh cận ngưỡng",
+    "nganh": "Kinh tế học giáo dục",
+    "day_du_nganh": "Nghiên cứu cách quy tắc và nguồn lực ảnh hưởng đến cơ hội học tập.",
+    "vai": "Một cơ chế phân bổ hỗ trợ theo khả năng vượt mốc, thay vì theo nhu cầu.",
     "vi": "V2",
-    "cau_cham_quan_tri": "Ngân sách đợt thử mua thông tin cho quyết định tiếp theo, không mặc nhiên cam kết ngân sách triển khai.",
+    "cau_cham_quan_tri": "Nếu chỉ đếm số người đạt chuẩn, quản lý dễ dồn giờ kèm cho người sắp đạt và để người còn thiếu nhiều kỹ năng chờ lâu hơn.",
     "trung_voi": "",
     "loi": []
    },
    {
-    "cau": "Khi giá trị của công cụ mới phụ thuộc vào cách làm việc, doanh nghiệp mua công cụ mà không dành nguồn lực để người dùng học và đổi cách làm có thể trả đủ tiền mà chỉ thu được một phần lợi ích.",
+    "cau": "Khi chỉ một số môn được dùng để đánh giá nhà trường, người dạy có thể dành thêm giờ cho các môn đó vì chúng quyết định kết quả chung, làm những môn còn lại mất thời gian học.",
+    "co_che_ma": "C3",
+    "ten_khai_niem": "Khuyến khích lệch trong công việc đa nhiệm",
+    "nganh": "Kinh tế học tổ chức",
+    "day_du_nganh": "Nghiên cứu cách tổ chức công việc và gắn phần thưởng với từng nhiệm vụ.",
+    "vai": "Một hệ quả của việc đánh giá không đều các nhiệm vụ cùng tranh một nguồn lực.",
+    "vi": "V4",
+    "cau_cham_quan_tri": "Nếu chỉ ghi nhận tốc độ giao hàng, đội vận hành có thể bớt thời gian dành cho hướng dẫn sử dụng dù đó cũng là phần việc được giao.",
+    "trung_voi": "",
+    "loi": []
+   }
+  ],
+  "diem": {
+   "quan_tam": 16,
+   "chieu_sau": 23,
+   "pho_quat": 19,
+   "thanh_phim": 19,
+   "lau_dai": 14,
+   "ly_do": "91/100. Nghị trường, báo chí và chỉ thị năm 2026 cho thấy vấn đề đáng quan tâm, nhưng chưa đủ dữ liệu để gọi là xu hướng tăng. Có ba cơ chế phân biệt được: điểm kém phản ánh năng lực, hỗ trợ dồn về người sát ngưỡng, và thời gian chuyển sang môn được tính. Chúng có thể xuất hiện ngoài giáo dục. Ưu tiên C2 cho phim độc lập: một lựa chọn phân bổ giờ giúp học sinh có thể làm trường đạt mục tiêu mà không cần ai gian lận, nhưng vẫn để người cần giúp hơn chịu thiệt. Xung đột này không phụ thuộc vào một kỳ thi hay một vụ việc cụ thể. ([thanhnien.vn](https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm))"
+  },
+  "loai_tru": [
+   {
+    "dieu": "khong_du_can_cu",
+    "co": false,
+    "ly_do": "Có văn bản, tường thuật nghị trường và nghiên cứu gốc đủ để phát triển đề tài về cơ chế. Chưa đủ căn cứ để khẳng định tỷ lệ phổ biến, xu hướng tăng hoặc mức tác động ở Việt Nam."
+   },
+   {
+    "dieu": "khong_ro_hat_nhan",
+    "co": false,
+    "ly_do": "Hạt nhân rõ nhất là sự lệch giữa người dễ giúp vượt mốc và người cần được giúp nhất."
+   },
+   {
+    "dieu": "nguy_co_cong_kich",
+    "co": false,
+    "ly_do": "Hạt nhân đặt trọng tâm vào lựa chọn dưới áp lực chỉ tiêu, không gán ý đồ cho nhà giáo, học sinh hay phụ huynh; không dùng điểm cao để suy ra gian lận."
+   },
+   {
+    "dieu": "khong_doc_lap",
+    "co": false,
+    "ly_do": "Có thể kể trọn xung đột chỉ bằng quyết định chia thời gian hỗ trợ và hệ quả khác nhau cho hai nhóm học sinh, không cần dựa vào vụ việc có thật hay giải thích Goodhart trước."
+   },
+   {
+    "dieu": "trung_lap",
+    "co": false,
+    "ly_do": "C1 trùng khái niệm goodhart và đã đánh dấu để không tạo bản trùng. C2 giải thích vì sao hỗ trợ dồn vào người cận ngưỡng; C3 giải thích vì sao công sức dịch chuyển giữa các nhiệm vụ. Danh mục được cung cấp không cho thấy chính hiện tượng này cùng các hạt nhân chính đã được làm."
+   }
+  ],
+  "ma": "THU-1",
+  "dau_vao": "Bệnh thành tích trong giáo dục: chạy theo điểm số và tỷ lệ đẹp",
+  "tao_luc": "2026-12-13T04:54:47.717Z",
+  "mo_hinh": "gpt-6.2-sol",
+  "usd": 0.248,
+  "so_lan_tim": 5,
+  "cau_tim": [
+   "Việt Nam bệnh thành tích giáo dục điểm số tỷ lệ tốt nghiệp bệnh thành tích 2025 2026 Bộ giáo dục",
+   "\"Đặng Ngọc Huy\" \"bệnh thành tích\" 21/4 2026 Quốc hội giáo dục site:quochoi.vn OR site:baochinhphu.vn OR site:thanhnien.vn OR site:tuoitre.vn",
+   "",
+   "",
+   "Booher Jennings Below the Bubble educational triage Texas observed teachers original 2005 pdf",
+   "site:moet.gov.vn tháng 11 2026 kiểm tra chung nhận diện làm đẹp điểm số lớp 5 9 12 thông tư đánh giá học sinh 2026",
+   "",
+   "\"37/CT-TTg\" \"2026\" site:vanban.chinhphu.vn OR site:baochinhphu.vn"
+  ],
+  "giay": 98,
+  "tong_diem": 91,
+  "dat": true,
+  "ly_do_khong_dat": [],
+  "trich_dan": [
+   "https://www.nber.org/system/files/working_papers/w8968/w8968.pdf#page=2",
+   "https://thanhnien.vn/hoc-sinh-mat-niem-vui-hoc-giao-vien-kiet-suc-vi-benh-hinh-thuc-185260421115436413.htm",
+   "https://datafiles.hanoi.gov.vn/gov-hni/6249/VanBan/2026/5/8/QDPQ-54-2026.pdf#page=12",
+   "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/chi-thi-cua-thu-tuong-ve-tang-cuong-phong-chong-gian-lan-thi-cu-kiem-tra-danh-gia-trong-giao-duc-va-dao-tao-302.html",
+   "https://www.nber.org/system/files/working_papers/w15531/w15531.pdf#page=2",
+   "https://www.nber.org/system/files/working_papers/w13293/w13293.pdf#page=2",
+   "https://vnexpress.net/bo-gd-va-dt-kiem-tra-chung-giup-nhan-dien-dau-hieu-lam-dep-diem-so-5138514.html"
+  ],
+  "ghi_chu": []
+ },
+ {
+  "ten": "Tin chưa kiểm chứng lan nhanh trên mạng xã hội",
+  "linh_vuc": "Truyền thông số, tâm lý học nhận thức và hành vi, kinh tế truyền thông",
+  "mo_ta": "Một thông tin có thể được chuyền qua nhiều người trước khi có đủ căn cứ xác nhận hoặc bác bỏ. «Chưa kiểm chứng» là trạng thái của tin tại thời điểm chia sẻ, không phải kết luận rằng tin sai; và chia sẻ không đồng nghĩa với tin tưởng. Nghịch lý trung tâm: người muốn chia sẻ tin đúng vẫn có thể bấm gửi trước khi kịp cân nhắc độ chính xác. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))",
+  "muc_quan_tam": "Cao và tăng theo thước đo lo ngại: Digital News Report 2026 ghi nhận 62% người trả lời ở 48 thị trường lo về việc phân biệt thật–giả trong tin tức trực tuyến, tăng 4 điểm phần trăm so với năm 2025. Đây là mức lo tự báo cáo, không phải tỷ lệ gặp tin chưa kiểm chứng hay tốc độ lan. Một nghiên cứu về tin khí hậu cho thấy các bài dẫn nguồn bị xếp loại kém tin cậy có mức tương tác trung bình cao hơn trên ba trong bốn nền tảng khảo sát, nhưng không phải trên Twitter. Dữ liệu đó thuộc giai đoạn 2018–2022 và phân loại theo nguồn, không xác minh từng bài. Chưa đủ căn cứ để nói hiện tượng đang tăng nói chung hoặc tại Việt Nam; một tin xuất hiện nhiều lần không chứng minh có xu hướng tăng. ([t1.kakaocdn.net](https://t1.kakaocdn.net/brunch/service/user/1eYE/file/d2uSjEo6932K_WlHklMgsI2Ka0g.pdf?download=#page=21))",
+  "nguon": [
+   {
+    "id": "N1",
+    "tieu_de": "Reuters Institute Digital News Report 2026",
+    "don_vi": "Reuters Institute for the Study of Journalism, Đại học Oxford — bản PDF lưu ngoài trang chính",
+    "url": "https://t1.kakaocdn.net/brunch/service/user/1eYE/file/d2uSjEo6932K_WlHklMgsI2Ka0g.pdf?download=#page=21",
+    "ngay_dang": "2026-06-16",
+    "ngay_su_kien": "Khảo sát từ giữa tháng 1 đến cuối tháng 2/2026",
+    "that": true
+   },
+   {
+    "id": "N2",
+    "tieu_de": "Analysing How People Orient to and Spread Rumours in Social Media by Looking at Conversational Threads",
+    "don_vi": "PLOS ONE",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0150989",
+    "ngay_dang": "2016-03-04",
+    "ngay_su_kien": "Các sự kiện trong mẫu: 2014–2015",
+    "that": false
+   },
+   {
+    "id": "N3",
+    "tieu_de": "The spread of true and false news online",
+    "don_vi": "Science — tóm tắt lưu tại PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29590045/",
+    "ngay_dang": "2018-03-09",
+    "ngay_su_kien": "Dữ liệu Twitter: 2006–2017",
+    "that": true
+   },
+   {
+    "id": "N4",
+    "tieu_de": "Shifting attention to accuracy can reduce misinformation online",
+    "don_vi": "Nature — tóm tắt lưu tại PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33731933/",
+    "ngay_dang": "2021-03-17",
+    "ngay_su_kien": "",
+    "that": true
+   },
+   {
+    "id": "N5",
+    "tieu_de": "Sharing of misinformation is habitual, not just lazy or biased",
+    "don_vi": "PNAS — bản bài báo lưu tại Đại học Nam California",
+    "url": "https://dornsife.usc.edu/wendy-wood/wp-content/uploads/sites/183/2024/01/ceylan.anderson.wood_.2023.pdf#page=1",
+    "ngay_dang": "2023-01-17",
+    "ngay_su_kien": "",
+    "that": true
+   },
+   {
+    "id": "N6",
+    "tieu_de": "The illusory truth effect leads to the spread of misinformation",
+    "don_vi": "Cognition — toàn văn lưu tại PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10636596/",
+    "ngay_dang": "2023-03-03",
+    "ngay_su_kien": "",
+    "that": true
+   },
+   {
+    "id": "N7",
+    "tieu_de": "Relative engagement with sources of climate misinformation is growing across social media platforms",
+    "don_vi": "Scientific Reports",
+    "url": "https://www.nature.com/articles/s41598-025-03082-9",
+    "ngay_dang": "2025-05-28",
+    "ngay_su_kien": "2018–2022; riêng Twitter: 2018–2021",
+    "that": false
+   },
+   {
+    "id": "N8",
+    "tieu_de": "Companies inadvertently fund online misinformation despite consumer backlash",
+    "don_vi": "Nature — toàn văn lưu tại PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11153133/",
+    "ngay_dang": "2024-06-05",
+    "ngay_su_kien": "Dữ liệu vị trí quảng cáo: 2019–2021",
+    "that": true
+   }
+  ],
+  "thong_tin": [
+   {
+    "noi_dung": "Trong khảo sát năm 2026 ở 48 thị trường, 62% người trả lời lo về việc phân biệt thật–giả trong tin trực tuyến, tăng từ 58% năm 2025. Khảo sát đo mối lo, không đếm lượt lan truyền. ([t1.kakaocdn.net](https://t1.kakaocdn.net/brunch/service/user/1eYE/file/d2uSjEo6932K_WlHklMgsI2Ka0g.pdf?download=#page=21))",
+    "loai": "su_kien_xac_minh",
+    "nguon_ids": [
+     "N1"
+    ]
+   },
+   {
+    "noi_dung": "Nghiên cứu 330 luồng tin đồn trên Twitter theo dõi cả những tin về sau được xác nhận đúng lẫn những tin bị bác bỏ; hai nhóm đều có thể được lan truyền khi chưa ngã ngũ. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))",
+    "loai": "du_lieu_chua_du",
+    "nguon_ids": [
+     "N2"
+    ]
+   },
+   {
+    "noi_dung": "Trong mẫu tin đã được kiểm chứng trên Twitter giai đoạn 2006–2017, tin được phân loại là sai lan nhanh và xa hơn tin đúng. Kết quả không áp dụng mặc định cho mọi tin chưa kiểm chứng hay mọi nền tảng. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/29590045/))",
+    "loai": "su_kien_xac_minh",
+    "nguon_ids": [
+     "N3"
+    ]
+   },
+   {
+    "noi_dung": "Một loạt thí nghiệm, gồm một thí nghiệm thực địa trên Twitter, cho thấy hướng sự chú ý về độ chính xác cải thiện chất lượng tin được chia sẻ sau đó. Một nhóm nghiên cứu khác cho thấy trong môi trường mô phỏng, người có thói quen chia sẻ mạnh ít phân biệt tin đúng và tin sai hơn khi quyết định gửi. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/33731933/?utm_source=openai))",
+    "loai": "su_kien_xac_minh",
+    "nguon_ids": [
+     "N4",
+     "N5"
+    ]
+   },
+   {
+    "noi_dung": "Trong hai thí nghiệm, người tham gia đánh giá các phát biểu đã gặp là chính xác hơn và muốn chia sẻ chúng hơn; nghiên cứu đo ý định chia sẻ, không đo tốc độ lan trên mạng thật. ([pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC10636596/))",
+    "loai": "su_kien_xac_minh",
+    "nguon_ids": [
+     "N6"
+    ]
+   },
+   {
+    "noi_dung": "Nghiên cứu quảng cáo ghi nhận quảng cáo xuất hiện trên các trang bị xếp vào nhóm phát tán thông tin sai; việc mua quảng cáo qua trung gian gắn với khả năng xuất hiện ở đó cao hơn. Điều này không chứng minh nhà quảng cáo cố ý tài trợ hay mỗi lượt chia sẻ sinh lời. ([pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11153133/?utm_source=openai))",
+    "loai": "su_kien_xac_minh",
+    "nguon_ids": [
+     "N8"
+    ]
+   },
+   {
+    "noi_dung": "Tính mới lạ có thể giúp một số tin có lợi thế lan truyền ban đầu. Dữ liệu Twitter phù hợp với cách giải thích này, nhưng không tách được tác động của tính mới khỏi các yếu tố đi kèm. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/29590045/))",
+    "loai": "gia_thuyet",
+    "nguon_ids": [
+     "N3"
+    ]
+   },
+   {
+    "noi_dung": "Chưa có trong các nguồn đã đọc một chuỗi đo nhất quán về tỷ lệ tin được chia sẻ trước khi xác minh và tốc độ lan của chúng, đủ để kết luận xu hướng hiện nay trên toàn cầu hoặc tại Việt Nam. Mức lo ngại, lượt tương tác và tốc độ lan là ba thước đo khác nhau. ([t1.kakaocdn.net](https://t1.kakaocdn.net/brunch/service/user/1eYE/file/d2uSjEo6932K_WlHklMgsI2Ka0g.pdf?download=#page=21))",
+    "loai": "du_lieu_chua_du",
+    "nguon_ids": [
+     "N1",
+     "N3",
+     "N7"
+    ]
+   }
+  ],
+  "tra_loi": [
+   {
+    "so": 1,
+    "tra_loi": "Vì thông tin về một việc đang diễn ra thường đến từng phần: đã có điều đáng để báo cho nhau nhưng chưa đủ dữ kiện để kết luận. Khoảng trống đó cho phép một lời kể được truyền đi trước khi được xác minh. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))",
+    "nguon_ids": [
+     "N2"
+    ]
+   },
+   {
+    "so": 2,
+    "tra_loi": "Nhiều người gặp cùng kiểu lời mời chia sẻ và phản hồi xã hội, nên có thể học cùng một cách phản ứng mà không cần bàn bạc với nhau. Tuy vậy, trong nghiên cứu mô phỏng, số lượt chia sẻ tin sai tập trung không đều; không nên hình dung rằng ai cũng góp phần như nhau. ([dornsife.usc.edu](https://dornsife.usc.edu/wendy-wood/wp-content/uploads/sites/183/2024/01/ceylan.anderson.wood_.2023.pdf#page=1))",
+    "nguon_ids": [
+     "N5"
+    ]
+   },
+   {
+    "so": 3,
+    "tra_loi": "Một số người muốn theo kịp diễn biến; người khác có thể muốn báo sớm cho người quen hoặc nhận phản hồi. Mong muốn được chú ý là một cách giải thích có căn cứ từ nghiên cứu về phần thưởng xã hội, nhưng không thể suy ra động cơ của một người chỉ từ nút chia sẻ. Nhiều người tham gia cũng nói rằng họ coi trọng việc chia sẻ tin đúng. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))",
+    "nguon_ids": [
+     "N2",
+     "N4",
+     "N5"
+    ]
+   },
+   {
+    "so": 4,
+    "tra_loi": "Điều mới lạ có thể giúp một tin được chuyền đi lúc đầu; khi tin đã xuất hiện nhiều lần, chính sự quen thuộc lại có thể khiến người đến sau thấy nó đáng tin và muốn gửi tiếp. Mắt xích thứ nhất là giả thuyết từ dữ liệu quan sát, còn mắt xích thứ hai có bằng chứng thực nghiệm về ý định chia sẻ. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/29590045/))",
+    "nguon_ids": [
+     "N3",
+     "N6"
+    ]
+   },
+   {
+    "so": 5,
+    "tra_loi": "Người đăng có thể nhận được sự chú ý; đơn vị vận hành trang có quảng cáo có thể nhận doanh thu khi lượng truy cập được kiếm tiền. Bằng chứng trực tiếp về dòng tài trợ nằm ở các trang web có quảng cáo, không phải ở từng bài đăng hay từng lượt chia sẻ trên mạng xã hội. ([dornsife.usc.edu](https://dornsife.usc.edu/wendy-wood/wp-content/uploads/sites/183/2024/01/ceylan.anderson.wood_.2023.pdf#page=1))",
+    "nguon_ids": [
+     "N5",
+     "N8"
+    ]
+   },
+   {
+    "so": 6,
+    "tra_loi": "Cái lợi trước mắt có thể là cập nhật kịp lúc hoặc nhận phản hồi ngay. Về sau, nếu tin sai đã được nghe nhiều lần, nó có thể vẫn có vẻ đáng tin dù không có thêm bằng chứng. Một lượt gửi không tự nó cho biết mức thiệt hại lâu dài; hậu quả còn tùy người nhận hành động gì dựa trên tin đó. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))",
+    "nguon_ids": [
+     "N2",
+     "N5",
+     "N6"
+    ]
+   },
+   {
+    "so": 7,
+    "tra_loi": "Có hai vòng khả dĩ. Với tin: được thấy lại → có vẻ đúng hơn → nhiều người muốn gửi tiếp → thêm cơ hội được thấy lại. Với người gửi: chia sẻ được phản hồi → lặp lại → thành thói quen, nên gặp tình huống quen là lại chia sẻ mà không cần cân nhắc từ đầu. Nghiên cứu hỗ trợ các mắt xích, nhưng không đo trọn hai vòng ngoài thực tế trên mọi nền tảng. ([pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC10636596/))",
+    "nguon_ids": [
+     "N5",
+     "N6"
+    ]
+   },
+   {
+    "so": 8,
+    "tra_loi": "Có thể có: người gửi được lợi từ việc báo sớm, còn người nhận có thể phải bỏ công xác minh hoặc sửa một hiểu lầm đã lan ra. Mâu thuẫn nằm ở chỗ lợi ích đến ngay với người gửi, còn chi phí có thể rơi vào người khác; không cần giả định người gửi có ý xấu. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))",
+    "nguon_ids": [
+     "N2",
+     "N4",
+     "N5"
+    ]
+   },
+   {
+    "so": 9,
+    "tra_loi": "Có. Nền tảng quyết định phản hồi nào được hiển thị và hành vi nào được thưởng; trong thí nghiệm mô phỏng, thay đổi cách thưởng làm thay đổi kiểu tin người tham gia chọn chia sẻ. Ở phía nguồn cung, hệ thống đặt quảng cáo tự động có thể đưa tiền tới các trang phát tán tin sai mà người mua quảng cáo không chủ ý. Hai cơ chế này không chứng minh mọi thuật toán đều ưu tiên tin sai. ([dornsife.usc.edu](https://dornsife.usc.edu/wendy-wood/wp-content/uploads/sites/183/2024/01/ceylan.anderson.wood_.2023.pdf#page=1))",
+    "nguon_ids": [
+     "N5",
+     "N7",
+     "N8"
+    ]
+   },
+   {
+    "so": 10,
+    "tra_loi": "Có. Lan nhanh đôi khi phản ánh nhu cầu cập nhật khẩn cấp, không phải sự cả tin: tin chưa kiểm chứng có thể hóa ra đúng, và người chuyển tin có thể đang hỏi lại chứ không tán thành. Cũng không thể quy mọi khác biệt cho thuật toán: trong mẫu tin khí hậu, kết quả tương tác trên Twitter đi khác ba nền tảng còn lại, và dữ liệu quan sát không tách được ảnh hưởng của thiết kế nền tảng khỏi lựa chọn của người dùng. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))",
+    "nguon_ids": [
+     "N2",
+     "N7"
+    ]
+   }
+  ],
+  "co_che": [
+   {
+    "ma": "C1",
+    "ten": "Khoảng trống thông tin khi sự việc đang diễn ra",
+    "nhom": "xa_hoi",
+    "bang_chung": "gia_thuyet_ai",
+    "can_cu": "Quan sát các luồng tin cho thấy thông tin được chuyển tiếp ngay trong giai đoạn chưa ngã ngũ; nghiên cứu không xác lập động cơ riêng của từng người gửi. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))",
+    "nguon_ids": [
+     "N2"
+    ],
+    "ha_cap": true
+   },
+   {
+    "ma": "C2",
+    "ten": "Không chú ý đến độ chính xác lúc quyết định chia sẻ",
+    "nhom": "nghich_ly",
+    "bang_chung": "co_bang_chung",
+    "can_cu": "Điều người tham gia coi trọng khi được hỏi khác với điều họ chú ý lúc chia sẻ; thí nghiệm chuyển hướng sự chú ý đã cải thiện chất lượng tin chia sẻ sau đó. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/33731933/?utm_source=openai))",
+    "nguon_ids": [
+     "N4"
+    ]
+   },
+   {
+    "ma": "C3",
+    "ten": "Hình thành thói quen nhờ phần thưởng xã hội",
+    "nhom": "hanh_vi",
+    "bang_chung": "co_bang_chung",
+    "can_cu": "Người có thói quen chia sẻ mạnh ít chọn lọc hơn trong các bài thử; thay đổi điều kiện thưởng trong mô phỏng có thể hướng việc chia sẻ về tin chính xác hơn. ([dornsife.usc.edu](https://dornsife.usc.edu/wendy-wood/wp-content/uploads/sites/183/2024/01/ceylan.anderson.wood_.2023.pdf#page=1))",
+    "nguon_ids": [
+     "N5"
+    ]
+   },
+   {
+    "ma": "C4",
+    "ten": "Hiệu ứng chân lý ảo do lặp lại",
+    "nhom": "tam_ly",
+    "bang_chung": "co_bang_chung",
+    "can_cu": "Tiếp xúc trước làm tăng độ chính xác cảm nhận và ý định chia sẻ trong hai thí nghiệm. Điều được lặp lại không cần phù hợp với niềm tin có sẵn mới có thể tạo cảm giác quen; đây không phải thiên kiến xác nhận. ([pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC10636596/))",
+    "nguon_ids": [
+     "N6"
+    ]
+   },
+   {
+    "ma": "C5",
+    "ten": "Quảng cáo tự động tài trợ ngoài chủ ý",
+    "nhom": "kinh_te",
+    "bang_chung": "co_bang_chung",
+    "can_cu": "Dữ liệu vị trí quảng cáo và khảo sát người ra quyết định cho thấy cơ chế trung gian có thể đưa quảng cáo tới trang phát tán tin sai mà bên mua không biết. Bằng chứng này nói về nguồn tiền của các trang web, không đo thu nhập của từng tài khoản mạng xã hội. ([pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC11153133/?utm_source=openai))",
+    "nguon_ids": [
+     "N8"
+    ]
+   },
+   {
+    "ma": "C6",
+    "ten": "Lợi thế lan truyền của điều mới lạ",
+    "nhom": "nhan_qua",
+    "bang_chung": "gia_thuyet_ai",
+    "can_cu": "Cách giải thích dựa trên quan sát rằng tin sai trong mẫu Twitter vừa mới lạ hơn vừa lan nhanh hơn; chưa thể kết luận tính mới là nguyên nhân độc lập của chênh lệch. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/29590045/))",
+    "nguon_ids": [
+     "N3"
+    ]
+   },
+   {
+    "ma": "C7",
+    "ten": "Vòng lặp tiếp xúc, tin và chia sẻ",
+    "nhom": "vong_phan_hoi",
+    "bang_chung": "gia_thuyet_ai",
+    "can_cu": "Thí nghiệm hỗ trợ đoạn từ tiếp xúc lặp lại đến cảm nhận đúng và ý định chia sẻ. Khép vòng ngoài thực tế đòi hỏi lượt gửi tạo thêm tiếp xúc cho người khác hoặc cho chính người đã thấy; quy mô vòng lặp chưa được đo trực tiếp trong nguồn này. ([pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC10636596/))",
+    "nguon_ids": [
+     "N6"
+    ]
+   },
+   {
+    "ma": "C8",
+    "ten": "Lợi ích báo sớm và chi phí kiểm chứng rơi vào những người khác nhau",
+    "nhom": "loi_ich",
+    "bang_chung": "gia_thuyet_ai",
+    "can_cu": "Đây là suy luận từ việc tin lưu hành trước khi được xác minh và độ chính xác không phải lúc nào cũng được cân nhắc khi gửi. Các nguồn không trực tiếp đo ai gánh bao nhiêu chi phí xác minh hoặc đính chính. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))",
+    "nguon_ids": [
+     "N2",
+     "N4"
+    ]
+   }
+  ],
+  "hat_nhan": [
+   {
+    "cau": "Người ta dễ gửi tiếp điều đã nghe nhiều lần vì nó nghe quen và có vẻ đúng, dù chẳng có thêm bằng chứng nào.",
     "co_che_ma": "C4",
-    "ten_khai_niem": "Tính bổ trợ giữa công nghệ và đầu tư tổ chức",
-    "nganh": "Kinh tế học công nghệ",
-    "day_du_nganh": "Nghiên cứu cách công nghệ được áp dụng và tạo ra giá trị kinh tế.",
-    "vai": "Một cơ chế giải thích vì sao cùng công nghệ có thể tạo giá trị khác nhau tùy cách tổ chức công việc.",
+    "ten_khai_niem": "Hiệu ứng chân lý ảo",
+    "nganh": "Tâm lý học nhận thức",
+    "day_du_nganh": "Nghiên cứu cách con người chú ý, ghi nhớ và phán đoán.",
+    "vai": "Một hiệu ứng đã được kiểm nghiệm về cách sự lặp lại làm thay đổi đánh giá đúng sai.",
+    "vi": "V4",
+    "cau_cham_quan_tri": "Khi nhiều bộ phận nhắc lại cùng một con số lấy từ một báo cáo, người duyệt có thể nhầm những lần nhắc đó với các lần xác minh độc lập.",
+    "trung_voi": "",
+    "loi": []
+   },
+   {
+    "cau": "Người ta có thể thật lòng muốn báo tin đúng, nhưng khi chỉ nghĩ đến việc báo cho kịp, họ gửi đi trước khi tự hỏi tin ấy đã được kiểm tra chưa.",
+    "co_che_ma": "C2",
+    "ten_khai_niem": "Thiếu chú ý đến độ chính xác",
+    "nganh": "Tâm lý học nhận thức và ra quyết định",
+    "day_du_nganh": "Nghiên cứu điều con người chú ý đến khi lựa chọn và hành động.",
+    "vai": "Một cơ chế giải thích khoảng cách giữa điều người ta coi trọng và điều họ làm.",
     "vi": "V3",
-    "cau_cham_quan_tri": "Kế hoạch triển khai cần tính cả phần việc con người phải học và quy trình phải đổi, thay vì chỉ tính số giấy phép.",
+    "cau_cham_quan_tri": "Khi cập nhật tiến độ gấp, một người có thể chuyển tiếp số liệu ước tính mà quên ghi rằng đó chưa phải số liệu đã đối chiếu.",
+    "trung_voi": "",
+    "loi": []
+   },
+   {
+    "cau": "Khi việc gửi tin thường đem lại lời đáp và sự chú ý, người ta dần quen tay gửi tiếp cả những điều mình chưa kịp xem xét.",
+    "co_che_ma": "C3",
+    "ten_khai_niem": "Hình thành thói quen qua củng cố",
+    "nganh": "Tâm lý học hành vi",
+    "day_du_nganh": "Nghiên cứu cách hoàn cảnh và hệ quả của hành động định hình hành vi lặp lại.",
+    "vai": "Một cơ chế học hành vi giải thích vì sao phản ứng quen có thể tiếp diễn với ít cân nhắc.",
+    "vi": "B",
+    "cau_cham_quan_tri": "Nếu nhóm thường xuyên khen người báo sớm nhưng hiếm khi ghi nhận người kiểm tra nguồn, việc chuyển tiếp ngay có thể thành thói quen.",
+    "trung_voi": "",
+    "loi": []
+   },
+   {
+    "cau": "Khi một việc còn đang diễn ra, người ta chuyền cho nhau những gì vừa nghe để theo kịp, nên tin đã đến nhiều người trước khi có ai xác minh.",
+    "co_che_ma": "C1",
+    "ten_khai_niem": "Lan truyền tin đồn trong điều kiện bất định",
+    "nganh": "Nghiên cứu truyền thông",
+    "day_du_nganh": "Nghiên cứu cách thông tin được tạo ra, lưu chuyển và diễn giải trong xã hội.",
+    "vai": "Một cơ chế giải thích vì sao tin có thể được chuyển tiếp trước khi biết đúng sai.",
+    "vi": "A",
+    "cau_cham_quan_tri": "Khi thông báo thay đổi lịch làm việc chưa có câu trả lời cho từng nhóm, những lời kể lại có thể đến với nhân viên trước bản cập nhật chính thức.",
+    "trung_voi": "",
+    "loi": []
+   },
+   {
+    "cau": "Người mua quảng cáo có thể trả tiền cho nơi đăng tin sai mà không hay biết, vì họ giao việc chọn chỗ đặt quảng cáo cho bên trung gian.",
+    "co_che_ma": "C5",
+    "ten_khai_niem": "Tài trợ thông tin sai lệch qua quảng cáo tự động",
+    "nganh": "Kinh tế học truyền thông số",
+    "day_du_nganh": "Nghiên cứu cách doanh thu, thị trường và bên trung gian ảnh hưởng đến nội dung được sản xuất.",
+    "vai": "Một cơ chế tài trợ ở phía cung, có thể hoạt động ngoài chủ ý của người mua.",
+    "vi": "V4",
+    "cau_cham_quan_tri": "Doanh nghiệp có thể đối chiếu vị trí quảng cáo thực tế với các điều kiện đã đặt ra cho nhà cung cấp, thay vì chỉ xem tổng số lượt hiển thị.",
     "trung_voi": "",
     "loi": []
    }
@@ -745,498 +749,74 @@
   "diem": {
    "quan_tam": 18,
    "chieu_sau": 23,
-   "pho_quat": 19,
+   "pho_quat": 18,
    "thanh_phim": 19,
    "lau_dai": 14,
-   "ly_do": "93/100. Có số liệu cho thấy mức dùng tăng và khảo sát cho thấy áp lực theo kịp, nhưng chưa đo được làn sóng mua vì sợ tụt hậu. Xung đột đủ rõ để thành phim: cùng một giao dịch mua có thể dùng để học, để cải thiện công việc hoặc để được công nhận là đã hành động; khác biệt bộc lộ ở điều kiện dừng và việc công cụ có đi vào công việc hay không. Mâu thuẫn này vẫn có giá trị khi công nghệ thay đổi."
+   "ly_do": "92/100. Mối lo cao và có số liệu so sánh theo năm, nhưng chưa xác lập được xu hướng lan truyền chung. Các cơ chế chú ý, thói quen, lặp lại và tài trợ tạo ra những xung đột khác nhau. Hạt nhân mạnh nhất để phát triển phim là việc một lời kể trở nên đáng tin chỉ vì được nghe lại: xung đột rõ, không cần nhân vật phản diện và vẫn có ý nghĩa khi nền tảng thay đổi. ([t1.kakaocdn.net](https://t1.kakaocdn.net/brunch/service/user/1eYE/file/d2uSjEo6932K_WlHklMgsI2Ka0g.pdf?download=#page=21))"
   },
   "loai_tru": [
    {
     "dieu": "khong_du_can_cu",
     "co": false,
-    "ly_do": "Đủ căn cứ nghiên cứu xu hướng sử dụng và áp lực theo kịp. Không đủ căn cứ để khẳng định nỗi sợ là động cơ chính, nên tiêu đề giữ dạng câu hỏi."
+    "ly_do": "Có nghiên cứu độc lập về lời đồn trước khi xác minh, hành vi chia sẻ và tác động của sự lặp lại. Chỗ thiếu căn cứ là xu hướng chung hiện nay, không phải sự tồn tại của hiện tượng. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26943909/))"
    },
    {
     "dieu": "khong_ro_hat_nhan",
     "co": false,
-    "ly_do": "Tách được bốn cơ chế: bắt chước nơi khác, tách công bố khỏi thực hành, thử để giữ quyền lựa chọn và đầu tư bổ trợ để công cụ tạo giá trị."
+    "ly_do": "Có thể tách rõ từng quan hệ: nghe quen nên dễ tin, muốn báo kịp nên quên kiểm tra, và được phản hồi nên dần quen tay chia sẻ."
    },
    {
     "dieu": "nguy_co_cong_kich",
     "co": false,
-    "ly_do": "Không quy kết cá nhân hay doanh nghiệp cụ thể. Phân biệt người thử sớm có lý do kinh tế với giả thuyết mua để đáp ứng sức ép."
+    "ly_do": "Các hạt nhân mô tả hành vi và cách môi trường định hình hành vi; không quy người chia sẻ là cả tin, ác ý hay đại diện cho một nhóm."
    },
    {
     "dieu": "khong_doc_lap",
     "co": false,
-    "ly_do": "Mâu thuẫn giữa mua để học và mua để chứng tỏ đã hành động đủ đứng riêng; không cần dựa vào tin tức, thương hiệu hay một vụ việc có thật."
+    "ly_do": "Mâu thuẫn giữa nghe nhiều và biết chắc đủ để phát triển một câu chuyện độc lập, không cần dựa vào vụ việc, nền tảng hay nhân vật có thật."
    },
    {
     "dieu": "trung_lap",
     "co": false,
-    "ly_do": "Bắt chước dưới bất định không phải benchmarking có đối chiếu kết quả hay tư duy nhóm trong một nhóm ra quyết định. Khoảng cách giữa công bố và thực hành không cần mục tiêu chỉ số như Goodhart. Quyền chọn thực nói về quyền quyết định sau khi thử, không chỉ chia nhỏ mục tiêu; tính bổ trợ nói về giá trị khi các khoản đầu tư đi cùng nhau, không phải tối ưu cục bộ."
+    "ly_do": "Không thấy trong danh mục đã cung cấp bằng chứng rằng chính hiện tượng này và các hạt nhân chính đã được làm. Hiệu ứng chân lý ảo dựa vào sự lặp lại, khác thiên kiến xác nhận dựa vào mức độ phù hợp với niềm tin sẵn có; việc quảng cáo tài trợ ngoài chủ ý cũng không đồng nhất với nguyên tắc kiểm soát độc lập."
    }
   ],
   "ma": "THU-2",
-  "dau_vao": "Doanh nghiệp đổ xô mua công cụ AI vì sợ tụt hậu",
-  "tao_luc": "2026-12-13T04:31:24.443Z",
+  "dau_vao": "Tin chưa kiểm chứng lan nhanh trên mạng xã hội",
+  "tao_luc": "2026-12-13T04:56:25.698Z",
   "mo_hinh": "gpt-6.2-sol",
-  "usd": 0.2475,
-  "so_lan_tim": 5,
+  "usd": 0.2657,
+  "so_lan_tim": 6,
   "cau_tim": [
-   "2026 Census business trends outlook survey AI use December 2026 US businesses AI adoption November 2026 Census",
-   "site:census.gov business trends outlook survey December 2026 December 3 AI current use site:census.gov",
-   "site:census.gov \"AI Diffusion\" \"2026\" firm task Census breadth depth revised 26-25R",
+   "Vosoughi Roy Aral 2018 spread true false news online Science 70 percent novelty Twitter",
+   "site:pubmed.ncbi.nlm.nih.gov The spread of true and false news online Vosoughi 2018",
    "",
-   "site:eurostat.ec.europa.eu OR site:ec.europa.eu/eurostat December 2026 enterprises use AI 2026 Eurostat 2026 AI adoption data",
+   "site:reutersinstitute.politics.ox.ac.uk digital news report 2026 15 June 2026 methodology mid January end February 60 percent concerned",
+   "site:reutersinstitute.politics.ox.ac.uk/digital-news-report/2026 \"mid-January\" methodology",
+   "site:pubmed.ncbi.nlm.nih.gov \"Relative engagement with sources of climate misinformation is growing across social media platforms\"",
    "",
-   "",
-   "Meyer Rowan 1977 institutionalized organizations formal structure myth ceremony decoupling JSTOR"
+   "\"Relative engagement with sources of climate misinformation\" \"May\" 2025 2018 2022 platforms"
   ],
-  "giay": 104,
-  "tong_diem": 93,
+  "giay": 98,
+  "tong_diem": 92,
   "dat": true,
   "ly_do_khong_dat": [],
   "trich_dan": [
-   "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
-   "https://newsroom.ibm.com/2025-05-06-ibm-study-ceos-double-down-on-ai-while-navigating-enterprise-hurdles",
-   "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html",
-   "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html?_bhlid=411d89446e321fad3c2af130afa228b90db5cf20&trk=article-ssr-frontend-pulse_little-text-block",
-   "https://doi.org/10.1093%2Fqje%2Fqjae044?utm_source=openai",
-   "https://woodypowell.com/wp-content/uploads/2018/03/DiMaggioPowellThe-Iron-Cage-Revisited1983.pdf",
-   "https://www2.census.gov/ces/wp/2026/CES-WP-26-25R.pdf",
-   "https://oup.silverchair-cdn.com/article-minimal/7990658",
-   "https://josephmahoney.web.illinois.edu/BA545_Fall%202013/McGrath%20%281997%29.pdf?utm_source=openai#page=17",
-   "https://www.journals.uchicago.edu/doi/pdf/10.1086/226550?utm_source=openai",
-   "https://journals.aom.org/doi/pdf/10.5465/amr.1997.9711022113?utm_source=openai",
-   "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/"
+   "https://pubmed.ncbi.nlm.nih.gov/26943909/",
+   "https://t1.kakaocdn.net/brunch/service/user/1eYE/file/d2uSjEo6932K_WlHklMgsI2Ka0g.pdf?download=#page=21",
+   "https://pubmed.ncbi.nlm.nih.gov/29590045/",
+   "https://pubmed.ncbi.nlm.nih.gov/33731933/?utm_source=openai",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10636596/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11153133/?utm_source=openai",
+   "https://dornsife.usc.edu/wendy-wood/wp-content/uploads/sites/183/2024/01/ceylan.anderson.wood_.2023.pdf#page=1",
+   "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary",
+   "https://pubmed.ncbi.nlm.nih.gov/40436972/"
   ],
   "ghi_chu": [
-   "NC-02: nguồn N7 (https://academic.oup.com/qje/article/140/2/889/7990658) không có trong trích dẫn thật của công cụ tìm — gạch",
-   "NC-02: nguồn N10 (https://journals.aom.org/doi/10.5465/AMR.1997.9711022113) không có trong trích dẫn thật của công cụ tìm — gạch",
+   "NC-02: nguồn N2 (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0150989) không có trong trích dẫn thật của công cụ tìm — gạch",
+   "NC-02: nguồn N7 (https://www.nature.com/articles/s41598-025-03082-9) không có trong trích dẫn thật của công cụ tìm — gạch",
+   "NC-04: cơ chế C1 hạ thành giả thuyết (không còn nguồn thật)",
    "NC-02: một \"sự kiện xác minh\" không còn nguồn thật — hạ thành dữ liệu chưa đủ"
-  ]
- },
- {
-  "ten": "Người làm tốt thường xuyên phải nhận phần việc tồn của người khác",
-  "linh_vuc": "Hành vi tổ chức, tâm lý học lao động và quản trị vận hành",
-  "mo_ta": "Hiện tượng cần xét là việc phần bị chậm, phải sửa hoặc chưa có người làm liên tục được chuyển cho người có thành tích tốt, trong khi việc chính, thời hạn hoặc ghi nhận của họ không được điều chỉnh tương xứng. Cần phân biệt năng lực thực tế, thành tích đã quan sát, sự hứng thú với công việc và tiếng là hay nhận lời. Cũng không thể suy từ một phần việc bị chậm rằng người phụ trách ban đầu kém năng lực hay cố tình né việc.",
-  "muc_quan_tam": "Có tín hiệu quan tâm rõ trong giới nghiên cứu và quản trị nhân sự; chưa đủ dữ liệu để xếp mức quan tâm của công chúng nói chung hoặc kết luận hiện tượng đang tăng. Nghiên cứu năm 2025 gọi việc giao thêm trách nhiệm cho người có thành tích cao mà không ghi nhận tương xứng là «phạt vì làm tốt»; Nomura Research Institute Singapore cũng thảo luận trực tiếp về vấn đề này. Khảo sát APA–Harris Poll năm 2025 cho thấy 52% trong mẫu 2.017 người lao động ở Mỹ đánh giá khối lượng việc quá nặng là yếu tố có ảnh hưởng đáng kể đến căng thẳng của họ, nhưng câu hỏi không đo việc ai phải làm thay ai. Chưa tìm thấy chuỗi số liệu so sánh theo thời gian, kể cả ở Việt Nam. Nghịch lý: giao việc cho người đáng tin có thể giúp giữ hạn hôm nay, nhưng nếu cứ làm vậy thì chính người đó có thể hụt thời gian cho việc chính. ([elsevier.es](https://www.elsevier.es/index.php?p=revista&pRevista=pdf-simple&pii=S2444883425000087&r=489#page=1))",
-  "nguon": [
-   {
-    "id": "N1",
-    "tieu_de": "Knowledge donation, hoarding, and hiding behaviors of high performers: Mediation role of deviant silence",
-    "don_vi": "European Research on Management and Business Economics — Elsevier España, thay mặt AEDEM",
-    "url": "https://www.elsevier.es/index.php?p=revista&pRevista=pdf-simple&pii=S2444883425000087&r=489",
-    "ngay_dang": "2025-03-28",
-    "ngay_su_kien": "",
-    "that": true
-   },
-   {
-    "id": "N2",
-    "tieu_de": "Managers Allocate Additional Tasks to Intrinsically Motivated Employees: Exploring Mechanisms, Consequences, and Solutions",
-    "don_vi": "Organization Science — INFORMS",
-    "url": "https://pubsonline.informs.org/doi/abs/10.1287/orsc.2023.18332",
-    "ngay_dang": "2026-03-11",
-    "ngay_su_kien": "",
-    "that": true
-   },
-   {
-    "id": "N3",
-    "tieu_de": "The enthusiasm penalty: Why motivated employees get overburdened",
-    "don_vi": "Cornell SC Johnson College of Business",
-    "url": "https://business.cornell.edu/news/2026/03/24/the-enthusiasm-penalty-why-motivated-employees-get-overburdened/",
-    "ngay_dang": "2026-03-24",
-    "ngay_su_kien": "",
-    "that": true
-   },
-   {
-    "id": "N4",
-    "tieu_de": "Managers Exploit Loyal Workers Over Less Committed Colleagues",
-    "don_vi": "Duke Institute for Brain Sciences",
-    "url": "https://dibs.duke.edu/news/managers-exploit-loyal-workers-over-less-committed-colleagues/",
-    "ngay_dang": "2023-03-20",
-    "ngay_su_kien": "2023-01-06 (công bố trực tuyến nghiên cứu được đưa tin)",
-    "that": true
-   },
-   {
-    "id": "N5",
-    "tieu_de": "Nobody Ever Gets Credit for Fixing Problems That Never Happened: Creating and Sustaining Process Improvement",
-    "don_vi": "California Management Review — bản do MIT lưu trữ",
-    "url": "https://web.mit.edu/nelsonr/www/Repenning=Sterman_CMR_su01_.pdf",
-    "ngay_dang": "Mùa hè 2001",
-    "ngay_su_kien": "",
-    "that": true
-   },
-   {
-    "id": "N6",
-    "tieu_de": "Work in America Survey 2025: Topline Data",
-    "don_vi": "American Psychological Association — khảo sát do The Harris Poll thực hiện",
-    "url": "https://www.apa.org/pubs/reports/work-in-america/2025/topline-data.pdf",
-    "ngay_dang": "",
-    "ngay_su_kien": "2025-03-26 đến 2025-04-04",
-    "that": true
-   },
-   {
-    "id": "N7",
-    "tieu_de": "Exploring the role of leaders in enabling adaptive capacity in hospital teams – a multiple case study",
-    "don_vi": "BMC Health Services Research — Springer Nature",
-    "url": "https://link.springer.com/article/10.1186/s12913-022-08296-5",
-    "ngay_dang": "2022-07-13",
-    "ngay_su_kien": "2019-12 đến 2020-06 (thu thập dữ liệu)",
-    "that": true
-   },
-   {
-    "id": "N8",
-    "tieu_de": "Prevent “Performance Punishment” – a Retention Risk for Strong Performers",
-    "don_vi": "Nomura Research Institute Singapore",
-    "url": "https://nrisg.com/prevent-performance-punishment-a-retention-risk-for-strong-performers/",
-    "ngay_dang": "",
-    "ngay_su_kien": "",
-    "that": true
-   },
-   {
-    "id": "N9",
-    "tieu_de": "The Costs of Exhibiting Organizational Citizenship Behavior",
-    "don_vi": "Human Resource Management — Wiley",
-    "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/hrm.21815",
-    "ngay_dang": "2016-10-06",
-    "ngay_su_kien": "",
-    "that": false
-   }
-  ],
-  "thong_tin": [
-   {
-    "noi_dung": "Trong dữ liệu khảo sát 534 nhân viên ngành công nghệ thông tin, điểm đo việc bị giao thêm trách nhiệm không tương xứng với ghi nhận có liên hệ với hành vi giữ và giấu kiến thức; không thấy liên hệ trực tiếp có ý nghĩa thống kê với việc chủ động chia sẻ kiến thức. Đây là liên hệ trong mẫu, không chứng minh giao thêm việc gây ra các hành vi đó. ([elsevier.es](https://www.elsevier.es/index.php?p=revista&pRevista=pdf-simple&pii=S2444883425000087&r=489#page=1))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N1"
-    ]
-   },
-   {
-    "noi_dung": "Các thí nghiệm của Bae và Woolley cho thấy người được nhìn nhận là thích công việc hơn dễ được chọn làm thêm. Kết quả này đo sự hứng thú được cảm nhận, không phải tác động của năng lực thực tế. Bài Cornell tường thuật cùng nghiên cứu, không phải một lần kiểm chứng độc lập. ([pubsonline.informs.org](https://pubsonline.informs.org/doi/abs/10.1287/orsc.2023.18332))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N2",
-     "N3"
-    ]
-   },
-   {
-    "noi_dung": "Trong các tình huống giả định được Duke tường thuật, quản lý sẵn lòng nhờ nhân viên làm thêm không lương hơn khi người đó được mô tả là trung thành; người có tiếng hay chấp nhận việc thêm cũng được đánh giá là trung thành hơn. Hai kết quả không phải quan sát một vòng lặp ngoài đời. ([dibs.duke.edu](https://dibs.duke.edu/news/managers-exploit-loyal-workers-over-less-committed-colleagues/))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N4"
-    ]
-   },
-   {
-    "noi_dung": "Tại các nhóm bệnh viện được nghiên cứu, người có kinh nghiệm được bố trí để mỗi nhóm có đủ năng lực xử lý rủi ro. Đây là ví dụ giao việc theo chuyên môn có lý do vận hành, không phải bằng chứng rằng họ bị bắt làm thay thường xuyên. ([link.springer.com](https://link.springer.com/article/10.1186/s12913-022-08296-5))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N7"
-    ]
-   },
-   {
-    "noi_dung": "Khảo sát APA–Harris Poll cho thấy 52% trong toàn mẫu xem khối lượng công việc quá nặng là yếu tố ảnh hưởng đáng kể đến căng thẳng tại nơi làm việc; tỷ lệ là 56% nếu loại các câu trả lời «không áp dụng». Không tỷ lệ nào đo hiện tượng chuyển việc sang người làm tốt. ([apa.org](https://www.apa.org/pubs/reports/work-in-america/2025/topline-data.pdf#page=99))",
-    "loai": "su_kien_xac_minh",
-    "nguon_ids": [
-     "N6"
-    ]
-   },
-   {
-    "noi_dung": "Chưa đủ dữ liệu để ước tính tỷ lệ tổ chức thường xuyên chuyển phần việc tồn của người này cho người có thành tích cao hơn, mức độ quan tâm của công chúng tới đúng hiện tượng, hoặc xu hướng tăng giảm. Các nguồn đo những khía cạnh khác nhau và không tạo thành chuỗi thời gian.",
-    "loai": "du_lieu_chua_du",
-    "nguon_ids": [
-     "N1",
-     "N2",
-     "N6",
-     "N8"
-    ]
-   }
-  ],
-  "tra_loi": [
-   {
-    "so": 1,
-    "tra_loi": "Khi việc có nguy cơ trễ, người quản lý có thể chọn người từng làm đúng hạn để giảm rủi ro trước mắt. Đó là lời giải thích hợp lý cho việc chuyển phần tồn, chưa phải quy luật đã được đo trực tiếp. Các thí nghiệm còn chỉ ra một lý do khác: quản lý tưởng người vốn thích việc chính cũng sẽ thích việc được giao thêm. ([link.springer.com](https://link.springer.com/article/10.1186/s12913-022-08296-5))",
-    "nguon_ids": [
-     "N2",
-     "N7"
-    ]
-   },
-   {
-    "so": 2,
-    "tra_loi": "Những người giao việc có thể đi đến cùng lựa chọn mà không cần bàn với nhau: họ đều phải giải quyết việc phát sinh và có thể dùng cùng tín hiệu, như kinh nghiệm, sự hứng thú hoặc tiếng là sẵn sàng nhận thêm. Bằng chứng hỗ trợ từng tín hiệu trong những bối cảnh khác nhau, không cho biết tín hiệu nào phổ biến nhất. ([pubsonline.informs.org](https://pubsonline.informs.org/doi/abs/10.1287/orsc.2023.18332))",
-    "nguon_ids": [
-     "N2",
-     "N4",
-     "N7"
-    ]
-   },
-   {
-    "so": 3,
-    "tra_loi": "Người giao việc có thể muốn giữ hạn, bảo đảm chất lượng hoặc tìm người dễ đồng ý. Người nhận có thể muốn giúp đồng đội, giữ tiếng đáng tin hoặc lấy cơ hội học hỏi. Đây là những động cơ khả dĩ; nhận việc không chứng minh họ muốn nhận, và các thí nghiệm về lòng trung thành đo suy đoán của quản lý chứ không đo động cơ thật của nhân viên. ([dibs.duke.edu](https://dibs.duke.edu/news/managers-exploit-loyal-workers-over-less-committed-colleagues/))",
-    "nguon_ids": [
-     "N4",
-     "N7",
-     "N8"
-    ]
-   },
-   {
-    "so": 4,
-    "tra_loi": "Giao từng việc ngay khi phát sinh khiến người giao khó thấy tổng số việc đã dồn vào một người. Trong nghiên cứu của Bae và Woolley, thiên hướng chọn người được xem là hứng thú hơn lặp lại trong sáu ngày; xem nhiều quyết định phân việc cùng lúc làm thiên hướng này yếu đi. Đây là bằng chứng về sự tích tụ trong nhóm, không phải về sự lan rộng giữa các tổ chức. ([pubsonline.informs.org](https://pubsonline.informs.org/doi/abs/10.1287/orsc.2023.18332))",
-    "nguon_ids": [
-     "N2",
-     "N3"
-    ]
-   },
-   {
-    "so": 5,
-    "tra_loi": "Nếu nhiệm vụ được cứu đúng hạn, nhóm và người chờ kết quả hưởng lợi trước mắt; người giao việc giải quyết được một rủi ro. Người nhận cũng có thể hưởng lợi nếu nhiệm vụ đem lại kinh nghiệm, quyền hạn hoặc ghi nhận. Nếu không có những điều đó, lợi ích hoàn thành việc thuộc về nhóm trong khi người nhận chịu phần lớn chi phí thời gian. ([web.mit.edu](https://web.mit.edu/nelsonr/www/Repenning=Sterman_CMR_su01_.pdf))",
-    "nguon_ids": [
-     "N3",
-     "N5",
-     "N8"
-    ]
-   },
-   {
-    "so": 6,
-    "tra_loi": "Trước mắt, việc tồn có thể được xử lý; nhưng ngay trong một thí nghiệm, người được giao thêm hoàn thành ít lượt việc chính hơn và ít có khả năng nhận thưởng theo kết quả hơn. Nếu lặp lại, phần thời gian dành cho học việc và sửa quy trình có thể co lại. Một nghiên cứu thực địa tại trung tâm chăm sóc khách hàng cũng ghi nhận mối liên hệ giữa một dạng đóng góp ngoài vai trò với kiệt sức cảm xúc và xung đột công việc–gia đình; nghiên cứu đó không trực tiếp đo việc bị giao làm thay. ([business.cornell.edu](https://business.cornell.edu/news/2026/03/24/the-enthusiasm-penalty-why-motivated-employees-get-overburdened/))",
-    "nguon_ids": [
-     "N3",
-     "N5",
-     "N9"
-    ]
-   },
-   {
-    "so": 7,
-    "tra_loi": "Có hai vòng khả dĩ. Một là nhận thêm → được xem là tận tâm → dễ được nhờ tiếp; các thí nghiệm tình huống hỗ trợ hai mắt xích, chưa theo dõi cả vòng ngoài đời. Người từng nhận có thể tiếp tục vì sợ làm đồng đội lỡ hạn hoặc sợ mất tiếng đáng tin; đó là giả thuyết. Hai là xử lý việc gấp → bớt thời gian ngăn việc tái diễn → lại phát sinh việc gấp; vòng này có cơ sở từ nghiên cứu về bẫy năng lực. ([dibs.duke.edu](https://dibs.duke.edu/news/managers-exploit-loyal-workers-over-less-committed-colleagues/))",
-    "nguon_ids": [
-     "N4",
-     "N5"
-    ]
-   },
-   {
-    "so": 8,
-    "tra_loi": "Có, nếu lợi ích giữ hạn của nhóm được đổi bằng thời gian hoặc tiền thưởng của một người mà phần đánh đổi đó không được tính. Nhưng lợi ích không nhất thiết đối lập: cân lại việc chính hoặc ghi nhận phần làm thêm có thể biến một nhiệm vụ khó thành cơ hội thay vì gánh nặng. ([business.cornell.edu](https://business.cornell.edu/news/2026/03/24/the-enthusiasm-penalty-why-motivated-employees-get-overburdened/))",
-    "nguon_ids": [
-     "N3",
-     "N8"
-    ]
-   },
-   {
-    "so": 9,
-    "tra_loi": "Có. Cách giao từng việc mà không nhìn tổng tải, cách chấm kết quả chỉ dựa trên việc chính, và việc liên tục lấy thời gian đào tạo để xử lý việc gấp đều có thể duy trì tình trạng này mà không cần ai cố tình trút việc. Có thể kiểm tra bằng cách ghi ai nhận phần chuyển giao, việc chính nào được giảm và vấn đề nào tái diễn. ([business.cornell.edu](https://business.cornell.edu/news/2026/03/24/the-enthusiasm-penalty-why-motivated-employees-get-overburdened/))",
-    "nguon_ids": [
-     "N2",
-     "N3",
-     "N5"
-    ]
-   },
-   {
-    "so": 10,
-    "tra_loi": "Có thể đó là phân công đúng chuyên môn trong tình huống rủi ro, hỗ trợ tạm thời khi thiếu người, hoặc nhiệm vụ phát triển mà người nhận thực sự muốn. Việc ban đầu bị trễ cũng có thể do thiếu nguồn lực hoặc yêu cầu chưa rõ, không phải do người phụ trách kém. Dấu hiệu để phân biệt là việc chuyển giao có lặp lại không, tải cũ có được giảm không, và nguyên nhân ban đầu có được xử lý không. ([link.springer.com](https://link.springer.com/article/10.1186/s12913-022-08296-5))",
-    "nguon_ids": [
-     "N5",
-     "N7",
-     "N8"
-    ]
-   }
-  ],
-  "co_che": [
-   {
-    "ma": "C1",
-    "ten": "Dồn việc tồn để giảm rủi ro trễ hạn",
-    "nhom": "loi_ich",
-    "bang_chung": "gia_thuyet_ai",
-    "can_cu": "Nghiên cứu bệnh viện ghi nhận việc bố trí người có kinh nghiệm để quản lý rủi ro; nghiên cứu ngành công nghệ thông tin đo gánh thêm trách nhiệm không đi kèm ghi nhận. Chưa nguồn nào trong hai nguồn trực tiếp xác lập chuỗi: phần việc bị chậm → quản lý muốn giữ hạn → liên tục chuyển sang người có thành tích cao. ([link.springer.com](https://link.springer.com/article/10.1186/s12913-022-08296-5))",
-    "nguon_ids": [
-     "N1",
-     "N7"
-    ]
-   },
-   {
-    "ma": "C2",
-    "ten": "Tưởng người thích việc chính cũng thích việc thêm",
-    "nhom": "tam_ly",
-    "bang_chung": "co_bang_chung",
-    "can_cu": "Thí nghiệm hỗ trợ chuỗi suy đoán: người quản lý nghĩ nhân viên hứng thú sẽ thích cả nhiệm vụ thêm, từ đó đánh giá thấp nguy cơ kiệt sức và dễ chọn họ hơn. Đây là suy đoán của bên giao việc, không phải bằng chứng người nhận có sức chịu tải cao hơn. ([pubsonline.informs.org](https://pubsonline.informs.org/doi/abs/10.1287/orsc.2023.18332))",
-    "nguon_ids": [
-     "N2"
-    ]
-   },
-   {
-    "ma": "C3",
-    "ten": "Tiếng tận tâm kéo theo thêm lời nhờ",
-    "nhom": "vong_phan_hoi",
-    "bang_chung": "co_bang_chung",
-    "can_cu": "Trong các thí nghiệm tình huống, tiếng trung thành khiến quản lý sẵn lòng yêu cầu làm thêm không lương hơn; tiền lệ nhận việc thêm lại làm tăng đánh giá về lòng trung thành. Bằng chứng ở cấp từng mắt xích, chưa xác nhận vòng tích lũy qua thời gian ở nơi làm việc thật. ([dibs.duke.edu](https://dibs.duke.edu/news/managers-exploit-loyal-workers-over-less-committed-colleagues/))",
-    "nguon_ids": [
-     "N4"
-    ]
-   },
-   {
-    "ma": "C4",
-    "ten": "Xử lý việc gấp lấn thời gian nâng năng lực của nhóm",
-    "nhom": "vong_phan_hoi",
-    "bang_chung": "co_bang_chung",
-    "can_cu": "Các trường hợp và mô hình của Repenning–Sterman hỗ trợ vòng lặp chung: áp lực sản lượng lấn thời gian cải tiến, khiến vấn đề tái diễn và áp lực tăng. Việc vòng này biểu hiện cụ thể bằng giao phần tồn cho cùng một người là suy luận áp dụng, chưa được kiểm định trực tiếp ở các nguồn đã đọc. ([web.mit.edu](https://web.mit.edu/nelsonr/www/Repenning=Sterman_CMR_su01_.pdf))",
-    "nguon_ids": [
-     "N5"
-    ]
-   },
-   {
-    "ma": "C5",
-    "ten": "Việc làm thay lấy mất thời gian tạo kết quả được thưởng",
-    "nhom": "kinh_te",
-    "bang_chung": "co_bang_chung",
-    "can_cu": "Trong thí nghiệm có giới hạn thời gian, người nhận nhiệm vụ bổ sung hoàn thành ít lượt việc chính hơn và ít có khả năng đạt thưởng theo kết quả. Kết quả chứng minh một đánh đổi trong thí nghiệm, không chứng minh mức thiệt hại tiền thưởng ngoài đời. ([pubsonline.informs.org](https://pubsonline.informs.org/doi/abs/10.1287/orsc.2023.18332))",
-    "nguon_ids": [
-     "N2",
-     "N3"
-    ]
-   },
-   {
-    "ma": "C6",
-    "ten": "Quyết từng việc nên không thấy tổng tải",
-    "nhom": "hanh_vi",
-    "bang_chung": "co_bang_chung",
-    "can_cu": "Khi nhiều quyết định phân việc được xem cùng nhau thay vì từng việc một, quản lý ít thiên về người được xem là hứng thú hơn. Kết quả hỗ trợ vai trò của cách tổ chức quyết định, chưa chứng minh hiệu quả cho mọi loại công việc. ([pubsonline.informs.org](https://pubsonline.informs.org/doi/abs/10.1287/orsc.2023.18332))",
-    "nguon_ids": [
-     "N2",
-     "N3"
-    ]
-   }
-  ],
-  "hat_nhan": [
-   {
-    "cau": "Khi sợ trễ hạn, người giao việc lại chuyển phần chưa xong cho người từng làm tốt, khiến người đó cứ phải gánh thêm dù phần việc của mình không hề bớt.",
-    "co_che_ma": "C1",
-    "ten_khai_niem": "Phạt vì làm tốt",
-    "nganh": "Hành vi tổ chức",
-    "day_du_nganh": "Nghiên cứu cách con người hành động và được đối xử trong tổ chức.",
-    "vai": "Một khái niệm nghiên cứu về việc người có thành tích cao nhận thêm trách nhiệm mà không được ghi nhận tương xứng.",
-    "vi": "V2",
-    "cau_cham_quan_tri": "Khi cần giữ hạn, quản lý chuyển việc sang người từng giao đúng hẹn nhưng không điều chỉnh phần việc cũ của họ.",
-    "trung_voi": "",
-    "loi": []
-   },
-   {
-    "cau": "Thấy một người thích việc mình đang làm, người giao việc tưởng họ cũng thích phần làm thêm, nên cứ giao cho họ mà ít để ý họ có mệt hay không.",
-    "co_che_ma": "C2",
-    "ten_khai_niem": "Đơn giản hóa động cơ",
-    "nganh": "Tâm lý học xã hội",
-    "day_du_nganh": "Nghiên cứu cách con người suy đoán về người khác và hành động theo những suy đoán đó.",
-    "vai": "Một cơ chế suy đoán sai về động cơ, được kiểm tra trong nghiên cứu phân việc.",
-    "vi": "B",
-    "cau_cham_quan_tri": "Quản lý nhầm sự hứng thú với việc chính thành sự sẵn lòng nhận cả nhiệm vụ không liên quan.",
-    "trung_voi": "",
-    "loi": []
-   },
-   {
-    "cau": "Người từng nhận làm thêm được xem là tận tâm, nên lần sau lại được nhờ trước, và mỗi lần nhận lời càng khiến mọi người nghĩ họ sẽ không từ chối.",
-    "co_che_ma": "C3",
-    "ten_khai_niem": "Vòng phản hồi danh tiếng về lòng trung thành",
-    "nganh": "Tâm lý học xã hội",
-    "day_du_nganh": "Nghiên cứu cách đánh giá của người khác định hình kỳ vọng và hành vi.",
-    "vai": "Một vòng phản hồi được đề xuất, với hai mắt xích được hỗ trợ bằng thí nghiệm tình huống.",
-    "vi": "C",
-    "cau_cham_quan_tri": "Việc từng đồng ý làm ngoài phần được trả công có thể bị đọc thành cam kết sẽ tiếp tục nhận việc như vậy.",
-    "trung_voi": "",
-    "loi": []
-   },
-   {
-    "cau": "Nhóm cứ nhờ người thành thạo làm cho kịp, nên không còn thời gian hướng dẫn người khác tự làm, và lần sau lại chỉ có người ấy xử lý được.",
-    "co_che_ma": "C4",
-    "ten_khai_niem": "Bẫy năng lực",
-    "nganh": "Động lực học hệ thống",
-    "day_du_nganh": "Nghiên cứu cách những quyết định lặp lại và tác động đến chậm tạo thành vòng phản hồi.",
-    "vai": "Một mô hình vòng tự củng cố giải thích vì sao xử lý việc gấp có thể lấn át đầu tư nâng năng lực.",
-    "vi": "V5",
-    "cau_cham_quan_tri": "Mỗi lần lấy thời gian kèm cặp để làm thay cho kịp hạn, nhóm có thể trì hoãn việc tạo thêm người đủ khả năng xử lý.",
-    "trung_voi": "",
-    "loi": []
-   },
-   {
-    "cau": "Người nhận làm thay phải bớt giờ cho phần việc của mình, nên có thể mất tiền thưởng dù tổng số việc họ làm cho cả nhóm đã tăng lên.",
-    "co_che_ma": "C5",
-    "ten_khai_niem": "Chi phí cơ hội của thời gian",
-    "nganh": "Kinh tế học",
-    "day_du_nganh": "Nghiên cứu cách con người phân bổ nguồn lực có hạn giữa các lựa chọn.",
-    "vai": "Một khái niệm nền tảng về giá trị của cơ hội bị bỏ qua khi chọn cách dùng nguồn lực khác.",
-    "vi": "V4",
-    "cau_cham_quan_tri": "Nếu tiền thưởng chỉ tính việc chính, giờ làm thay có thể giúp nhóm đạt hạn nhưng làm người nhận hụt chỉ tiêu cá nhân.",
-    "trung_voi": "",
-    "loi": []
-   }
-  ],
-  "diem": {
-   "quan_tam": 12,
-   "chieu_sau": 22,
-   "pho_quat": 17,
-   "thanh_phim": 19,
-   "lau_dai": 14,
-   "ly_do": "84/100. Có quan tâm chuyên môn và dữ liệu về các cơ chế gần, nhưng chưa đo được mức quan tâm đại chúng hay xu hướng của đúng hiện tượng. Đề tài có chiều sâu vì tách được áp lực giữ hạn, suy đoán của người giao, danh tiếng của người nhận và cách tính kết quả. Xung đột đủ rõ để thành phim độc lập: cùng một quyết định có thể giúp nhóm giữ hạn và khiến người làm thêm mất phần thưởng. Cơ chế có thể đặt ở nhiều môi trường mà không cần gắn với một nghề hay một thời điểm cụ thể."
-  },
-  "loai_tru": [
-   {
-    "dieu": "khong_du_can_cu",
-    "co": false,
-    "ly_do": "Đủ căn cứ để khai thác nghịch lý và các cơ chế gần; không đủ để khẳng định mức phổ biến, xu hướng tăng hoặc nguyên nhân trong một tổ chức cụ thể."
-   },
-   {
-    "dieu": "khong_ro_hat_nhan",
-    "co": false,
-    "ly_do": "Hạt nhân chính nêu rõ ai chuyển việc, vì sao họ chọn người từng làm tốt và hệ quả khi phần việc cũ không giảm."
-   },
-   {
-    "dieu": "nguy_co_cong_kich",
-    "co": true,
-    "ly_do": "Cách gọi «người làm kém» dễ biến một kết quả cụ thể thành phán xét con người. Nên mô tả phần việc chưa xong và điều kiện phân công; không mặc định người giao việc có ác ý hay người được giao ban đầu cố tình né việc."
-   },
-   {
-    "dieu": "khong_doc_lap",
-    "co": false,
-    "ly_do": "Mâu thuẫn giữa việc cứu hạn của nhóm và thời gian, kết quả của người nhận đủ để đứng độc lập."
-   },
-   {
-    "dieu": "trung_lap",
-    "co": false,
-    "ly_do": "Có giao thoa với diem_manh, muri, toi_uu_cuc_bo và tu_duy_he_thong, nhưng không đồng nhất: trọng tâm lần lượt là chuyển phần tồn mà không giảm tải, suy đoán sai về sở thích, danh tiếng do từng nhận lời, việc khẩn lấn thời gian nâng năng lực, và phần thưởng bị mất vì thời gian đổi sang việc khác. Không cần giả định đồng nghiệp ỷ lại để các cơ chế này xảy ra."
-   }
-  ],
-  "ma": "THU-3",
-  "dau_vao": "Người làm giỏi trong tổ chức bị giao thêm việc của người làm kém",
-  "tao_luc": "2026-12-13T04:33:00.075Z",
-  "mo_hinh": "gpt-6.2-sol",
-  "usd": 0.2321,
-  "so_lan_tim": 4,
-  "cau_tim": [
-   "competence penalty high performers assigned more work task allocation study competence higher workload organizational behavior",
-   "\"competence\" assigned more tasks competence workload penalty experiment capable assigned tasks perceived competent burden",
-   "\"Managers Allocate Additional Tasks to Intrinsically Motivated Employees\" Bae Woolley INFORMS competence",
-   "Stanley Neck Neck loyalty double edged sword loyal workers 2023 104 104499 Journal Experimental Social Psychology loyalty workers primary",
-   "",
-   "",
-   ""
-  ],
-  "giay": 96,
-  "tong_diem": 84,
-  "dat": false,
-  "ly_do_khong_dat": [
-   "NC-07 loại: nguy_co_cong_kich — Cách gọi «người làm kém» dễ biến một kết quả cụ thể thành phán xét con người. Nên mô tả phần việc chưa xong và điều kiện phân công; không mặc định người giao việc có ác ý hay người được giao ban đầu cố tình né việc."
-  ],
-  "trich_dan": [
-   "https://www.elsevier.es/index.php?p=revista&pRevista=pdf-simple&pii=S2444883425000087&r=489#page=1",
-   "https://pubsonline.informs.org/doi/abs/10.1287/orsc.2023.18332",
-   "https://dibs.duke.edu/news/managers-exploit-loyal-workers-over-less-committed-colleagues/",
-   "https://link.springer.com/article/10.1186/s12913-022-08296-5",
-   "https://www.apa.org/pubs/reports/work-in-america/2025/topline-data.pdf#page=99",
-   "https://web.mit.edu/nelsonr/www/Repenning=Sterman_CMR_su01_.pdf",
-   "https://business.cornell.edu/news/2026/03/24/the-enthusiasm-penalty-why-motivated-employees-get-overburdened/",
-   "https://www.peoplemanagement.co.uk/article/1955370/performance-punishment-why-increasing-workload-high-achievers-driving-burnout-business-risk",
-   "https://nrisg.com/prevent-performance-punishment-a-retention-risk-for-strong-performers/"
-  ],
-  "ghi_chu": [
-   "NC-02: nguồn N9 (https://onlinelibrary.wiley.com/doi/abs/10.1002/hrm.21815) không có trong trích dẫn thật của công cụ tìm — gạch"
   ]
  }
 ]

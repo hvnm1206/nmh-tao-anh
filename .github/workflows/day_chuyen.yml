@@ -78,7 +78,7 @@ jobs:
           echo "lên release bản ngang xong"; python3 may_2d/doc_916.py "/tmp/${{ inputs.thu_muc }}.mp4" /tmp/goc.mp4.thoi_gian.json "/tmp/${{ inputs.thu_muc }}-doc.mp4" 2>&1 | tee -a "$D/log_dung.txt"
           gh release upload phim "/tmp/${{ inputs.thu_muc }}-doc.mp4" --clobber && echo ok > /tmp/co_doc
           # Ảnh bìa dọc (12/12): khung câu móc của bản dọc — anh chọn làm ảnh bìa Reels thay cho khung tối Facebook tự lấy
-          timeout 300 ffmpeg -nostdin -loglevel error -y -ss 0.6 -i "/tmp/${{ inputs.thu_muc }}-doc.mp4" -frames:v 1 -q:v 3 "/tmp/${{ inputs.thu_muc }}-bia.jpg" && gh release upload phim "/tmp/${{ inputs.thu_muc }}-bia.jpg" --clobber && echo ok > /tmp/co_bia
+          timeout 300 ffmpeg -nostdin -loglevel error -y -ss 0.6 -i "/tmp/${{ inputs.thu_muc }}-doc.mp4" -vf setsar=1 -frames:v 1 -q:v 3 "/tmp/${{ inputs.thu_muc }}-bia.jpg" && gh release upload phim "/tmp/${{ inputs.thu_muc }}-bia.jpg" --clobber && echo ok > /tmp/co_bia
           cp /tmp/goc.mp4.kiem.json "$D/kiem_dung.json" 2>/dev/null || true
       - name: Ghi kết quả
         if: always()

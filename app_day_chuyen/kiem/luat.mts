@@ -70,6 +70,9 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
     if (Math.abs(tho - SO.loi_binh.chu_toi_thieu) < 1e-6) tranDung++
     if (!lech && (TL.uocTuTruyen(x).giay <= SO.phim.giay_uoc_toi_da) !== (TL.nganSachLoiBinh(x) >= SO.loi_binh.chu_toi_thieu)) lech = `${tong} chữ, ${soCau} câu, ${soDoan} đoạn`
   }
+  // mẫu cố định giám sát bắt được 13/12: 175 chữ, 4 câu (44-44-44-43), đoạn 2-1-1 — ước đúng 60 giây
+  const caTran = [vb(44) + '. ' + vb(44) + '.', vb(44) + '.', vb(43) + '.'].join('\n\n')
+  if (!lech && (TL.uocTuTruyen(caTran).giay <= SO.phim.giay_uoc_toi_da) !== (TL.nganSachLoiBinh(caTran) >= SO.loi_binh.chu_toi_thieu)) lech = 'mẫu cố định 175 chữ/4 câu/đoạn 2-1-1'
   const nhat = !lech && tranDung > 0
   kq('Cổng trạm 2 nhất quán với ngân sách lời bình trạm 3 (qua cổng ⇔ còn đủ chỗ cho lời bình ngắn nhất), quét ~19.000 cấu hình, có ca đúng tại trần', nhat, `${lech} (ca tại trần: ${tranDung})`)
   const lbN = (n: number, h: number) => ({ van_ban: vb(n), hoi: vb(h), khai_niem: '', ung_dung: '', lien_he: '' })

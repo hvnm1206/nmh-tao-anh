@@ -37,12 +37,12 @@ def viet(d, dong, f, y, mau, ten):
         b = d.textbbox((x0, y), x, font=f); HOP.append((ten, b)); y += int(f.size * 1.25)
     return y
 
-def lop_chu(chu, la_binh):
+def lop_chu(chu, la_binh, la_moc=False):
     """Lớp chữ trong suốt đặt TRÊN hình: dải tối + phụ đề, canh đáy sát mép dưới vùng an toàn, lề hai bên theo vùng an toàn."""
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     if not chu: return im
     rong = X1 - X0 - 2 * BD['chu_cach_le']
-    for co in (50, 46, 42, 38, 34, 30):  # chữ to nhất còn vừa số dòng tối đa
+    for co in ((60, 56, 52) if la_moc else ()) + (50, 46, 42, 38, 34, 30):  # chữ to nhất còn vừa số dòng tối đa (câu móc to hơn phụ đề)
         dong = ngat(d, chu, font(True, co), rong)
         if len(dong) <= BD['chu_dong_toi_da']: break
     f = font(True, co); lh = int(co * 1.25)
@@ -52,7 +52,7 @@ def lop_chu(chu, la_binh):
     d.rounded_rectangle((X0, y - 18, X1, Y1 - 4), 22, fill=(16, 13, 10, 190))
     if nhan:
         y = viet(d, [nhan[0].upper() + nhan[1:]], fn, y, PHU, 'nhan_khai_niem') + 8
-    viet(d, dong, f, y, CHU, 'phu_de')
+    viet(d, dong, f, y, PHU if la_moc else CHU, 'cau_moc' if la_moc else 'phu_de')
     return im
 
 def nen():  # lớp trong suốt phủ trên nền mờ: chỉ dòng bản quyền
@@ -72,15 +72,23 @@ for c in L['cau']:
         for x in cs:
             d = (c['kt'] - c['bd']) * len(x) / tong; doan.append((t, t + d, x, True)); t += d
     else: doan.append((c['bd'], c['kt'], c['chu'], False))
+# Câu móc (14/12): hiện ở dải chữ dưới từ 0 đến moc_kt, không đè lên hình; phụ đề của các câu đọc trong lúc đó bắt đầu khi câu móc tắt.
+MOC_KT = float(L.get('moc_kt') or 0) if (L.get('moc') or '').strip() else 0
+if MOC_KT:
+    gop, moi = '', []  # câu đọc xong trọn trong lúc câu móc hiện thì không bỏ: ghép vào câu kế tiếp để người xem tắt tiếng vẫn đọc đủ
+    for bd, kt, chu, lb in doan:
+        if kt <= MOC_KT: gop = (gop + ' ' + chu).strip(); continue
+        moi.append((max(bd, MOC_KT), kt, (gop + ' ' + chu).strip() if gop else chu, lb)); gop = ''
+    doan = moi
 os.makedirs(RA + '.k', exist_ok=True)
-moc, t = [], 0.0
+moc, t = ([(0.0, MOC_KT, L['moc'].strip(), 'moc')], MOC_KT) if MOC_KT else ([], 0.0)
 for i, (bd, kt, chu, lb) in enumerate(doan):  # câu hiện từ lúc bắt đầu đọc đến khi câu sau bắt đầu
     if bd > t: moc.append((t, bd, '', False))
     moc.append((bd, doan[i + 1][0] if i + 1 < len(doan) else L['tong'], chu, lb)); t = moc[-1][1]
 nen().save(RA + '.k/nen.png')
 ds = open(RA + '.k/ds.txt', 'w')
 for i, (a, b, chu, lb) in enumerate(moc):
-    f = f'{RA}.k/{i:03d}.png'; lop_chu(chu, lb).save(f); ds.write(f"file '{f}'\nduration {max(0.04, b - a):.3f}\n")
+    f = f'{RA}.k/{i:03d}.png'; lop_chu(chu, lb is True, lb == 'moc').save(f); ds.write(f"file '{f}'\nduration {max(0.04, b - a):.3f}\n")
 ds.write(f"file '{f}'\n"); ds.close()
 # Kiểm vùng an toàn (13/12): mọi chữ cần đọc phải nằm trong khung an toàn; sai thì KHÔNG xuất bản dọc → máy báo thiếu bản dọc, C3 bị khóa.
 sai = [(ten, b) for ten, b in HOP if b[0] < X0 or b[2] > X1 or b[1] < Y0 or b[3] > Y1]

@@ -10,11 +10,13 @@ import { vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
 import { chayWorkflow, docTep, ghiTep } from '../lib/gh.mts'
 import { napKhoSangTac } from '../lib/sang_tac.mts'
 import { apKetQuaViec, khoViec, suaTap, type LoaiViec } from '../lib/chuyen.mts'
+import { napKhaiNiemB } from '../lib/khai_niem_b.mts'
 
 const SO_LAN = 3
 type Body = { id: string; ma?: string; loai: LoaiViec | 'cham'; thu_muc?: string; phieu?: Phieu; y_chon?: YTruyen; ghi_chu_y?: string; gop_y?: string; ban_truoc?: string; truyen?: Truyen; chi_phi?: Record<string, number> }
 
 export default async (req: Request) => {
+  await napKhaiNiemB().catch(() => []) // khái niệm Động cơ B tạo trong app
   if (!coMa(req)) return // thiếu mã truy cập: không chạy GPT, không ghi gì
   await napKhoSangTac() // truyện sáng tác anh đã duyệt vào danh sách vàng
   const body = await req.json().catch(() => null) as Body | null

@@ -19,7 +19,7 @@ export const NGAN_SACH_LUOT = SO.sang_tac.usd_moi_luot // trần mỗi lần b�
 const CHU_TOI_DA = SO.sang_tac.chu_toi_da_ma
 const MO_HINH = () => Netlify.env.get('SANG_TAC_MO_HINH') || 'gpt-6.2-sol'
 
-export type HatNhanHienHanh = { kn: string; hat_nhan: string; tranh_nham: string[]; duyet: boolean; nguon: 'bang' | 'anh_sua' | 'may_soan'; luc?: string }
+export type HatNhanHienHanh = { kn: string; hat_nhan: string; tranh_nham: string[]; duyet: boolean; nguon: 'bang' | 'anh_sua' | 'may_soan' | 'dong_co_b'; luc?: string }
 export type BanTruyen = {
   ten: string; loai_vat: string; noi_dung: string; lan: number; so_chu: number; diem: number; dat: boolean; ly_do_truot: string[]
   cham: Record<string, unknown>; khop: Record<string, unknown>; trang_thai: 'cho' | 'duyet' | 'gach'; kho_id?: string

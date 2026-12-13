@@ -7,8 +7,10 @@ import type { Config } from '@netlify/functions'
 import { coMa, tuChoi } from '../lib/khoa.mts'
 import { docTap, dsTap, khoTap } from '../lib/chuyen.mts'
 import { LUAT, PHIEN_LUAT } from '../../src/du_lieu/luat.ts'
+import { napKhaiNiemB } from '../lib/khai_niem_b.mts'
 
 export default async (req: Request) => {
+  await napKhaiNiemB().catch(() => []) // khái niệm Động cơ B tạo trong app
   const url = new URL(req.url)
   if (req.method === 'GET') {
     const ma = url.searchParams.get('ma')

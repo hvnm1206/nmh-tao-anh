@@ -167,6 +167,18 @@ export const VI_TRI: Record<string, { vi: string; he?: HeMe }> = {
   thien_kien_song_sot: { vi: 'C', he: { he: 'tâm lý học hành vi', day_du: 'ngành nghiên cứu vì sao con người phán đoán lệch khỏi lý trí', vai: 'một thiên kiến kinh điển' } },
   cua_so_vo: { vi: 'C', he: v(HN, 'lý do phải có') }, an_toan_tam_ly: { vi: 'C' }, noi_quy_y_thuc: { vi: 'C' },
 }
+// ---------- Khái niệm Động cơ B tạo trong app (anh duyệt hạt nhân ở trang Sáng tác → lưu Blobs "sang_tac/khai_niem_b").
+// Máy chủ và trình duyệt nạp danh sách này rồi ĐĂNG KÝ vào cùng danh mục, nên phiếu, sáng tác, lời bình, Ngôi nhà dùng chung một đường.
+export type ViNha = 'V1' | 'V2' | 'V3' | 'V4' | 'V5' | 'A' | 'B' | 'C'
+export type KhaiNiemB = { id: string; ten: string; goc: string; mo_ta: string; luu_y?: string; nganh: string; day_du: string; vai: string; vi: ViNha; ht: string; cham?: string }
+export const NHOM_B = 'Hiện tượng đời sống'
+export function dangKyKhaiNiemB(ds: KhaiNiemB[]) {
+  for (const k of ds ?? []) {
+    if (!k?.id || KHAI_NIEM.some((x) => x.id === k.id)) continue
+    KHAI_NIEM.push({ id: k.id, nhom: NHOM_B, ten: k.ten, goc: k.goc, mo_ta: k.mo_ta, luu_y: k.luu_y, cap: TAT_CA, he_thong: k.cham })
+    VI_TRI[k.id] = { vi: k.vi, he: { he: k.nganh, day_du: k.day_du, vai: k.vai } }
+  }
+}
 export const viTri = (id?: string) => (id ? VI_TRI[id] : undefined)
 export const heMe = (id?: string) => viTri(id)?.he
 export const tangCua = (id?: string) => { const t = viTri(id); return t ? NHA.find((n) => n.ma === t.vi) : undefined }

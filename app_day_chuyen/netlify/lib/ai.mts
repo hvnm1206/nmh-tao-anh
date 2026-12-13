@@ -368,7 +368,7 @@ export function theTuLoiBinh(lb: LoiBinh) {
 export const trongTamCua = (truyen: Truyen) => vangCua(truyen.kho_id)?.vi_sao
 
 // Ngữ cảnh lời bình DÙNG CHUNG cho người viết và giám khảo (11/12; trước đó giám khảo thiếu ngữ cảnh → P-025 trượt oan 3 lần)
-function ngCanhLoiBinh(truyen: Truyen, nhuCau: string, khaiNiemId?: string) {
+export function ngCanhLoiBinh(truyen: Truyen, nhuCau: string, khaiNiemId?: string) {
   const kn = timKhaiNiem(knHieuLuc(khaiNiemId, truyen.kho_id)), tt = trongTamCua(truyen), hm = heMe(kn?.id), tg = tangCua(kn?.id)
   const dong = [
     nhuCau ? `PHIẾU ĐẶT PHIM: ${nhuCau}` : '',

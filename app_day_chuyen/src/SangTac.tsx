@@ -1,7 +1,9 @@
 // Trang SÁNG TÁC (NMH Fable Writer) — dây chuyền phụ viết ngụ ngôn mới theo khái niệm, anh Hải duyệt từng truyện vào kho;
 // truyện trong kho được dây chuyền phim lấy như truyện sưu tầm (nhãn "Sáng tác"). Lời bình vẫn do trạm 3 của dây chuyền phim viết.
 import { useEffect, useState } from 'react'
-import { KHAI_NIEM, timKhaiNiem } from './du_lieu/khai_niem'
+import { KHAI_NIEM, dangKyKhaiNiemB, timKhaiNiem, type KhaiNiemB } from './du_lieu/khai_niem'
+import { KhuHienTuong } from './HienTuong'
+import type { MucHT } from './du_lieu/nghien_cuu_kieu'
 import { DANH_SACH_VANG, themSangTac, type TruyenVang } from './du_lieu/danh_sach_vang'
 import { Nhan, NutChinh, NutPhu, TieuDe, Trong, the } from './chung'
 
@@ -9,7 +11,7 @@ type HatNhan = { kn: string; hat_nhan: string; tranh_nham: string[]; duyet: bool
 type BanTruyen = { ten: string; loai_vat: string; noi_dung: string; lan: number; so_chu: number; diem: number; dat: boolean; ly_do_truot: string[]; cham: Record<string, unknown>; khop: Record<string, unknown>; trang_thai: 'cho' | 'duyet' | 'gach'; kho_id?: string }
 type Ban = { id: string; kn: string; hat_nhan: string; tao_luc: string; chi_phi_usd: number; giay: number; mo_hinh: string; ghi_chu: string[]; truyen: BanTruyen[] }
 type MucBan = { id: string; kn: string; tao_luc: string; so_dat: number; so_truyen: number; chi_phi_usd: number }
-type DuLieu = { kho: TruyenVang[]; ds_ban: MucBan[]; hat_nhan: Record<string, HatNhan> }
+type DuLieu = { kho: TruyenVang[]; ds_ban: MucBan[]; hat_nhan: Record<string, HatNhan>; khai_niem_b?: KhaiNiemB[]; ds_ht?: MucHT[] }
 
 const usd = (x: number) => `${x.toFixed(3).replace('.', ',')} USD`
 const gio = (s: string) => new Date(s).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })
@@ -61,7 +63,7 @@ export function ManSangTac() {
   const tai = async () => {
     try {
       const x = await json<DuLieu>(await fetch('/api/sang-tac-kho', { cache: 'no-store' }))
-      themSangTac(x.kho); setD(x); setLoi('')
+      dangKyKhaiNiemB(x.khai_niem_b ?? []); themSangTac(x.kho); setD(x); setLoi('')
       setKn((k) => k || Object.values(x.hat_nhan).find((h) => h.duyet)?.kn || '')
     } catch (e) { setLoi((e as Error).message) }
   }
@@ -104,6 +106,7 @@ export function ManSangTac() {
       {loi && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{loi}</div>}
       {!d ? <Trong>Đang tải…</Trong> : (
         <div className="max-w-3xl space-y-5">
+          <KhuHienTuong ds={d.ds_ht ?? []} taiLai={tai} chonKn={(id) => { setKn(id); setTimeout(() => document.getElementById('chon-kn')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100) }} />
           <BangChuDe dem={dem} nhanHn={nhanHn} chon={(id) => { setKn(id); document.getElementById('chon-kn')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }} kn={kn} />
           <div id="chon-kn" className={the('space-y-3 p-4')}>
             <label className="block text-sm font-semibold">Khái niệm quản trị

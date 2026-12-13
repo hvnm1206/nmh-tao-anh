@@ -6,11 +6,11 @@
 // - Máy chủ dùng bản trong mã; trình duyệt không gửi luật lên nữa. Trang "Bộ luật" chỉ để xem.
 import SO from './so_lieu.json' with { type: 'json' }
 
-export type ApLuat = 'viet' | 'cham' | 'ma'
+export type ApLuat = 'viet' | 'cham' | 'ma' | 'nghien'
 export type Luat = { ma: string; tram: number; noi_dung: string; ap: ApLuat[]; kiem: string; nguon: string }
 
 export const PHIEN_LUAT = '2.0-11-12'
-const T = SO.truyen, LB = SO.loi_binh, P = SO.phim
+const T = SO.truyen, LB = SO.loi_binh, P = SO.phim, NC = SO.nghien_cuu
 
 export const LUAT: Luat[] = [
   // ---------- Trạm 2 · kể lại truyện sưu tầm trong danh sách vàng ----------
@@ -75,10 +75,29 @@ export const LUAT: Luat[] = [
     noi_dung: 'Không có nhạc nền cho đến khi anh chọn nhạc thật có giấy phép (thư mục may_2d/nhac/). Không còn màn chữ đứng yên: suốt lời bình, hình các cảnh của truyện chạy lại nhẹ phía sau.' },
   { ma: 'DU-04', tram: 6, ap: ['ma'], kiem: 'Máy dựng bản dọc', nguon: 'Audit 11/12 (vùng an toàn Reels)',
     noi_dung: 'Bản dọc là bản chính (Reels): chữ nằm trong vùng an toàn Reels (không sát mép trên, không trong dải đáy bị giao diện che); không có bong bóng thoại lặp phụ đề; khung đầu là câu móc chữ to trên hình; máy xuất kèm ảnh bìa dọc.' },
+  // ---------- Động cơ B · nghiên cứu hiện tượng (13/12, theo bản yêu cầu nâng cấp V2 của anh Hải). ap 'nghien' = lệnh cho máy nghiên cứu.
+  // Lệnh KHÔNG được chứa ví dụ chủ đề nào (bộ kiểm chặn), để máy dùng chung cho mọi hiện tượng và không lặp công thức.
+  { ma: 'NC-01', tram: 0, ap: ['nghien'], kiem: 'Giám sát đọc nguồn', nguon: 'Yêu cầu V2 mục VI.1',
+    noi_dung: 'PHÁT HIỆN: xác định hiện tượng đang được xã hội quan tâm ở mức nào, có đang tăng không, có nghịch lý hay mâu thuẫn nào. Một tin xuất hiện nhiều lần không phải là xu hướng; nói rõ căn cứ.' },
+  { ma: 'NC-02', tram: 0, ap: ['nghien', 'ma'], kiem: 'Mã: mọi URL phải nằm trong trích dẫn thật của công cụ tìm; nguồn không trích được bị gạch', nguon: 'Yêu cầu V2 mục VI.2, XVI',
+    noi_dung: 'KIỂM CHỨNG: tìm nhiều nguồn độc lập khi có thể (khác cơ quan, khác loại: báo chí, cơ quan nhà nước, nghiên cứu). Chỉ ghi nguồn đã thực sự đọc bằng công cụ, kèm URL thật, ngày đăng và ngày xảy ra sự việc nếu biết. Mỗi thông tin xếp một loại: sự kiện đã xác minh, ý kiến cá nhân, giả thuyết, tin đồn, dữ liệu chưa đủ căn cứ. Không bịa số liệu, nguồn, tên, kết luận khoa học.' },
+  { ma: 'NC-03', tram: 0, ap: ['nghien'], kiem: 'Mã: đủ mọi câu hỏi', nguon: 'Yêu cầu V2 mục VI.3',
+    noi_dung: 'CÂU HỎI NGHIÊN CỨU — trả lời từng câu, có dẫn nguồn khi có: (1) vì sao hiện tượng xuất hiện; (2) vì sao nhiều người cùng hành động như vậy; (3) họ đang tìm kiếm điều gì; (4) điều gì khiến hành vi tiếp tục lan rộng; (5) ai được hưởng lợi; (6) lợi ích trước mắt và hậu quả dài hạn khác nhau thế nào; (7) có vòng tự củng cố nào không — kể cả vì sao người đã tham gia vẫn tiếp tục; (8) lợi ích cá nhân và lợi ích tập thể có mâu thuẫn không; (9) có nguyên nhân nằm trong hệ thống thay vì từng cá nhân không; (10) có cách giải thích đối lập nào hợp lý không.' },
+  { ma: 'NC-04', tram: 0, ap: ['nghien', 'ma'], kiem: 'Mã: cơ chế "có bằng chứng" mà nguồn bị gạch thì hạ thành giả thuyết', nguon: 'Yêu cầu V2 mục VI.4',
+    noi_dung: 'BÓC CƠ CHẾ: một hiện tượng có thể chứa nhiều cơ chế độc lập; xét đủ các loại tâm lý, hành vi, kinh tế, xã hội, lợi ích, quyền lực, quan hệ nhân quả, vòng phản hồi, mâu thuẫn và nghịch lý. Không bắt buộc quy về quản trị. Ghi rõ cơ chế có bằng chứng hỗ trợ (dẫn nguồn) hay chỉ là giả thuyết giải thích của AI. Không bịa thêm cơ chế để đủ số lượng.' },
+  { ma: 'NC-05', tram: 0, ap: ['nghien', 'ma'], kiem: 'Mã: số chữ, không tên riêng (chữ hoa giữa câu), không chứa tên khái niệm', nguon: 'Yêu cầu V2 mục VI.5–6',
+    noi_dung: `HẠT NHÂN: với tối đa ${NC.hat_nhan_toi_da} cơ chế mạnh nhất, viết MỘT câu ${NC.hat_nhan_chu[0]}–${NC.hat_nhan_chu[1]} chữ nêu bản chất cơ chế bằng lời đời thường: ai (nói chung) làm gì, vì sao, dẫn tới đâu — đủ quan hệ nhân quả hoặc mâu thuẫn để phát triển thành truyện. Hạt nhân là câu nêu cơ chế, KHÔNG phải truyện: không dựng nhân vật, cảnh, vật thể ẩn dụ. Không tên người, tên sự kiện, tên doanh nghiệp, địa danh, thuật ngữ học thuật. Mỗi hạt nhân một cơ chế chính, không nhồi nhiều bài học. Ghi kèm tên khái niệm học thuật tương ứng và ngành của nó để lời bình gọi tên.` },
+  { ma: 'NC-06', tram: 0, ap: ['nghien'], kiem: 'Mã so với danh mục khái niệm đã có', nguon: 'Yêu cầu V2 mục XII',
+    noi_dung: 'TRÙNG LẶP: đối chiếu với danh mục khái niệm đã có (đưa kèm); nếu hạt nhân thực chất là một khái niệm đã có thì ghi mã khái niệm đó, không tạo bản trùng.' },
+  { ma: 'NC-07', tram: 0, ap: ['nghien', 'ma'], kiem: 'Mã cộng điểm, áp ngưỡng và điều kiện loại; điểm cao không gỡ được điều kiện loại', nguon: 'Yêu cầu V2 mục X',
+    noi_dung: `CHẤM ĐỀ TÀI: mức quan tâm của xã hội (tối đa ${NC.diem_toi_da.quan_tam}), chiều sâu cơ chế (${NC.diem_toi_da.chieu_sau}), tính phổ quát (${NC.diem_toi_da.pho_quat}), khả năng thành phim (${NC.diem_toi_da.thanh_phim}), giá trị lâu dài (${NC.diem_toi_da.lau_dai}), có lý do. Đánh dấu trung thực từng điều kiện loại: thông tin nền không đủ căn cứ; không xác định được hạt nhân rõ; có nguy cơ công kích hoặc quy kết sai đối tượng; không thể thành câu chuyện độc lập; trùng đáng kể với nội dung đã làm.` },
+  { ma: 'NC-08', tram: 0, ap: ['nghien'], kiem: 'Anh Hải duyệt hạt nhân', nguon: 'Yêu cầu V2 mục IX.5',
+    noi_dung: 'KHÔNG CÔNG KÍCH: đối tượng là cơ chế, hành vi, nghịch lý — không phải danh tính. Không quy kết khi chưa có căn cứ, không chế giễu nạn nhân, không tạo định kiến với một nghề hay nhóm người.' },
 ]
 
 export const luatCua = (tram: number, ap: ApLuat) => LUAT.filter((l) => l.tram === tram && l.ap.includes(ap))
 export const dongLuat = (ds: Luat[]) => ds.map((l) => `${l.ma}: ${l.noi_dung}`).join('\n')
 // Lời bình dùng luật LB-*, truyện dùng TR-*: tách theo tiền tố, cùng trạm 3 với phân cảnh
 export const luatLB = (ap: ApLuat) => LUAT.filter((l) => l.ma.startsWith('LB-') && l.ap.includes(ap))
+export const luatNC = (ap: ApLuat) => LUAT.filter((l) => l.ma.startsWith('NC-') && l.ap.includes(ap))
 export const luatTR = (ap: ApLuat) => LUAT.filter((l) => l.ma.startsWith('TR-') && l.ap.includes(ap))

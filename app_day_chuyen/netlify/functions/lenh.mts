@@ -5,10 +5,12 @@ import { coMa, tuChoi } from '../lib/khoa.mts'
 import { napKhoSangTac } from '../lib/sang_tac.mts'
 import { chayTram1, chayTram6, chonY, datPhim, docTap, dongBoGh, dongBoViec, duyet, guiTram45, guiViec, traLai, veC0, veC1 } from '../lib/chuyen.mts'
 import { vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
+import { napKhaiNiemB } from '../lib/khai_niem_b.mts'
 
 const MA = /^[A-Za-z0-9-]{1,20}$/
 
 export default async (req: Request) => {
+  await napKhaiNiemB().catch(() => []) // khái niệm Động cơ B tạo trong app
   if (req.method !== 'POST') return Response.json({ loi: 'POST' }, { status: 405 })
   if (!coMa(req)) return tuChoi()
   const b = await req.json().catch(() => null) as null | { lenh: string; ma?: string; phieu?: never; chon?: number; ghi_chu?: string; ve_lai?: boolean }

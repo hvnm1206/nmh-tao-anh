@@ -1,3 +1,4 @@
+import { dangKyKhaiNiemB, type KhaiNiemB } from './du_lieu/khai_niem.ts'
 import { Component, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -27,7 +28,7 @@ class ChanLoi extends Component<{ children: ReactNode }, { loi: string }> {
 const ve = () => createRoot(document.getElementById('root')!).render(<StrictMode><ChanLoi><App /></ChanLoi></StrictMode>)
 export async function napKhoSangTac() {
   const r = await fetch('/api/sang-tac-kho?chi=kho', { cache: 'no-store' })
-  if (r.ok) themSangTac(((await r.json()) as { kho: TruyenVang[] }).kho ?? [])
+  if (r.ok) { const d = (await r.json()) as { kho: TruyenVang[]; khai_niem_b?: KhaiNiemB[] }; dangKyKhaiNiemB(d.khai_niem_b ?? []); themSangTac(d.kho ?? []) }  // khái niệm Động cơ B đăng ký TRƯỚC khi nạp truyện
 }
 let daVe = false
 const cho = setTimeout(() => { daVe = true; ve() }, 4000)

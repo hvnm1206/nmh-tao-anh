@@ -6,8 +6,10 @@ import { getStore } from '@netlify/blobs'
 import { coMa } from '../lib/khoa.mts'
 import { timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { NGAN_SACH_LUOT, bangHatNhan, daVietCua, ghiBan, kho, motVong, soanHatNhan, type Ban, type BanTruyen, type HatNhanHienHanh } from '../lib/sang_tac.mts'
+import { napKhaiNiemB } from '../lib/khai_niem_b.mts'
 
 export default async (req: Request) => {
+  await napKhaiNiemB().catch(() => []) // khái niệm Động cơ B tạo trong app
   if (!coMa(req)) return
   const body = await req.json().catch(() => null) as null | { id: string; loai: 'viet' | 'soan_hat_nhan'; kn: string }
   if (!body || !/^[\w-]{8,64}$/.test(body.id ?? '') || !timKhaiNiem(body.kn)) return

@@ -41,6 +41,17 @@
     "giong_moi_cau": 0.001,
     "giong_toi_thieu": 0.01
   },
+  "nghien_cuu": {
+    "_": "Động cơ B (13/12, anh Hải duyệt): nghiên cứu một hiện tượng bất kỳ bằng tìm web → kiểm chứng → câu hỏi nghiên cứu → cơ chế → hạt nhân → chấm đề tài. Số liệu giá: tìm web 0,01 USD/lần + chữ đọc được tính theo giá đầu vào của mô hình (OpenAI, trang giá 12/2026).",
+    "toi_da_tim": 8,
+    "usd_moi_lan_tim": 0.01,
+    "usd_uoc": 0.25,
+    "usd_tran": 0.4,
+    "hat_nhan_toi_da": 5,
+    "hat_nhan_chu": [15, 60],
+    "diem_dat": 75,
+    "diem_toi_da": { "quan_tam": 20, "chieu_sau": 25, "pho_quat": 20, "thanh_phim": 20, "lau_dai": 15 }
+  },
   "hinh": {
     "kho_tranh": "1024x1024",
     "_kho_tranh": "Khổ cảnh tranh (12/12: vuông, dọc là chính — Reels). Cảnh nv giữ nền 1536x1024.",

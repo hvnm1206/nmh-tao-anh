@@ -342,7 +342,7 @@ export type LoiBinh = { van_ban: string; hoi: string; khai_niem: string; ung_dun
 const demChu = (x: string) => (x ?? '').trim().split(/\s+/).filter(Boolean).length
 
 // Mã kiểm lời bình (LB-04, LB-07): con số lấy từ so_lieu.json
-export function kiemLoiBinh(lb: LoiBinh): string[] {
+export function kiemLoiBinh(lb: LoiBinh, nganSach?: number): string[] {
   const nho = (x: string) => (x ?? '').normalize('NFC').toLowerCase()
   const L = SO.loi_binh, loi: string[] = []; const n = demChu(lb.van_ban), h = demChu(lb.hoi)
   if (n < L.chu_toi_thieu || n > L.chu_toi_da) loi.push(`LB-07: phần đọc trong phim ${n} chữ, cần ${L.chu_toi_thieu}–${L.chu_toi_da} chữ`)
@@ -352,6 +352,7 @@ export function kiemLoiBinh(lb: LoiBinh): string[] {
   const hm = heMe(KHAI_NIEM.find((k) => nho(k.ten) === nho(kn))?.id)
   if (hm && !nho(lb.van_ban).includes(nho(hm.he))) loi.push(`LB-04: phần đọc phải nói tên hệ thống mẹ "${hm.he}" và cho thấy "${kn}" là một phần của hệ thống đó`)
   if (h > L.hoi_chu_toi_da) loi.push(`LB-07: câu hỏi cuối ${h} chữ, cần ≤ ${L.hoi_chu_toi_da} chữ hoặc bỏ`)
+  if (nganSach != null && n + h > nganSach) loi.push(`LB-07: phần đọc + câu hỏi ${n + h} chữ, vượt ngân sách ${nganSach} chữ của phim này (để cả phim ≤ ${SO.phim.giay_uoc_toi_da} giây) — rút gọn hoặc bỏ câu hỏi`)
   return loi
 }
 
@@ -382,10 +383,10 @@ export function ngCanhLoiBinh(truyen: Truyen, nhuCau: string, khaiNiemId?: strin
   return { dong, kn, hm }
 }
 
-export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string, khaiNiemId?: string) {
+export async function vietLoiBinh(truyen: Truyen, nhuCau: string, gopY?: string, khaiNiemId?: string, nganSach?: number) {
   const moHinh = Netlify.env.get('NGUOI_VIET_MO_HINH') || 'gpt-6.2-sol'
   const { dong, kn, hm } = ngCanhLoiBinh(truyen, nhuCau, khaiNiemId)
-  const dauVao = dong + (gopY ? `\n\nLẦN TRƯỚC CHƯA ĐẠT, PHẢI SỬA:\n${gopY}` : '')
+  const dauVao = dong + (nganSach != null ? `\n\nNGÂN SÁCH CHỮ (LB-07, mã tính từ độ dài truyện): phần đọc + câu hỏi tổng tối đa ${nganSach} chữ.` : '') + (gopY ? `\n\nLẦN TRƯỚC CHƯA ĐẠT, PHẢI SỬA:\n${gopY}` : '')
   const s = { type: 'object', additionalProperties: false, required: ['van_ban', 'hoi', 'khai_niem', 'ung_dung', 'lien_he'], properties: { van_ban: { type: 'string' }, hoi: { type: 'string' }, khai_niem: { type: 'string' }, ung_dung: { type: 'string' }, lien_he: { type: 'string' } } }
   const { ket, usage } = await goiGpt(moHinh, HUONG_DAN_LOI_BINH, dauVao, 'loi_binh', s)
   const lb = ket as LoiBinh

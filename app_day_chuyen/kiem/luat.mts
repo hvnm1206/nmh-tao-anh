@@ -6,6 +6,7 @@ const { LUAT, luatLB, luatTR } = await import('../src/du_lieu/luat.ts')
 const SO = (await import('../src/du_lieu/so_lieu.json', { with: { type: 'json' } })).default
 const A = await import('../netlify/lib/ai.mts')
 const vb = (n: number) => Array.from({ length: n }, () => 'chữ').join(' ')
+const TL = await import('../src/du_lieu/thoi_luong.ts')
 let ok = 0, sai = 0; const kq = (ten: string, dat: boolean, ct = '') => { dat ? ok++ : sai++; console.log(dat ? 'ĐẠT ' : 'TRƯỢT', ten, ct) }
 
 // 1. Luật nào giám khảo chấm thì người viết phải được dặn
@@ -51,4 +52,17 @@ const thieuST = Object.entries(BAN_DO).filter(([, r]) => !r.test(viet)).map(([k]
 kq('Sáng tác: mọi tiêu chí giám khảo mù có ở lệnh người viết', !thieuST.length, thieuST.join(','))
 kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet\[0\]\}/.test(viet) && /CHU_TOI_DA = SO\.sang_tac\.chu_toi_da_ma/.test(ST))
 
+
+// 13/12 (P-029 lần 2): truyện là phần chính, lời bình co theo ngân sách thời lượng
+{
+  const gon = 'Xưa có con sáo mỏ vàng hót hay mà ít hót. Cò nghe tiếng, hỏi cưới về làm vợ. Mới về, sáo thẹn, chỉ kêu «chiu chiu». Cò tưởng sáo xưng tên, bảo:\n\n— Sao không nói «sáo sáo» mà cứ «chiu chiu»?\n\nSáo vẫn kêu. Cò ngỡ vợ ngọng, đâm ghét. Bạn đến mừng, cò thẹn, bảo vợ im. Sáo càng kêu, bạn bật cười. Bạn về, cò mắng:\n\n— Chiu cho cha mày, mẹ mày, cả nhà cả họ mày!\n\nSáo vẫn kêu. Cò kéo sáo về trả cha mẹ, bảo vợ ngọng khiến bạn cười. Thấy cha mẹ đang tắm, sáo mừng rỡ hót như rót vào tai. Cò biết lầm, nằn nì xin đón về. Sáo chẳng chịu, cha mẹ cũng giữ lại. Cò mất người vợ hót hay.'
+  const u = TL.uocTuTruyen(gon)
+  kq(`Truyện kể gọn đủ tình tiết (133 chữ) qua cổng thời lượng, lời bình còn ${u.ngan_sach_lb} chữ`, u.giay <= SO.phim.giay_uoc_toi_da && u.ngan_sach_lb >= SO.loi_binh.chu_toi_thieu, `${u.giay}`)
+  const dai = vb(200)
+  kq('Truyện 200 chữ một đoạn: trượt cổng thời lượng', TL.uocTuTruyen(dai).giay > SO.phim.giay_uoc_toi_da)
+  const nhat = Array.from({ length: 40 }, (_, i) => vb(60 + i * 3)).every((x) => (TL.uocTuTruyen(x).giay <= SO.phim.giay_uoc_toi_da) === (TL.nganSachLoiBinh(x) >= SO.loi_binh.chu_toi_thieu))
+  kq('Cổng trạm 2 nhất quán với ngân sách lời bình trạm 3 (qua cổng ⇔ còn đủ chỗ cho lời bình ngắn nhất)', nhat)
+  const lbN = (n: number, h: number) => ({ van_ban: vb(n), hoi: vb(h), khai_niem: '', ung_dung: '', lien_he: '' })
+  kq('LB-07 mã: vượt ngân sách chữ của phim thì trượt, trong ngân sách thì không báo ngân sách', A.kiemLoiBinh(lbN(40, 10) as any, 45).some((x: string) => x.includes('ngân sách')) && !A.kiemLoiBinh(lbN(30, 10) as any, 45).some((x: string) => x.includes('ngân sách')))
+}
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

@@ -4,7 +4,7 @@
 import type { Config } from '@netlify/functions'
 import { coMa } from '../lib/khoa.mts'
 import { GIA_ANH, TRAN_USD, daTieuGpt, soAnhToiDa, tienGpt, uocCaPhim } from '../../src/du_lieu/gia.ts'
-import { uocTuKichBan, uocTuTruyen, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
+import { uocTuKichBan, uocTuTruyen, nganSachLoiBinh, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
 import { chamLoiBinh, kiemLoiBinh, theTuLoiBinh, type LoiBinh, chamTruyen, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Phieu, type Truyen, type YTruyen } from '../lib/ai.mts'
 import { vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
 import { chayWorkflow, docTep, ghiTep } from '../lib/gh.mts'
@@ -41,15 +41,16 @@ export default async (req: Request) => {
     // Vòng lời bình dùng chung cho trạm 3 và "Viết lại lời bình": viết → giám khảo chấm từng luật + mã kiểm → viết lại, tối đa 3 lần.
     const vongLoiBinh = async (truyen: Truyen) => {
       let lb: LoiBinh | null = null, lbNhanXet = '', gopLb: string | undefined, lbDat = false
+      const ns = nganSachLoiBinh(truyen.ban_chu ?? '') // 13/12: lời bình co theo chỗ truyện để lại
       const phieuChu = body.phieu ? `${body.phieu.nhu_cau}${body.phieu.ghi_chu ? `; ghi chú: ${body.phieu.ghi_chu}` : ''}` : ''
       for (let lan = 1; lan <= SO_LAN; lan++) {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/${SO_LAN}: đang viết…` })
-        const v = await vietLoiBinh(truyen, phieuChu, gopLb, body.phieu?.khai_niem ?? truyen.khai_niem)
+        const v = await vietLoiBinh(truyen, phieuChu, gopLb, body.phieu?.khai_niem ?? truyen.khai_niem, ns)
         chiPhi += tienGpt(v.usage)
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/${SO_LAN}: giám khảo đang chấm…` })
         const c = await chamLoiBinh(truyen, v.lb, phieuChu, body.phieu?.khai_niem ?? truyen.khai_niem)
         chiPhi += tienGpt(c.usage)
-        const loiMa = kiemLoiBinh(v.lb)
+        const loiMa = kiemLoiBinh(v.lb, ns)
         lb = v.lb; lbNhanXet = [c.nhan_xet, ...loiMa].join(' ')
         if (c.dat && loiMa.length === 0) { lbDat = true; break }
         gopLb = lbNhanXet
@@ -145,10 +146,10 @@ export default async (req: Request) => {
       // TR-06 (13/12): mã ước cả phim ngay ở trạm 2 — quá trần thì không được lên C1 (trước đây lọt qua, trạm 3 mới chặn, anh lặp vòng)
       const uoc = uocTuTruyen(v.truyen.ban_chu ?? ''), quaDai = uoc.giay > GIAY_UOC_TOI_DA
       const ketLuan = quaDai && c.ket_luan === 'dat' ? 'truot' : c.ket_luan
-      cuoi = { ...v.truyen, dung: c.dung, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: ketLuan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh, qua_dai: quaDai ? Math.round(uoc.giay) : undefined }
+      cuoi = { ...v.truyen, dung: c.dung, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: ketLuan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh, qua_dai: quaDai ? +uoc.giay.toFixed(1) : undefined }
       if (ketLuan === 'dat' || c.dung) break // trọng tâm trượt: viết lại truyện sưu tầm không chữa được
       gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`),
-        ...(quaDai ? [`TR-06 trượt (mã đo): truyện này ${uoc.chu_truyen} chữ, ước cả phim (kèm lời bình dài tối đa) ${Math.round(uoc.giay)} giây > ${GIAY_UOC_TOI_DA} giây. Kể gọn lại còn khoảng ${uoc.ngan_sach_chu} chữ bằng câu chữ (bỏ từ thừa, gộp câu, thoại ngắn lại), GIỮ ĐỦ mọi tình tiết, nhân vật, lời thoại then chốt và cách kết.`] : [])].join('\n')
+        ...(quaDai ? [`TR-06 trượt (mã đo): truyện này ${uoc.chu_truyen} chữ, ước cả phim (kèm lời bình ngắn nhất) ${uoc.giay.toFixed(1)} giây > ${GIAY_UOC_TOI_DA} giây. Kể gọn lại còn khoảng ${uoc.ngan_sach_chu} chữ bằng câu chữ (bỏ từ thừa, gộp câu, thoại ngắn lại), GIỮ ĐỦ mọi tình tiết, nhân vật, lời thoại then chốt và cách kết.`] : [])].join('\n')
       banTruoc = v.truyen.ban_chu
     }
     await ketThuc({ trang_thai: 'xong', ket_qua: cuoi })

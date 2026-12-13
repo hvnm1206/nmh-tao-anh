@@ -134,7 +134,7 @@ export function apKetQuaViec(t: Tap, v: { id: string; loai: LoaiViec | 'y_truyen
     if (t.tram !== 2) return { ...t, viec: undefined }
     const dat = kq.ket_luan === 'dat'
     const uoc = uocTuTruyen(kq.ban_chu ?? '')
-    return { ...t, viec: undefined, ten: kq.ten, chu_de: kq.chu_de, truyen: { ...kq, luc, uoc_giay: Math.round(uoc.giay) }, trang_thai: dat ? 'cho_duyet' : 'dang_lam',
+    return { ...t, viec: undefined, ten: kq.ten, chu_de: kq.chu_de, truyen: { ...kq, luc, uoc_giay: Math.ceil(uoc.giay) }, trang_thai: dat ? 'cho_duyet' : 'dang_lam',
       chi_phi: { ...t.chi_phi, t12: (t.chi_phi?.t12 ?? 0) + kq.chi_phi_usd },
       lich_su: ls(t, { tu: 2, den: 2, ghi_chu: dat ? `Trạm 2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan} (${kq.so_chu} chữ, ước phim ~${Math.round(uoc.giay)} giây), chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
         : kq.dung ? `Dừng: truyện không thể hiện trọng tâm đã duyệt; viết lại không chữa được, anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
@@ -179,7 +179,7 @@ export async function chonY(ma: string, chon: number, ghiChu: string) {
       const ban = v.tom_tat.trim(), so = ban.split(/\s+/).length, uoc = uocTuTruyen(ban)
       if (uoc.giay > GIAY_UOC_TOI_DA) throw new Error(`Truyện sáng tác "${v.ten}" dùng nguyên văn, ước phim ${Math.round(uoc.giay)} giây > ${GIAY_UOC_TOI_DA} giây (TR-06). Chọn truyện khác.`)
       x.truyen = { ten: v.ten, chu_de: timKhaiNiem(t.phieu.khai_niem)?.ten ?? '', co_che: v.vi_sao, nguon: 'Truyện: sáng tác của NMH (anh Hải đã duyệt)', vai: v.vai, ban_chu: ban, ly_do_hop_chu_de: v.vi_sao,
-        cham: [], ket_luan: 'dat', nhan_xet: 'Truyện sáng tác anh đã duyệt ở dây chuyền sáng tác: giữ nguyên văn, không viết lại, không chấm lại.', so_chu: so, lan: 0, chi_phi_usd: 0, luc: bayGio(), mo_hinh: 'nguyen_van', kho_id: v.id, khai_niem: t.phieu.khai_niem, uoc_giay: Math.round(uoc.giay) } as any
+        cham: [], ket_luan: 'dat', nhan_xet: 'Truyện sáng tác anh đã duyệt ở dây chuyền sáng tác: giữ nguyên văn, không viết lại, không chấm lại.', so_chu: so, lan: 0, chi_phi_usd: 0, luc: bayGio(), mo_hinh: 'nguyen_van', kho_id: v.id, khai_niem: t.phieu.khai_niem, uoc_giay: Math.ceil(uoc.giay) } as any
       x.ten = v.ten; x.trang_thai = 'cho_duyet'
       x.lich_su = [...x.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 2, den: 2, ghi_chu: `Trạm 2: truyện sáng tác đã duyệt, dùng nguyên văn (${so} chữ, ước phim ~${Math.round(uoc.giay)} giây). Chờ C1.` }]
     }

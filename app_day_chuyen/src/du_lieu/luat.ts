@@ -42,8 +42,8 @@ export const LUAT: Luat[] = [
     noi_dung: 'VIỆC 3 — MỘT câu chạm vào việc thật của doanh nghiệp, đội ngũ, người quản lý, để người xem tự soi việc mình. Nói ở dạng chung, không thu vào một vụ việc (một đơn hàng, một ca làm, một khách).' },
   { ma: 'LB-06', tram: 3, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'Chuẩn 1.1 mục 3d; YC 22',
     noi_dung: 'Không giáo điều: không "hãy…", không khẩu hiệu, không lên lớp, không quảng cáo hay mời học. Điềm đạm, sắc, câu ngắn, nói tự nhiên như người kể chuyện.' },
-  { ma: 'LB-07', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã đếm chữ', nguon: 'Anh Hải 11/12 (Q1, Q2): phim ≤ 60 giây',
-    noi_dung: `ĐỘ DÀI: phần đọc trong phim (van_ban) ${LB.chu_toi_thieu}–${LB.chu_toi_da} chữ. Câu hỏi cuối (hoi) không bắt buộc; nếu có thì một câu ≤ ${LB.hoi_chu_toi_da} chữ.` },
+  { ma: 'LB-07', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã đếm chữ; mã tính ngân sách chữ cho từng phim từ độ dài truyện (13/12)', nguon: 'Anh Hải 11/12 (Q1, Q2): phim ≤ 60 giây',
+    noi_dung: `ĐỘ DÀI: phần đọc trong phim (van_ban) ${LB.chu_toi_thieu}–${LB.chu_toi_da} chữ. Câu hỏi cuối (hoi) không bắt buộc; nếu có thì một câu ≤ ${LB.hoi_chu_toi_da} chữ. Phần đọc cộng câu hỏi không vượt NGÂN SÁCH CHỮ máy tính cho phim này (đưa kèm), để cả phim ≤ ${P.giay_uoc_toi_da} giây; ngân sách ít thì bỏ câu hỏi, giữ đủ 3 việc.` },
   { ma: 'LB-08', tram: 3, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'Anh Hải 05/12 (YC 21), 11/12 (Q1)',
     noi_dung: `PHẦN BÀI ĐĂNG (ung_dung, KHÔNG đọc trong phim, ${LB.ung_dung_chu[0]}–${LB.ung_dung_chu[1]} chữ): đúng bản chất khái niệm; nói khoảng cách giữa làm theo kinh nghiệm, thói quen và làm theo nguyên lý ở đúng chỗ này; vị trí của khái niệm trong Ngôi nhà quản trị (và hệ thống mẹ) để thấy không vá lẻ được; 1–2 việc làm được ngay.` },
 

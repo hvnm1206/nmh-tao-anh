@@ -1,6 +1,8 @@
 {
   "_": "NGUỒN SỐ LIỆU DUY NHẤT của dây chuyền (11/12/2026). App, máy chủ, máy dựng (may_2d) và bộ kiểm đều đọc tệp này. Đổi con số nào thì đổi ở đây, không viết số ở nơi khác.",
   "phim": {
+    "du_phong_giay": 2,
+    "_du_phong_giay": "13/12: trước khi chia cảnh, ước theo số đoạn; trạm 3 chia nhiều cảnh hơn nên thêm vài khoảng nghỉ (đo P-029: ~1,5 giây). Giữ 2 giây dự phòng.",
     "moc_chu_toi_da": 12,
     "_moc": "Câu móc chữ to ở 3 giây đầu (12/12, sau số liệu Facebook: 72% người xem bỏ đi trong 3 giây đầu ở cả hai phim P-026 và Con gà và viên ngọc).",
     "giay_toi_da": 60,

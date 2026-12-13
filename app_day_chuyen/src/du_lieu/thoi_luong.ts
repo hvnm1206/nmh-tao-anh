@@ -20,16 +20,23 @@ export function uocTuKichBan(kb: { loi: Record<string, { chu: string }>; canh: {
   return uocGiay({ canh: kb.canh.map((c) => c.loi.map((m) => kb.loi[m]?.chu ?? '')), binh })
 }
 
-// Ước sớm ở trạm 2 / C1, khi mới có truyện (chưa chia cảnh): giả định số cảnh theo số đoạn và lời bình DÀI TỐI ĐA đúng như trạm 3 đọc
-// (13/12: trước chỉ giả định 1 đoạn 50 chữ, thiếu câu hỏi 18 chữ + 1 khoảng nghỉ ≈ 5 giây → truyện sát trần lọt C1 rồi trạm 3 mới chặn).
-export const BINH_TOI_DA = ['x '.repeat(SO.loi_binh.chu_toi_da).trim(), 'x '.repeat(SO.loi_binh.hoi_chu_toi_da).trim()]
+// Ước sớm ở trạm 2 / C1 (chưa chia cảnh: mỗi đoạn coi là một cảnh).
+// 13/12 (P-029 lần 2): KHÔNG giả định lời bình dài tối đa nữa — truyện là phần chính, lời bình co giãn 25–50 chữ theo NGÂN SÁCH còn lại.
+// Truyện vừa ⇔ còn chỗ cho lời bình ngắn nhất (chu_toi_thieu) + dự phòng chia cảnh. Trạm 3 bắt lời bình nằm trong ngân sách (mã kiểm LB-07).
+const L = SO.loi_binh, NG = SO.doc.nghi, S = SO.doc.giay_moi_chu, DU_PHONG = SO.phim.du_phong_giay
+const NGHI_BINH = NG.truoc_binh + 2 * NG.giua_binh // giả định có cả đoạn đọc và câu hỏi
+const chiaTruyen = (banChu: string) => banChu.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((d) => d.split(/(?<=[.!?…])\s+/).filter(Boolean))
+export const uocChiTruyen = (banChu: string) => uocGiay({ canh: chiaTruyen(banChu), binh: [] })
+// Số chữ tối đa cho lời bình (đoạn đọc + câu hỏi) để cả phim ≤ trần, không vượt mức tối đa của lời bình
+export function nganSachLoiBinh(banChu: string) {
+  const g = uocChiTruyen(banChu).giay
+  return Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - g - NGHI_BINH) / S))
+}
 export function uocTuTruyen(banChu: string) {
-  const doan = banChu.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
-  const cau = doan.map((d) => d.split(/(?<=[.!?…])\s+/).filter(Boolean))
-  const r = uocGiay({ canh: cau, binh: BINH_TOI_DA })
-  const chuBinh = SO.loi_binh.chu_toi_da + SO.loi_binh.hoi_chu_toi_da
-  // chu_truyen: chữ của riêng truyện; ngan_sach_chu: số chữ truyện tối đa để cả phim vừa trần (giữ nguyên số khoảng nghỉ)
-  return { ...r, chu_truyen: r.chu - chuBinh, ngan_sach_chu: Math.max(0, Math.floor((SO.phim.giay_uoc_toi_da - r.nghi) / SO.doc.giay_moi_chu) - chuBinh) }
+  const r = uocChiTruyen(banChu), chuTruyen = r.chu
+  const giay = r.giay + NGHI_BINH + L.chu_toi_thieu * S + DU_PHONG // truyện + lời bình NGẮN NHẤT + dự phòng
+  return { giay, chu: chuTruyen + L.chu_toi_thieu, nghi: r.nghi + NGHI_BINH + DU_PHONG, chu_truyen: chuTruyen, ngan_sach_lb: nganSachLoiBinh(banChu),
+    ngan_sach_chu: Math.max(0, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - r.nghi - NGHI_BINH) / S) - L.chu_toi_thieu) }
 }
 
 export const GIAY_UOC_TOI_DA = SO.phim.giay_uoc_toi_da

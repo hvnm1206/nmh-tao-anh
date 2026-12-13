@@ -1,0 +1,129 @@
+{
+ "mo_hinh": "gpt-6.2-sol",
+ "http": 200,
+ "giay": 39,
+ "so_lan_tim": 3,
+ "cau_tim": [
+  "khóa học làm giàu dạy làm giàu Việt Nam học phí Tuổi Trẻ Thanh Niên VnExpress khóa học triệu phú",
+  "site:pubsonline.informs.org Denrell Vicarious Learning Undersampling Failure 2003 10.1287",
+  "open_page"
+ ],
+ "token": {
+  "vao": 29981,
+  "ra": 2889
+ },
+ "usd": 0.1189,
+ "trich_dan_url": [
+  "https://tuoitre.vn/nld/kinh-te/cac-khoa-day-lam-giau-no-ro-bat-minh-20161014000430523.htm",
+  "https://diendandoanhnghiep.vn/khi-giac-mo-lam-giau-duoc-dinh-gia-tien-ty-10186712.html",
+  "https://pubsonline.informs.org/doi/abs/10.1287/orsc.14.2.227.15164?journalCode=orsc",
+  "https://tuoitre.vn/nld/bat-dong-san/thanh-no-day-kiem-tien-ti-tu-bat-dong-san-20170907100044087.htm",
+  "https://tuoitre.vn/tien-si-day-lam-giau-bi-cao-khong-lua-du-an-ti-do-sap-sinh-loi-thi-bi-bat-20230420195748874.htm",
+  "https://dantri.com.vn/kinh-doanh/cong-ty-day-lam-giau-loi-nhuan-boc-hoi-94-vi-vang-hoc-vien-20260216214343149.htm"
+ ],
+ "ket_qua": {
+  "mo_ta": "Ở Việt Nam, nhãn «dạy làm giàu» bao trùm cả các lớp đào tạo kỹ năng kinh doanh, đầu tư lẫn những buổi truyền cảm hứng được dùng để bán khóa học hoặc chào mời góp vốn. Mấu chốt của hiện tượng là học phí có thể thu ngay, còn việc người học có kiếm được tiền nhờ khóa học hay không thì khó biết trước và khó tách khỏi vốn, kinh nghiệm, khách hàng sẵn có của họ. Các nguồn dưới đây ghi nhận những cách bán và lan truyền cụ thể; chúng không cho phép ước tính quy mô toàn quốc, tỷ lệ học viên thành công hay kết luận rằng mọi khóa học đều là lừa đảo. ([tuoitre.vn](https://tuoitre.vn/nld/kinh-te/cac-khoa-day-lam-giau-no-ro-bat-minh-20161014000430523.htm))",
+  "nguon": [
+   {
+    "tieu_de": "Các khóa dạy làm giàu nở rộ, bất minh — Người Lao Động",
+    "url": "https://tuoitre.vn/nld/kinh-te/cac-khoa-day-lam-giau-no-ro-bat-minh-20161014000430523.htm",
+    "ngay_dang": "2016-10-14"
+   },
+   {
+    "tieu_de": "“Thánh nổ” dạy kiếm tiền tỉ từ bất động sản — Tiền Phong, đăng lại trên Người Lao Động",
+    "url": "https://tuoitre.vn/nld/bat-dong-san/thanh-no-day-kiem-tien-ti-tu-bat-dong-san-20170907100044087.htm",
+    "ngay_dang": "2017-09-07"
+   },
+   {
+    "tieu_de": "‘Tiến sĩ dạy làm giàu’: ‘Bị cáo không lừa, dự án tỉ đô sắp sinh lời thì bị bắt’ — Tuổi Trẻ",
+    "url": "https://tuoitre.vn/tien-si-day-lam-giau-bi-cao-khong-lua-du-an-ti-do-sap-sinh-loi-thi-bi-bat-20230420195748874.htm",
+    "ngay_dang": "2023-04-20"
+   },
+   {
+    "tieu_de": "Công ty dạy làm giàu: Lợi nhuận “bốc hơi” 94% vì vắng học viên — Dân trí",
+    "url": "https://dantri.com.vn/kinh-doanh/cong-ty-day-lam-giau-loi-nhuan-boc-hoi-94-vi-vang-hoc-vien-20260216214343149.htm",
+    "ngay_dang": "2026-02-16"
+   },
+   {
+    "tieu_de": "Khi giấc mơ làm giàu được định giá tiền tỷ — Diễn đàn Doanh nghiệp",
+    "url": "https://diendandoanhnghiep.vn/khi-giac-mo-lam-giau-duoc-dinh-gia-tien-ty-10186712.html",
+    "ngay_dang": "2026-10-29"
+   },
+   {
+    "tieu_de": "Vicarious Learning, Undersampling of Failure, and the Myths of Management — Organization Science",
+    "url": "https://pubsonline.informs.org/doi/abs/10.1287/orsc.14.2.227.15164?journalCode=orsc",
+    "ngay_dang": "2003-06-01"
+   }
+  ],
+  "co_che": [
+   {
+    "ten": "Lấy vẻ giàu có làm bằng chứng dạy giỏi",
+    "muc_tin": "xac_minh",
+    "can_cu": "Diễn đàn Doanh nghiệp ghi nhận việc dùng biệt thự, xe sang và doanh thu lớn để quảng bá; chuyên gia được phỏng vấn giải thích rằng những hình ảnh này dễ khiến người xem hình dung thành công của diễn giả là tương lai của mình, dù tài sản không chứng minh năng lực giảng dạy. Đây là cơ chế được nguồn nêu rõ, không phải kết quả đo mức độ tác động. ([diendandoanhnghiep.vn](https://diendandoanhnghiep.vn/khi-giac-mo-lam-giau-duoc-dinh-gia-tien-ty-10186712.html))",
+    "url_can_cu": "https://diendandoanhnghiep.vn/khi-giac-mo-lam-giau-duoc-dinh-gia-tien-ty-10186712.html"
+   },
+   {
+    "ten": "Thấy người thắng mà không thấy cả đoàn",
+    "muc_tin": "gia_thuyet",
+    "can_cu": "Nghiên cứu trên Organization Science chỉ ra rằng quan sát quá ít trường hợp thất bại có thể khiến một cách làm rủi ro trông hiệu quả. Áp vào quảng cáo khóa học, vài học viên thành công không cho biết bao nhiêu người đã thử, bao nhiêu người không đạt kết quả và khóa học thực sự đóng góp bao nhiêu. Chưa có dữ liệu trong các nguồn đã đọc để đo mức thiên lệch này tại Việt Nam. ([pubsonline.informs.org](https://pubsonline.informs.org/doi/abs/10.1287/orsc.14.2.227.15164?journalCode=orsc))",
+    "url_can_cu": "https://pubsonline.informs.org/doi/abs/10.1287/orsc.14.2.227.15164?journalCode=orsc"
+   },
+   {
+    "ten": "Mở cửa miễn phí rồi bán bước kế tiếp",
+    "muc_tin": "xac_minh",
+    "can_cu": "Phóng sự Người Lao Động ghi nhận cách mời vào buổi đầu miễn phí rồi chào bán khóa có phí bằng ưu đãi. Buổi đầu bỏ rào cản học phí và tạo dịp để diễn giả khích lệ người nghe, kể chuyện thành công rồi mời đăng ký khi họ đã có mặt. Nguồn không đo số người chuyển từ học thử sang mua. ([tuoitre.vn](https://tuoitre.vn/nld/kinh-te/cac-khoa-day-lam-giau-no-ro-bat-minh-20161014000430523.htm))",
+    "url_can_cu": "https://tuoitre.vn/nld/kinh-te/cac-khoa-day-lam-giau-no-ro-bat-minh-20161014000430523.htm"
+   },
+   {
+    "ten": "Mượn uy tín người dạy để bán thứ mình phân phối",
+    "muc_tin": "xac_minh",
+    "can_cu": "Phóng sự về các lớp bất động sản ghi nhận diễn giả chuyển sang mời học viên mua sản phẩm do chính đơn vị tổ chức phân phối sau khi tạo được lòng tin. Trong những trường hợp đó, bên đưa lời khuyên cũng có lợi ích trong giao dịch mà mình khuyến nghị; ghi nhận này không áp cho mọi lớp đầu tư. ([tuoitre.vn](https://tuoitre.vn/nld/bat-dong-san/thanh-no-day-kiem-tien-ti-tu-bat-dong-san-20170907100044087.htm))",
+    "url_can_cu": "https://tuoitre.vn/nld/bat-dong-san/thanh-no-day-kiem-tien-ti-tu-bat-dong-san-20170907100044087.htm"
+   },
+   {
+    "ten": "Lời giới thiệu của người quen trở thành kênh tuyển người",
+    "muc_tin": "xac_minh",
+    "can_cu": "Trong một vụ huy động vốn gắn với lớp làm giàu, nhiều người được hỏi tại tòa nói họ biết lớp qua người quen; bài báo cũng ghi nhận việc thưởng cho người môi giới hợp đồng mới. Đây là hai đường lan truyền được ghi nhận trong cùng vụ việc, không có nghĩa mọi lời giới thiệu đều được trả tiền. ([tuoitre.vn](https://tuoitre.vn/tien-si-day-lam-giau-bi-cao-khong-lua-du-an-ti-do-sap-sinh-loi-thi-bi-bat-20230420195748874.htm))",
+    "url_can_cu": "https://tuoitre.vn/tien-si-day-lam-giau-bi-cao-khong-lua-du-an-ti-do-sap-sinh-loi-thi-bi-bat-20230420195748874.htm"
+   },
+   {
+    "ten": "Tiền của bên dạy và kết quả của bên học đến ở hai thời điểm khác nhau",
+    "muc_tin": "xac_minh",
+    "can_cu": "Dân trí dẫn giải trình của một doanh nghiệp đào tạo rằng lợi nhuận quý IV/2025 giảm chủ yếu do số học viên giảm; điều doanh nghiệp theo dõi được ở đây là lượng người học và kết quả kinh doanh của mình. Còn để biết khóa học giúp người học kiếm được bao nhiêu, chuyên gia trên Diễn đàn Doanh nghiệp lưu ý phải tách phần đóng góp của khóa học khỏi vốn, kinh nghiệm và khách hàng sẵn có. Hai thước đo không thay thế cho nhau. ([dantri.com.vn](https://dantri.com.vn/kinh-doanh/cong-ty-day-lam-giau-loi-nhuan-boc-hoi-94-vi-vang-hoc-vien-20260216214343149.htm))",
+    "url_can_cu": "https://dantri.com.vn/kinh-doanh/cong-ty-day-lam-giau-loi-nhuan-boc-hoi-94-vi-vang-hoc-vien-20260216214343149.htm"
+   }
+  ],
+  "hat_nhan": [
+   {
+    "cau": "Thấy người bán đeo đầy vàng, khách mua bản đồ vì tưởng ai có vàng cũng biết đường dẫn người khác tới mỏ.",
+    "co_che": "Lấy vẻ giàu có làm bằng chứng dạy giỏi",
+    "ten_khai_niem": "Hiệu ứng hào quang",
+    "nganh": "Tâm lý học xã hội"
+   },
+   {
+    "cau": "Nếu người giữ bến chỉ kể chuyện những chiếc thuyền cập bờ, khách sẽ tưởng dòng sông dễ vượt vì chẳng ai kể cho họ nghe về những chiếc đã chìm.",
+    "co_che": "Thấy người thắng mà không thấy cả đoàn",
+    "ten_khai_niem": "Thiên lệch sống sót",
+    "nganh": "Khoa học quyết định"
+   },
+   {
+    "cau": "Người bán mở cửa buổi đầu không lấy tiền để có người vào nghe, rồi bán vé buổi sau bằng lời hẹn rằng lúc ấy mới kể điều họ đến để biết.",
+    "co_che": "Mở cửa miễn phí rồi bán bước kế tiếp",
+    "ten_khai_niem": "Phễu chuyển đổi",
+    "nganh": "Marketing"
+   },
+   {
+    "cau": "Khi người chỉ đường cũng thu tiền ở cuối lối rẽ, khách có thể bị dẫn đến quầy của ông ta thay vì nơi họ muốn tới.",
+    "co_che": "Mượn uy tín người dạy để bán thứ mình phân phối",
+    "ten_khai_niem": "Xung đột lợi ích",
+    "nganh": "Kinh tế học thể chế"
+   },
+   {
+    "cau": "Khi người giữ cổng trả công cho ai dẫn thêm khách, lời rủ của một người bạn có thể đưa người ta qua cổng trước khi họ kịp hỏi bên trong có gì.",
+    "co_che": "Lời giới thiệu của người quen trở thành kênh tuyển người",
+    "ten_khai_niem": "Giới thiệu có thưởng",
+    "nganh": "Marketing"
+   }
+  ]
+ }
+}

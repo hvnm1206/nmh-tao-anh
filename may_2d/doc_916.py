@@ -91,7 +91,7 @@ vao_hinh = ['-i', CANH] if CANH else []
 ih = 2 if CANH else 1
 subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-loop', '1', '-framerate', '24', '-i', RA + '.k/nen.png', '-i', VAO] + vao_hinh + ['-f', 'concat', '-safe', '0', '-i', RA + '.k/ds.txt',
                 '-filter_complex', f'[{ih}:v]scale={PW}:{PH},split[p][q];'  # nền dưới hình: lấy từ chính cảnh đó, làm mờ ở cỡ nhỏ rồi phóng lại (rẻ), tối đi để chữ và hình nổi
-                f'[q]crop=iw:ih/6:0:ih*5/6,scale=270:480,boxblur=20:3,scale={W}:{H},eq=brightness=-0.18:saturation=0.9,fps=24[nm];'  # kéo dài dải đáy cảnh (thường là mặt đất) xuống phần dưới khung, không phóng to nhân vật thành vệt mờ
+                f'[q]crop=iw:ih/20:0:ih*19/20,scale=270:480,boxblur=20:3,scale={W}:{H},eq=brightness=-0.18:saturation=0.9,fps=24[nm];'  # kéo dài dải đáy cảnh (thường là mặt đất) xuống phần dưới khung, không phóng to nhân vật thành vệt mờ
                 f'[nm][p]overlay=0:{PY}:shortest=1[bp];[0:v]format=rgba[bq];[bp][bq]overlay=0:0:shortest=1[bb];'
                 f'[{ih + 1}:v]fps=24,format=rgba[t];[bb][t]overlay=0:0:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]',
                 '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', str(BD['crf']), '-maxrate', BD['maxrate'], '-bufsize', BD['bufsize'], '-profile:v', 'high', '-x264-params', 'colorprim=bt709:transfer=bt709:colormatrix=bt709', '-pix_fmt', 'yuv420p',

@@ -1,0 +1,190 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "lon",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural domestic pig standing on all fours and facing viewer-right, showing its right flank. Its dominant form is a low, broad, pale ochre barrel, with a blunt projecting snout, small triangular ears, a short curled tail, simple short legs, and a dot eye. Flat, muted geometric styling; no clothes or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "lon_tu_tin",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "lon",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: tu_tin. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "de",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural domestic goat standing on all fours and facing viewer-left, showing its left flank. Its dominant form is a lean, high-shouldered cream wedge with a narrow chest, small backward-curving horns, a short pointed beard, simple short angular legs, and a dot eye. Flat, muted geometric styling; no clothes or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "san_dua_ray",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A simple packed-earth courtyard in rural Vietnam with a solid deep dark moss-green background and soft daylight. Leave the lower middle clear for two facing animals. In the central near foreground, at snout reach from the open space on viewer-right, place a low woven sieve in bright honey-gold, the brightest and warmest object. Set a flat pale bamboo tray holding spilled rice flour and several gray pebbles just behind it in the central background. Keep all props clear of the frame edges. No characters, no text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "san_gat_ray",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: The same simple packed-earth courtyard in rural Vietnam with a solid deep dark indigo-slate background and slightly sharper side light. Leave the lower middle clear for two facing animals. Set the bright honey-gold woven sieve in the near foreground, just to viewer-right of center, offset from the flour tray as if freshly nudged aside. The sieve is the brightest and warmest object. The flat pale bamboo tray with spilled rice flour and gray pebbles stays in the central background. Keep all props clear of the frame edges. No characters, no text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "lon"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square illustration of a packed-earth courtyard in rural Vietnam, with a solid deep dark olive-green background. The compact central group fills most of the frame with clear margins on all four sides. At viewer-left, a pale ochre pig faces viewer-right, showing its right flank, and nudges sandy leafy greens into a light stone-beige earthenware basin. In the near foreground at viewer-left, freshly rinsed potatoes rest on the damp ground. Soft daylight catches the water and the pig's broad snout. Simple geometric forms, strong contrast with the background, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "lon"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square illustration on packed earth in a rural Vietnamese courtyard, with a solid deep dark slate-teal background. The pig, basket, and tray form a compact central group filling most of the frame, clear of all four edges. A pale ochre pig at viewer-left faces viewer-right, showing its right flank, its snout beside a small woven basket tipped mouth-down over a broad, flat, pale bamboo tray. A short cascade of rice flour lands on the tray, with a few light gray pebbles visible in the white mound. Soft sidelight picks out the flour and pebbles. Simple geometric forms, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "lon"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square illustration at the shallow drain of a packed-earth courtyard in rural Vietnam, with a solid deep dark plum-brown background. A compact central group fills most of the frame while staying clear of all four edges. At viewer-left, a pale ochre pig faces viewer-right, showing its right flank. Its broad snout tips a light stone-beige earthenware basin, letting freshly clouded rice-flour water spill over the near rim toward the shallow drain in the foreground. The flour-dusted bamboo tray rests behind the basin. Raking daylight catches the pale runoff. Simple geometric forms, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square close view of a shallow earthen drain in a rural Vietnamese courtyard, with a solid deep dark blue-slate background. The cut in the earth and its cloudy rice-flour runoff fill most of the central frame, with quiet margins on every side. The last pale ribbon of runoff spills from the light stone-beige basin rim in the upper central background into the groove in the lower central foreground. Cool soft daylight outlines the opaque stream as it runs away. Simple geometric forms, no animals, no text."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square, slightly overhead close view of the drained earthenware basin on packed earth in a rural Vietnamese courtyard, with a solid deep dark rust-brown background. The light stone-beige basin is centered, fills most of the frame, and stays clear of all four edges. A few pale gray pebbles sit in plain view on the damp bottom, without any rice flour left around them. Soft side light gives each pebble a short, distinct shadow. Simple geometric forms, no animals, no text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Khoai dính đất, Lợn đem rửa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Rau dính cát, Lợn cũng đem rửa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Hôm làm bánh, Lợn đánh đổ rổ bột gạo xuống nong, lẫn mấy hạt sạn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Dê đưa cái rây:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "de",
+   "text": "“Rây đi, sạn mắc lại, bột rơi xuống.”",
+   "google": {
+    "giong": "Achernar",
+    "cao_do": 1.01,
+    "toc_do": 0.99,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Lợn gạt cái rây ra:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "lon",
+   "text": "“Rửa một loáng là sạch.”",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Nó đổ bột vào chậu nước rồi chắt đi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Bột theo nước đục chảy hết xuống rãnh.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Dưới đáy chậu còn nguyên mấy hạt sạn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Muốn bỏ cái không cần, phải chọn cách không làm mất thứ mình muốn giữ. Luật cái búa chỉ ra cái giá của việc dùng cách quen mà quên điều cần giữ. Bớt thủ tục trong doanh nghiệp đôi khi cũng làm mất chỗ kiểm soát cần thiết.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

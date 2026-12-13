@@ -1,0 +1,287 @@
+{
+ "ten": "Rổ bột",
+ "toc_do": 1,
+ "moc": "Bột lẫn sạn, Lợn cũng định đem rửa?",
+ "nv": {
+  "lon": {
+   "thuong": [
+    "lon",
+    null,
+    null
+   ],
+   "tu_tin": [
+    "lon_tu_tin",
+    null,
+    null
+   ]
+  },
+  "de": {
+   "thuong": [
+    "de",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Khoai dính đất, Lợn đem rửa."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Rau dính cát, Lợn cũng đem rửa."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Hôm làm bánh, Lợn đánh đổ rổ bột gạo xuống nong, lẫn mấy hạt sạn."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Dê đưa cái rây:"
+  },
+  "l05": {
+   "ai": "de",
+   "chu": "“Rây đi, sạn mắc lại, bột rơi xuống.”"
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Lợn gạt cái rây ra:"
+  },
+  "l07": {
+   "ai": "lon",
+   "chu": "“Rửa một loáng là sạch.”"
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Nó đổ bột vào chậu nước rồi chắt đi."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Bột theo nước đục chảy hết xuống rãnh."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Dưới đáy chậu còn nguyên mấy hạt sạn."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "lon"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l03"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "lon"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_dua_ray",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "lon",
+     "x": 640,
+     "h": 700,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "de",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "buoc_toi",
+       "tre": 0.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "san_gat_ray",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "lon",
+     "x": 640,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "lac_dau",
+       "tre": 0.4
+      }
+     ],
+     "bieu": "tu_tin"
+    },
+    {
+     "id": "de",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "lon"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l09"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l10"
+   ],
+   "may": [
+    1,
+    1.15,
+    0,
+    0,
+    0,
+    0.3
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Muốn bỏ cái không cần, phải chọn cách không làm mất thứ mình muốn giữ.",
+  "doan": "Luật cái búa chỉ ra cái giá của việc dùng cách quen mà quên điều cần giữ. Bớt thủ tục trong doanh nghiệp đôi khi cũng làm mất chỗ kiểm soát cần thiết.",
+  "lien_he": "Liên hệ quản trị: luật cái búa — Law of the instrument (Abraham Maslow, 1966)",
+  "hoi": "",
+  "khai_niem": "luật cái búa",
+  "ban_do": {
+   "vi": "C",
+   "nhan": "Móng C · Lãnh đạo, văn hóa và tư duy",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

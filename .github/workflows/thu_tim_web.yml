@@ -1,0 +1,23 @@
+name: thu_tim_web
+on:
+  workflow_dispatch:
+    inputs:
+      chu_de: { description: 'Hiện tượng', required: false, default: '' }
+permissions: { contents: write }
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Gọi thử 1 lần
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CHU_DE: ${{ inputs.chu_de }}
+        run: node thu_tim_web/thu.mjs
+      - name: Lưu kết quả
+        run: |
+          git config user.name "day-chuyen-bot"; git config user.email "bot@users.noreply.github.com"
+          git add thu_tim_web/ket_qua.json && git commit -qm "thu_tim_web: kết quả" && git pull -q --rebase origin main && git push -q || true

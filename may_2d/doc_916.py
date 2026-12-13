@@ -72,13 +72,14 @@ for c in L['cau']:
         for x in cs:
             d = (c['kt'] - c['bd']) * len(x) / tong; doan.append((t, t + d, x, True)); t += d
     else: doan.append((c['bd'], c['kt'], c['chu'], False))
-# Câu móc (14/12): hiện ở dải chữ dưới từ 0 đến moc_kt, không đè lên hình; phụ đề của các câu đọc trong lúc đó bắt đầu khi câu móc tắt.
+# Câu móc (13/12): hiện ở dải chữ dưới từ 0 đến moc_kt, không đè lên hình; phụ đề của các câu đọc trong lúc đó bắt đầu khi câu móc tắt.
 MOC_KT = float(L.get('moc_kt') or 0) if (L.get('moc') or '').strip() else 0
 if MOC_KT:
     gop, moi = '', []  # câu đọc xong trọn trong lúc câu móc hiện thì không bỏ: ghép vào câu kế tiếp để người xem tắt tiếng vẫn đọc đủ
     for bd, kt, chu, lb in doan:
         if kt <= MOC_KT: gop = (gop + ' ' + chu).strip(); continue
         moi.append((max(bd, MOC_KT), kt, (gop + ' ' + chu).strip() if gop else chu, lb)); gop = ''
+    if gop: moi.append((MOC_KT, L['tong'], gop, False))  # mọi câu đều đọc xong trước khi câu móc tắt (hiếm): vẫn hiện sau câu móc
     doan = moi
 os.makedirs(RA + '.k', exist_ok=True)
 moc, t = ([(0.0, MOC_KT, L['moc'].strip(), 'moc')], MOC_KT) if MOC_KT else ([], 0.0)

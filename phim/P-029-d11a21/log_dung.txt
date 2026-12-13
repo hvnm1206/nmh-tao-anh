@@ -19,8 +19,8 @@ ffmpeg xong sau 0 s
 ffmpeg xong sau 0 s
 ffmpeg xong sau 0 s
 tong 59.4s, 5 cảnh, 15 câu
-GiveMotion index.html lần 1: mã 0 sau 87 s
-GiveMotion index_doc.html lần 1: mã 0 sau 62 s
+GiveMotion index.html lần 1: mã 0 sau 86 s
+GiveMotion index_doc.html lần 1: mã 0 sau 60 s
 ffmpeg xong sau 13 s
 ffmpeg xong sau 2 s
 vùng an toàn câu móc: đạt

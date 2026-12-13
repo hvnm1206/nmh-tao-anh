@@ -1,5 +1,6 @@
-# Bản dọc 9:16 cho Reels: hình (cảnh dọc riêng) chiếm phần trên, phụ đề đặt TRÊN hình ở đáy vùng an toàn của Meta (13/12),
-# không còn dải tên truyện ở đầu khung (bị thanh công cụ Facebook che). Lời bình dài thì tách từng câu, chia thời gian theo số chữ.
+# Bản dọc 9:16 cho Reels: hình (cảnh dọc riêng) đặt cao (hinh_y) để nhân vật nằm TRÊN dải phụ đề, phụ đề ở đáy vùng an toàn của Meta;
+# phần khung dưới hình lót bằng dải đáy của chính cảnh đó kéo dài, làm mờ, tối đi (14/12: bỏ dải đen trống — Feed hiện cả khung, phần dưới vùng an toàn trong Reels
+# bị chữ và nút của Facebook che nên chỉ để nền, không đặt chữ hay nhân vật). Lời bình dài thì tách từng câu, chia thời gian theo số chữ.
 # Dùng: python3 doc_916.py <phim ngang.mp4> <lịch chữ .thoi_gian.json> <ra.mp4>
 import json, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -54,8 +55,10 @@ def lop_chu(chu, la_binh):
     viet(d, dong, f, y, CHU, 'phu_de')
     return im
 
-def nen():
-    im = Image.new('RGB', (W, H), NEN); d = ImageDraw.Draw(im)
+def nen():  # lớp trong suốt phủ trên nền mờ: chỉ dòng bản quyền
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    day = PY + PH  # mép dưới của hình: dải tối mờ dần để mép hình hòa vào nền, không thành vệt cắt ngang
+    for i in range(-80, 60): d.line([(0, day + i), (W, day + i)], fill=(12, 10, 8, int(150 * (1 - abs(i) / (80 if i < 0 else 60)))))
     if L.get('bq'):  # dòng bản quyền: không phải chữ cần đọc, được phép nằm dưới vùng an toàn
         f = font(False, 22); w = d.textlength(L['bq'], font=f); d.text(((W - w) / 2, H - 70), L['bq'], font=f, fill=NHAN)
     return im
@@ -87,7 +90,10 @@ print('doc_916: ghép bản dọc…', flush=True)
 vao_hinh = ['-i', CANH] if CANH else []
 ih = 2 if CANH else 1
 subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-loop', '1', '-framerate', '24', '-i', RA + '.k/nen.png', '-i', VAO] + vao_hinh + ['-f', 'concat', '-safe', '0', '-i', RA + '.k/ds.txt',
-                '-filter_complex', f'[{ih}:v]scale={PW}:{PH}[p];[0:v][p]overlay=0:{PY}:shortest=1[bp];[{ih + 1}:v]fps=24,format=rgba[t];[bp][t]overlay=0:0:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]',
+                '-filter_complex', f'[{ih}:v]scale={PW}:{PH},split[p][q];'  # nền dưới hình: lấy từ chính cảnh đó, làm mờ ở cỡ nhỏ rồi phóng lại (rẻ), tối đi để chữ và hình nổi
+                f'[q]crop=iw:ih/6:0:ih*5/6,scale=270:480,boxblur=20:3,scale={W}:{H},eq=brightness=-0.18:saturation=0.9,fps=24[nm];'  # kéo dài dải đáy cảnh (thường là mặt đất) xuống phần dưới khung, không phóng to nhân vật thành vệt mờ
+                f'[nm][p]overlay=0:{PY}:shortest=1[bp];[0:v]format=rgba[bq];[bp][bq]overlay=0:0:shortest=1[bb];'
+                f'[{ih + 1}:v]fps=24,format=rgba[t];[bb][t]overlay=0:0:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]',
                 '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', str(BD['crf']), '-maxrate', BD['maxrate'], '-bufsize', BD['bufsize'], '-profile:v', 'high', '-x264-params', 'colorprim=bt709:transfer=bt709:colormatrix=bt709', '-pix_fmt', 'yuv420p',
                 '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '160k', '-shortest',
                 '-movflags', '+faststart', RA], check=True, stdin=subprocess.DEVNULL, timeout=600)

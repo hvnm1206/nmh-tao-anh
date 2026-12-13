@@ -100,10 +100,15 @@ vao_hinh = ['-i', CANH] if CANH else []
 ih = 2 if CANH else 1
 subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-loop', '1', '-framerate', '24', '-i', RA + '.k/nen.png', '-i', VAO] + vao_hinh + ['-f', 'concat', '-safe', '0', '-i', RA + '.k/ds.txt',
                 '-filter_complex', f'[{ih}:v]scale={PW}:{PH},split[p][q];'  # nền dưới hình: lấy từ chính cảnh đó, làm mờ ở cỡ nhỏ rồi phóng lại (rẻ), tối đi để chữ và hình nổi
-                f'[q]crop=iw:ih/20:0:ih*19/20,scale=270:480,boxblur=20:3,scale={W}:{H},eq=brightness=-0.18:saturation=0.9,fps=24[nm];'  # kéo dài dải đáy cảnh (thường là mặt đất) xuống phần dưới khung, không phóng to nhân vật thành vệt mờ
+                f'[q]crop=iw:ih/20:0:ih*19/20,scale=270:480,boxblur=20:3,scale={W}:{H},setsar=1,eq=brightness=-0.18:saturation=0.9,fps=24[nm];'  # setsar=1: phép co giãn dải nền làm lệch tỷ lệ điểm ảnh → iPhone hiện phim bẹp thành một vạch (13/12)  # kéo dài dải đáy cảnh (thường là mặt đất) xuống phần dưới khung, không phóng to nhân vật thành vệt mờ
                 f'[nm][p]overlay=0:{PY}:shortest=1[bp];[0:v]format=rgba[bq];[bp][bq]overlay=0:0:shortest=1[bb];'
-                f'[{ih + 1}:v]fps=24,format=rgba[t];[bb][t]overlay=0:0:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]',
+                f'[{ih + 1}:v]fps=24,format=rgba[t];[bb][t]overlay=0:0:shortest=1,scale=out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p[v]',
                 '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', str(BD['crf']), '-maxrate', BD['maxrate'], '-bufsize', BD['bufsize'], '-profile:v', 'high', '-x264-params', 'colorprim=bt709:transfer=bt709:colormatrix=bt709', '-pix_fmt', 'yuv420p',
                 '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '160k', '-shortest',
                 '-movflags', '+faststart', RA], check=True, stdin=subprocess.DEVNULL, timeout=600)
+# Tự kiểm khung hình (13/12): đúng 1080×1920, điểm ảnh vuông. Sai thì KHÔNG coi là xong — trình phát (iPhone, Facebook) hiện theo tỷ lệ điểm ảnh, sai là phim méo.
+kq = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,sample_aspect_ratio', '-of', 'csv=p=0', RA], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60).stdout.strip()
+w, h, sar = (kq.split(',') + ['', '', ''])[:3]
+if (w, h) != (str(W), str(H)) or sar not in ('1:1', 'N/A', '0:1'): raise SystemExit(f'KHUNG HÌNH SAI: {kq} (cần {W}x{H}, điểm ảnh 1:1)')
+print(f'khung hình: {w}x{h}, điểm ảnh {sar}', flush=True)
 print('xong bản dọc', RA, len(moc), 'khung chữ')

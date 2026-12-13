@@ -1,0 +1,24 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+giọng phim/P-029-d11a21/tai_san/l01.wav Achird
+giọng phim/P-029-d11a21/tai_san/l02.wav Achird
+giọng phim/P-029-d11a21/tai_san/l03.wav Achird
+giọng phim/P-029-d11a21/tai_san/l04.wav Achird
+giọng phim/P-029-d11a21/tai_san/l05.wav Iapetus
+giọng phim/P-029-d11a21/tai_san/l06.wav Achird
+giọng phim/P-029-d11a21/tai_san/l07.wav Achird
+giọng phim/P-029-d11a21/tai_san/l08.wav Achird
+giọng phim/P-029-d11a21/tai_san/l09.wav Achird
+giọng phim/P-029-d11a21/tai_san/l10.wav Iapetus
+giọng phim/P-029-d11a21/tai_san/l11.wav Achird
+giọng phim/P-029-d11a21/tai_san/l12.wav Achird
+giọng phim/P-029-d11a21/tai_san/l13.wav Achird
+giọng phim/P-029-d11a21/tai_san/l14.wav Achird
+giọng phim/P-029-d11a21/tai_san/l15.wav Achird
+giọng phim/P-029-d11a21/tai_san/t01.wav Rasalgethi
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-029-d11a21/tai_san/sao.png 16.6s {"input_tokens":475,"input_tokens_details":{"image_tokens":0,"text_tokens":475},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1924}
+tạo phim/P-029-d11a21/tai_san/co.png 18.5s {"input_tokens":477,"input_tokens_details":{"image_tokens":0,"text_tokens":477},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1926}
+tạo phim/P-029-d11a21/tai_san/bo_ruong.png 15.8s {"input_tokens":443,"input_tokens_details":{"image_tokens":0,"text_tokens":443},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1575}
+tạo phim/P-029-d11a21/tai_san/c05.png 26.5s {"input_tokens":2692,"input_tokens_details":{"image_tokens":2048,"text_tokens":644},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":4141}

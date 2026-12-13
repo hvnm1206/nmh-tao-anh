@@ -15,6 +15,14 @@ ffmpeg xong sau 0 s
 ffmpeg xong sau 0 s
 ffmpeg xong sau 0 s
 tong 38.8s, 7 cảnh, 10 câu
-GiveMotion index.html lần 1: mã 0 sau 56 s
-GiveMotion index_doc.html lần 1: mã 0 sau 35 s
-ffmpeg xong sau 8 s
+GiveMotion index.html lần 1: mã 0 sau 66 s
+GiveMotion index_doc.html lần 1: mã 0 sau 41 s
+ffmpeg xong sau 11 s
+ffmpeg xong sau 1 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+xong /tmp/goc.mp4
+vùng an toàn: 27 khung chữ đều trong x 65–1015, y 269–1248
+doc_916: ghép bản dọc…
+khung hình: 1080x1920, điểm ảnh 1:1
+xong bản dọc /tmp/P-030-7a755e-doc.mp4 13 khung chữ

@@ -23,19 +23,24 @@ const V = DANH_SACH_VANG.find((v) => v.loai !== 'sang_tac' && heMe(v.kn) && timK
 const KN = timKhaiNiem(V.kn)!, HM = heMe(V.kn)!
 
 // ---------- GPT giả ----------
-let goi = 0, cheDo: { truyenDai?: boolean; daiCoSua?: boolean; lbTruot?: boolean; gptLoi?: boolean } = {}
+let goi = 0, soLb = 0, cheDo: { truyenDai?: boolean; daiCoSua?: boolean; lbTruot?: boolean; gptLoi?: boolean; truyenChu?: number; lbDayNganSach?: boolean; motCauMotCanh?: boolean } = {}
 const chu = (n: number) => Array.from({ length: n }, (_, i) => `chữ${i}`).join(' ')
 const cau = (n: number, m = 9) => Array.from({ length: Math.ceil(n / m) }, (_, i) => `${chu(m)} câu${i}.`).join(' ')
 function traGpt(ten: string, b: any): object {
-  if (ten === 'truyen') return { ten: V.ten, chu_de: 'c', co_che: 'cơ chế', nguon: V.nguon, vai: V.vai, ban_chu: cau(cheDo.truyenDai || (cheDo.daiCoSua && !JSON.stringify(b).includes('TR-06 trượt')) ? 300 : 90), ly_do_hop_chu_de: 'l' }
+  if (ten === 'truyen') return { ten: V.ten, chu_de: 'c', co_che: 'cơ chế', nguon: V.nguon, vai: V.vai, ban_chu: cheDo.truyenChu ? cau(cheDo.truyenChu) : cau(cheDo.truyenDai || (cheDo.daiCoSua && !JSON.stringify(b).includes('TR-06 trượt')) ? 300 : 90), ly_do_hop_chu_de: 'l' }
   if (ten === 'cham_truyen') return { cham: Object.fromEntries(luatTR('cham').map((l) => [l.ma, { dat: true, bang_chung: 'b', ly_do: 'l' }])), diem_hay: 8, nhan_xet_hay: 'n', nhan_xet: 'n' }
-  if (ten === 'loi_binh') return { van_ban: `Quy luật chung của truyện. ${KN.ten} là một phần của ${HM.he}. ${chu(20)}.`, hoi: '', khai_niem: KN.ten, ung_dung: chu(70), lien_he: '' }
+  if (ten === 'loi_binh') {
+    soLb++
+    const dau = `Quy luật chung của truyện. ${KN.ten} là một phần của ${HM.he}.`, ns = Number(String(b.messages[1].content).match(/tổng tối đa (\d+) chữ/)?.[1] ?? 0)
+    const them = cheDo.lbDayNganSach && ns ? Math.max(1, Math.min(ns, SO.loi_binh.chu_toi_da) - dau.split(/\s+/).length) : 20 // người viết dùng hết ngân sách được báo
+    return { van_ban: `${dau} ${chu(them)}.`, hoi: '', khai_niem: KN.ten, ung_dung: chu(70), lien_he: '' }
+  }
   if (ten === 'cham_loi_binh') return { cham: Object.fromEntries(luatLB('cham').map((l) => [l.ma, { dat: !cheDo.lbTruot, bang_chung: 'b', ly_do: 'l' }])), nhan_xet: 'n' }
   if (ten === 'phan_canh') {
     const ban = String(b.messages[1].content).split('BẢN CHỮ ĐÃ DUYỆT:\n')[1].split('\nLỜI BÌNH')[0]
     const cs = ban.split(/(?<=\.)\s+/).filter(Boolean)
     const loi = cs.map((c, i) => ({ ma: `l${i}`, ai: 'ke', chu: c }))
-    const canh = Array.from({ length: Math.ceil(loi.length / 2) }, (_, i) => ({ kieu: 'tranh', loi: loi.slice(i * 2, i * 2 + 2).map((l) => l.ma), nen: '', mo_ta_anh: 'scene', nv_trong_tranh: [], nv: [], hieu_ung: [] }))
+    const m = cheDo.motCauMotCanh ? 1 : 2, canh = Array.from({ length: Math.ceil(loi.length / m) }, (_, i) => ({ kieu: 'tranh', loi: loi.slice(i * m, i * m + m).map((l) => l.ma), nen: '', mo_ta_anh: 'scene', nv_trong_tranh: [], nv: [], hieu_ung: [] }))
     return { loi, canh, nhan_vat: [], boi_canh: [], moc: 'Củ khoai to nhất nằm dưới chân ai?', the: { nhom: 'LỜI BÌNH', tieu_de: 't', doan: 'd', lien_he: '', hoi: '' } }
   }
   throw new Error('schema lạ ' + ten)
@@ -176,6 +181,27 @@ const t7e = await docTap(t.ma)
 await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' })
 kq('Trạm 3 đo quá trần → "Về C1" mang số đo trạm 3 về, C1 không duyệt lại được (hết lặp vòng vùng sát trần)', t7e.tram === 2 && t7e.truyen.uoc_giay === SO.phim.giay_uoc_toi_da + 10 && (await docTap(t.ma)).tram === 2, String(t7e.truyen?.uoc_giay))
 await khoTap().delete(`tap/${t.ma}`)
+
+// 7b. Truyện qua cổng trạm 2 nhưng sau khi chia cảnh thật thì quá trần → máy tính lại ngân sách lời bình theo cảnh thật, viết lại lời bình gọn, KHÔNG dừng
+{
+  const TL = await import('../src/du_lieu/thoi_luong.ts')
+  const dau = `Quy luật chung của truyện. ${KN.ten} là một phần của ${HM.he}.`.split(/\s+/).length
+  const kbCua = (k: number, nlb: number) => { const cs = cau(k).split(/(?<=\.)\s+/); const loi: Record<string, { chu: string }> = {}; cs.forEach((c, i) => { loi[`l${i}`] = { chu: c } }); const canh = cs.map((_, i) => ({ loi: [`l${i}`] })); return TL.uocTuKichBan({ loi, canh }, { tieu_de: chu(nlb) }) }
+  let k = 0
+  for (let x = 60; x <= 260 && !k; x++) { const ns = TL.nganSachLoiBinh(cau(x)); if (TL.uocTuTruyen(cau(x)).giay <= SO.phim.giay_uoc_toi_da && ns >= dau + 1 && kbCua(x, Math.min(ns, SO.loi_binh.chu_toi_da)).giay > SO.phim.giay_uoc_toi_da) k = x }
+  kq('Có ca thử (mỗi câu một cảnh): qua cổng theo đoạn nhưng quá trần theo cảnh thật khi lời bình dùng hết ngân sách', k > 0, String(k))
+  if (k) {
+    cheDo = { truyenChu: k, lbDayNganSach: true, motCauMotCanh: true }; soLb = 0
+    const d = await lenh({ lenh: 'dat', phieu })
+    await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+    await lenh({ lenh: 'duyet', ma: d.d.tap.ma, ghi_chu: '' }); await xongViec(); await apDonDap()
+    t = await docTap(d.d.tap.ma)
+    kq('…máy viết lại lời bình gọn theo cảnh thật, phim ≤ trần, đi tiếp (không dừng PC-03)', t.tram === 4 && t.phan_canh?.dat === true && t.phan_canh.uoc_giay <= SO.phim.giay_uoc_toi_da && soLb >= 2, `tram ${t.tram} uoc ${t.phan_canh?.uoc_giay} lb ${soLb} ${t.phan_canh?.kiem?.[0] ?? ''}`)
+    const th = t.phan_canh?.kich_ban?.the ?? {}, soChu = `${th.tieu_de ?? ''} ${th.doan ?? ''} ${th.hoi ?? ''}`.trim().split(/\s+/).length
+    kq('…thẻ lời bình trong kịch bản là lời bình MỚI, trong ngân sách theo cảnh thật', soChu <= TL.nganSachLoiBinhTuKichBan(t.phan_canh.kich_ban) && TL.uocTuKichBan(t.phan_canh.kich_ban, th).giay <= SO.phim.giay_uoc_toi_da, String(soChu))
+    await khoTap().delete(`tap/${t.ma}`)
+  }
+}
 
 // 8. Lời bình trượt 3 lần: dừng chờ anh; chi phí cộng 1 lần
 await khoTap().delete(`tap/${t.ma}`)

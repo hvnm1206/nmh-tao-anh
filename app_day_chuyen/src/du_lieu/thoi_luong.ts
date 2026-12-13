@@ -39,5 +39,13 @@ export function uocTuTruyen(banChu: string) {
     ngan_sach_chu: Math.max(0, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - r.nghi - NGHI_BINH) / S) - L.chu_toi_thieu) }
 }
 
+// Ngân sách lời bình CHÍNH XÁC sau khi đã chia cảnh (trạm 3): cảnh thật, không cần dự phòng
+export function nganSachLoiBinhTuKichBan(kb: { loi: Record<string, { chu: string }>; canh: { loi: string[] }[] }) {
+  const g = uocTuKichBan(kb, {}).giay
+  return Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - g - NGHI_BINH) / S))
+}
+// Số giây hiện cho anh: LÀM TRÒN LÊN để khớp điều kiện chặn "> trần" (không bao giờ hiện "60 > 60")
+export const giayHien = (g: number) => Math.ceil(g - 1e-9)
+
 export const GIAY_UOC_TOI_DA = SO.phim.giay_uoc_toi_da
 export const GIAY_TOI_DA = SO.phim.giay_toi_da

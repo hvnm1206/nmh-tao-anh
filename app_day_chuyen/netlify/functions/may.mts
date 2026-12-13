@@ -4,7 +4,8 @@
 import type { Config } from '@netlify/functions'
 import { coMa } from '../lib/khoa.mts'
 import { GIA_ANH, TRAN_USD, daTieuGpt, soAnhToiDa, tienGpt, uocCaPhim } from '../../src/du_lieu/gia.ts'
-import { uocTuKichBan, uocTuTruyen, nganSachLoiBinh, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
+import { uocTuKichBan, uocTuTruyen, nganSachLoiBinh, nganSachLoiBinhTuKichBan, giayHien, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
+import SO_TL from '../../src/du_lieu/so_lieu.json' with { type: 'json' }
 import { chamLoiBinh, kiemLoiBinh, theTuLoiBinh, type LoiBinh, chamTruyen, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Phieu, type Truyen, type YTruyen } from '../lib/ai.mts'
 import { vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
 import { chayWorkflow, docTep, ghiTep } from '../lib/gh.mts'
@@ -39,9 +40,9 @@ export default async (req: Request) => {
       return
     }
     // Vòng lời bình dùng chung cho trạm 3 và "Viết lại lời bình": viết → giám khảo chấm từng luật + mã kiểm → viết lại, tối đa 3 lần.
-    const vongLoiBinh = async (truyen: Truyen) => {
+    const vongLoiBinh = async (truyen: Truyen, nganSachEp?: number) => {
       let lb: LoiBinh | null = null, lbNhanXet = '', gopLb: string | undefined, lbDat = false
-      const ns = nganSachLoiBinh(truyen.ban_chu ?? '') // 13/12: lời bình co theo chỗ truyện để lại
+      const ns = nganSachEp ?? nganSachLoiBinh(truyen.ban_chu ?? '') // 13/12: lời bình co theo chỗ truyện để lại (trạm 3 có thể ép theo cảnh thật)
       const phieuChu = body.phieu ? `${body.phieu.nhu_cau}${body.phieu.ghi_chu ? `; ghi chú: ${body.phieu.ghi_chu}` : ''}` : ''
       for (let lan = 1; lan <= SO_LAN; lan++) {
         await ghi({ trang_thai: 'dang_chay', tien_do: `Lời bình lần ${lan}/${SO_LAN}: đang viết…` })
@@ -67,7 +68,7 @@ export default async (req: Request) => {
       if (!lbDat || !lb) { await ketThuc({ trang_thai: 'xong', ket_qua: { dat: false, loi_binh: lb ? { ...lb, dat: false, nhan_xet: lbNhanXet } : null, chi_phi_usd: chiPhi, ghi_chu: `Lời bình mới chưa đạt sau ${SO_LAN} lần, phim giữ nguyên lời bình cũ: ${lbNhanXet}` } }); return }
       const kb = JSON.parse(kbRaw), spec = JSON.parse(specRaw)
       const the = theTuLoiBinh(lb), uoc = uocTuKichBan(kb, the)
-      if (uoc.giay > GIAY_UOC_TOI_DA) { await ketThuc({ trang_thai: 'xong', ket_qua: { dat: false, chi_phi_usd: chiPhi, ghi_chu: `Lời bình mới đạt nhưng ước phim ${Math.round(uoc.giay)} giây > ${GIAY_UOC_TOI_DA}; phim giữ nguyên lời bình cũ.` } }); return }
+      if (uoc.giay > GIAY_UOC_TOI_DA) { await ketThuc({ trang_thai: 'xong', ket_qua: { dat: false, chi_phi_usd: chiPhi, ghi_chu: `Lời bình mới đạt nhưng ước phim ${giayHien(uoc.giay)} giây > ${GIAY_UOC_TOI_DA}; phim giữ nguyên lời bình cũ.` } }); return }
       const cu = (spec.giong as { ten: string; ai: string; google?: object }[]).find((g) => g.ai === 'loi_binh')
       const dau = `b${Date.now().toString(36)}` // tên câu đọc mới: không đụng file tiếng cũ, workflow chỉ đọc câu còn thiếu
       const coHoi = !!lb.hoi?.trim()
@@ -94,7 +95,7 @@ export default async (req: Request) => {
 
     if (body.loai === 'tram3' && body.truyen) {
       // Lời bình trước (thẩm định truyện xong mới viết lời bình), rồi phân cảnh; thẻ cuối phim rút từ lời bình.
-      const { lb, lbNhanXet, lbDat } = await vongLoiBinh(body.truyen)
+      let { lb, lbNhanXet, lbDat } = await vongLoiBinh(body.truyen)
       if (!lbDat || !lb) { // lời bình chưa đạt sau 3 lần: DỪNG chờ anh, không phân cảnh
         await ketThuc({ trang_thai: 'xong', ket_qua: { kich_ban: null, spec: null, nhan_vat: [], loi_binh: lb ? { ...lb, dat: false, nhan_xet: lbNhanXet } : null, kiem: [`Lời bình chưa đạt sau ${SO_LAN} lần, máy dừng chờ anh: ${lbNhanXet}`], dat: false, lan: SO_LAN, chi_phi_usd: chiPhi } })
         return
@@ -109,19 +110,28 @@ export default async (req: Request) => {
         chiPhi += tienGpt(usage)
         await ghi({ trang_thai: 'dang_chay', tien_do: `Phân cảnh lần ${lan}/${SO_LAN}: mã đang kiểm nguyên văn, cấu trúc, thời lượng, tiền…` })
         const loi = [kiemNguyenVan(body.truyen.ban_chu, pc), ...kiemCauTruc(pc, body.truyen.ten)].filter(Boolean) as string[]
-        const { kich_ban, spec, nhan_vat } = doiSangKichBan(pc, body.truyen.ten)
+        let { kich_ban, spec, nhan_vat } = doiSangKichBan(pc, body.truyen.ten)
         const soCau = Object.keys(kich_ban.loi).length + 2
         const uocUsd = uocCaPhim({ ...body.chi_phi, t3: (body.chi_phi?.t3 ?? 0) + chiPhi }, spec.anh.length, soCau)
-        const uoc = uocTuKichBan(kich_ban, pc.the)
-        // PC-03: phim quá dài là do truyện + lời bình, chia cảnh lại không chữa được → dừng chờ anh, không tự cắt truyện
+        let uoc = uocTuKichBan(kich_ban, pc.the)
+        // 13/12: quá trần sau khi chia cảnh thật → tính lại ngân sách lời bình theo CẢNH THẬT và viết lại lời bình gọn hơn (truyện giữ nguyên)
         if (loi.length === 0 && uoc.giay > GIAY_UOC_TOI_DA) {
-          await ketThuc({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, loi_binh: { ...lb, dat: true, nhan_xet: lbNhanXet }, dat: false, can_anh: true, lan, chi_phi_usd: chiPhi, mo_hinh, uoc_giay: Math.round(uoc.giay), uoc_usd: uocUsd,
-            kiem: [`PC-03: ước phim ${Math.round(uoc.giay)} giây (${uoc.chu} chữ đọc + ${uoc.nghi.toFixed(1)} giây nghỉ) > ${GIAY_UOC_TOI_DA} giây. Máy không tự cắt truyện. Anh chọn: về C1 xem lại truyện (trả lại kèm ghi chú để kể gọn mà giữ đủ tình tiết), hoặc chọn truyện khác.`] } })
+          const nsThat = nganSachLoiBinhTuKichBan(kich_ban)
+          if (nsThat >= SO_TL.loi_binh.chu_toi_thieu) {
+            await ghi({ trang_thai: 'dang_chay', tien_do: `Phim ước ${giayHien(uoc.giay)} giây sau chia cảnh: viết lại lời bình gọn trong ${nsThat} chữ…` })
+            const r2 = await vongLoiBinh(body.truyen, nsThat)
+            if (r2.lbDat && r2.lb) { lb = r2.lb; lbNhanXet = r2.lbNhanXet; pc.the = theTuLoiBinh(lb); ({ kich_ban, spec, nhan_vat } = doiSangKichBan(pc, body.truyen.ten)); uoc = uocTuKichBan(kich_ban, pc.the) } // dựng lại kịch bản + giọng từ lời bình mới, truyện và cảnh giữ nguyên
+          }
+        }
+        // PC-03: vẫn quá dài (truyện chiếm hết chỗ, lời bình ngắn nhất cũng không vừa) → dừng chờ anh, không tự cắt truyện
+        if (loi.length === 0 && uoc.giay > GIAY_UOC_TOI_DA) {
+          await ketThuc({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, loi_binh: { ...lb, dat: true, nhan_xet: lbNhanXet }, dat: false, can_anh: true, lan, chi_phi_usd: chiPhi, mo_hinh, uoc_giay: giayHien(uoc.giay), uoc_usd: uocUsd,
+            kiem: [`PC-03: ước phim ${giayHien(uoc.giay)} giây (${uoc.chu} chữ đọc + ${uoc.nghi.toFixed(1)} giây nghỉ) > ${GIAY_UOC_TOI_DA} giây. Máy không tự cắt truyện. Anh chọn: về C1 xem lại truyện (trả lại kèm ghi chú để kể gọn mà giữ đủ tình tiết), hoặc chọn truyện khác.`] } })
           return
         }
         if (uocUsd > TRAN_USD) loi.push(`PC-04: ước cả phim ${uocUsd.toFixed(2)} USD > trần ${TRAN_USD} USD (${spec.anh.length} ảnh mới × ${GIA_ANH} USD; tối đa ${soAnhToiDa(soCau, daTieuGpt(body.chi_phi) + chiPhi)} ảnh). Giảm biểu cảm, bớt nhân vật riêng, dùng lại bối cảnh hoặc gộp cảnh.`)
         if (loi.length === 0 || lan === SO_LAN) {
-          await ketThuc({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, loi_binh: { ...lb, dat: true, nhan_xet: lbNhanXet }, kiem: loi, dat: loi.length === 0, lan, chi_phi_usd: chiPhi, mo_hinh, uoc_giay: Math.round(uoc.giay), uoc_usd: uocUsd } })
+          await ketThuc({ trang_thai: 'xong', ket_qua: { kich_ban, spec, nhan_vat, loi_binh: { ...lb, dat: true, nhan_xet: lbNhanXet }, kiem: loi, dat: loi.length === 0, lan, chi_phi_usd: chiPhi, mo_hinh, uoc_giay: giayHien(uoc.giay), uoc_usd: uocUsd } })
           return
         }
         gopY = loi.join('\n')
@@ -146,10 +156,10 @@ export default async (req: Request) => {
       // TR-06 (13/12): mã ước cả phim ngay ở trạm 2 — quá trần thì không được lên C1 (trước đây lọt qua, trạm 3 mới chặn, anh lặp vòng)
       const uoc = uocTuTruyen(v.truyen.ban_chu ?? ''), quaDai = uoc.giay > GIAY_UOC_TOI_DA
       const ketLuan = quaDai && c.ket_luan === 'dat' ? 'truot' : c.ket_luan
-      cuoi = { ...v.truyen, dung: c.dung, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: ketLuan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh, qua_dai: quaDai ? +uoc.giay.toFixed(1) : undefined }
+      cuoi = { ...v.truyen, dung: c.dung, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: ketLuan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh, qua_dai: quaDai ? giayHien(uoc.giay) : undefined }
       if (ketLuan === 'dat' || c.dung) break // trọng tâm trượt: viết lại truyện sưu tầm không chữa được
       gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`),
-        ...(quaDai ? [`TR-06 trượt (mã đo): truyện này ${uoc.chu_truyen} chữ, ước cả phim (kèm lời bình ngắn nhất) ${uoc.giay.toFixed(1)} giây > ${GIAY_UOC_TOI_DA} giây. Kể gọn lại còn khoảng ${uoc.ngan_sach_chu} chữ bằng câu chữ (bỏ từ thừa, gộp câu, thoại ngắn lại), GIỮ ĐỦ mọi tình tiết, nhân vật, lời thoại then chốt và cách kết.`] : [])].join('\n')
+        ...(quaDai ? [`TR-06 trượt (mã đo): truyện này ${uoc.chu_truyen} chữ, ước cả phim (kèm lời bình ngắn nhất) ${giayHien(uoc.giay)} giây > ${GIAY_UOC_TOI_DA} giây. Kể gọn lại còn khoảng ${uoc.ngan_sach_chu} chữ bằng câu chữ (bỏ từ thừa, gộp câu, thoại ngắn lại), GIỮ ĐỦ mọi tình tiết, nhân vật, lời thoại then chốt và cách kết.`] : [])].join('\n')
       banTruoc = v.truyen.ban_chu
     }
     await ketThuc({ trang_thai: 'xong', ket_qua: cuoi })

@@ -36,7 +36,7 @@ globalThis.fetch = (async (input: any, init?: any) => {
       ten: 'Hiện tượng thử', linh_vuc: 'Thử', mo_ta: 'Mô tả', muc_quan_tam: 'Cao, nhiều bài gần đây',
       nguon: NGUON,
       thong_tin: [{ noi_dung: 'Sự kiện có nguồn', loai: 'su_kien_xac_minh', nguon_ids: ['N1'] }, { noi_dung: 'Sự kiện chỉ có nguồn bịa', loai: 'su_kien_xac_minh', nguon_ids: ['N3'] }],
-      tra_loi: Array.from({ length: 10 }, (_, i) => ({ so: i + 1, tra_loi: 't', nguon_ids: ['N1'] })),
+      tra_loi: Array.from({ length: (kb as any).thieuCau ? 7 : 10 }, (_, i) => ({ so: i + 1, tra_loi: 't', nguon_ids: ['N1'] })),
       co_che: [{ ma: 'C1', ten: 'Cơ chế thật', nhom: 'tam_ly', bang_chung: 'co_bang_chung', can_cu: 'c', nguon_ids: ['N2'] }, { ma: 'C2', ten: 'Cơ chế dựa nguồn bịa', nhom: 'loi_ich', bang_chung: 'co_bang_chung', can_cu: 'c', nguon_ids: ['N3'] }],
       hat_nhan: kb.hatNhan,
       diem: { ...kb.diem, ly_do: 'l' },
@@ -149,8 +149,11 @@ kb = { ...kb, thieuLoai: false, diem: { quan_tam: 10, chieu_sau: 10, pho_quat: 1
 const h4 = await docHt((await goiNcFn('viec-nc-000004', 'Hiện tượng bốn')).ket_qua.ma)
 kq(`Dưới ngưỡng ${SO.nghien_cuu.diem_dat} → KHÔNG đạt`, h4.dat === false && h4.tong_diem === 50)
 const ds = (await (await khoFn(new Request('http://x/api/sang-tac-kho'))).json() as any).ds_ht
-kq('Danh sách hiện tượng đủ 4, mã không trùng', ds.length === 4 && new Set(ds.map((x: any) => x.ma)).size === 4)
+kq('Danh sách hiện tượng đủ 4 (trước ca 5), mã không trùng', ds.length === 4 && new Set(ds.map((x: any) => x.ma)).size === 4)
 
+kb = { ...kb, diem: { quan_tam: 20, chieu_sau: 25, pho_quat: 20, thanh_phim: 20, lau_dai: 15 }, thieuCau: true } as any
+const h5 = await docHt((await goiNcFn('viec-nc-000005', 'Hiện tượng năm')).ket_qua.ma)
+kq('NC-03: thiếu câu hỏi nghiên cứu → KHÔNG đạt', h5.dat === false && h5.ly_do_khong_dat.some((x: string) => x.startsWith('NC-03')))
 // 7. Tên riêng: không bắt nhầm chữ đầu câu
 kq('Kiểm tên riêng không bắt chữ hoa đầu câu', NCm.tenRieng('Người ta làm vậy. Họ không hỏi.').length === 0 && NCm.tenRieng('Người ở Sài Gòn làm vậy.').length === 2)
 

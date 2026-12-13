@@ -46,7 +46,7 @@
     "toi_da_tim": 8,
     "usd_moi_lan_tim": 0.01,
     "usd_uoc": 0.25,
-    "usd_tran": 0.4,
+    "_tran": "Trần chi phí mỗi hiện tượng được giữ bằng số lần tìm tối đa (toi_da_tim); thử thật 13/12: 0,23–0,27 USD/hiện tượng.",
     "hat_nhan_toi_da": 5,
     "hat_nhan_chu": [15, 60],
     "diem_dat": 75,

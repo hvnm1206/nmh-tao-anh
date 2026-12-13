@@ -82,7 +82,7 @@ export function hauKiem(k: KetQuaNC, trichDan: string[]): Pick<HienTuongB, 'tong
   const thieu = DIEU_LOAI.filter((d) => !k.loai_tru.some((l) => l.dieu === d)); if (thieu.length) lyDo.push(`NC-07: máy không xét đủ điều kiện loại (${thieu.join(', ')})`)
   if (ok.size === 0) lyDo.push('NC-02: không còn nguồn thật nào')
   if (!k.hat_nhan.some((h) => !h.loi?.length)) lyDo.push('NC-05: không có hạt nhân nào qua kiểm')
-  const soCau = new Set(k.tra_loi.map((x) => x.so)); if (soCau.size < 10) ghi.push(`NC-03: mới trả lời ${soCau.size}/10 câu hỏi nghiên cứu`)
+  const soCau = new Set(k.tra_loi.filter((x) => x.so >= 1 && x.so <= 10 && x.tra_loi.trim()).map((x) => x.so)); if (soCau.size < 10) lyDo.push(`NC-03: mới trả lời ${soCau.size}/10 câu hỏi nghiên cứu`)
   return { ket: k, tong_diem: tong, dat: lyDo.length === 0, ly_do_khong_dat: lyDo, ghi_chu: ghi }
 }
 

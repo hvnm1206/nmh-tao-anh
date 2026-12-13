@@ -1,0 +1,337 @@
+{
+ "ten": "Sáo và cò",
+ "toc_do": 1,
+ "moc": "Vừa về nhà cò, sao sáo chỉ kêu «chiu chiu»?",
+ "nv": {
+  "sao": {
+   "thuong": [
+    "sao",
+    null,
+    null
+   ]
+  },
+  "co": {
+   "thuong": [
+    "co",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Xưa có con sáo mỏ vàng hót hay mà ít chịu hót."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Cò nghe tiếng, hỏi cưới về làm vợ."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Mới về, sáo thẹn, chỉ kêu «chiu chiu»."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Tưởng vợ xưng tên, cò bảo:"
+  },
+  "l05": {
+   "ai": "co",
+   "chu": "Tên mày là sáo, sao không nói «sáo sáo» mà lại nói «chiu chiu»?"
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Sáo vẫn «chiu chiu»."
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Cò tưởng vợ ngọng, đâm ra không ưa."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Hôm bạn bè đến mừng, cò thẹn, bảo vợ im, nào ngờ sáo càng kêu, cả bọn bật cười."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Đợi bạn về, cò mắng:"
+  },
+  "l10": {
+   "ai": "co",
+   "chu": "Chiu cho cha mày, chiu cho mẹ mày, chiu cho cả nhà cả họ mày!"
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Sáo vẫn «chiu chiu»."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Cò kéo sáo trả cha mẹ, chê vợ ngọng để bạn cười."
+  },
+  "l13": {
+   "ai": "ke",
+   "chu": "Vừa thấy cha mẹ đang tắm, sáo mừng rỡ, hót mấy tiếng như rót vào tai."
+  },
+  "l14": {
+   "ai": "ke",
+   "chu": "Cò biết lầm, nằn nì xin đón về, nhưng sáo không chịu, cha mẹ cũng giữ lại."
+  },
+  "l15": {
+   "ai": "ke",
+   "chu": "Thành ra cò mất người vợ hót hay."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "bo_ruong",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "sao",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "cui",
+       "tre": 0.8
+      }
+     ]
+    },
+    {
+     "id": "co",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "vao_phai",
+       "tre": 0.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": [
+    "nang"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_ruong",
+   "loi": [
+    "l04",
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "sao",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "co",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "lac_dau",
+       "tre": 1.2
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_ruong",
+   "loi": [
+    "l07",
+    "l08",
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "sao",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "giat_minh",
+       "tre": -0.1
+      },
+      {
+       "luc": "l09",
+       "kieu": "cui",
+       "tre": 0
+      }
+     ]
+    },
+    {
+     "id": "co",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "cui",
+       "tre": 1.9
+      },
+      {
+       "luc": "l09",
+       "kieu": "buoc_toi",
+       "tre": 0.9
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_ruong",
+   "loi": [
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "nv": [
+    {
+     "id": "sao",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "cui",
+       "tre": 0.4
+      },
+      {
+       "luc": "l12",
+       "kieu": "ra_trai",
+       "tre": 1.5
+      }
+     ]
+    },
+    {
+     "id": "co",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "buoc_toi",
+       "tre": 0
+      },
+      {
+       "luc": "l12",
+       "kieu": "ra_trai",
+       "tre": 0.8
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l13",
+    "l14",
+    "l15"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "sao",
+    "co"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Dè dặt không nói hết năng lực.",
+  "doan": "Thiếu an toàn tâm lý, e bị cười nên ngại thể hiện. Sếp vội chấm dễ mất người.",
+  "lien_he": "Liên hệ quản trị: an toàn tâm lý — Psychological safety (Amy Edmondson)",
+  "hoi": "",
+  "khai_niem": "an toàn tâm lý",
+  "ban_do": {
+   "vi": "C",
+   "nhan": "Móng C · Lãnh đạo, văn hóa và tư duy",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

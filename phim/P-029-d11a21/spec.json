@@ -1,0 +1,198 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "sao",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult female yellow-billed myna perched naturally on the ground in right-facing profile, showing her right flank. Use one dominant compact pear-shaped block with an exaggerated rounded chest that tapers to a short tail. Her body is pale stone gray, clearly lighter than a dark background. A vivid warm marigold-yellow pointed beak is her brightest feature; use a tiny dot eye and two short, simple perching legs. Natural bird anatomy, no clothing or human objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "co",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male white egret standing naturally in left-facing profile, showing his left flank. Use one dominant elongated ivory teardrop block for the body, with a pronounced S-shaped neck and a straight spear-shaped bill in muted light stone. Keep the legs slender and simple, slightly shortened for the geometric style but still visibly long enough to read as a wading bird. A tiny dot eye and the contrast between the long neck and tucked body define the silhouette. No clothing or human objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bo_ruong",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A quiet earthen rice-field bank in rural northern Vietnam, on a solid deep dark olive-green background. Suggest the field with a single low muted waterline in the upper background. Leave a wide, empty patch of flat earth at lower center for the birds, with ample space around the edges. Keep every ground detail subdued so the pale birds and the warm yellow beak will stand out. No characters, lettering, buildings, or decorative objects. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "sao",
+    "co"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square illustration of a shallow bathing pool at the edge of a northern Vietnamese rice field, with a solid deep dark rust-brown background and just a smooth mud bank and a few broad ripples. Keep the whole group compact in the central area, filling most of the frame without approaching any edge. In the left foreground, the pale stone-gray myna faces frame right, showing her right flank, and sings toward her two parents in the right foreground. Her lifted, open beak is bright warm marigold yellow, the strongest color and brightest accent in the image. Both parents are still in the bathing shallows, close beside her; match the myna reference in body shape, proportions, and base facial design, with one parent only slightly larger and the other distinguished only by a small pale feather mark. Their yellow beaks stay muted in shade. Behind them on the right bank, the pale cream stork faces frame left, showing his left flank, his long neck bowed low as he looks toward the reunited family. Soft directional light keeps all four birds clearly lighter than the background, with no highlight competing with the singing beak. Restrained geometric silhouettes, natural bird postures, no clothing, no lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Xưa có con sáo mỏ vàng hót hay mà ít chịu hót.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Cò nghe tiếng, hỏi cưới về làm vợ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Mới về, sáo thẹn, chỉ kêu «chiu chiu».",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Tưởng vợ xưng tên, cò bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "co",
+   "text": "Tên mày là sáo, sao không nói «sáo sáo» mà lại nói «chiu chiu»?",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Sáo vẫn «chiu chiu».",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Cò tưởng vợ ngọng, đâm ra không ưa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Hôm bạn bè đến mừng, cò thẹn, bảo vợ im, nào ngờ sáo càng kêu, cả bọn bật cười.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Đợi bạn về, cò mắng:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "co",
+   "text": "Chiu cho cha mày, chiu cho mẹ mày, chiu cho cả nhà cả họ mày!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Sáo vẫn «chiu chiu».",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Cò kéo sáo trả cha mẹ, chê vợ ngọng để bạn cười.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Vừa thấy cha mẹ đang tắm, sáo mừng rỡ, hót mấy tiếng như rót vào tai.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Cò biết lầm, nằn nì xin đón về, nhưng sáo không chịu, cha mẹ cũng giữ lại.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "ke",
+   "text": "Thành ra cò mất người vợ hót hay.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Dè dặt không nói hết năng lực. Thiếu an toàn tâm lý, e bị cười nên ngại thể hiện. Sếp vội chấm dễ mất người.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

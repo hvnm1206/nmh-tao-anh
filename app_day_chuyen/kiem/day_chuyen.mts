@@ -169,6 +169,12 @@ kq('Lần 1 quá dài → máy tự bắt kể gọn (góp ý TR-06 có ngân s�
 await khoTap().setJSON(`tap/${t.ma}`, { ...t, truyen: { ...t.truyen, uoc_giay: SO.phim.giay_uoc_toi_da + 13 } })
 await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' })
 kq('C1 chặn ở máy chủ mọi truyện ước quá trần (phòng thủ thêm)', (await docTap(t.ma)).tram === 2)
+t = await docTap(t.ma)
+await khoTap().setJSON(`tap/${t.ma}`, { ...t, tram: 3, trang_thai: 'dang_lam', truyen: { ...t.truyen, uoc_giay: SO.phim.giay_uoc_toi_da - 5 }, phan_canh: { can_anh: true, dat: false, uoc_giay: SO.phim.giay_uoc_toi_da + 10, kiem: ['PC-03'] } })
+await lenh({ lenh: 've_c1', ma: t.ma })
+const t7e = await docTap(t.ma)
+await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' })
+kq('Trạm 3 đo quá trần → "Về C1" mang số đo trạm 3 về, C1 không duyệt lại được (hết lặp vòng vùng sát trần)', t7e.tram === 2 && t7e.truyen.uoc_giay === SO.phim.giay_uoc_toi_da + 10 && (await docTap(t.ma)).tram === 2, String(t7e.truyen?.uoc_giay))
 await khoTap().delete(`tap/${t.ma}`)
 
 // 8. Lời bình trượt 3 lần: dừng chờ anh; chi phí cộng 1 lần

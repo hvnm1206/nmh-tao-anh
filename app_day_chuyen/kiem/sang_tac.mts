@@ -141,6 +141,18 @@ kq('Chọn truyện sáng tác đã duyệt: chữ trong tập trùng 100% bản
 const rT2 = await lenh({ lenh: 'chay_tram2', ma: tapOkr.ma })
 kq('…bấm kể lại truyện sáng tác bị chặn (không tốn tiền)', rT2.status === 400 && goi === 0)
 await lenhFn(new Request(`http://x/api/du-lieu`, { method: 'GET' })) // (không dùng)
+{ // TR-06 (13/12): truyện sáng tác dùng nguyên văn mà ước phim quá trần thì không cho chọn (không đẩy lên C1 để kẹt)
+  await (await import('@netlify/blobs')).getStore({ name: 'du_lieu', consistency: 'strong' }).delete(`tap/${tapOkr.ma}`)
+  const rD = await lenh({ lenh: 'dat', phieu: { nhu_cau: 'n', nguoi_xem: 'Quản lý', muc_dich: 'Đào tạo', nguon: '', ghi_chu: '', khai_niem: 'okr' } })
+  if (rD.status !== 200) console.log('dat loi', rD.status, (await rD.clone().text()).slice(0, 200))
+  const tp = (await rD.clone().json()).tap, i2 = tp.y_truyen.ds.findIndex((x: any) => x.loai === 'sang_tac'), vv = vangCua(tp.y_truyen.ds[i2].kho_id)!, goc = vv.tom_tat
+  const khoST = getStore({ name: 'sang_tac', consistency: 'strong' }), dsGoc = await khoST.get('kho', { type: 'json' }) as any[]
+  await khoST.setJSON('kho', dsGoc.map((x) => x.id === vv.id ? { ...x, tom_tat: Array.from({ length: 60 }, (_, i) => `Câu dài thứ ${i} có nhiều chữ.`).join(' ') } : x))
+  const r = await lenh({ lenh: 'chon_y', ma: tp.ma, chon: i2, ghi_chu: '' })
+  await khoST.setJSON('kho', dsGoc); void goc
+  const tt = await docTap(tp.ma)
+  kq('Truyện sáng tác nguyên văn ước quá trần: không chọn được, tập vẫn ở C0, 0 USD', r.status >= 400 && tt.tram === 1 && goi === 0, `HTTP ${r.status} tram ${tt.tram}`)
+}
 
 // 7. Gỡ khỏi kho
 kq('Gỡ khỏi kho', (await post({ hanh_dong: 'go_khoi_kho', id: 'st-cua_so_vo-2' })).status === 200)

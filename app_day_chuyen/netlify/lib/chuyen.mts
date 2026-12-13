@@ -177,6 +177,7 @@ export async function chonY(ma: string, chon: number, ghiChu: string) {
     const v = vangCua(y.kho_id)
     if (y.loai === 'sang_tac' && v) {
       const ban = v.tom_tat.trim(), so = ban.split(/\s+/).length, uoc = uocTuTruyen(ban)
+      if (uoc.giay > GIAY_UOC_TOI_DA) throw new Error(`Truyện sáng tác "${v.ten}" dùng nguyên văn, ước phim ${Math.round(uoc.giay)} giây > ${GIAY_UOC_TOI_DA} giây (TR-06). Chọn truyện khác.`)
       x.truyen = { ten: v.ten, chu_de: timKhaiNiem(t.phieu.khai_niem)?.ten ?? '', co_che: v.vi_sao, nguon: 'Truyện: sáng tác của NMH (anh Hải đã duyệt)', vai: v.vai, ban_chu: ban, ly_do_hop_chu_de: v.vi_sao,
         cham: [], ket_luan: 'dat', nhan_xet: 'Truyện sáng tác anh đã duyệt ở dây chuyền sáng tác: giữ nguyên văn, không viết lại, không chấm lại.', so_chu: so, lan: 0, chi_phi_usd: 0, luc: bayGio(), mo_hinh: 'nguyen_van', kho_id: v.id, khai_niem: t.phieu.khai_niem, uoc_giay: Math.round(uoc.giay) } as any
       x.ten = v.ten; x.trang_thai = 'cho_duyet'
@@ -193,7 +194,8 @@ export async function veC0(ma: string) {
 }
 // Trạm 3 dừng vì phim quá dài: về C1 để anh xem lại truyện (trả lại kèm ghi chú thì máy kể lại)
 export async function veC1(ma: string) {
-  return suaTap(ma, (t) => (t.tram !== 3 || t.viec || !t.truyen ? null : { ...t, tram: 2, trang_thai: 'cho_duyet', phan_canh: undefined,
+  // 13/12: mang số ước của trạm 3 (đã chia cảnh, có lời bình thật) về truyện, để C1 chặn tiếp nếu vẫn quá trần — không lặp vòng
+  return suaTap(ma, (t) => (t.tram !== 3 || t.viec || !t.truyen ? null : { ...t, tram: 2, trang_thai: 'cho_duyet', phan_canh: undefined, truyen: { ...t.truyen, uoc_giay: Math.max(t.truyen.uoc_giay ?? 0, t.phan_canh?.uoc_giay ?? 0) },
     lich_su: [...t.lich_su, { luc: bayGio(), hanh_dong: 'tra_lai', ghi_chu: 'Về C1 để anh xem lại truyện (trạm 3 báo phim dài quá 60 giây).', tu: 3, den: 2 }] }))
 }
 

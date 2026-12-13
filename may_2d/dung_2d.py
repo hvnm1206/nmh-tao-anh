@@ -212,14 +212,14 @@ if '--khong-doc' not in sys.argv:
     chay('ffmpeg', '-loglevel', 'error', '-y', '-i', OUT + '/hinh_doc.mp4', '-vf', f"sendcmd=f={OUT}/cat_doc.txt,crop={CW}:{BD['cat_cao']}:{(1920 - CW) // 2}:{BD['cat_y']},scale=1080:{2 * round(BD['cat_cao'] * 1080 / CW / 2)}", '-an',
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', RA + '.canh_doc.mp4')  # (khung cắt: xem CAT_DOC)  # bản trung gian: nén nhẹ để bản dọc cuối không vỡ hai lần
 
-# Tiếng: các câu đặt đúng giây; tổng -14 LUFS. 11/12 (anh Hải, Q4): BỎ nhạc nền soạn bằng mã ("nhà quê", "hở ra là chèn")
+# Tiếng: các câu đặt đúng giây; tổng -14 LUFS. 13/12: apad có độ dài hữu hạn (whole_dur) — apad vô hạn + loudnorm làm ffmpeg trên máy GitHub treo ở P-030 (2 lần × 300 s). 11/12 (anh Hải, Q4): BỎ nhạc nền soạn bằng mã ("nhà quê", "hở ra là chèn")
 # cho đến khi anh chọn nhạc thật có giấy phép.
 cau = [(l['ma'], l['bd']) for l in loi] + am_the
 ins, fl = [], []
 for i, (ma, bd) in enumerate(cau):
     ins += ['-i', f'{OUT}/a/{ma}.wav']; fl.append(f'[{i}:a]adelay={int(bd * 1000)}:all=1[v{i}]')
 n = len(cau); ins += ['-i', OUT + '/hinh.mp4']
-fl.append(''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad,atrim=0:{tong:.3f},alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
+fl.append(''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={tong:.3f},atrim=0:{tong:.3f},alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
 chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', f'{n}:v', '-map', '[out]',
      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{tong:.3f}', '-movflags', '+faststart', RA)
 json.dump({'tong': tong, 'mep': MEP, 'atv': ATV}, open(RA + '.kiem.json', 'w'), ensure_ascii=False)

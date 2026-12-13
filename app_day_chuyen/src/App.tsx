@@ -1,3 +1,4 @@
+import { GIAY_UOC_TOI_DA } from './du_lieu/thoi_luong'
 import { useEffect, useState } from 'react'
 import { BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_VO, KICH_BAN_HO, anh, type Tap } from './du_lieu/mau'
 import { chayTram1, chonY, chayTram2, chayTram3, theoDoiViec, guiTram45, guiTram6, theoDoiGh, uocCaPhim, TRAN_USD, dongBo, datPhim, duyet, traLai, useKho, congCuaTram, docGiamSat, tapDo, xoaTap, veC0, veC1, type BaoCaoGiamSat } from './kho'
@@ -321,7 +322,8 @@ function ManDuyet() {
                   </label>
                   <NutPhu disabled={!(ghi[t.ma] ?? '').trim() || !!t.mau} onClick={() => { void traLai(t.ma, ghi[t.ma]).then((d) => di(`/tap/${t.ma}/${d.tap?.tram ?? t.tram}`)).catch((e) => alert(String((e as Error).message))) }}>Trả lại</NutPhu>
                   {cong.ma === 'C0' ? <NutChinh disabled={(chonYs[t.ma] ?? -1) < 0} onClick={() => { void chonY(t.ma, chonYs[t.ma], ghi[t.ma] ?? '').then(() => di(`/tap/${t.ma}/2`)).catch((e) => alert(String((e as Error).message))) }}>Chọn truyện {(chonYs[t.ma] ?? -1) + 1 || ''} → máy làm luôn</NutChinh> :
-                  <NutChinh disabled={!!t.mau || (cong.ma === 'C3' && !!t.phim?.kiem?.length)} onClick={() => { void duyet(t.ma, ghi[t.ma] ?? '').then((d) => di(`/tap/${t.ma}/${d.tap?.tram ?? t.tram}`)).catch((e) => alert(String((e as Error).message))) }}>{cong.ma === 'C3' && t.phim?.kiem?.length ? 'Cổng tự kiểm chưa đạt — không duyệt được' : `Duyệt ${cong.ma}${cong.ma === 'C1' ? ' → máy làm lời bình + phân cảnh luôn' : cong.ma === 'C2' ? ' → máy dựng phim luôn' : ''}`}</NutChinh>}
+                  <>{(cong.ma === 'C1' && (t.truyen?.uoc_giay ?? 0) > GIAY_UOC_TOI_DA) && <NutPhu disabled={!!t.mau} onClick={() => { void traLai(t.ma, `Kể gọn lại để cả phim ≤ ${GIAY_UOC_TOI_DA} giây (đang ước ${t.truyen?.uoc_giay} giây): bỏ từ thừa, gộp câu, thoại ngắn lại; GIỮ ĐỦ mọi tình tiết, nhân vật, lời thoại then chốt và cách kết.`).then((d) => di(`/tap/${t.ma}/${d.tap?.tram ?? t.tram}`)).catch((e) => alert(String((e as Error).message))) }}>Kể gọn lại (giữ đủ tình tiết)</NutPhu>}
+                  <NutChinh disabled={!!t.mau || (cong.ma === 'C3' && !!t.phim?.kiem?.length) || (cong.ma === 'C1' && (t.truyen?.uoc_giay ?? 0) > GIAY_UOC_TOI_DA)} onClick={() => { void duyet(t.ma, ghi[t.ma] ?? '').then((d) => di(`/tap/${t.ma}/${d.tap?.tram ?? t.tram}`)).catch((e) => alert(String((e as Error).message))) }}>{cong.ma === 'C3' && t.phim?.kiem?.length ? 'Cổng tự kiểm chưa đạt — không duyệt được' : `Duyệt ${cong.ma}${cong.ma === 'C1' ? ' → máy làm lời bình + phân cảnh luôn' : cong.ma === 'C2' ? ' → máy dựng phim luôn' : ''}`}</NutChinh></>}
                 </div>
               </div>
             )

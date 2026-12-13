@@ -11,7 +11,7 @@ import type { Tap, Phieu, YTruyen } from '../../src/du_lieu/mau.ts'
 import { vangCua, vangTheoKhaiNiem } from '../../src/du_lieu/danh_sach_vang.ts'
 import { timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { TRAN_USD, uocCaPhim, uocTram45, daTieuGpt } from '../../src/du_lieu/gia.ts'
-import { uocTuTruyen, GIAY_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
+import { uocTuTruyen, GIAY_TOI_DA, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
 import { createHash } from 'node:crypto'
 import { chayWorkflow, docTep, dsThuMucPhim, ghiTep } from './gh.mts'
 import { themGiong, thuMucDaVe } from './giong_gh.mts'
@@ -137,7 +137,8 @@ export function apKetQuaViec(t: Tap, v: { id: string; loai: LoaiViec | 'y_truyen
     return { ...t, viec: undefined, ten: kq.ten, chu_de: kq.chu_de, truyen: { ...kq, luc, uoc_giay: Math.round(uoc.giay) }, trang_thai: dat ? 'cho_duyet' : 'dang_lam',
       chi_phi: { ...t.chi_phi, t12: (t.chi_phi?.t12 ?? 0) + kq.chi_phi_usd },
       lich_su: ls(t, { tu: 2, den: 2, ghi_chu: dat ? `Trạm 2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan} (${kq.so_chu} chữ, ước phim ~${Math.round(uoc.giay)} giây), chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
-        : kq.dung ? `Dừng: truyện không thể hiện trọng tâm đã duyệt; viết lại không chữa được, anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${kq.lan} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }) }
+        : kq.dung ? `Dừng: truyện không thể hiện trọng tâm đã duyệt; viết lại không chữa được, anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
+        : kq.qua_dai ? `Dừng (TR-06): kể gọn ${kq.lan} lần vẫn ước phim ${kq.qua_dai} giây > ${GIAY_UOC_TOI_DA} giây mà phải giữ đủ tình tiết — máy không cắt truyện. Anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${kq.lan} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }) }
   }
   if (v.loai === 'tram3') {
     if (t.tram !== 3 || t.gh) return { ...t, viec: undefined }
@@ -201,6 +202,7 @@ export async function duyet(ma: string, ghiChu: string) {
     const cong = congCua(t.tram)
     if (!cong || cong === 'C0' || t.trang_thai !== 'cho_duyet') return null
     if (cong === 'C3' && t.phim?.kiem?.length) return null // cổng tự kiểm sau dựng chưa đạt: không cho duyệt phim
+    if (cong === 'C1' && (t.truyen?.uoc_giay ?? 0) > GIAY_UOC_TOI_DA) return null // TR-06 (13/12): truyện ước quá trần không được duyệt — kể gọn lại hoặc chọn truyện khác
     const cuoi = t.tram === 6, den = cuoi ? 6 : t.tram === 2 ? 3 : t.tram + 1
     return { ...t, tram: den, trang_thai: cuoi ? 'xong' : 'dang_lam', lich_su: [...t.lich_su, { luc: bayGio(), cong, hanh_dong: 'duyet', ghi_chu: ghiChu || '—', tu: t.tram, den }] }
   })

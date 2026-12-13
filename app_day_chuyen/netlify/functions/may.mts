@@ -4,7 +4,8 @@
 import type { Config } from '@netlify/functions'
 import { coMa } from '../lib/khoa.mts'
 import { GIA_ANH, TRAN_USD, daTieuGpt, soAnhToiDa, tienGpt, uocCaPhim } from '../../src/du_lieu/gia.ts'
-import { uocTuKichBan, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
+import { uocTuKichBan, uocTuTruyen, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
+import SO_TL from '../../src/du_lieu/so_lieu.json' with { type: 'json' }
 import { chamLoiBinh, kiemLoiBinh, theTuLoiBinh, type LoiBinh, chamTruyen, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Phieu, type Truyen, type YTruyen } from '../lib/ai.mts'
 import { vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
 import { chayWorkflow, docTep, ghiTep } from '../lib/gh.mts'
@@ -142,9 +143,14 @@ export default async (req: Request) => {
       v.truyen.kho_id = body.y_chon.kho_id // lưu mã truyện vàng vào tập (07/12)
       const c = await chamTruyen(v.truyen, undefined, body.y_chon.kho_id)
       chiPhi += tienGpt(c.usage)
-      cuoi = { ...v.truyen, dung: c.dung, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: c.ket_luan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh }
-      if (c.ket_luan === 'dat' || c.dung) break // trọng tâm trượt: viết lại truyện sưu tầm không chữa được
-      gopY = c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`).join('\n')
+      // TR-06 (13/12): mã ước cả phim ngay ở trạm 2 — quá trần thì không được lên C1 (trước đây lọt qua, trạm 3 mới chặn, anh lặp vòng)
+      const uoc = uocTuTruyen(v.truyen.ban_chu ?? ''), quaDai = uoc.giay > GIAY_UOC_TOI_DA
+      const nganSach = Math.max(0, Math.floor((GIAY_UOC_TOI_DA - uoc.nghi) / SO_TL.doc.giay_moi_chu) - SO_TL.loi_binh.chu_toi_da)
+      const ketLuan = quaDai && c.ket_luan === 'dat' ? 'truot' : c.ket_luan
+      cuoi = { ...v.truyen, dung: c.dung, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: ketLuan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh, qua_dai: quaDai ? Math.round(uoc.giay) : undefined }
+      if (ketLuan === 'dat' || c.dung) break // trọng tâm trượt: viết lại truyện sưu tầm không chữa được
+      gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`),
+        ...(quaDai ? [`TR-06 trượt (mã đo): bản này ${uoc.chu} chữ, ước cả phim ${Math.round(uoc.giay)} giây > ${GIAY_UOC_TOI_DA} giây. Kể gọn lại còn khoảng ${nganSach} chữ bằng câu chữ (bỏ từ thừa, gộp câu, thoại ngắn lại), GIỮ ĐỦ mọi tình tiết, nhân vật, lời thoại then chốt và cách kết.`] : [])].join('\n')
       banTruoc = v.truyen.ban_chu
     }
     await ketThuc({ trang_thai: 'xong', ket_qua: cuoi })

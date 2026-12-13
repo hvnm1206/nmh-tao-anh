@@ -23,11 +23,11 @@ const V = DANH_SACH_VANG.find((v) => v.loai !== 'sang_tac' && heMe(v.kn) && timK
 const KN = timKhaiNiem(V.kn)!, HM = heMe(V.kn)!
 
 // ---------- GPT giả ----------
-let goi = 0, cheDo: { truyenDai?: boolean; lbTruot?: boolean; gptLoi?: boolean } = {}
+let goi = 0, cheDo: { truyenDai?: boolean; daiCoSua?: boolean; lbTruot?: boolean; gptLoi?: boolean } = {}
 const chu = (n: number) => Array.from({ length: n }, (_, i) => `chữ${i}`).join(' ')
 const cau = (n: number, m = 9) => Array.from({ length: Math.ceil(n / m) }, (_, i) => `${chu(m)} câu${i}.`).join(' ')
 function traGpt(ten: string, b: any): object {
-  if (ten === 'truyen') return { ten: V.ten, chu_de: 'c', co_che: 'cơ chế', nguon: V.nguon, vai: V.vai, ban_chu: cau(cheDo.truyenDai ? 300 : 90), ly_do_hop_chu_de: 'l' }
+  if (ten === 'truyen') return { ten: V.ten, chu_de: 'c', co_che: 'cơ chế', nguon: V.nguon, vai: V.vai, ban_chu: cau(cheDo.truyenDai || (cheDo.daiCoSua && !JSON.stringify(b).includes('TR-06 trượt')) ? 300 : 90), ly_do_hop_chu_de: 'l' }
   if (ten === 'cham_truyen') return { cham: Object.fromEntries(luatTR('cham').map((l) => [l.ma, { dat: true, bang_chung: 'b', ly_do: 'l' }])), diem_hay: 8, nhan_xet_hay: 'n', nhan_xet: 'n' }
   if (ten === 'loi_binh') return { van_ban: `Quy luật chung của truyện. ${KN.ten} là một phần của ${HM.he}. ${chu(20)}.`, hoi: '', khai_niem: KN.ten, ung_dung: chu(70), lien_he: '' }
   if (ten === 'cham_loi_binh') return { cham: Object.fromEntries(luatLB('cham').map((l) => [l.ma, { dat: !cheDo.lbTruot, bang_chung: 'b', ly_do: 'l' }])), nhan_xet: 'n' }
@@ -149,16 +149,27 @@ const d6 = await lenh({ lenh: 'duyet', ma: 'P-001', ghi_chu: '' })
 t = await docTap('P-001')
 kq('Cổng tự kiểm chưa đạt: C3 không duyệt được', t.trang_thai === 'cho_duyet' && t.tram === 6 && d6.d.tap.trang_thai !== 'xong' && dem(t, /^Trạm 6 xong/) === 1)
 
-// 7. Thời lượng vượt: máy DỪNG chờ anh, không tự cắt truyện, không tốn tiền vẽ
+// 7. Thời lượng (TR-06, 13/12): chặn ngay ở trạm 2, không để lọt lên C1 rồi trạm 3 mới chặn (lỗi P-029 "Sáo và cò")
 await khoTap().delete('tap/P-001')
 cheDo = { truyenDai: true }
 const d7 = await lenh({ lenh: 'dat', phieu })
+const g7 = goi
 await lenh({ lenh: 'chon_y', ma: d7.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
-await lenh({ lenh: 'duyet', ma: d7.d.tap.ma, ghi_chu: '' }); await xongViec(); await apDonDap()
 t = await docTap(d7.d.tap.ma)
-kq('Truyện dài: trạm 3 dừng chờ anh (PC-03), không lên trạm 4, chữ truyện giữ nguyên', t.tram === 3 && t.phan_canh.can_anh === true && /PC-03/.test(t.phan_canh.kiem[0]) && t.truyen.ban_chu === cau(300), t.phan_canh.kiem?.[0]?.slice(0, 90))
-const d7b = await lenh({ lenh: 've_c1', ma: t.ma })
-kq('…anh bấm "Về C1": tập về cổng C1, giữ truyện', d7b.d.tap.tram === 2 && d7b.d.tap.trang_thai === 'cho_duyet' && !!d7b.d.tap.truyen)
+kq('Truyện kể gọn hết lượt vẫn quá 60 giây: dừng ở trạm 2, KHÔNG lên C1, báo chọn truyện khác', t.tram === 2 && t.trang_thai !== 'cho_duyet' && dem(t, /^Dừng \(TR-06\)/) === 1, t.lich_su.at(-1)?.ghi_chu)
+kq('…không gọi trạm 3 (không tốn tiền lời bình, phân cảnh)', !t.phan_canh && goi - g7 === 2 * 3, String(goi - g7))
+const d7c = await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' })
+kq('…C1 không duyệt được', (await docTap(t.ma)).tram === 2 && d7c.d.tap?.tram !== 3)
+await khoTap().delete(`tap/${t.ma}`)
+cheDo = { daiCoSua: true }
+const d7d = await lenh({ lenh: 'dat', phieu })
+await lenh({ lenh: 'chon_y', ma: d7d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+t = await docTap(d7d.d.tap.ma)
+kq('Lần 1 quá dài → máy tự bắt kể gọn (góp ý TR-06 có ngân sách chữ) → lần 2 vừa → lên C1', t.tram === 2 && t.trang_thai === 'cho_duyet' && t.truyen.lan === 2 && t.truyen.uoc_giay <= SO.phim.giay_uoc_toi_da, `${t.truyen?.lan} ${t.truyen?.uoc_giay}`)
+await khoTap().setJSON(`tap/${t.ma}`, { ...t, truyen: { ...t.truyen, uoc_giay: SO.phim.giay_uoc_toi_da + 13 } })
+await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' })
+kq('C1 chặn ở máy chủ mọi truyện ước quá trần (phòng thủ thêm)', (await docTap(t.ma)).tram === 2)
+await khoTap().delete(`tap/${t.ma}`)
 
 // 8. Lời bình trượt 3 lần: dừng chờ anh; chi phí cộng 1 lần
 await khoTap().delete(`tap/${t.ma}`)

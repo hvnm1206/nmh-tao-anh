@@ -1,0 +1,31 @@
+giọng ke: Achird gốc 162 Hz → 162 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 142 Hz → 142 Hz (mục tiêu -), cao độ ×1.00
+giọng co: Iapetus gốc 136 Hz → 127 Hz (mục tiêu 127), cao độ ×0.93
+KIỂM PHÂN BIỆT GIỌNG: đạt
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 59.4s, 5 cảnh, 15 câu
+GiveMotion index.html lần 1: mã 0 sau 87 s
+GiveMotion index_doc.html lần 1: mã 0 sau 62 s
+ffmpeg xong sau 13 s
+ffmpeg xong sau 2 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+xong /tmp/goc.mp4
+vùng an toàn: 34 khung chữ đều trong x 65–1015, y 269–1248
+doc_916: ghép bản dọc…
+xong bản dọc /tmp/P-029-d11a21-doc.mp4 19 khung chữ

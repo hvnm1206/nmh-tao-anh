@@ -17,7 +17,7 @@ export const HAT_NHAN: Dong[] = [
   { kn: 'maslow', hop: 'vua', tranh_nham: ['herzberg', 'Động lực làm việc nói chung'], duyet: false, hat_nhan: 'Kẻ đang đói, đang sợ thì không màng tới lời khen hay danh dự; muốn ai làm vì điều cao hơn thì trước hết phải lo cho cái bụng và chỗ an thân của họ.' },
   { kn: 'y_thuc_hoan_thanh', hop: 'vua', tranh_nham: ['uy_quyen'], duyet: false, hat_nhan: 'Làm thay, hay chỉ giao cho kẻ khác nửa việc, thì kẻ ấy không bao giờ được nếm niềm vui tự làm trọn, và dần thôi muốn làm.' },
   { kn: 'qcdmse', hop: 'vua', tranh_nham: ['toi_uu_cuc_bo'], duyet: false, hat_nhan: 'Kẻ chỉ chăm chút một mặt mình giỏi mà bỏ mặc các mặt khác thì chính mặt bị bỏ quên làm hỏng cả việc.' },
-  { kn: 'katz', hop: 'vua', tranh_nham: ['Chọn người tài nói chung'], duyet: false, hat_nhan: 'Kẻ giỏi tay nghề nhất chưa chắc dẫn được bầy; kẻ dẫn đầu còn phải hiểu lòng kẻ khác và nhìn được cả quãng đường xa.' },
+  { kn: 'katz', hop: 'vua', tranh_nham: ['Chọn người tài nói chung', 'nguyen_ly_peter'], duyet: false, hat_nhan: 'Kẻ giỏi tay nghề nhất chưa chắc dẫn được bầy; kẻ dẫn đầu còn phải hiểu lòng kẻ khác và nhìn được cả quãng đường xa.' },
   { kn: '7qc', hop: 'kho', tranh_nham: ['5why'], duyet: false, hat_nhan: 'Đoán theo cảm giác thì đổ tội nhầm chỗ; chịu đếm và ghi lại xem hỏng ở đâu, bao nhiêu lần thì mới lộ ra thủ phạm thật.' },
   { kn: 'lay_mau', hop: 'vua', tranh_nham: ['kiem_soat_doc_lap'], duyet: false, hat_nhan: 'Muốn biết cả đống thế nào thì thử một ít lấy đều từ khắp nơi là đủ; thử hết thì chẳng còn gì, mà chỉ thử chỗ dễ với tới thì đoán sai cả đống.' },
   { kn: 'quan_ly_bang_mat', hop: 'vua', tranh_nham: ['Truyền đạt, báo tin cho nhau nói chung'], duyet: false, hat_nhan: 'Điều cần giữ được bày ra chỗ ai cũng thấy thì cả bầy cùng canh; chỉ một kẻ biết thì mọi việc đổ lên đầu kẻ ấy.' },
@@ -33,4 +33,11 @@ export const HAT_NHAN: Dong[] = [
   { kn: 'nguoi_ngoai_cuoc', hop: 'de', tranh_nham: ['y_lai_nhom'], duyet: false, hat_nhan: 'Càng đông kẻ cùng thấy chuyện chẳng lành, mỗi kẻ càng chắc sẽ có kẻ khác ra tay, rốt cuộc không ai làm gì.' },
   { kn: 'cua_so_vo', hop: 'de', tranh_nham: ['5s'], duyet: true, hat_nhan: 'Một chỗ hỏng nhỏ để đó không ai sửa là lời báo cho mọi kẻ rằng "ở đây chẳng ai để ý", thế là kẻ khác bắt đầu phá thêm.' },
   { kn: 'chi_phi_chim', hop: 'de', tranh_nham: ['Kiên trì theo một việc đúng (kiên trì đúng thì không phải bẫy)'], duyet: true, hat_nhan: 'Vì đã lỡ bỏ ra nhiều công sức vào một việc, kẻ ấy không chịu dừng dù đã thấy rõ là sai, càng cố càng mất thêm.' },
+  // Từ đợt sưu tầm ý quản trị 13/12 (claude/CHON_HAT_NHAN_tu_y_quan_tri.md). Chờ anh duyệt từng dòng trong app.
+  { kn: 'brooks', hop: 'de', tranh_nham: ['y_lai_nhom', 'phu_thuoc'], duyet: false, hat_nhan: 'Việc đang trễ mà gọi thêm thật nhiều kẻ mới tới giúp thì kẻ cũ phải bỏ việc để chỉ dẫn, đông quá lại vướng chân nhau, nên việc càng trễ hơn.' },
+  { kn: 'nguyen_ly_peter', hop: 'de', tranh_nham: ['diem_manh', 'lanh_dao_quan_ly', 'katz'], duyet: false, hat_nhan: 'Kẻ giỏi nhất ở một việc được đưa lên làm việc khác hẳn chỉ vì đã giỏi việc cũ; ở chỗ mới nó lúng túng, còn chỗ cũ thì mất đi kẻ giỏi nhất.' },
+  { kn: 'luat_cai_bua', hop: 'de', tranh_nham: ['xac_nhan', 'thien_kien_hien_trang'], duyet: false, hat_nhan: 'Kẻ chỉ có một cách làm quen tay thì gặp việc gì cũng làm theo đúng cách ấy, kể cả việc mà cách ấy làm hỏng.' },
+  { kn: 'hang_rao_chesterton', hop: 'de', tranh_nham: ['thien_kien_hien_trang', 'quan_tri_rui_ro'], duyet: false, hat_nhan: 'Thấy một vật cản có vẻ vô ích thì đừng vội dỡ đi; hãy hỏi trước vì sao nó ở đó, vì nhiều khi chính nó đang giữ lại một mối nguy chưa ai nhớ.' },
+  { kn: 'hieu_qua_truoc_hieu_suat', hop: 'de', tranh_nham: ['muda', 'eisenhower'], duyet: false, hat_nhan: 'Dồn sức làm thật khéo một việc ngay từ đầu chẳng cần làm thì càng khéo càng phí; trước khi lo làm nhanh, làm đẹp, phải hỏi việc này có đáng làm không.' },
+  { kn: 'loi_nguyen_tri_thuc', hop: 'vua', tranh_nham: ['chi_dan_cong_viec', 'lang_nghe'], duyet: false, hat_nhan: 'Kẻ đã thạo một việc từ lâu quên mất lúc mình còn chưa biết, nên chỉ dẫn quá vắn tắt rồi trách kẻ học là chậm hiểu.' },
 ]

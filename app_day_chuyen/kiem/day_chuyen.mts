@@ -191,7 +191,7 @@ kq('…kể gọn lần 2 KHÔNG ngắn hơn lần 1 → dừng ngay, không g�
 }
 const d7c = await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' })
 kq('…C1 không duyệt được', (await docTap(t.ma)).tram === 2 && d7c.d.tap?.tram !== 3)
-await khoTap().delete(`tap/${t.ma}`)
+await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
 cheDo = { daiCoSua: true }
 const d7d = await lenh({ lenh: 'dat', phieu })
 await lenh({ lenh: 'chon_y', ma: d7d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
@@ -206,7 +206,7 @@ await lenh({ lenh: 've_c1', ma: t.ma })
 const t7e = await docTap(t.ma)
 await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' })
 kq('Trạm 3 đo quá trần → "Về C1" mang số đo trạm 3 về, C1 không duyệt lại được (hết lặp vòng vùng sát trần)', t7e.tram === 2 && t7e.truyen.uoc_giay === SO.phim.giay_uoc_toi_da + 10 && (await docTap(t.ma)).tram === 2, String(t7e.truyen?.uoc_giay))
-await khoTap().delete(`tap/${t.ma}`)
+await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
 
 // 7b. Truyện qua cổng trạm 2 nhưng sau khi chia cảnh thật thì quá trần → máy tính lại ngân sách lời bình theo cảnh thật, viết lại lời bình gọn, KHÔNG dừng
 {
@@ -225,7 +225,7 @@ await khoTap().delete(`tap/${t.ma}`)
     kq('…máy viết lại lời bình gọn theo cảnh thật, phim ≤ trần, đi tiếp (không dừng PC-03)', t.tram === 4 && t.phan_canh?.dat === true && t.phan_canh.uoc_giay <= SO.phim.giay_uoc_toi_da && soLb >= 2, `tram ${t.tram} uoc ${t.phan_canh?.uoc_giay} lb ${soLb} ${t.phan_canh?.kiem?.[0] ?? ''}`)
     const th = t.phan_canh?.kich_ban?.the ?? {}, soChu = `${th.tieu_de ?? ''} ${th.doan ?? ''} ${th.hoi ?? ''}`.trim().split(/\s+/).length
     kq('…thẻ lời bình trong kịch bản là lời bình MỚI, trong ngân sách theo cảnh thật', soChu <= TL.nganSachLoiBinhTuKichBan(t.phan_canh.kich_ban) && TL.uocTuKichBan(t.phan_canh.kich_ban, th).giay <= SO.phim.giay_uoc_toi_da, String(soChu))
-    await khoTap().delete(`tap/${t.ma}`)
+    await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
   }
 }
 
@@ -248,7 +248,7 @@ await khoTap().delete(`tap/${t.ma}`)
     await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' }); await xongViec(); await apDonDap()
     t = await docTap(t.ma)
     kq('…C1 duyệt được; trạm 3 viết lời bình trong ngân sách ≥ tối thiểu, đạt, sang trạm 4', t.tram === 4 && t.phan_canh?.dat === true && t.phan_canh.uoc_giay <= SO.phim.giay_uoc_toi_da, `tram ${t.tram} ${t.phan_canh?.kiem?.join('; ') ?? ''}`)
-    await khoTap().delete(`tap/${t.ma}`)
+    await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
     // 7d. Tập bị chặn theo cách ước CŨ (cộng dự phòng) — đúng trạng thái P-031 trên máy chủ: xét lại miễn phí → lên C1, không gọi GPT
     const d2 = await lenh({ lenh: 'dat', phieu })
     await lenh({ lenh: 'chon_y', ma: d2.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
@@ -260,7 +260,7 @@ await khoTap().delete(`tap/${t.ma}`)
     kq('…tập bị chặn oan theo cách ước cũ: "Xét lại độ dài" đưa lên C1, giữ nguyên bản chữ, không gọi GPT', x.s === 200 && t2.trang_thai === 'cho_duyet' && t2.truyen.ket_luan === 'dat' && t2.truyen.qua_dai == null && t2.truyen.ban_chu === cu.truyen.ban_chu && goi === g2 && /Xét lại độ dài \(không tốn tiền\)/.test(t2.lich_su.at(-1)?.ghi_chu ?? ''), `${x.s} ${x.d.loi ?? ''}`)
     const x2 = await lenh({ lenh: 'xet_lai_do_dai', ma: t.ma })
     kq('…xét lại lần 2 (đã lên C1): từ chối, không sinh trùng lịch sử', x2.s === 400 && dem(await docTap(t.ma), /^Xét lại độ dài/) === 1)
-    await khoTap().delete(`tap/${t.ma}`)
+    await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
   }
 }
 
@@ -271,7 +271,7 @@ for (const [ten, tr, soGoi] of [['lần sau trượt chất lượng (TR-04) c�
   await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
   t = await docTap(d.d.tap.ma)
   kq(`Bản đạt chất lượng chỉ vướng độ dài được GIỮ khi ${ten}: trả bản đó, báo đúng lý do TR-06, không lên C1`, t.tram === 2 && t.trang_thai !== 'cho_duyet' && !t.truyen.dung && t.truyen.cham.every((x: any) => x.dat) && t.truyen.qua_dai != null && dem(t, /^Dừng \(TR-06\)/) === 1 && goi - g === soGoi, `${goi - g} dung=${t.truyen?.dung} ${t.lich_su.at(-1)?.ghi_chu}`)
-  await khoTap().delete(`tap/${t.ma}`)
+  await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
 }
 cheDo = {}; goiCham = 0
 
@@ -285,7 +285,7 @@ for (const [ten, tr, soGoi, nhan] of [['trượt TR-08 cả 2 lần', ['TR-08', 
   kq(`TR-08 ${ten}: đúng 2 lần kể + 2 lần chấm, lên C1 duyệt được${nhan ? ', kèm nhãn "mở đầu chưa nêu xung đột", giữ bản chỉ vướng mở đầu' : ', không nhãn'}`,
     t.trang_thai === 'cho_duyet' && t.truyen.ket_luan === 'dat' && goi - g === soGoi && (nhan ? !!t.truyen.mo_dau_chua_dat && t.truyen.cham.filter((x: any) => !x.dat).every((x: any) => x.ma === 'TR-08') : !t.truyen.mo_dau_chua_dat),
     JSON.stringify({ tt: t.trang_thai, kl: t.truyen?.ket_luan, goi: goi - g, nhan: t.truyen?.mo_dau_chua_dat, truot: t.truyen?.cham?.filter((x: any) => !x.dat).map((x: any) => x.ma) }))
-  await khoTap().delete(`tap/${t.ma}`)
+  await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
 }
 cheDo = {}; goiCham = 0
 
@@ -296,13 +296,13 @@ cheDo = {}; goiCham = 0
   await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
   t = await docTap(d.d.tap.ma)
   kq('Trượt TR-04 hai lần liền: dừng sau 2 lượt (4 lần gọi, không gọi lần 3), không lên C1, ghi rõ lý do', goi - g === 4 && t.trang_thai === 'dang_lam' && t.truyen.truot_lap === 'TR-04' && /hai lần liền/.test(t.lich_su.at(-1).ghi_chu), JSON.stringify({ goi: goi - g, tl: t.truyen?.truot_lap }))
-  await khoTap().delete(`tap/${t.ma}`)
+  await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
   cheDo = { chamTruot: ['TR-04', 'TR-05', null] }; goiCham = 0
   const g2 = goi, d2 = await lenh({ lenh: 'dat', phieu })
   await lenh({ lenh: 'chon_y', ma: d2.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
   t = await docTap(d2.d.tap.ma)
   kq('…trượt luật KHÁC nhau thì vẫn kể tiếp (lần 3 đạt, lên C1)', goi - g2 === 6 && t.trang_thai === 'cho_duyet' && !t.truyen.truot_lap)
-  await khoTap().delete(`tap/${t.ma}`)
+  await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
 }
 // 7h (14/12, rà soát 2.3): truyện bị cổng trọng tâm dừng → không chọn lại được khi trọng tâm chưa sửa (P-032 mất 0,072 USD vì chọn lại)
 {
@@ -313,13 +313,17 @@ cheDo = {}; goiCham = 0
   const g = goi, lai = await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' })
   t = await docTap(d.d.tap.ma)
   { const ln = await lenh({ lenh: 'chay_tram2', ma: d.d.tap.ma }); kq('…máy chủ cũng chặn lệnh chạy trạm 2 trực tiếp khi tập đang ở C0 / truyện đã bị chặn (không chỉ giao diện)', ln.s === 400 && goi === g, JSON.stringify(ln.d)) }
-  kq('Chọn lại truyện vừa bị dừng vì trọng tâm: từ chối, không gửi việc, không tốn tiền', ve.s === 200 && lai.s === 400 && /vừa bị dừng vì trọng tâm/.test(lai.d.loi ?? '') && goi === g && !t.viec, JSON.stringify({ ve: ve.s, lai: lai.s, loi: lai.d?.loi }))
-  await khoTap().delete(`tap/${t.ma}`)
+  { await khoTap().delete(`tap/${d.d.tap.ma}`) // xóa tập cũ (chỉ được một tập dở) — chặn vẫn phải còn
+    const d2 = await lenh({ lenh: 'dat', phieu }), k = await lenh({ lenh: 'chon_y', ma: d2.d.tap.ma, chon: iV, ghi_chu: '' })
+    kq('…xóa tập rồi đặt tập MỚI cũng không chọn lại được truyện đó (sổ chặn chung, không tốn tiền)', k.s === 400 && goi === g, JSON.stringify(k.d))
+    await khoTap().delete(`tap/${d2.d.tap.ma}`); await khoTap().delete('truyen_bi_chan') }
+  kq('Chọn lại truyện vừa bị dừng vì trọng tâm: từ chối, không gửi việc, không tốn tiền', ve.s === 200 && lai.s === 400 && /đã bị máy dừng/.test(lai.d.loi ?? '') && goi === g && !t.viec, JSON.stringify({ ve: ve.s, lai: lai.s, loi: lai.d?.loi }))
+  await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
 }
 cheDo = {}; goiCham = 0
 
 // 8. Lời bình trượt 3 lần: dừng chờ anh; chi phí cộng 1 lần
-await khoTap().delete(`tap/${t.ma}`)
+await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
 cheDo = { lbTruot: true }
 const d8 = await lenh({ lenh: 'dat', phieu })
 await lenh({ lenh: 'chon_y', ma: d8.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
@@ -328,7 +332,7 @@ t = await docTap(d8.d.tap.ma)
 kq('Lời bình trượt 3 lần: dừng ở trạm 3, chi phí 6 lần gọi cộng đúng 1 lần', t.tram === 3 && !t.phan_canh.dat && Math.abs(t.chi_phi.t3 - 6 * gia1) < 1e-9 && dem(t, /^Trạm 3 chưa đạt/) === 1, `${t.chi_phi.t3}`)
 
 // 9. GPT lỗi: việc lỗi áp 1 lần, gỡ mã việc, ghi lỗi; không tự chạy lại
-await khoTap().delete(`tap/${t.ma}`)
+await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
 cheDo = { gptLoi: true }
 const d9 = await lenh({ lenh: 'dat', phieu })
 await lenh({ lenh: 'chon_y', ma: d9.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec(); await apDonDap()
@@ -336,7 +340,7 @@ t = await docTap(d9.d.tap.ma)
 kq('GPT lỗi: ghi lỗi đúng 1 dòng, gỡ mã việc, không tự gửi lại', !t.viec && dem(t, /^Lỗi tram2/) === 1 && t.tram === 2)
 
 // 10. Trạm 4 đo thật quá 60 giây (đọc giọng trước): không vẽ ảnh, về trạm 3 chờ anh; gửi lại sau khi sửa không bị hỏi "vẽ lại toàn bộ"
-await khoTap().delete(`tap/${t.ma}`)
+await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /* mỗi ca thử độc lập: xóa sổ chặn chung */
 cheDo = {}
 const d10 = await lenh({ lenh: 'dat', phieu }); const m10 = d10.d.tap.ma
 await lenh({ lenh: 'chon_y', ma: m10, chon: iV, ghi_chu: '' }); await xongViec()

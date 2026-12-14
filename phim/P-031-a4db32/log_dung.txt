@@ -22,10 +22,10 @@ ffmpeg xong sau 0 s
 ffmpeg xong sau 0 s
 ffmpeg xong sau 0 s
 tong 59.6s, 7 cảnh, 16 câu
-GiveMotion index.html lần 1: mã 0 sau 76 s
-GiveMotion index_doc.html lần 1: mã 0 sau 51 s
-ffmpeg xong sau 11 s
-ffmpeg xong sau 1 s
+GiveMotion index.html lần 1: mã 0 sau 90 s
+GiveMotion index_doc.html lần 1: mã 0 sau 61 s
+ffmpeg xong sau 13 s
+ffmpeg xong sau 2 s
 vùng an toàn câu móc: đạt
 mép khung: không có
 xong /tmp/goc.mp4

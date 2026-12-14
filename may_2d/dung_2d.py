@@ -219,23 +219,24 @@ ins, fl = [], []
 for i, (ma, bd) in enumerate(cau):
     ins += ['-i', f'{OUT}/a/{ma}.wav']; fl.append(f'[{i}:a]adelay={int(bd * 1000)}:all=1[v{i}]')
 n = len(cau); ins += ['-i', OUT + '/hinh.mp4']
-# 14/12: nhạc nền thật có giấy phép (may_2d/nhac/danh_sach.json — Meta Sound Collection, anh Hải chọn). Một bản cho cả phim, lặp nếu ngắn hơn phim,
-# đặt ở mức nền (muc_nen_lufs), tự hạ thêm khi có giọng (sidechaincompress theo tiếng lời), vào 1 giây, ra 2,5 giây.
+# 14/12: nhạc nền thật có giấy phép (may_2d/nhac/danh_sach.json — Meta Sound Collection, anh Hải chọn). Một bản cho cả phim, lặp nếu ngắn hơn phim.
+# Mức nhạc KHÔNG ĐỔI suốt phim (anh Hải 14/12: bản đầu tự hạ nhạc khi có giọng rồi nâng lên khi ngắt lời → nhạc phập phồng, cạnh tranh giọng, khó chịu).
+# Vì vậy: chuẩn hóa giọng riêng trước (-14 LUFS như cũ), cộng nhạc ở một mức cố định (muc_nen_lufs, chỉnh tuyến tính theo độ to đo sẵn của từng bản),
+# sau khi cộng chỉ chặn đỉnh — KHÔNG loudnorm lần nữa (loudnorm động sẽ kéo nhạc to lên ở chỗ ngắt lời). Vào 1 giây, ra 2,5 giây.
 NS = json.load(open(os.path.join(DAY, 'nhac', 'danh_sach.json'), encoding='utf-8')); BAN = {b['ma']: b for b in NS['ban']}
 ma_nhac = K.get('nhac') or SPEC.get('nhac')
 if not ma_nhac:
     import re
     so_tap = re.match(r'P-(\d+)', os.path.basename(TAP)); ma_nhac = NS['ban'][int(so_tap.group(1)) % len(NS['ban'])]['ma'] if so_tap else NS['ban'][0]['ma']
 if ma_nhac != 'khong' and ma_nhac not in BAN: raise SystemExit(f'nhạc "{ma_nhac}" không có trong may_2d/nhac/danh_sach.json')
-giong = ''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={tong:.3f},atrim=0:{tong:.3f}'
+giong = ''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={tong:.3f},atrim=0:{tong:.3f},alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000'
 if ma_nhac == 'khong':
-    fl.append(giong + ',alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
+    fl.append(giong + '[out]')
 else:
     b = BAN[ma_nhac]; ins += ['-stream_loop', '-1', '-i', os.path.join(DAY, 'nhac', ma_nhac + '.m4a')]
-    fl.append(giong + ',asplit=2[gi][sc]')
-    fl.append(f"[{n + 1}:a]aresample=48000,atrim=0:{tong:.3f},asetpts=N/SR/TB,volume={NS['muc_nen_lufs'] - b['lufs']:.1f}dB,afade=t=in:d=1,afade=t=out:st={max(0, tong - 2.5):.3f}:d=2.5[nh]")
-    fl.append('[nh][sc]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[nd]')
-    fl.append('[gi][nd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
+    fl.append(giong + '[gi]')
+    fl.append(f"[{n + 1}:a]aresample=48000,atrim=0:{tong:.3f},asetpts=N/SR/TB,{NS['san_bang']},volume={NS['muc_nen_lufs'] - b['lufs']:.1f}dB,afade=t=in:d=1,afade=t=out:st={max(0, tong - 2.5):.3f}:d=2.5[nh]")
+    fl.append('[gi][nh]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:attack=5:release=200[out]')
 print('nhạc nền:', ma_nhac, flush=True)
 chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', f'{n}:v', '-map', '[out]',
      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{tong:.3f}', '-movflags', '+faststart', RA)

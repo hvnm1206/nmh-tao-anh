@@ -79,7 +79,7 @@ export const LUAT: Luat[] = [
   { ma: 'DU-02', tram: 6, ap: ['ma'], kiem: 'Máy dựng tự ghi mọi lần nhân vật chạm mép khung, báo ở C3', nguon: 'YC 25',
     noi_dung: 'Nhân vật không bị cắt mép khung ở bản ngang và bản dọc (trừ lúc cố ý đi vào/ra cảnh).' },
   { ma: 'DU-03', tram: 6, ap: ['ma'], kiem: 'Máy dựng', nguon: 'Anh Hải 11/12 (Q4); 14/12 anh chọn 5 bản Meta Sound Collection',
-    noi_dung: 'Nhạc nền CHỈ lấy từ các bản anh đã chọn có giấy phép (may_2d/nhac/danh_sach.json — Meta Sound Collection: chỉ đăng Facebook/Instagram); không soạn nhạc bằng mã. Nhạc ở mức nền, tự hạ khi có giọng — lời luôn nghe rõ hơn nhạc. Không còn màn chữ đứng yên: suốt lời bình, hình các cảnh của truyện chạy lại nhẹ phía sau.' },
+    noi_dung: 'Nhạc nền CHỈ lấy từ các bản anh đã chọn có giấy phép (may_2d/nhac/danh_sach.json — Meta Sound Collection: chỉ đăng Facebook/Instagram); không soạn nhạc bằng mã. Nhạc ở một mức nền CỐ ĐỊNH suốt phim, nhỏ hơn giọng rõ rệt; không tự hạ/nâng theo giọng (phập phồng, anh Hải chê 14/12). Không còn màn chữ đứng yên: suốt lời bình, hình các cảnh của truyện chạy lại nhẹ phía sau.' },
   { ma: 'DU-04', tram: 6, ap: ['ma'], kiem: 'Máy dựng bản dọc', nguon: 'Audit 11/12 (vùng an toàn Reels)',
     noi_dung: 'Bản dọc là bản chính (Reels): chữ nằm trong vùng an toàn Reels (không sát mép trên, không trong dải đáy bị giao diện che); không có bong bóng thoại lặp phụ đề; khung đầu là câu móc chữ to trên hình; máy xuất kèm ảnh bìa dọc.' },
   // ---------- Động cơ B · nghiên cứu hiện tượng (13/12, theo bản yêu cầu nâng cấp V2 của anh Hải). ap 'nghien' = lệnh cho máy nghiên cứu.

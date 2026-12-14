@@ -141,6 +141,7 @@ export default async (req: Request) => {
 
     if (body.loai !== 'tram2' || !body.phieu?.nhu_cau || !body.y_chon) throw new Error('Thiếu phiếu hoặc truyện đã chọn')
     if (!vangCua(body.y_chon.kho_id)) throw new Error('Truyện này đã bị bỏ khỏi danh sách vàng. Bấm "Chọn truyện khác".')
+    if (vangCua(body.y_chon.kho_id)?.an) throw new Error(`Truyện này đang tạm ẩn (${vangCua(body.y_chon.kho_id)!.an}). Bấm "Chọn truyện khác".`)
     if (body.y_chon.loai === 'sang_tac') throw new Error('Truyện sáng tác đã duyệt dùng nguyên văn, không kể lại bằng GPT.')
     let gopY = body.gop_y, banTruoc = body.ban_truoc
     let cuoi: Record<string, unknown> | null = null
@@ -173,7 +174,7 @@ export default async (req: Request) => {
         gonNhat = { ban: cuoi, giay: uoc.giay }
       } else if (gonNhat) { cuoi = { ...gonNhat.ban, lan, chi_phi_usd: chiPhi } } // lần này trượt chất lượng → vẫn trả bản đạt chất lượng ngắn nhất đã có
       const nayTruot = c.cham.filter((x) => !x.dat).map((x) => x.ma).sort().join(',')
-      if (nayTruot && nayTruot === truocTruot) { cuoi = { ...(moDau ? { ...moDau, ket_luan: 'dat' } : cuoi), lan, chi_phi_usd: chiPhi, ...(moDau || gonNhat ? {} : { truot_lap: nayTruot }) }; break } // có bản chỉ vướng độ dài (gonNhat) thì trả bản đó, lý do là độ dài
+      if (nayTruot && nayTruot === truocTruot) { cuoi = { ...(moDau ? { ...moDau, ket_luan: 'dat' } : cuoi), lan, chi_phi_usd: chiPhi, ...(moDau || gonNhat ? {} : { truot_lap: quaDai ? `${nayTruot} + quá dài` : nayTruot }) }; break } // có bản chỉ vướng độ dài (gonNhat) thì trả bản đó, lý do là độ dài
       truocTruot = nayTruot
       if (lan === SO_LAN) { if (moDau) cuoi = { ...moDau, ket_luan: 'dat', lan, chi_phi_usd: chiPhi }; break } // hết lượt: bản chỉ vướng mở đầu vẫn lên C1 kèm nhãn
       gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`),

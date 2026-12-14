@@ -154,4 +154,14 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   kq('TR-05 × TR-01: kết mỉa/kết mở của bản gốc giữ nguyên là đạt; PC-05 × TR-08: lời đầu chưa có xung đột thì câu móc hỏi sức căng đầu tiên, không bịa; PC-07: nhân vật của lời đầu, không đưa nhân vật chưa nhắc tới',
     /kết mỉa/.test(g('TR-05')) && /lời đầu chưa có xung đột/.test(g('PC-05')) && /LỜI ĐẦU TIÊN nói đến/.test(g('PC-07')) && /lời đầu tiên nói đến ghi ĐẦU TIÊN/.test(g('PC-08')))
 }
+{ // 14/12 giám sát lần 3
+  const L = (await import('../src/du_lieu/luat.ts')).LUAT, g = (m: string) => L.find((l) => l.ma === m)!.noi_dung
+  const AI = await import('../netlify/lib/ai.mts')
+  kq('TR-01 × TR-02: lược được lời dẫn/liệt kê… TRỪ chi tiết trọng tâm dựa vào; TR-07 không trừ điểm phần lược hợp lệ', /TRỪ chi tiết mà trọng tâm/.test(g('TR-01')) && /không bị trừ điểm/.test(g('TR-07')))
+  kq('PC-07: lệnh phân cảnh và lời báo lỗi cùng nói "nhân vật mà lời đầu tiên nói đến" (không còn "nhân vật chính")', !/có nhân vật chính/.test(AI.HUONG_DAN_PHAN_CANH) && /nhân vật mà lời đầu tiên nói đến/.test(AI.HUONG_DAN_PHAN_CANH))
+  const loi = [{ ma: 'l1', ai: 'soi', chu: 'a' }, { ma: 'l2', ai: 'cho', chu: 'b' }]
+  const pc = (dau: string) => ({ moc: 'Sói đói sao chưa vồ?', loi, canh: [{ kieu: 'nv', loi: ['l1', 'l2'], nen: 'b', mo_ta_anh: '', nv_trong_tranh: [], nv: [{ id: dau, bieu: 'thuong', dong: [{ luc: 'l1', kieu: 'gat_dau', tre: 0 }] }, { id: dau === 'soi' ? 'cho' : 'soi', bieu: 'thuong', dong: [] }], hieu_ung: [] }], nhan_vat: [{ id: 'soi' }, { id: 'cho' }], boi_canh: [], the: {} } as any)
+  const sai = (dau: string) => AI.kiemCauTruc(pc(dau), 'Sói và chó').some((x: string) => x.startsWith('PC-07/PC-08'))
+  kq('…mã: lời đầu là lời thoại của "soi" thì "soi" phải ghi đầu cảnh đầu (đặt "cho" lên đầu → chặn)', sai('cho') && !sai('soi'))
+}
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

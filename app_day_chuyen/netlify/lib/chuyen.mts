@@ -177,6 +177,7 @@ export async function chonY(ma: string, chon: number, ghiChu: string) {
   const t = await suaTap(ma, (t) => {
     if (t.tram !== 1 || t.trang_thai !== 'cho_duyet' || !t.y_truyen?.ds[chon]) return null
     const y = t.y_truyen.ds[chon]
+    if (vangCua(y.kho_id)?.an) throw new Error(`Truyện "${y.ten_tam}" đang tạm ẩn (${vangCua(y.kho_id)!.an}). Chọn truyện khác.`)
     { // 14/12 (rà soát 2.3; P-032 bị dừng 2 lần cùng một lý do, mất 0,072 USD): truyện đã bị cổng trọng tâm dừng thì không chọn lại khi trọng tâm chưa sửa
       const d = (t.bi_dung ?? []).find((x) => x.kho_id === y.kho_id)
       if (d && d.vi_sao === (vangCua(y.kho_id)?.vi_sao ?? '')) throw new Error(`Truyện "${y.ten_tam}" vừa bị dừng vì trọng tâm không thể hiện được bằng tình tiết của bản gốc; chọn lại sẽ dừng y như vậy và mất tiền. Chọn truyện khác.`)

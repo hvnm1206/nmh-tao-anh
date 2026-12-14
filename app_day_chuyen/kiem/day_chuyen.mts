@@ -312,6 +312,7 @@ cheDo = {}; goiCham = 0
   const ve = await lenh({ lenh: 've_c0', ma: d.d.tap.ma })
   const g = goi, lai = await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' })
   t = await docTap(d.d.tap.ma)
+  { const ln = await lenh({ lenh: 'chay_tram2', ma: d.d.tap.ma }); kq('…máy chủ cũng chặn lệnh chạy trạm 2 trực tiếp khi tập đang ở C0 / truyện đã bị chặn (không chỉ giao diện)', ln.s === 400 && goi === g, JSON.stringify(ln.d)) }
   kq('Chọn lại truyện vừa bị dừng vì trọng tâm: từ chối, không gửi việc, không tốn tiền', ve.s === 200 && lai.s === 400 && /vừa bị dừng vì trọng tâm/.test(lai.d.loi ?? '') && goi === g && !t.viec, JSON.stringify({ ve: ve.s, lai: lai.s, loi: lai.d?.loi }))
   await khoTap().delete(`tap/${t.ma}`)
 }

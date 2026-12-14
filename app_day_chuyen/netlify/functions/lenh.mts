@@ -36,6 +36,8 @@ export default async (req: Request) => {
         if (y?.kho_id && !vangCua(y.kho_id)) throw new Error('Truyện này đã bị bỏ khỏi danh sách vàng. Bấm "Chọn truyện khác".')
         if (tap.truyen?.dung && tap.truyen.kho_id === y?.kho_id) throw new Error('Truyện này đã bị cổng trọng tâm dừng; viết lại không chữa được. Bấm "Chọn truyện khác".')
         if (y?.loai === 'sang_tac') throw new Error('Truyện sáng tác đã duyệt dùng nguyên văn, không kể lại.')
+        if (y?.kho_id && vangCua(y.kho_id)?.an) throw new Error(`Truyện này đang tạm ẩn (${vangCua(y.kho_id)!.an}). Bấm "Chọn truyện khác".`)
+        if (tap.truyen?.truot_lap && tap.truyen.kho_id === y?.kho_id) throw new Error(`Truyện này vừa trượt đúng luật ${tap.truyen.truot_lap} hai lần liền — kể lại không chữa được. Bấm "Chọn truyện khác".`)
         await guiViec(ma, 'tram2', goc); tap = await docTap(ma); break
       }
       case 've_c0': tap = await veC0(ma); break

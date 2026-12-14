@@ -119,4 +119,12 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   }
 }
 
+{ // 14/12: lịch đăng (cách ≥ 24 giờ) và đọc giữ chân theo % phim — số thật P-029/P-030
+  const LD = await import('../src/du_lieu/lich_dang.ts')
+  const ds = [{ luc: '2026-12-13T14:35:38+0000' }, { luc: '2026-12-13T15:25:00+0000' }]
+  const g1 = LD.goiYDang(ds, Date.parse('2026-12-14T10:00:00Z'), 24), g2 = LD.goiYDang(ds, Date.parse('2026-12-14T16:00:00Z'), 24)
+  kq('Lịch đăng: tính từ bài GẦN NHẤT (P-030 22:25), chưa đủ 24 giờ thì báo giờ nên đăng; đủ thì báo đã cách đủ; không có bài thì không báo', g1?.du === false && g1.nenSau === Date.parse('2026-12-14T15:25:00Z') && Math.ceil(g1.conGio) === 6 && g2?.du === true && LD.goiYDang([], 0) === null)
+  const rg29: Record<string, number> = { '20': 0.3817, '36': 0.3105, '37': 0.2737 }
+  kq('Giữ chân theo % phim: 50% = điểm 20, 90% = điểm 36, nội suy giữa hai điểm, thiếu đường → không có số', Math.round(LD.giuPhan(rg29, 50)!) === 38 && Math.round(LD.giuPhan(rg29, 90)!) === 31 && Math.abs(LD.giuPhan(rg29, 91.25)! - 29.21) < 0.01 && LD.giuPhan(null, 50) === null)
+}
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

@@ -32,7 +32,7 @@ export async function ketNoi(maNgan: string, trangId?: string) {
   return { trang: t.name }
 }
 
-const CHI_SO = ['blue_reels_play_count', 'fb_reels_total_plays', 'post_impressions_unique', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_social_actions', 'post_video_retention_graph']
+const CHI_SO = ['blue_reels_play_count', 'fb_reels_total_plays', 'fb_reels_replay_count', 'post_impressions_unique', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_social_actions', 'post_video_retention_graph']
 
 // Đường giữ chân → % còn xem ở giây s. Meta trả các điểm chia đều thời lượng (khóa 0…n-1); quy ra giây theo độ dài phim.
 export function giuChan(rg: Record<string, number> | undefined, dai: number, s: number) {
@@ -82,7 +82,7 @@ export async function keo() {
     const kb = t?.phan_canh?.kich_ban as any
     ds.push({
       id: r.id, mo_ta: r.description ?? '', luc: r.created_time, dai, link: r.permalink_url,
-      luot_phat: cs.blue_reels_play_count ?? cs.fb_reels_total_plays ?? null, nguoi_xem: cs.post_impressions_unique ?? null,
+      luot_phat: cs.blue_reels_play_count ?? cs.fb_reels_total_plays ?? null, nguoi_xem: cs.post_impressions_unique ?? null, phat_lai: cs.fb_reels_replay_count ?? null,
       xem_tb_giay: cs.post_video_avg_time_watched != null ? cs.post_video_avg_time_watched / 1000 : null,
       giu_3: giuChan(cs.post_video_retention_graph, dai, 3), giu_6: giuChan(cs.post_video_retention_graph, dai, 6),
       thich: tuongTac?.likes?.summary?.total_count ?? null, binh_luan: tuongTac?.comments?.summary?.total_count ?? null,

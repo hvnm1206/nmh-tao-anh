@@ -4,6 +4,7 @@ import { Nhan, NutPhu, Trong, the } from './chung'
 import { chamTruyen, useKho, uocTram45, uocCaPhim, GIA_ANH, TRAN_USD, vietLaiLoiBinh, type KetQuaPhanCanh } from './kho'
 import { GIAY_TOI_DA, GIAY_UOC_TOI_DA, giayHien, uocTuTruyen, chiVuongDoDai } from './du_lieu/thoi_luong'
 import SO from './du_lieu/so_lieu.json' with { type: 'json' }
+import { goiYDang } from './du_lieu/lich_dang'
 const TUONG_PHAN = SO.hinh.tuong_phan_toi_thieu
 import type { Tap as TapT } from './du_lieu/mau'
 
@@ -336,6 +337,9 @@ function VietLaiLoiBinh({ ma }: { ma: string }) {
 function LoiDang({ tap }: { tap: TapT }) {
   const [da, setDa] = useState(false)
   const chu = soanLoiDang(tap)
+  const [fb, setFb] = useState<{ luc?: string; ds: { luc: string }[] } | null>(null)
+  useEffect(() => { void fetch('/api/fb', { cache: 'no-store' }).then((r) => r.json()).then((d) => setFb(d?.so_lieu ?? null)).catch(() => setFb(null)) }, [])
+  const gy = fb ? goiYDang(fb.ds, Date.now()) : null, gioVN = (t: number) => new Date(t).toLocaleString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
   return (
     <div className="border-t border-[var(--vien)] pt-2">
       <div className="mb-1 flex items-center justify-between"><b>Lời đăng Facebook (soạn sẵn)</b>
@@ -343,6 +347,10 @@ function LoiDang({ tap }: { tap: TapT }) {
       </div>
       <textarea readOnly value={chu} rows={9} className="w-full rounded border border-[var(--vien)] bg-white/70 p-2 text-[13px] leading-5" />
       <div className="text-xs text-stone-500">Đăng <b>bản dọc</b> làm Reels, dán lời này vào phần mô tả.</div>
+      {gy && <div className={`mt-1 rounded-lg p-2 text-xs ${gy.du ? 'bg-green-50 text-green-800' : 'bg-amber-50 text-amber-900'}`}>
+        Bài Reels gần nhất của trang: <b>{gioVN(gy.ganNhat)}</b>. {gy.du ? 'Đã cách đủ' : <>Nên đăng từ <b>{gioVN(gy.nenSau)}</b> (còn khoảng {Math.ceil(gy.conGio)} giờ) — mỗi bài cách bài trước</>} {SO.dang_fb.cach_toi_thieu_gio} giờ để các bài không tranh lượt phân phối (đang thử, xem trang Số liệu FB).
+        {fb?.luc && <span className="text-stone-500"> Theo số liệu kéo lúc {gioVN(Date.parse(fb.luc))}; bài vừa đăng sau đó chưa tính.</span>}
+      </div>}
     </div>
   )
 }

@@ -1,5 +1,9 @@
 {
   "_": "NGUỒN SỐ LIỆU DUY NHẤT của dây chuyền (11/12/2026). App, máy chủ, máy dựng (may_2d) và bộ kiểm đều đọc tệp này. Đổi con số nào thì đổi ở đây, không viết số ở nơi khác.",
+  "dang_fb": {
+    "cach_toi_thieu_gio": 24,
+    "_cach": "14/12 (phân tích 24 bài): P-030 đăng 50 phút sau P-029 — giữ chân tốt nhất (33% còn xem ở 90% phim) mà chỉ 20 lượt phát; nghi các bài đăng sát nhau tranh lượt phân phối. Thử: mỗi bài cách bài trước ≥ 24 giờ, rồi đối chiếu lại số liệu."
+  },
   "phim": {
     "du_phong_giay": 3.5,
     "_du_phong_giay": "13/12: cổng trạm 2 ước theo đoạn văn; ước theo cảnh thật ở trạm 3 lệch −2,8 đến +3,3 giây (đo 9 phim P-020…P-028). 14/12 (P-031): dự phòng KHÔNG còn là tường chặn ở trạm 2 — chỉ gắn nhãn sát trần; chặn theo ước không dự phòng. Trạm 3 tính lại ngân sách lời bình theo cảnh thật; trạm 4 đo giọng thật, quá trần thì không vẽ ảnh.",

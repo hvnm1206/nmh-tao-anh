@@ -2,8 +2,9 @@
 // So từng phim: còn xem ở giây 3 và giây 6 (đường giữ chân), câu móc, kiểu cảnh mở đầu — để học cái gì làm phim được Facebook đẩy.
 import { useEffect, useState } from 'react'
 import { NutChinh, NutPhu, TieuDe, the } from './chung'
+import { giuPhan } from './du_lieu/lich_dang'
 
-type Dong = { id: string; mo_ta: string; luc: string; dai: number; link?: string; luot_phat: number | null; nguoi_xem: number | null; xem_tb_giay: number | null; giu_3: number | null; giu_6: number | null; thich: number | null; binh_luan: number | null; theo_doi_moi: number | null; loi_chi_so: Record<string, string>; tap: { ma: string; ten?: string; moc: string | null; canh_dau: string | null } | null }
+type Dong = { giu_chan?: Record<string, number> | null; phat_lai?: number | null; id: string; mo_ta: string; luc: string; dai: number; link?: string; luot_phat: number | null; nguoi_xem: number | null; xem_tb_giay: number | null; giu_3: number | null; giu_6: number | null; thich: number | null; binh_luan: number | null; theo_doi_moi: number | null; loi_chi_so: Record<string, string>; tap: { ma: string; ten?: string; moc: string | null; canh_dau: string | null } | null }
 type Du = { ket_noi: { trang: string; luc: string } | null; so_lieu: { luc: string; trang: string; ds: Dong[] } | null }
 const so = (x: number | null, d = 0) => (x == null ? '—' : x.toLocaleString('vi-VN', { maximumFractionDigits: d }))
 
@@ -38,13 +39,13 @@ export default function SoLieu() {
       {ds.length > 0 && (
         <div className={the('overflow-x-auto p-0')}>
           <table className="w-full text-xs">
-            <thead className="bg-stone-100 text-left"><tr>{['Phim', 'Đăng', 'Lượt phát', 'Giữ chân giây 6 (theo lượt phát)', 'Xem TB', 'Thích', 'Bình luận', 'Theo dõi mới', 'Câu móc', 'Cảnh đầu'].map((h) => <th key={h} className="px-2 py-2">{h}</th>)}</tr></thead>
+            <thead className="bg-stone-100 text-left"><tr>{['Phim', 'Đăng', 'Lượt phát', 'Phát lại', 'Giữ chân giây 6 (theo lượt phát)', 'Còn xem ở 50% phim', 'Còn xem ở 90% phim', 'Xem TB', 'Thích', 'Bình luận', 'Theo dõi mới', 'Câu móc', 'Cảnh đầu'].map((h) => <th key={h} className="px-2 py-2">{h}</th>)}</tr></thead>
             <tbody>{ds.map((d) => (
               <tr key={d.id} className="border-t border-[var(--vien)] align-top">
                 <td className="px-2 py-2">{d.tap ? <a className="text-[var(--nau)] underline" href={`#/tap/${d.tap.ma}/6`}>{d.tap.ma} {d.tap.ten}</a> : <span className="text-stone-500">{d.mo_ta.slice(0, 40) || '(không khớp phim)'}</span>}{d.link && <> · <a className="underline" href={d.link} target="_blank" rel="noreferrer">FB</a></>}</td>
-                <td className="px-2 py-2">{new Date(d.luc).toLocaleDateString('vi-VN')}</td>
-                <td className="px-2 py-2">{so(d.luot_phat)}</td>
-                <td className="px-2 py-2 font-semibold">{d.giu_6 == null ? '—' : so(d.giu_6, 1) + '%'}</td>
+                <td className="px-2 py-2">{new Date(d.luc).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</td>
+                <td className="px-2 py-2">{so(d.luot_phat)}</td><td className="px-2 py-2">{so(d.phat_lai ?? null)}</td>
+                <td className="px-2 py-2 font-semibold">{d.giu_6 == null ? '—' : so(d.giu_6, 1) + '%'}</td>{[50, 90].map((p) => { const v = giuPhan(d.giu_chan, p); return <td key={p} className="px-2 py-2">{v == null ? '—' : so(v, 0) + '%'}</td> })}
                 <td className="px-2 py-2">{d.xem_tb_giay == null ? '—' : so(d.xem_tb_giay, 1) + ' giây'}</td>
                 <td className="px-2 py-2">{so(d.thich)}</td><td className="px-2 py-2">{so(d.binh_luan)}</td><td className="px-2 py-2">{so(d.theo_doi_moi)}</td>
                 <td className="px-2 py-2">{d.tap?.moc ?? '—'}</td><td className="px-2 py-2">{d.tap?.canh_dau === 'nv' ? 'nhân vật' : d.tap?.canh_dau === 'tranh' ? 'tranh' : '—'}</td>

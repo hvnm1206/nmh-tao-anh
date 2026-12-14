@@ -329,7 +329,7 @@ kq('…sau khi sửa, gửi vẽ lại không bị hỏi "vẽ lại toàn bộ"
   const r = await goiFb({ lenh: 'ket_noi', ma_ngan: 'MA_NGAN_'.padEnd(30, 'x') }), d = await r.json()
   const g = await (await fb(new Request('http://x/api/fb'))).json(), dong = g.so_lieu?.ds?.[0]
   kq('…kết nối đổi mã ngắn → mã trang, kéo ngay; GET không trả mã trang', r.status === 200 && d.trang === 'Ngụ ngôn Quản trị' && g.ket_noi?.trang === 'Ngụ ngôn Quản trị' && !JSON.stringify(g).includes('MA_TRANG') && !JSON.stringify(g).includes('MA_DAI'), JSON.stringify(d))
-  kq('…số liệu reel: lượt phát, xem TB, thích, bình luận; chỉ số Meta không có thì ghi lỗi riêng, không làm hỏng cả lần kéo', dong?.luot_phat === 16697 && dong.xem_tb_giay === 12 && dong.thich === 139 && dong.binh_luan === 0 && Object.keys(dong.loi_chi_so).length === 5, JSON.stringify(dong?.loi_chi_so))
+  kq('…số liệu reel: lượt phát, xem TB, thích, bình luận; chỉ số Meta không có thì ghi lỗi riêng, không làm hỏng cả lần kéo', dong?.luot_phat === 16697 && dong.xem_tb_giay === 12 && dong.thich === 139 && dong.binh_luan === 0 && Object.keys(dong.loi_chi_so).length === 6 && dong.phat_lai === null, JSON.stringify(dong?.loi_chi_so))
   kq('…khớp đúng phim trong app theo thời lượng (lệch ≤ 0,6 giây), kèm câu móc và cảnh đầu', dong?.tap?.ma === ma && dong.tap.canh_dau === 'nv' && /chiu chiu/.test(dong.tap.moc))
   const g3 = F.giuChan(Object.fromEntries(Array.from({ length: 41 }, (_, i) => [String(i), 1 - i * 0.02])), 60, 3), g6 = F.giuChan({ '0': 1, '1': 0.5 }, 10, 5)
   kq('…đường giữ chân quy ra % còn xem ở giây s (nội suy theo thời lượng)', Math.abs((dong?.giu_3 ?? 0) - (100 - 3 / 59.6 * 40 * 2)) < 0.01 && Math.abs(g3! - 96) < 1e-9 && Math.abs(g6! - 75) < 1e-9, `${dong?.giu_3} ${g3} ${g6}`)

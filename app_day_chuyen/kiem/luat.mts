@@ -106,6 +106,17 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
     }
     kq('…mô phỏng: mép vùng cho phép của tranh luôn nằm trong phần Facebook giữ lại, ở mọi độ phóng và rung', !sai, sai)
   }
+  { // 14/12 (anh Hải: bản dọc cắt hết cảnh quan): nền cảnh nv ở bản dọc phủ theo khung cắt, lệnh vẽ nền giữ đồ vật trong dải giữa TÍNH được
+    const r = KDc.nenDoc(), nd = KDc.vungNenDoc()
+    // mô phỏng: máy quay bản dọc (tâm 960, cy 560, phóng 1 → Z_DOC, rung ±8) không bao giờ để lộ mép nền trong khung cắt 512–1408 × cat_y–1080
+    let ho = ''
+    for (const z of [1, KDc.Z_DOC]) for (const dx of [-8, 8]) for (const dy of [-8, 8]) {
+      const wx0 = 960 + (512 - 960) / z + dx, wx1 = 960 + (1408 - 960) / z + dx, wy0 = 560 + (SO.ban_doc.cat_y - 540) / z + dy, wy1 = 560 + (1080 - 540) / z + dy
+      if (wx0 < r.x || wx1 > r.x + r.w || wy0 < r.y || wy1 > r.y + r.h) ho = JSON.stringify({ z, dx, dy })
+    }
+    kq('Bản dọc: nền cảnh nv phủ khung cắt nới nen_le (trang.html + dung_2d.py một nguồn so_lieu), máy đẩy/rung không lộ mép nền', /D\.doc && D\.nen_doc/.test(tr) && /'nen_doc':.*BD\['nen_le'\]/.test(py) && !ho, ho)
+    kq(`…lệnh vẽ nền + luật phân cảnh mục 5 giữ đồ vật truyện cần trong ${nd.ngang}% giữa (tính từ khung, không áng chừng)`, /\$\{cauVungNen\(\)\}/.test(ai) && /\$\{vungNenDoc\(\)\.ngang\}% bề ngang ở giữa/.test(ai) && nd.ngang > 40 && nd.ngang < 60)
+  }
 }
 
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

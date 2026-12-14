@@ -212,7 +212,10 @@ function veCanh(c, t, a) {
     phu(I[c.anh], z, cl(lp(m[2], m[3], e) + .05 * Math.sin(s * .6), -1, 1), cl(lp(m[4], m[5], e) + .06 * Math.sin(s * .45 + 1) - .12 * reo, -1, 1)); }
   else {
     const M = mayNV(c, t); ctx.translate(960, 540); ctx.scale(M.z, M.z); ctx.translate(-M.cx, -M.cy); c._M = M;
-    phu(I[c.nen], 1.2, 0, 0);
+    if (D.doc && D.nen_doc) { // 14/12 (anh Hải: bản dọc cắt hết cảnh quan): nền chỉ phủ khung cắt dọc nới nen_le, không phủ cả sân khấu phóng 1,2 — thấy 59% bề ngang nền thay vì 39% (src/du_lieu/khung_doc.ts)
+      const img = I[c.nen], r = D.nen_doc, k = Math.max(r.w / img.width, r.h / img.height), w = img.width * k, h = img.height * k;
+      ctx.drawImage(img, r.x + (r.w - w) / 2, r.y + (r.h - h) / 2, w, h);
+    } else phu(I[c.nen], 1.2, 0, 0);
     const dd = doc(c);
     for (const n of [...c.nv].sort((a, b) => dd ? (dd.sau[b.id] - dd.sau[a.id]) || a.h - b.h : a.h - b.h)) {
       const [ten, goc] = anhNV(c, n, t), b = B[goc], k = Math.min(n.h / b.h, 1000 / b.w) * (dd ? dd.sc[n.id] : 1), img = I[ten], NX = dd ? dd.x[n.id] : n.x, NY = dd ? dd.y[n.id] : 0; // dáng nằm/ngang: giới hạn bề ngang

@@ -56,6 +56,7 @@
   },
   "hinh": {
     "kho_tranh": "1024x1024",
+    "kho_nen": "1536x1024",
     "_kho_tranh": "Khổ cảnh tranh (12/12: vuông, dọc là chính — Reels). Cảnh nv giữ nền 1536x1024.",
     "tuong_phan_toi_thieu": 3.0,
     "_tuong_phan": "Tỷ lệ độ sáng (L1+0,05)/(L2+0,05) giữa nhân vật và nền (cách đo WCAG). Đo 11/12 (vùng giữa–dưới của nền, nơi nhân vật đứng): P-024 dê già 1,1 (anh chê tối trên Facebook); THU-HK-HXB 3,4–4,8 đạt; P-025 có Klimých 2,4 và Foka 2,3 dưới ngưỡng."
@@ -69,6 +70,8 @@
     "cat_cao": 900,
     "hinh_y": -60,
     "cat_rong": 896,
+    "nen_le": 60,
+    "_nen_le": "14/12 (anh Hải: bản dọc cắt mất cảnh quan): ở bản dọc, nền cảnh nv chỉ phủ khung cắt dọc (dải 512–1408, từ cat_y) nới thêm nen_le điểm mỗi phía cho máy đẩy/rung — không phủ cả sân khấu 1920 rồi phóng 1,2 như bản ngang. Thấy 59% bề ngang nền thay vì 39%.",
     "tranh_phong": 1.05,
     "_tranh_phong": "14/12: bản dọc, tranh vuông chỉ đẩy máy nhẹ tới 1,05 lần (thêm 1,2% khi rung), KHÔNG lia ngang/dọc — để vùng tranh thấy được trên Facebook là số TÍNH ĐƯỢC chính xác (src/du_lieu/khung_doc.ts), không ước chừng. cat_rong: bề ngang khung cắt dọc trên sân khấu 1920 (dải 512–1408).",
     "chu_cach_le": 16,

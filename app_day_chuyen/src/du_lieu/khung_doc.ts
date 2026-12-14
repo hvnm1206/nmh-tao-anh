@@ -25,3 +25,19 @@ export function cauVungTranh() {
   const v = vungTranhDoc()
   return `every character and the main subject sit ENTIRELY inside the central ${v.ngang}% of the width: leave at least ${v.le}% of the width as plain background on the LEFT and ${v.le}% on the RIGHT, at least ${v.tren}% of the height empty at the TOP and ${v.duoi}% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible`
 }
+
+// Nền cảnh nv (khổ so_lieu.hinh.kho_nen) ở bản dọc: trang.html phủ nền kín khung nen_doc() = khung cắt nới nen_le mỗi phía.
+// Phần bề ngang nền thấy được trên Facebook = dải giữa (cat_rong − 2·lề an toàn) / bề ngang nền đã phủ, chia cho phóng tối đa của máy (1,035).
+export const Z_DOC = 1.035 // trang.html Z_DOC
+export function nenDoc() {
+  const L = BD.nen_le
+  return { x: (1920 - BD.cat_rong) / 2 - L, y: BD.cat_y - L, w: BD.cat_rong + 2 * L, h: 1080 - BD.cat_y + 2 * L }
+}
+export function vungNenDoc() {
+  const [nw, nh] = SO.hinh.kho_nen.split('x').map(Number), r = nenDoc(), k = Math.max(r.w / nw, r.h / nh)
+  const thay = (BD.cat_rong - 2 * BD.an_toan.le * BD.cat_rong / BD.rong) / Z_DOC
+  return { ngang: Math.floor((thay / (nw * k)) * 100 + 1e-9) } // làm tròn XUỐNG: dải giữa không bao giờ rộng hơn thật
+}
+export function cauVungNen() {
+  return `every prop and landmark the story needs sits inside the CENTRAL ${vungNenDoc().ngang}% of the width (the left and right parts are cut off in the vertical phone version); outside that band only sky, ground and plain scenery`
+}

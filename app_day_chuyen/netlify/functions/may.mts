@@ -161,7 +161,8 @@ export default async (req: Request) => {
       const ketLuan = quaDai && c.ket_luan === 'dat' ? 'truot' : c.ket_luan
       cuoi = { ...v.truyen, dung: c.dung, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: ketLuan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh,
         qua_dai: quaDai ? giayHien(uoc.giay) : undefined, sat_tran: uoc.sat_tran || undefined }
-      if (ketLuan === 'dat' || c.dung) break // trọng tâm trượt: viết lại truyện sưu tầm không chữa được
+      if (ketLuan === 'dat') break
+      if (c.dung) { if (gonNhat) cuoi = { ...gonNhat.ban, lan, chi_phi_usd: chiPhi }; break } // trọng tâm trượt: viết lại không chữa được; đã có bản đạt chất lượng (chỉ vướng độ dài) thì trả bản đó, không bỏ
       if (chiVuongDoDai(cuoi as never)) {
         if (gonNhat && uoc.giay >= gonNhat.giay) { cuoi = { ...gonNhat.ban, lan, chi_phi_usd: chiPhi, khong_gon_duoc: true }; break } // không gọn hơn → dừng, giữ bản ngắn nhất
         gonNhat = { ban: cuoi, giay: uoc.giay }

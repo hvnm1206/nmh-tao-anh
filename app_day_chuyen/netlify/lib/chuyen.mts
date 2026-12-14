@@ -181,9 +181,9 @@ export async function chonY(ma: string, chon: number, ghiChu: string) {
       const ban = v.tom_tat.trim(), so = ban.split(/\s+/).length, uoc = uocTuTruyen(ban)
       if (uoc.giay > GIAY_UOC_TOI_DA) throw new Error(`Truyện sáng tác "${v.ten}" dùng nguyên văn, ước phim ${giayHien(uoc.giay)} giây > ${GIAY_UOC_TOI_DA} giây (TR-06). Chọn truyện khác.`)
       x.truyen = { ten: v.ten, chu_de: timKhaiNiem(t.phieu.khai_niem)?.ten ?? '', co_che: v.vi_sao, nguon: 'Truyện: sáng tác của NMH (anh Hải đã duyệt)', vai: v.vai, ban_chu: ban, ly_do_hop_chu_de: v.vi_sao,
-        cham: [], ket_luan: 'dat', nhan_xet: 'Truyện sáng tác anh đã duyệt ở dây chuyền sáng tác: giữ nguyên văn, không viết lại, không chấm lại.', so_chu: so, lan: 0, chi_phi_usd: 0, luc: bayGio(), mo_hinh: 'nguyen_van', kho_id: v.id, khai_niem: t.phieu.khai_niem, uoc_giay: giayHien(uoc.giay) } as any
+        cham: [], ket_luan: 'dat', nhan_xet: 'Truyện sáng tác anh đã duyệt ở dây chuyền sáng tác: giữ nguyên văn, không viết lại, không chấm lại.', so_chu: so, lan: 0, chi_phi_usd: 0, luc: bayGio(), mo_hinh: 'nguyen_van', kho_id: v.id, khai_niem: t.phieu.khai_niem, uoc_giay: giayHien(uoc.giay), sat_tran: uoc.sat_tran || undefined } as any
       x.ten = v.ten; x.trang_thai = 'cho_duyet'
-      x.lich_su = [...x.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 2, den: 2, ghi_chu: `Trạm 2: truyện sáng tác đã duyệt, dùng nguyên văn (${so} chữ, ước phim ~${giayHien(uoc.giay)} giây). Chờ C1.` }]
+      x.lich_su = [...x.lich_su, { luc: bayGio(), hanh_dong: 'tram_xong', tu: 2, den: 2, ghi_chu: `Trạm 2: truyện sáng tác đã duyệt, dùng nguyên văn (${so} chữ, ước phim ~${giayHien(uoc.giay)} giây${uoc.sat_tran ? ', SÁT TRẦN: trạm 3 tính lại theo cảnh thật, trạm 4 đo giọng thật trước khi vẽ ảnh' : ''}). Chờ C1.` }]
     }
     return x
   })

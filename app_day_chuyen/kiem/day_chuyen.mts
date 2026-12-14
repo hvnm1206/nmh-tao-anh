@@ -23,14 +23,14 @@ const V = DANH_SACH_VANG.find((v) => v.loai !== 'sang_tac' && heMe(v.kn) && timK
 const KN = timKhaiNiem(V.kn)!, HM = heMe(V.kn)!
 
 // ---------- GPT giả ----------
-let goi = 0, soLb = 0, cheDo: { truyenDai?: boolean; daiCoSua?: boolean; lbTruot?: boolean; gptLoi?: boolean; truyenChu?: number; lbDayNganSach?: boolean; motCauMotCanh?: boolean; doanHaiCau?: boolean } = {}
+let goi = 0, soLb = 0, goiCham = 0, cheDo: { truyenDai?: boolean; daiCoSua?: boolean; lbTruot?: boolean; gptLoi?: boolean; truyenChu?: number; lbDayNganSach?: boolean; motCauMotCanh?: boolean; doanHaiCau?: boolean; chamTruot?: (string | null)[] } = {}
 const chu = (n: number) => Array.from({ length: n }, (_, i) => `chữ${i}`).join(' ')
 const cau = (n: number, m = 9) => Array.from({ length: Math.ceil(n / m) }, (_, i) => `${chu(m)} câu${i}.`).join(' ')
 // Truyện chia đoạn đúng như phân cảnh giả (2 câu một cảnh) — ước theo đoạn ở trạm 2 khớp cảnh thật ở trạm 3 (truyện thật: mỗi đoạn ≈ một cảnh)
 const cauDoan = (n: number) => { const cs = cau(n).split(/(?<=\.)\s+/); return Array.from({ length: Math.ceil(cs.length / 2) }, (_, i) => cs.slice(2 * i, 2 * i + 2).join(' ')).join('\n\n') }
 function traGpt(ten: string, b: any): object {
   if (ten === 'truyen') return { ten: V.ten, chu_de: 'c', co_che: 'cơ chế', nguon: V.nguon, vai: V.vai, ban_chu: cheDo.truyenChu ? (cheDo.doanHaiCau ? cauDoan(cheDo.truyenChu) : cau(cheDo.truyenChu)) : cau(cheDo.truyenDai || (cheDo.daiCoSua && !JSON.stringify(b).includes('TR-06 trượt')) ? 300 : 90), ly_do_hop_chu_de: 'l' }
-  if (ten === 'cham_truyen') return { cham: Object.fromEntries(luatTR('cham').map((l) => [l.ma, { dat: true, bang_chung: 'b', ly_do: 'l' }])), diem_hay: 8, nhan_xet_hay: 'n', nhan_xet: 'n' }
+  if (ten === 'cham_truyen') { const tr = cheDo.chamTruot?.[goiCham++] ?? null; return { cham: Object.fromEntries(luatTR('cham').map((l) => [l.ma, { dat: l.ma !== tr, bang_chung: 'b', ly_do: 'l' }])), diem_hay: 8, nhan_xet_hay: 'n', nhan_xet: 'n' } } // chamTruot[k]: luật trượt ở lần chấm thứ k
   if (ten === 'loi_binh') {
     soLb++
     const dau = `Quy luật chung của truyện. ${KN.ten} là một phần của ${HM.he}.`, ns = Number(String(b.messages[1].content).match(/tổng tối đa (\d+) chữ/)?.[1] ?? 0)
@@ -244,6 +244,17 @@ await khoTap().delete(`tap/${t.ma}`)
     await khoTap().delete(`tap/${t.ma}`)
   }
 }
+
+// 7e (giám sát G-20261214-01): đã có bản ĐẠT chất lượng chỉ vướng độ dài thì không bao giờ bị bản sau tệ hơn thay thế
+for (const [ten, tr, soGoi] of [['lần sau trượt chất lượng (TR-04) cả 2 lần', [null, 'TR-04', 'TR-04'], 6], ['lần sau bị cổng trọng tâm dừng (TR-02)', [null, 'TR-02'], 4]] as const) {
+  cheDo = { truyenDai: true, chamTruot: [...tr] }; goiCham = 0
+  const g = goi, d = await lenh({ lenh: 'dat', phieu })
+  await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+  t = await docTap(d.d.tap.ma)
+  kq(`Bản đạt chất lượng chỉ vướng độ dài được GIỮ khi ${ten}: trả bản đó, báo đúng lý do TR-06, không lên C1`, t.tram === 2 && t.trang_thai !== 'cho_duyet' && !t.truyen.dung && t.truyen.cham.every((x: any) => x.dat) && t.truyen.qua_dai != null && dem(t, /^Dừng \(TR-06\)/) === 1 && goi - g === soGoi, `${goi - g} dung=${t.truyen?.dung} ${t.lich_su.at(-1)?.ghi_chu}`)
+  await khoTap().delete(`tap/${t.ma}`)
+}
+cheDo = {}; goiCham = 0
 
 // 8. Lời bình trượt 3 lần: dừng chờ anh; chi phí cộng 1 lần
 await khoTap().delete(`tap/${t.ma}`)

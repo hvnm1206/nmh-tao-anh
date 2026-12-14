@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ANH_HO, GIONG, KICH_BAN_HO, TEN_AI, THE_TRI_THUC, THONG_SO_PHIM_HO, TRAM, TRUYEN_VO, anh, tieng, type Tap } from './du_lieu/mau'
 import { Nhan, NutPhu, Trong, the } from './chung'
 import { chamTruyen, useKho, uocTram45, uocCaPhim, GIA_ANH, TRAN_USD, vietLaiLoiBinh, type KetQuaPhanCanh } from './kho'
-import { GIAY_TOI_DA, GIAY_UOC_TOI_DA } from './du_lieu/thoi_luong'
+import { GIAY_TOI_DA, GIAY_UOC_TOI_DA, giayHien, uocTuTruyen, chiVuongDoDai } from './du_lieu/thoi_luong'
 import SO from './du_lieu/so_lieu.json' with { type: 'json' }
 const TUONG_PHAN = SO.hinh.tuong_phan_toi_thieu
 import type { Tap as TapT } from './du_lieu/mau'
@@ -149,7 +149,12 @@ function TruyenMayXem({ t }: { t: TruyenMay }) {
         <h3 className="mb-3 text-xl font-bold">{t.ten}</h3>
         <div className="space-y-3 whitespace-pre-line font-serif text-[15px] leading-7">{t.ban_chu.split(/\n\s*\n/).map((d, i) => <p key={i}>{d}</p>)}</div>
         <p className="mt-3 text-xs text-stone-500">{t.so_chu} chữ · {t.lan ? `kể lần ${t.lan}` : 'nguyên văn truyện sáng tác đã duyệt'} · {t.mo_hinh} · chi phí trạm 2: {t.chi_phi_usd.toFixed(3)} USD</p>
-        {t.uoc_giay != null && <p className={`mt-1 text-xs ${t.uoc_giay > GIAY_UOC_TOI_DA ? 'font-semibold text-red-700' : 'text-stone-600'}`}>Ước phim (truyện + lời bình ngắn nhất): ~{t.uoc_giay} giây {t.uoc_giay > GIAY_UOC_TOI_DA ? `— quá ${GIAY_UOC_TOI_DA} giây nên C1 không duyệt được. Máy không cắt truyện: chọn truyện khác (không tốn tiền), hoặc "Kể gọn lại (giữ đủ tình tiết)" — tối đa 3 lần, khoảng 0,10 USD, kể gọn không ngắn hơn thì máy dừng ngay.` : t.sat_tran ? `— SÁT TRẦN ${GIAY_TOI_DA} giây (ước sớm lệch ±3 giây). Trạm 3 tính lại theo cảnh thật và co lời bình; trạm 4 đọc giọng, đo thật, quá trần thì KHÔNG vẽ ảnh.` : `(trần ${GIAY_TOI_DA} giây; lời bình sẽ co theo chỗ còn lại).`}</p>}
+        {t.uoc_giay != null && (() => { // 14/12: hiện theo cách ước HIỆN HÀNH (tập cũ lưu số theo cách ước cũ) và đúng nút đang có
+          const u = uocTuTruyen(t.ban_chu), g = giayHien(u.giay), qua = u.giay > GIAY_UOC_TOI_DA, chiDai = chiVuongDoDai(t)
+          return <p className={`mt-1 text-xs ${qua ? 'font-semibold text-red-700' : u.sat_tran ? 'font-semibold text-amber-800' : 'text-stone-600'}`}>Ước phim (truyện + lời bình ngắn nhất): ~{g} giây {qua
+            ? (chiDai ? `— quá ${GIAY_UOC_TOI_DA} giây. Truyện đạt chất lượng nhưng không gọn hơn được mà giữ đủ tình tiết; máy không cắt truyện, không kể lại. Bấm "Chọn truyện khác" (không tốn tiền).` : `— quá ${GIAY_UOC_TOI_DA} giây nên C1 không duyệt được. Máy không cắt truyện: chọn truyện khác (không tốn tiền), hoặc "Kể gọn lại (giữ đủ tình tiết)" — tối đa 3 lần, khoảng 0,10 USD, kể gọn không ngắn hơn thì máy dừng ngay.`)
+            : chiDai ? `— vừa trần theo cách ước hiện hành (trước đây bị chặn oan vì cộng dự phòng). Bấm "Xét lại độ dài" (không tốn tiền) để lên C1.`
+            : u.sat_tran ? `— SÁT TRẦN ${GIAY_TOI_DA} giây (ước sớm lệch ±3 giây). Trạm 3 tính lại theo cảnh thật và co lời bình; trạm 4 đọc giọng, đo thật, quá trần thì KHÔNG vẽ ảnh.` : `(trần ${GIAY_TOI_DA} giây; lời bình sẽ co theo chỗ còn lại).`}</p> })()}
         <div className="mt-4 rounded-lg bg-[#f6efe0] p-3 text-xs text-[#4a2e14]"><b>Chủ đề:</b> {t.chu_de}<br /><b>Cơ chế:</b> {t.co_che}<br /><b>Vì sao hợp chủ đề:</b> {t.ly_do_hop_chu_de}</div>
       </div>
       <div className="space-y-3">

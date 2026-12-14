@@ -114,7 +114,7 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
       const wx0 = 960 + (512 - 960) / z + dx, wx1 = 960 + (1408 - 960) / z + dx, wy0 = 560 + (SO.ban_doc.cat_y - 540) / z + dy, wy1 = 560 + (1080 - 540) / z + dy
       if (wx0 < r.x || wx1 > r.x + r.w || wy0 < r.y || wy1 > r.y + r.h) ho = JSON.stringify({ z, dx, dy })
     }
-    kq('Bản dọc: nền cảnh nv phủ khung cắt nới nen_le (trang.html + dung_2d.py một nguồn so_lieu), máy đẩy/rung không lộ mép nền', /D\.doc && D\.nen_doc/.test(tr) && /'nen_doc':.*BD\['nen_le'\]/.test(py) && !ho, ho)
+    kq('Bản dọc: nền cảnh nv phủ khung cắt nới nen_le (trang.html + dung_2d.py một nguồn so_lieu), máy đẩy/rung không lộ mép nền', /D\.doc && D\.nen_doc/.test(tr) && /'nen_doc':.*BD\['nen_le'\]/.test(py) && tr.includes(`const Z_DOC = ${KDc.Z_DOC};`) && /cy: cl\(c\.gan && !D\.doc \? [^:]+: 560,/.test(tr) && !ho, ho) // Z_DOC và cy=560 của mô phỏng phải khớp trang.html
     kq(`…lệnh vẽ nền + luật phân cảnh mục 5 giữ đồ vật truyện cần trong ${nd.ngang}% giữa (tính từ khung, không áng chừng)`, /\$\{cauVungNen\(\)\}/.test(ai) && /\$\{vungNenDoc\(\)\.ngang\}% bề ngang ở giữa/.test(ai) && nd.ngang > 40 && nd.ngang < 60)
   }
 }

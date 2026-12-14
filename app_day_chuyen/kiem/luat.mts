@@ -42,6 +42,10 @@ const TEP = ['netlify/lib/ai.mts', 'netlify/functions/may.mts', 'netlify/lib/san
 const CU = [/25[–-]60 chữ/, /60[–-]130/, /20[–-]70/, /20[–-]75/, /n < 20 \|\| n > 7/, /h > 25/, /CHU_TOI_DA = 1\d\d/, /< 80\)/, /vao: 2, ra: 10/, /= 1\.0 \/\/ USD/, /t \+= d \+ 0\.35/, /'-crf', '22'/, /scale=1080:1300/, /sin\(2\*PI\*55/]
 const sot = TEP.flatMap((f) => { const s = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'); return CU.filter((r) => r.test(s)).map((r) => `${f} ${r}`) })
 kq('Không còn ngưỡng/giá/khoảng nghỉ viết cứng ngoài so_lieu.json (và không còn nhạc tổng hợp)', !sot.length, sot.join(' | '))
+{ // 15/12 (giám sát G-20261215-02): số của nhạc nền (DU-03) chỉ ở so_lieu.json mục nhac; danh_sach.json chỉ là danh mục bản nhạc
+  const DS = JSON.parse(readFileSync(new URL('../../may_2d/nhac/danh_sach.json', import.meta.url), 'utf8')), PY = readFileSync(new URL('../../may_2d/dung_2d.py', import.meta.url), 'utf8')
+  kq('Nhạc nền: mức nền, san bằng, vào/ra chỉ ở so_lieu.nhac; danh_sach.json không giữ số mức; máy dựng đọc SO[\'nhac\'], không viết cứng', typeof SO.nhac?.muc_nen_lufs === 'number' && !!SO.nhac?.san_bang && !('muc_nen_lufs' in DS) && !('san_bang' in DS) && /NH = SO\['nhac'\]/.test(PY) && !/NS\['(muc_nen_lufs|san_bang)'\]|afade=t=in:d=\d/.test(PY))
+}
 // 6. Mã kiểm lời bình dùng đúng ngưỡng so_lieu
 const lb = (n: number) => ({ van_ban: `Muda ${vb(n - 1)}`, hoi: '', khai_niem: 'Muda', ung_dung: '', lien_he: '' })
 const doDai = (n: number) => A.kiemLoiBinh(lb(n)).some((x: string) => x.startsWith('LB-07'))
@@ -172,5 +176,8 @@ kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ,
   const T = (ma: string, tt: string, kho?: string, chon?: string) => ({ ma, trang_thai: tt, truyen: kho ? { kho_id: kho } : undefined, y_truyen: chon ? { chon: 0, ds: [{ kho_id: chon }] } : undefined } as any)
   const r = trangThaiTruyen([T('P-029', 'xong', 'tcnn-46'), T('P-032', 'dang_lam', undefined, 'pan-cho-rung-xanh'), T('P-040', 'dang_lam', 'tcnn-46'), { ...T('M', 'xong', 'aesop-vj-2'), mau: true }])
   kq('Kho truyện: truyện đã có phim "xong" ghi Đã làm (kể cả có tập khác đang làm lại), truyện đang ở tập dở ghi Đang làm, tập mẫu không tính', r['tcnn-46']?.loai === 'xong' && r['tcnn-46'].tap?.ma === 'P-029' && r['pan-cho-rung-xanh']?.loai === 'dang' && !r['aesop-vj-2'])
+  const { demKho } = await import('../src/du_lieu/trang_thai_truyen.ts')
+  const d = demKho(['tcnn-46', 'pan-cho-rung-xanh', 'aesop-vj-9'], { ...r, 'id-da-bo': { loai: 'xong', tap: { ma: 'P-004' } as any } })
+  kq('Kho truyện: số "đã làm/đang làm" chỉ đếm truyện đang hiện (khớp số nhãn); tập cũ dùng truyện đã rời danh sách vàng đếm riêng', d.tong === 3 && d.xong === 1 && d.dang === 1 && d.ngoai.length === 1 && d.ngoai[0].ma === 'P-004')
 }
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

@@ -1,6 +1,5 @@
 {
-  "_ghi_chu": "14/12: 5 bản nhạc anh Hải chọn từ Meta Sound Collection (kho nhạc miễn phí của Meta). Giấy phép: dùng được cả thương mại, NHƯNG CHỈ trong video đăng trên Facebook/Instagram — không đăng phim có nhạc này lên YouTube, TikTok, website. Độ to đo bằng ffmpeg ebur128 (LUFS). Máy dựng chọn nhạc: kich_ban.nhac hoặc spec.nhac (mã bản nhạc, hoặc 'khong' = không nhạc); không ghi thì xoay vòng theo số tập (P-032 → bản thứ 32 % 5). san_bang = bộ lọc san bằng rất chậm (cửa sổ ~15 giây) cho chính bản nhạc, để đoạn nhỏ đoạn to trong bản nhạc không chênh nhiều mà không phập phồng; lufs = độ to đo SAU san_bang trên 60 giây đầu (phim ≤ 60 giây chỉ dùng đoạn này); lra_60s = độ chênh to nhỏ trong bản (cao = có đoạn nhỏ đoạn to). Mức nhạc cố định, không tự hạ theo giọng.",
-  "muc_nen_lufs": -31,
+  "_ghi_chu": "14/12: 5 bản nhạc anh Hải chọn từ Meta Sound Collection (kho nhạc miễn phí của Meta). Giấy phép: dùng được cả thương mại, NHƯNG CHỈ trong video đăng trên Facebook/Instagram — không đăng phim có nhạc này lên YouTube, TikTok, website. Độ to đo bằng ffmpeg ebur128 (LUFS). Máy dựng chọn nhạc: kich_ban.nhac hoặc spec.nhac (mã bản nhạc, hoặc 'khong' = không nhạc); không ghi thì xoay vòng theo số tập (P-032 → bản thứ 32 % 5). Tệp này chỉ là DANH MỤC bản nhạc và độ to đo sẵn của từng bản; mức nhạc nền, bộ lọc san bằng (san_bang, cửa sổ ~15 giây) và thời gian vào/ra nằm ở app_day_chuyen/src/du_lieu/so_lieu.json mục nhac (một nguồn số). lufs = độ to đo SAU san_bang trên 60 giây đầu (phim ≤ 60 giây chỉ dùng đoạn này); lra_60s = độ chênh to nhỏ trong bản (cao = có đoạn nhỏ đoạn to). Mức nhạc cố định, không tự hạ theo giọng.",
   "ban": [
     {
       "ma": "a_place_we_knew",
@@ -42,6 +41,5 @@
       "lufs": -18.8,
       "lra_60s": 8.2
     }
-  ],
-  "san_bang": "dynaudnorm=f=500:g=31:p=0.5:m=4"
+  ]
 }

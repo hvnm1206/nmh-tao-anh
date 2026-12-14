@@ -5,7 +5,7 @@
 import { useMemo, useState } from 'react'
 import { DANH_SACH_VANG, type TruyenVang } from './du_lieu/danh_sach_vang'
 import { timKhaiNiem } from './du_lieu/khai_niem'
-import { trangThaiTruyen } from './du_lieu/trang_thai_truyen'
+import { demKho, trangThaiTruyen } from './du_lieu/trang_thai_truyen'
 import { NutChinh, NutPhu, Nhan, TieuDe, the, di } from './chung'
 import { datPhim, tapDo, useKho } from './kho'
 
@@ -23,7 +23,7 @@ export default function KhoTruyen() {
     .filter((v) => loc === 'tat_ca' || (loc === 'xong' ? !!tt[v.id] : !tt[v.id]))
   const nhom = new Map<string, TruyenVang[]>()
   for (const v of ds) { const k = timKhaiNiem(v.kn)?.ten ?? v.kn; nhom.set(k, [...(nhom.get(k) ?? []), v]) }
-  const dem = { tong: DANH_SACH_VANG.filter((v) => !v.an).length, xong: Object.values(tt).filter((x) => x.loai === 'xong').length, dang: Object.values(tt).filter((x) => x.loai === 'dang').length }
+  const dem = demKho(DANH_SACH_VANG.filter((v) => !v.an).map((v) => v.id), tt)
 
   const lam = async (v: TruyenVang) => {
     setLoi(''); setBan(v.id)
@@ -39,7 +39,7 @@ export default function KhoTruyen() {
 
   return (
     <div className="space-y-5">
-      <TieuDe chinh="Kho truyện" phu={`${dem.tong} truyện · ${dem.xong} đã làm xong · ${dem.dang} đang làm · bấm "Làm phim truyện này" không tốn tiền (tiền chỉ tính khi anh bấm "Chọn truyện" ở C0)`} />
+      <TieuDe chinh="Kho truyện" phu={`${dem.tong} truyện · ${dem.xong} đã làm xong · ${dem.dang} đang làm${dem.ngoai.length ? ` · ${dem.ngoai.length} tập cũ dùng truyện không còn trong danh sách vàng (${dem.ngoai.map((x) => x.ma).sort().join(', ')})` : ''} · bấm "Làm phim truyện này" không tốn tiền (tiền chỉ tính khi anh bấm "Chọn truyện" ở C0)`} />
       <div className="flex flex-wrap items-center gap-2">
         <input value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm tên truyện, nhân vật, khái niệm… (gõ không dấu cũng được)" className="min-w-[260px] flex-1 rounded-lg border border-[var(--vien)] bg-white px-3 py-2 text-sm" />
         {([['chua', 'Chưa làm'], ['xong', 'Đã làm'], ['tat_ca', 'Tất cả']] as const).map(([k, ten]) => <button key={k} type="button" onClick={() => setLoc(k)} className={`rounded-lg px-3 py-2 text-sm ${loc === k ? 'bg-[var(--nau)] text-white' : 'border border-[var(--vien)] bg-white'}`}>{ten}</button>)}

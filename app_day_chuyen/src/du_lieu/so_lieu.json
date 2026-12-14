@@ -89,5 +89,12 @@
     "crf": 23,
     "maxrate": "1300k",
     "bufsize": "2600k"
+  },
+  "nhac": {
+    "muc_nen_lufs": -31,
+    "san_bang": "dynaudnorm=f=500:g=31:p=0.5:m=4",
+    "vao_giay": 1,
+    "ra_giay": 2.5,
+    "_nhac": "15/12 (luật DU-03, theo giám sát G-20261215-02: số của nhạc về một nguồn ở đây). Mức nhạc CỐ ĐỊNH suốt phim: volume = muc_nen_lufs − lufs của bản (lufs đo sẵn trong may_2d/nhac/danh_sach.json, đo SAU san_bang trên 60 giây đầu — đổi san_bang thì phải đo lại lufs của cả 5 bản). Không hạ/nâng theo giọng; sau khi cộng chỉ chặn đỉnh, không loudnorm lần hai. Anh Hải nói to hơn/nhỏ hơn thì chỉ đổi muc_nen_lufs. vao_giay/ra_giay: nhạc vào/ra dần."
   }
 }

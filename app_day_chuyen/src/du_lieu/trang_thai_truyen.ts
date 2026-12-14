@@ -15,3 +15,12 @@ export function trangThaiTruyen(ds: Tap[]): Record<string, TrangThai> {
   return kq
 }
 
+
+// 15/12 (giám sát G-20261215-02): số "đã làm / đang làm" chỉ đếm trong các truyện ĐANG HIỆN ở Kho truyện,
+// để khớp với số nhãn trên trang. Tập cũ dùng truyện không còn trong danh sách vàng thì đếm riêng (ngoai), không lẫn vào.
+export function demKho(idHien: string[], tt: Record<string, TrangThai>) {
+  const co = new Set(idHien)
+  const trong = Object.entries(tt).filter(([id]) => co.has(id)).map(([, s]) => s)
+  const ngoai = Object.entries(tt).filter(([id]) => !co.has(id)).map(([, s]) => s.tap!).filter(Boolean)
+  return { tong: co.size, xong: trong.filter((s) => s.loai === 'xong').length, dang: trong.filter((s) => s.loai === 'dang').length, ngoai }
+}

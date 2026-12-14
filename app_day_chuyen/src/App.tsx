@@ -1,3 +1,4 @@
+import KhoTruyen, { KHOA_CHON_SAN } from './KhoTruyen'
 import SoLieu from './SoLieu'
 import { GIAY_UOC_TOI_DA, chiVuongDoDai, uocTuTruyen } from './du_lieu/thoi_luong'
 import { useEffect, useState } from 'react'
@@ -27,6 +28,7 @@ function useDuong() {
 
 const MENU = [
   ['/', 'Tổng quan dây chuyền'],
+  ['/kho-truyen', 'Kho truyện'],
   ['/dat-phim', 'Đặt phim'],
   ['/sang-tac', 'Sáng tác'],
   ['/duyet', 'Duyệt'],
@@ -50,6 +52,7 @@ export default function App() {
   else if (duong === '/thu-vien') man = <ManThuVien />
   else if (duong === '/luat') man = <ManLuat />
   else if (duong === '/so-lieu') man = <SoLieu />
+  else if (duong === '/kho-truyen') man = <KhoTruyen />
   else man = <ManTongQuan />
 
   return (
@@ -301,6 +304,14 @@ function ManDuyet() {
   const ds = kho.tap.filter((t) => t.trang_thai === 'cho_duyet' && congCuaTram(t.tram)) // trạm không có cổng thì không có gì để duyệt
   const [ghi, setGhi] = useState<Record<string, string>>({})
   const [chonYs, setChonYs] = useState<Record<string, number>>({})
+  useEffect(() => { // 14/12: chọn sẵn truyện anh bấm ở Kho truyện (chưa gửi gì, chưa tốn tiền — anh vẫn phải bấm "Chọn truyện")
+    try {
+      const x = JSON.parse(sessionStorage.getItem(KHOA_CHON_SAN) ?? 'null') as { ma: string; kho_id: string } | null
+      const t = x && ds.find((t) => t.ma === x.ma)
+      const i = t?.y_truyen?.ds.findIndex((y) => y.kho_id === x!.kho_id) ?? -1
+      if (t && i >= 0) { setChonYs((c) => ({ ...c, [t.ma]: i })); sessionStorage.removeItem(KHOA_CHON_SAN) }
+    } catch { /* bỏ qua */ }
+  }, [ds.map((t) => t.ma).join()])
   const daDuyet = kho.tap.flatMap((t) => t.lich_su.filter((l) => l.cong).map((l) => ({ ...l, tap: t }))).sort((a, b) => b.luc.localeCompare(a.luc))
   return (
     <>

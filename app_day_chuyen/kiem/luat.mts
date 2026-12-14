@@ -167,4 +167,10 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
 kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ, ghi "Tạm ẩn", không bấm chọn được', /disabled=\{!datChon \|\| daBo \|\| !!an\}/.test((await import('node:fs')).readFileSync(new URL('../src/ManTap.tsx', import.meta.url), 'utf8')))
 { const AI = await import('../netlify/lib/ai.mts'); const fs = await import('node:fs'), NV = JSON.parse(fs.readFileSync(new URL('../netlify/lib/nguyen_van.json', import.meta.url), 'utf8'))
   kq('Bản gốc dạng TÓM THUẬT (giai thoại không có văn bản cố định / truyện khung cả quyển) được báo rõ cho người viết và giám khảo', NV['vn-can-voi']?.tom_thuat && NV['pan-su-tu-bo']?.tom_thuat && /TÓM THUẬT/.test(fs.readFileSync(new URL('../netlify/lib/ai.mts', import.meta.url), 'utf8')) && !!AI) }
+{ // 14/12 trang Kho truyện: đánh dấu đã làm / đang làm theo đúng truyện của từng tập
+  const { trangThaiTruyen } = await import('../src/du_lieu/trang_thai_truyen.ts')
+  const T = (ma: string, tt: string, kho?: string, chon?: string) => ({ ma, trang_thai: tt, truyen: kho ? { kho_id: kho } : undefined, y_truyen: chon ? { chon: 0, ds: [{ kho_id: chon }] } : undefined } as any)
+  const r = trangThaiTruyen([T('P-029', 'xong', 'tcnn-46'), T('P-032', 'dang_lam', undefined, 'pan-cho-rung-xanh'), T('P-040', 'dang_lam', 'tcnn-46'), { ...T('M', 'xong', 'aesop-vj-2'), mau: true }])
+  kq('Kho truyện: truyện đã có phim "xong" ghi Đã làm (kể cả có tập khác đang làm lại), truyện đang ở tập dở ghi Đang làm, tập mẫu không tính', r['tcnn-46']?.loai === 'xong' && r['tcnn-46'].tap?.ma === 'P-029' && r['pan-cho-rung-xanh']?.loai === 'dang' && !r['aesop-vj-2'])
+}
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

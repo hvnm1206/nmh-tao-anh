@@ -1,3 +1,4 @@
+import SoLieu from './SoLieu'
 import { GIAY_UOC_TOI_DA, chiVuongDoDai, uocTuTruyen } from './du_lieu/thoi_luong'
 import { useEffect, useState } from 'react'
 import { BOI_CANH, LOAI_CO_2D, NHAN_VAT, PHONG_CACH, THE_TRI_THUC, TRAM, TRUYEN_VO, KICH_BAN_HO, anh, type Tap } from './du_lieu/mau'
@@ -31,6 +32,7 @@ const MENU = [
   ['/duyet', 'Duyệt'],
   ['/thu-vien', 'Thư viện'],
   ['/luat', 'Bộ luật'],
+  ['/so-lieu', 'Số liệu FB'],
 ] as const
 
 export default function App() {
@@ -47,6 +49,7 @@ export default function App() {
   else if (duong === '/sang-tac') man = <ManSangTac />
   else if (duong === '/thu-vien') man = <ManThuVien />
   else if (duong === '/luat') man = <ManLuat />
+  else if (duong === '/so-lieu') man = <SoLieu />
   else man = <ManTongQuan />
 
   return (

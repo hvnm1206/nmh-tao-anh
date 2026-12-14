@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { BlobsServer } from '@netlify/blobs/server'
 
 const MA = 'ma-thu-123456'
-;(globalThis as any).Netlify = { env: { get: (k: string) => ({ MA_TRUY_CAP: MA, OPENAI_API_KEY: 'gia', GITHUB_TOKEN: 'gia', URL: 'http://x' } as Record<string, string>)[k] } }
+;(globalThis as any).Netlify = { env: { get: (k: string) => ({ MA_TRUY_CAP: MA, OPENAI_API_KEY: 'gia', GITHUB_TOKEN: 'gia', URL: 'http://x', FB_APP_ID: 'app1', FB_APP_SECRET: 'bimat' } as Record<string, string>)[k] } }
 const token = 'tk'
 const sv = new BlobsServer({ directory: mkdtempSync(join(tmpdir(), 'blobs-')), token, port: 0 })
 const { port } = await sv.start()
@@ -75,6 +75,20 @@ globalThis.fetch = (async (input: any, init?: any) => {
     const b = JSON.parse(init.body), ket = traGpt(b.response_format.json_schema.name, b)
     const sse = `data: ${JSON.stringify({ model: 'gpt-6.2-sol', choices: [{ delta: { content: JSON.stringify(ket) } }] })}\n\ndata: ${JSON.stringify({ choices: [], usage: { prompt_tokens: 5000, completion_tokens: 1000 } })}\n\ndata: [DONE]\n`
     return new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(sse)); c.close() } }), { status: 200 })
+  }
+  if (u.startsWith('https://graph.facebook.com/')) { // 14/12: Graph API giả cho số liệu Facebook
+    const q = new URL(u), p = q.pathname.replace(/^\/v[\d.]+\//, '')
+    if (p === 'oauth/access_token') return Response.json(q.searchParams.get('client_secret') === 'bimat' && q.searchParams.get('fb_exchange_token') === 'MA_NGAN_'.padEnd(30, 'x') ? { access_token: 'MA_DAI' } : { error: { message: 'sai mã' } }, { status: 200 })
+    if (p === 'me/accounts') return Response.json({ data: q.searchParams.get('access_token') === 'MA_DAI' ? [{ id: 'PG1', name: 'Ngụ ngôn Quản trị', access_token: 'MA_TRANG' }] : [] })
+    if (q.searchParams.get('access_token') !== 'MA_TRANG') return Response.json({ error: { message: 'sai mã trang' } }, { status: 400 })
+    if (p === 'PG1/video_reels') return Response.json({ data: [{ id: 'R1', description: 'Theo thói quen…', created_time: '2026-12-13T10:00:00+0000', length: 59.6, permalink_url: 'https://fb/r1' }] })
+    if (p === 'R1/video_insights') {
+      const m = q.searchParams.get('metric')
+      const v: Record<string, unknown> = { blue_reels_play_count: 16697, post_video_avg_time_watched: 12000, post_video_retention_graph: Object.fromEntries(Array.from({ length: 41 }, (_, i) => [String(i), 1 - i * 0.02])) }
+      return m && m in v ? Response.json({ data: [{ values: [{ value: v[m] }] }] }) : Response.json({ error: { message: `(#100) metric ${m} không hợp lệ` } }, { status: 400 })
+    }
+    if (p === 'R1') return Response.json({ likes: { summary: { total_count: 139 } }, comments: { summary: { total_count: 0 } } })
+    return Response.json({ error: { message: 'không có ' + p } }, { status: 404 })
   }
   if (u.startsWith('https://api.github.com')) return gh(u, init)
   if (u === 'http://x/api/may') { viecDangChay.push(may(new Request(u, { method: 'POST', headers: init.headers, body: init.body }))); return new Response(null, { status: 202 }) }
@@ -292,7 +306,6 @@ cheDo = {}
 const d10b = await lenh({ lenh: 'chay_tram45', ma: m10 })
 kq('…sau khi sửa, gửi vẽ lại không bị hỏi "vẽ lại toàn bộ" (thư mục cũ chưa vẽ ảnh nào)', d10b.s === 200 && d10b.d.tap.gh === 'tai_san', `${d10b.s} ${d10b.d.loi ?? ''}`)
 
-await sv.stop()
 // 14/12 (P-031): phim đã duyệt mà được dựng lại ngoài app → app trỏ bản mới nếu đạt cổng tự kiểm; giữ trạng thái duyệt
 {
   const { apDungLai } = await import('../netlify/lib/chuyen.mts')
@@ -303,6 +316,23 @@ await sv.stop()
   kq('…lần dựng mới CHƯA đạt tự kiểm (kiem/mép) → giữ bản cũ', apDungLai(t0, { ...k, kiem: ['DU-01'] }) === null && apDungLai(t0, { ...k, mep: [{}] }) === null)
   kq('…cùng lần chạy / đang chạy GitHub / chưa xong → không đổi (áp lại không sinh trùng)', apDungLai(t0, { ...k, run: 'r1' }) === null && apDungLai({ ...t0, gh: 'dung' }, k) === null && apDungLai(t0, { ...k, trang_thai: 'cho_chay_lai' }) === null && apDungLai(a!, k) === null)
 }
+// 14/12: số liệu Facebook — kết nối một lần, kéo chỉ đọc, khớp phim theo thời lượng, không lộ mã trang
+{
+  const fb = (await import('../netlify/functions/fb.mts')).default as any, F = await import('../netlify/lib/fb.mts')
+  const ma = 'P-FB1'; await khoTap().setJSON(`tap/${ma}`, { ma, ten: 'Sáo và cò', tram: 6, trang_thai: 'xong', phim: { url: 'u', run: 'r', thoi_luong: 59.4 }, phan_canh: { kich_ban: { moc: 'Vừa về nhà cò, sao sáo chỉ kêu «chiu chiu»?', canh: [{ kieu: 'nv' }] } }, lich_su: [] })
+  const goiFb = (b: object, coMa = true) => fb(new Request('http://x/api/fb', { method: 'POST', headers: coMa ? { 'x-ma-nmh': MA, 'Content-Type': 'application/json' } : {}, body: JSON.stringify(b) }))
+  kq('Số liệu FB: không có mã truy cập NMH thì không kết nối được', (await goiFb({ lenh: 'ket_noi', ma_ngan: 'MA_NGAN_'.padEnd(30, 'x') }, false)).status === 401)
+  const r = await goiFb({ lenh: 'ket_noi', ma_ngan: 'MA_NGAN_'.padEnd(30, 'x') }), d = await r.json()
+  const g = await (await fb(new Request('http://x/api/fb'))).json(), dong = g.so_lieu?.ds?.[0]
+  kq('…kết nối đổi mã ngắn → mã trang, kéo ngay; GET không trả mã trang', r.status === 200 && d.trang === 'Ngụ ngôn Quản trị' && g.ket_noi?.trang === 'Ngụ ngôn Quản trị' && !JSON.stringify(g).includes('MA_TRANG') && !JSON.stringify(g).includes('MA_DAI'), JSON.stringify(d))
+  kq('…số liệu reel: lượt phát, xem TB, thích, bình luận; chỉ số Meta không có thì ghi lỗi riêng, không làm hỏng cả lần kéo', dong?.luot_phat === 16697 && dong.xem_tb_giay === 12 && dong.thich === 139 && dong.binh_luan === 0 && Object.keys(dong.loi_chi_so).length === 5, JSON.stringify(dong?.loi_chi_so))
+  kq('…khớp đúng phim trong app theo thời lượng (lệch ≤ 0,6 giây), kèm câu móc và cảnh đầu', dong?.tap?.ma === ma && dong.tap.canh_dau === 'nv' && /chiu chiu/.test(dong.tap.moc))
+  const g3 = F.giuChan(Object.fromEntries(Array.from({ length: 41 }, (_, i) => [String(i), 1 - i * 0.02])), 60, 3), g6 = F.giuChan({ '0': 1, '1': 0.5 }, 10, 5)
+  kq('…đường giữ chân quy ra % còn xem ở giây s (nội suy theo thời lượng)', Math.abs((dong?.giu_3 ?? 0) - (100 - 3 / 59.6 * 40 * 2)) < 0.01 && Math.abs(g3! - 96) < 1e-9 && Math.abs(g6! - 75) < 1e-9, `${dong?.giu_3} ${g3} ${g6}`)
+  kq('…mã ngắn sai → báo lỗi, không ghi gì', (await goiFb({ lenh: 'ket_noi', ma_ngan: 'SAI'.padEnd(30, 'y') })).status === 400)
+  await khoTap().delete(`tap/${ma}`)
+}
+await sv.stop()
 globalThis.fetch = gocFetch
 console.log(`\n${ok} đạt, ${sai} trượt`)
 if (sai) process.exit(1)

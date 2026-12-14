@@ -173,7 +173,7 @@ export default async (req: Request) => {
         gonNhat = { ban: cuoi, giay: uoc.giay }
       } else if (gonNhat) { cuoi = { ...gonNhat.ban, lan, chi_phi_usd: chiPhi } } // lần này trượt chất lượng → vẫn trả bản đạt chất lượng ngắn nhất đã có
       const nayTruot = c.cham.filter((x) => !x.dat).map((x) => x.ma).sort().join(',')
-      if (nayTruot && nayTruot === truocTruot && !quaDai) { cuoi = { ...(moDau ? { ...moDau, ket_luan: 'dat' } : cuoi), lan, chi_phi_usd: chiPhi, ...(moDau ? {} : { truot_lap: nayTruot }) }; break }
+      if (nayTruot && nayTruot === truocTruot) { cuoi = { ...(moDau ? { ...moDau, ket_luan: 'dat' } : cuoi), lan, chi_phi_usd: chiPhi, ...(moDau || gonNhat ? {} : { truot_lap: nayTruot }) }; break } // có bản chỉ vướng độ dài (gonNhat) thì trả bản đó, lý do là độ dài
       truocTruot = nayTruot
       if (lan === SO_LAN) { if (moDau) cuoi = { ...moDau, ket_luan: 'dat', lan, chi_phi_usd: chiPhi }; break } // hết lượt: bản chỉ vướng mở đầu vẫn lên C1 kèm nhãn
       gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`),

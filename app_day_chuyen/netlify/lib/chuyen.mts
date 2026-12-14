@@ -90,7 +90,9 @@ export type LoaiViec = 'tram2' | 'tram3' | 'loi_binh_lai'
 // Đầu vào của việc dựng từ chính tập trên máy chủ (trình duyệt không gửi luật hay truyện lên nữa)
 function yeuCauViec(t: Tap, loai: LoaiViec) {
   const y = t.y_truyen?.chon != null ? t.y_truyen.ds[t.y_truyen.chon] : undefined
-  const tl = (cong: string[]) => [...t.lich_su].reverse().find((l) => l.hanh_dong === 'tra_lai' && cong.includes(l.cong ?? ''))
+  // 14/12 (giám sát): chỉ lấy lời trả lại SAU lần chọn truyện ở C0 cuối cùng — lời trả lại của truyện cũ không được gửi làm góp ý cho truyện mới
+  const c0 = t.lich_su.map((l) => l.cong === 'C0' && l.hanh_dong === 'duyet').lastIndexOf(true)
+  const tl = (cong: string[]) => t.lich_su.slice(c0 + 1).reverse().find((l) => l.hanh_dong === 'tra_lai' && cong.includes(l.cong ?? ''))
   if (loai === 'tram2') {
     const c1 = tl(['C1'])
     return { phieu: t.phieu, y_chon: y, ghi_chu_y: t.y_truyen?.ghi_chu || undefined, gop_y: c1 ? `Anh Hải trả lại ở cổng duyệt bản chữ: ${c1.ghi_chu}` : undefined, ban_truoc: c1 && t.truyen ? t.truyen.ban_chu : undefined }

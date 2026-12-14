@@ -145,7 +145,13 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   const thieu = DANH_SACH_VANG.filter((v: any) => v.loai !== 'sang_tac' && !v.an).filter((v: any) => { const n = NV[v.id]; const t = n == null ? '' : typeof n === 'string' ? n : JSON.stringify(n); return !t.trim() || /\[…\]|\[Tóm tắt/.test(t) }).map((v: any) => v.id)
   kq('Danh sách vàng (rà soát 3): mọi truyện sưu tầm còn hiện ở C0 đều có nguyên văn đầy đủ (không rỗng, không bị cắt "[…]", không phải tóm tắt) — giám khảo TR-01/TR-02 có bản gốc thật để chấm', thieu.length === 0, thieu.join(','))
   const vb = await import('../src/du_lieu/danh_sach_vang.ts')
-  kq('…truyện ẩn (thiếu nguyên văn) không còn trong danh sách chọn ở C0', ['vn-can-voi', 'pan-su-tu-bo', 'pan-qua-ha-ran'].every((id) => DANH_SACH_VANG.find((v: any) => v.id === id)?.an && !vb.vangTheoKhaiNiem(DANH_SACH_VANG.find((v: any) => v.id === id)!.kn).some((v: any) => v.id === id)))
+  kq('…truyện ẩn (thiếu nguyên văn; trọng tâm sửa lệch khái niệm — chờ anh duyệt) không còn trong danh sách chọn ở C0', ['vn-can-voi', 'pan-su-tu-bo', 'pan-qua-ha-ran', 'tcnn-34', 'aesop-vj-64', 'aesop-vj-210', 'pan-cho-rung-xanh', 'aesop-vj-76'].every((id) => DANH_SACH_VANG.find((v: any) => v.id === id)?.an && !vb.vangTheoKhaiNiem(DANH_SACH_VANG.find((v: any) => v.id === id)!.kn).some((v: any) => v.id === id)))
   kq('Nút tốn tiền (rà soát 2.1–2.2): mức tối đa trạm 2/trạm 3 lấy từ số đo thật trong so_lieu, hiện trên nút C0/C1', SO.tien.luot_tram2_toi_da > 0 && SO.tien.tram3_toi_da > 0 && /TOI_DA_TRAM2/.test(fs.readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')) && /TOI_DA_TRAM3/.test(fs.readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')))
+}
+{ // 14/12 giám sát lần 2: các cặp luật còn chặn nhau đã có lối ra ghi trong chính luật (một nguồn, hai phía)
+  const L = (await import('../src/du_lieu/luat.ts')).LUAT, g = (m: string) => L.find((l) => l.ma === m)!.noi_dung
+  kq('TR-01 × TR-06: TR-01 định nghĩa "tình tiết chính" chung (bỏ đi thì nhân quả/kết đổi) và cho lược lời dẫn, liệt kê, thơ xen, bàn tán khi kể gọn', /TÌNH TIẾT CHÍNH = /.test(g('TR-01')) && /KHÔNG phạm TR-01/.test(g('TR-01')) && /kể gọn cho vừa thời lượng/.test(g('TR-01')))
+  kq('TR-05 × TR-01: kết mỉa/kết mở của bản gốc giữ nguyên là đạt; PC-05 × TR-08: lời đầu chưa có xung đột thì câu móc hỏi sức căng đầu tiên, không bịa; PC-07: nhân vật của lời đầu, không đưa nhân vật chưa nhắc tới',
+    /kết mỉa/.test(g('TR-05')) && /lời đầu chưa có xung đột/.test(g('PC-05')) && /LỜI ĐẦU TIÊN nói đến/.test(g('PC-07')) && /lời đầu tiên nói đến ghi ĐẦU TIÊN/.test(g('PC-08')))
 }
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

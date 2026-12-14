@@ -84,4 +84,12 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   const lbN = (n: number, h: number) => ({ van_ban: vb(n), hoi: vb(h), khai_niem: '', ung_dung: '', lien_he: '' })
   kq('LB-07 mã: vượt ngân sách chữ của phim thì trượt, trong ngân sách thì không báo ngân sách', A.kiemLoiBinh(lbN(40, 10) as any, 45).some((x: string) => x.includes('ngân sách')) && !A.kiemLoiBinh(lbN(30, 10) as any, 45).some((x: string) => x.includes('ngân sách')))
 }
+// 14/12 (P-031 trên Facebook: nhân vật bị cắt mép): bản dọc dùng CHUNG lề an toàn với chữ cho nhân vật; tranh vẽ giữ chủ thể trong vùng giữa (một nguồn số)
+{
+  const fs = await import('node:fs')
+  const tr = fs.readFileSync(new URL('../../may_2d/trang.html', import.meta.url), 'utf8'), ai = fs.readFileSync(new URL('../netlify/lib/ai.mts', import.meta.url), 'utf8')
+  kq('Bản dọc: dải nhân vật lấy lề từ so_lieu.ban_doc.an_toan.le (không số cứng), kiểm mép đo theo dải này, máy quay theo độ phóng', /KD_LE = D\.at_doc \? D\.at_doc\.le \* 896 \/ 1080/.test(tr) && /const x0 = dd \? KD\.l : 0, x1 = dd \? KD\.r : 1920/.test(tr) && /L0 = dd \? M\.cx \+ \(KD\.l - 960\) \/ M\.z/.test(tr))
+  kq('Tranh vuông: lệnh vẽ và lệnh phân cảnh đòi chủ thể nằm trọn vùng giữa theo so_lieu.hinh.tranh_giua_phan_tram', (ai.match(/SO\.hinh\.tranh_giua_phan_tram/g) ?? []).length >= 2 && SO.hinh.tranh_giua_phan_tram > 0 && SO.hinh.tranh_giua_phan_tram <= 80 && !/fill most of the frame/.test(ai))
+}
+
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

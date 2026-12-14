@@ -2,7 +2,7 @@
 import { KHO_TRUYEN } from '../../src/du_lieu/kho_truyen.ts'
 import { knHieuLuc, vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
 import NGUYEN_VAN from './nguyen_van.json' with { type: 'json' }
-type NV = { ten_goc: string; van?: string; wikisource?: string }
+type NV = { ten_goc: string; van?: string; wikisource?: string; tom_thuat?: boolean }
 export const NV_MAP = NGUYEN_VAN as Record<string, NV>
 // Nguồn Wikisource (Bách dụ kinh…): lấy nguyên văn lúc chạy, bỏ khung tiêu đề wiki
 export async function napNguyenVan(id?: string) {
@@ -13,7 +13,7 @@ export async function napNguyenVan(id?: string) {
     if (r.ok) v.van = (await r.text()).replace(/\{\{header[\s\S]*?\}\}/, '').replace(/\n{2,}/g, '\n').trim()
   } catch { /* không lấy được thì dùng tóm tắt trong kho */ }
 }
-const nguyenVan = (id?: string) => { const v = id ? NV_MAP[id] : undefined; return v?.van ? `\nNGUYÊN VĂN BẢN GỐC ("${v.ten_goc}"), kể lại bám sát bản này${v.wikisource ? ' (chữ Hán; phần cuối "世間之人亦復如是…/凡夫…" là lời giảng đạo của kinh, KHÔNG kể lại)' : /[\u4e00-\u9fff]/.test(v.van) ? ' (chữ Hán cổ; kể lại bằng tiếng Việt dễ hiểu, giữ đúng tình tiết và cách kết)' : /[\u0400-\u04ff]/.test(v.van) ? ' (thơ ngụ ngôn tiếng Nga; kể lại bằng văn xuôi tiếng Việt, giữ đúng tình tiết và cách kết, BỎ các câu răn dạy của tác giả ở đầu hoặc cuối bài)' : ''}:\n${v.van}` : '' }
+const nguyenVan = (id?: string) => { const v = id ? NV_MAP[id] : undefined; return v?.van ? `\nNGUYÊN VĂN BẢN GỐC ("${v.ten_goc}"), kể lại bám sát bản này${v.tom_thuat ? ' (đây là TÓM THUẬT cốt truyện vì truyện không có văn bản cố định hoặc dài cả quyển: giữ đúng cốt truyện, nhân vật, các sự việc và cách kết như tóm thuật; câu chữ kể tự do, không thêm sự việc)' : ''}${v.wikisource ? ' (chữ Hán; phần cuối "世間之人亦復如是…/凡夫…" là lời giảng đạo của kinh, KHÔNG kể lại)' : /[\u4e00-\u9fff]/.test(v.van) ? ' (chữ Hán cổ; kể lại bằng tiếng Việt dễ hiểu, giữ đúng tình tiết và cách kết)' : /[\u0400-\u04ff]/.test(v.van) ? ' (thơ ngụ ngôn tiếng Nga; kể lại bằng văn xuôi tiếng Việt, giữ đúng tình tiết và cách kết, BỎ các câu răn dạy của tác giả ở đầu hoặc cuối bài)' : ''}:\n${v.van}` : '' }
 import { GIONG_NGU_NGON, TRUYEN_MAU_CHUYEN, LOI_BINH_MAU, bangLoaiChu } from '../../src/du_lieu/dna.ts'
 import { dongLuat, luatLB, luatTR, LUAT as LUAT_DK, type Luat as LuatDK } from '../../src/du_lieu/luat.ts'
 import SO from '../../src/du_lieu/so_lieu.json' with { type: 'json' }

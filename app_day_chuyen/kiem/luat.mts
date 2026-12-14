@@ -145,7 +145,7 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   const thieu = DANH_SACH_VANG.filter((v: any) => v.loai !== 'sang_tac' && !v.an).filter((v: any) => { const n = NV[v.id]; const t = n == null ? '' : typeof n === 'string' ? n : JSON.stringify(n); return !t.trim() || /\[…\]|\[Tóm tắt/.test(t) }).map((v: any) => v.id)
   kq('Danh sách vàng (rà soát 3): mọi truyện sưu tầm còn hiện ở C0 đều có nguyên văn đầy đủ (không rỗng, không bị cắt "[…]", không phải tóm tắt) — giám khảo TR-01/TR-02 có bản gốc thật để chấm', thieu.length === 0, thieu.join(','))
   const vb = await import('../src/du_lieu/danh_sach_vang.ts')
-  kq('…truyện ẩn (thiếu nguyên văn; trọng tâm sửa lệch khái niệm — chờ anh duyệt) không còn trong danh sách chọn ở C0', ['vn-can-voi', 'pan-su-tu-bo', 'pan-qua-ha-ran', 'tcnn-34', 'aesop-vj-64', 'aesop-vj-210', 'pan-cho-rung-xanh', 'aesop-vj-76'].every((id) => DANH_SACH_VANG.find((v: any) => v.id === id)?.an && !vb.vangTheoKhaiNiem(DANH_SACH_VANG.find((v: any) => v.id === id)!.kn).some((v: any) => v.id === id)))
+  kq('…không truyện nào bị ẩn (anh Hải 14/12: không bỏ — sửa cho chạy được); truyện ẩn (nếu có) không hiện ở C0', DANH_SACH_VANG.every((v: any) => !v.an || !vb.vangTheoKhaiNiem(v.kn).some((x: any) => x.id === v.id)) && DANH_SACH_VANG.filter((v: any) => v.an).length === 0)
   kq('Nút tốn tiền (rà soát 2.1–2.2): mức tối đa trạm 2/trạm 3 lấy từ số đo thật trong so_lieu, hiện trên nút C0/C1', SO.tien.luot_tram2_toi_da > 0 && SO.tien.tram3_toi_da > 0 && /TOI_DA_TRAM2/.test(fs.readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')) && /TOI_DA_TRAM3/.test(fs.readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')))
 }
 { // 14/12 giám sát lần 2: các cặp luật còn chặn nhau đã có lối ra ghi trong chính luật (một nguồn, hai phía)
@@ -165,4 +165,6 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   kq('…mã: lời đầu là lời thoại của "soi" thì "soi" phải ghi đầu cảnh đầu (đặt "cho" lên đầu → chặn)', sai('cho') && !sai('soi'))
 }
 kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ, ghi "Tạm ẩn", không bấm chọn được', /disabled=\{!datChon \|\| daBo \|\| !!an\}/.test((await import('node:fs')).readFileSync(new URL('../src/ManTap.tsx', import.meta.url), 'utf8')))
+{ const AI = await import('../netlify/lib/ai.mts'); const fs = await import('node:fs'), NV = JSON.parse(fs.readFileSync(new URL('../netlify/lib/nguyen_van.json', import.meta.url), 'utf8'))
+  kq('Bản gốc dạng TÓM THUẬT (giai thoại không có văn bản cố định / truyện khung cả quyển) được báo rõ cho người viết và giám khảo', NV['vn-can-voi']?.tom_thuat && NV['pan-su-tu-bo']?.tom_thuat && /TÓM THUẬT/.test(fs.readFileSync(new URL('../netlify/lib/ai.mts', import.meta.url), 'utf8')) && !!AI) }
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

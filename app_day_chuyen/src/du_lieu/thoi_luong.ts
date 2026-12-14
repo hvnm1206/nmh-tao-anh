@@ -65,3 +65,10 @@ export const giayHien = (g: number) => Math.ceil(g - 1e-9)
 
 export const GIAY_UOC_TOI_DA = SO.phim.giay_uoc_toi_da
 export const GIAY_TOI_DA = SO.phim.giay_toi_da
+
+// 14/12 (TR-08, thiết kế claude/THIET_KE_3_giay_dau.md): truyện chỉ trượt luật mở đầu bằng xung đột — mọi luật khác đạt, không quá dài,
+// trọng tâm đạt. Máy chủ (trạm 2) kể lại tối đa 1 lần cho luật này rồi đưa lên C1 kèm nhãn; không bao giờ thành vòng tốn tiền.
+export function chiVuongMoDau(t: { dung?: boolean; ket_luan?: string; qua_dai?: number | null; cham?: { ma: string; dat: boolean }[] }) {
+  const truot = (t.cham ?? []).filter((c) => !c.dat)
+  return !t.dung && t.ket_luan !== 'dat' && t.qua_dai == null && truot.length > 0 && truot.every((c) => c.ma === 'TR-08')
+}

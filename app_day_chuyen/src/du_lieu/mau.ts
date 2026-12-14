@@ -140,7 +140,7 @@ export type TruyenMay = {
   lan: number; chi_phi_usd: number; luc: string; mo_hinh: string
   kho_id?: string; dung?: boolean // dung: cổng trọng tâm kết luận viết lại không chữa được (09/12)
   khai_niem?: string; uoc_giay?: number // ước thời lượng phim ở C1 (11/12)
-  qua_dai?: number; sat_tran?: boolean; khong_gon_duoc?: boolean // 14/12: chỉ vướng độ dài / sát trần / kể gọn không ngắn hơn được
+  qua_dai?: number; sat_tran?: boolean; khong_gon_duoc?: boolean; mo_dau_chua_dat?: string // 14/12: chỉ vướng độ dài / sát trần / kể gọn không ngắn hơn được
 }
 export type Tap = {
   ban?: number // số phiên bản trên máy chủ (chống ghi đè bản mới bằng bản cũ)

@@ -28,6 +28,8 @@ export const LUAT: Luat[] = [
     noi_dung: `ĐỘ GỌN: nhắm khoảng ${T.chu_toi_thieu}–${T.chu_muc_tieu} chữ. Cả phim (truyện + lời bình) phải đọc xong trong ${P.giay_uoc_toi_da} giây — máy đo. Làm gọn bằng CÂU CHỮ: bỏ từ thừa, gộp câu, rút lời dẫn, thoại ngắn lại nhưng giữ ý. KHÔNG được bỏ tình tiết chính, nhân vật, lời thoại then chốt hay cách kết; truyện không thể kể gọn mà giữ đủ những thứ đó thì để máy dừng báo anh chọn truyện khác.` },
   { ma: 'TR-07', tram: 2, ap: ['viet', 'cham'], kiem: `Giám khảo chấm diem_hay 1–10, cần ≥ ${T.diem_hay_toi_thieu}`, nguon: 'DNA IP VI; anh Hải 03/12',
     noi_dung: `ĐỘ HAY của bản kể (so với chính bản gốc): rõ, có nhịp, lời thoại sống, kết đọng lại; truyện vẫn hay khi bỏ hoàn toàn lời bình. Điểm ${T.diem_hay_toi_thieu}/10 trở lên mới đạt. Những gì bản gốc vốn có không bị trừ điểm.` },
+  { ma: 'TR-08', tram: 2, ap: ['viet', 'cham'], kiem: 'Giám khảo chấm riêng câu đầu tiên; trượt CHỈ vì luật này thì máy kể lại tối đa 1 lần, sau đó lên C1 kèm nhãn "mở đầu chưa nêu xung đột" để anh quyết (không vòng tốn tiền)', nguon: 'Anh Hải 14/12 (số liệu Meta: người xem rời mạnh nhất ở giây 3–5; P-031 mở bằng câu giới thiệu "Chó canh kỹ, Sói đói trơ xương." trong khi chữ câu móc hỏi chuyện khác). Thiết kế: claude/THIET_KE_3_giay_dau.md',
+    noi_dung: 'MỞ ĐẦU BẰNG XUNG ĐỘT: câu đầu tiên của bản kể đặt ngay nhân vật chính vào tình thế có sức căng — nó muốn gì và vướng gì, hoặc một điều trái ngược khiến người nghe phải hỏi "rồi sao?" — bằng chính tình tiết của bản gốc (không thêm tình tiết, không đảo thứ tự truyện, không lộ kết). Câu đầu không chỉ giới thiệu thời gian, nơi chốn hay tính nết nhân vật mà chưa có sức căng; phần bối cảnh cần thiết đặt sau câu đầu.' },
 
   // ---------- Lời bình (trạm 3, trước phân cảnh) — anh Hải 11/12 (Q1): phần đọc chỉ làm 3 việc ----------
   { ma: 'LB-01', tram: 3, ap: ['viet', 'cham'], kiem: 'Giám khảo', nguon: 'DNA IP; Chuẩn 1.1 mục 3a',
@@ -58,11 +60,14 @@ export const LUAT: Luat[] = [
     noi_dung: `TIỀN: trần ${SO.tien.tran_usd_ca_phim} USD cho cả phim (GPT + ảnh + giọng). Ước vượt thì máy chặn cứng, không gửi vẽ.` },
 
   { ma: 'PC-05', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã đếm chữ câu móc', nguon: 'Anh Hải 11/12 23:24 (số liệu Facebook: 72% người xem bỏ đi trong 3 giây đầu)',
-    noi_dung: `CÂU MÓC (moc): một câu ≤ ${P.moc_chu_toi_da} chữ hiện chữ to trên hình ngay khung đầu phim (Reels tự phát không tiếng): nêu tình huống gây tò mò của chính truyện bằng lời mộc mạc; không lộ kết, không thuật ngữ quản trị, không câu đạo lý; không trùng nguyên văn tên truyện (tên truyện đã có ở đầu khung).` },
+    noi_dung: `CÂU MÓC (moc): một câu ≤ ${P.moc_chu_toi_da} chữ hiện chữ to trên hình ngay khung đầu phim (Reels tự phát không tiếng), đọc CÙNG LÚC với lời đầu tiên nên phải hỏi ĐÚNG xung đột mà lời đầu tiên nêu (chữ và giọng nói cùng một việc, không giành nhau sự chú ý): nêu tình huống gây tò mò của chính truyện bằng lời mộc mạc; không lộ kết, không thuật ngữ quản trị, không câu đạo lý; không trùng nguyên văn tên truyện (tên truyện đã có ở đầu khung).` },
   { ma: 'PC-06', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã kiểm khổ ảnh trong spec', nguon: 'Anh Hải 11/12 23:24 (dọc là chính, Reels)',
     noi_dung: 'TRANH KHỔ VUÔNG: cảnh "tranh" vẽ khổ vuông, chủ thể và nhân vật nằm gọn ở vùng giữa, chiếm phần lớn khung; bản dọc dùng tranh phủ kín vùng hình, bản ngang để hai bên mờ.' },
   { ma: 'PC-07', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã kiểm kiểu cảnh đầu', nguon: 'Anh Hải 14/12 (số liệu Facebook 24 phim: "Sáo và cò" là phim DUY NHẤT mở bằng cảnh nhân vật và là phim duy nhất được Facebook đẩy, 18 nghìn lượt phát; mọi phim mở bằng tranh dừng ở vài trăm). Đang thử 3 phim, chấm bằng trang Số liệu FB',
     noi_dung: 'CẢNH ĐẦU LÀ NHÂN VẬT: cảnh thứ nhất của phim luôn là cảnh "nv" có nhân vật chính của truyện đứng lớn giữa khung (chứa các lời mở đầu, kể cả lời kể); không mở phim bằng cảnh "tranh". Các cảnh sau chọn kiểu như thường.' },
+
+  { ma: 'PC-08', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã kiểm cảnh đầu: nhân vật đầu tiên trong cảnh có động tác mốc ở lời đầu tiên, trễ ≤ so_lieu.phim.dong_dau_tre_toi_da giây', nguon: 'Anh Hải 14/12 (số liệu Meta: người xem rời mạnh nhất ở giây 3–5; Emplifi: chuyển động/nhân vật trong 3 giây đầu giữ người xem). Động tác vẽ bằng mã, 0 đồng. Thiết kế: claude/THIET_KE_3_giay_dau.md',
+    noi_dung: `ĐỘNG NGAY GIÂY ĐẦU: trong cảnh đầu, nhân vật chính ghi ĐẦU TIÊN trong danh sách nv và có một động tác (dong) hợp tình thế, mốc ở lời đầu tiên của phim, trễ không quá ${P.dong_dau_tre_toi_da} giây — để hình có chuyển động ngay khi câu móc hiện. Không thêm lời, không thêm cảnh.` },
 
   // ---------- Trạm 4–6 · hình, tiếng, dựng (mã kiểm trên GitHub) ----------
   { ma: 'HI-01', tram: 4, ap: ['viet', 'ma'], kiem: 'Câu phong cách gửi kèm mọi ảnh', nguon: 'Chuẩn 1.1 mục 2 (11/12)',

@@ -44,7 +44,7 @@ function traGpt(ten: string, b: any): object {
     const loi = cs.map((c, i) => ({ ma: `l${i}`, ai: 'ke', chu: c }))
     // PC-07 (14/12): cảnh đầu là cảnh nhân vật chính
     const m = cheDo.motCauMotCanh ? 1 : 2, canh = Array.from({ length: Math.ceil(loi.length / m) }, (_, i) => i === 0
-      ? { kieu: 'nv', loi: loi.slice(0, m).map((l) => l.ma), nen: 'b1', mo_ta_anh: '', nv_trong_tranh: [], nv: [{ id: 'chinh', bieu: 'binh_thuong', dong: [] }], hieu_ung: [] }
+      ? { kieu: 'nv', loi: loi.slice(0, m).map((l) => l.ma), nen: 'b1', mo_ta_anh: '', nv_trong_tranh: [], nv: [{ id: 'chinh', bieu: 'binh_thuong', dong: [{ luc: loi[0].ma, kieu: 'gat_dau', tre: 0.2 }] }], hieu_ung: [] } // PC-08: nhân vật chính động ngay lời đầu
       : { kieu: 'tranh', loi: loi.slice(i * m, i * m + m).map((l) => l.ma), nen: '', mo_ta_anh: 'scene', nv_trong_tranh: [], nv: [], hieu_ung: [] })
     const nhanVat = [{ id: 'chinh', loai: 'pig', mo_ta_hinh: 'a pig', huong: 'phai', co: 'vua', bieu_cam: ['binh_thuong'], giong_noi: { gioi: 'nam', tuoi: 'trung_nien', chat: 'tram_am' } }]
     return { loi, canh, nhan_vat: nhanVat, boi_canh: [{ ten: 'b1', mo_ta: 'field' }], moc: 'Củ khoai to nhất nằm dưới chân ai?', the: { nhom: 'LỜI BÌNH', tieu_de: 't', doan: 'd', lien_he: '', hoi: '' } }
@@ -271,6 +271,20 @@ for (const [ten, tr, soGoi] of [['lần sau trượt chất lượng (TR-04) c�
   await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
   t = await docTap(d.d.tap.ma)
   kq(`Bản đạt chất lượng chỉ vướng độ dài được GIỮ khi ${ten}: trả bản đó, báo đúng lý do TR-06, không lên C1`, t.tram === 2 && t.trang_thai !== 'cho_duyet' && !t.truyen.dung && t.truyen.cham.every((x: any) => x.dat) && t.truyen.qua_dai != null && dem(t, /^Dừng \(TR-06\)/) === 1 && goi - g === soGoi, `${goi - g} dung=${t.truyen?.dung} ${t.lich_su.at(-1)?.ghi_chu}`)
+  await khoTap().delete(`tap/${t.ma}`)
+}
+cheDo = {}; goiCham = 0
+
+// 7f (14/12, TR-08 — thiết kế claude/THIET_KE_3_giay_dau.md): trượt CHỈ vì mở đầu chưa nêu xung đột → kể lại tối đa 1 lần,
+// rồi lên C1 kèm nhãn để anh quyết; không bao giờ thành vòng tốn tiền. Đạt ở lần kể lại thì lên C1 bình thường, không nhãn.
+for (const [ten, tr, soGoi, nhan] of [['trượt TR-08 cả 2 lần', ['TR-08', 'TR-08', 'TR-08'], 4, true], ['lần 2 đạt trọn', ['TR-08', null], 4, false], ['lần 2 lại trượt luật khác (TR-04)', ['TR-08', 'TR-04'], 4, true]] as const) {
+  cheDo = { chamTruot: [...tr] }; goiCham = 0
+  const g = goi, d = await lenh({ lenh: 'dat', phieu })
+  await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+  t = await docTap(d.d.tap.ma)
+  kq(`TR-08 ${ten}: đúng 2 lần kể + 2 lần chấm, lên C1 duyệt được${nhan ? ', kèm nhãn "mở đầu chưa nêu xung đột", giữ bản chỉ vướng mở đầu' : ', không nhãn'}`,
+    t.trang_thai === 'cho_duyet' && t.truyen.ket_luan === 'dat' && goi - g === soGoi && (nhan ? !!t.truyen.mo_dau_chua_dat && t.truyen.cham.filter((x: any) => !x.dat).every((x: any) => x.ma === 'TR-08') : !t.truyen.mo_dau_chua_dat),
+    JSON.stringify({ tt: t.trang_thai, kl: t.truyen?.ket_luan, goi: goi - g, nhan: t.truyen?.mo_dau_chua_dat, truot: t.truyen?.cham?.filter((x: any) => !x.dat).map((x: any) => x.ma) }))
   await khoTap().delete(`tap/${t.ma}`)
 }
 cheDo = {}; goiCham = 0

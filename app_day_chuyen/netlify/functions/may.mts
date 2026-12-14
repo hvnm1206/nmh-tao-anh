@@ -4,7 +4,7 @@
 import type { Config } from '@netlify/functions'
 import { coMa } from '../lib/khoa.mts'
 import { GIA_ANH, TRAN_USD, daTieuGpt, soAnhToiDa, tienGpt, uocCaPhim } from '../../src/du_lieu/gia.ts'
-import { uocTuKichBan, uocTuTruyen, nganSachLoiBinh, nganSachLoiBinhTuKichBan, giayHien, chiVuongDoDai, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
+import { uocTuKichBan, uocTuTruyen, nganSachLoiBinh, nganSachLoiBinhTuKichBan, giayHien, chiVuongDoDai, chiVuongMoDau, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
 import SO_TL from '../../src/du_lieu/so_lieu.json' with { type: 'json' }
 import { chamLoiBinh, kiemLoiBinh, theTuLoiBinh, type LoiBinh, chamTruyen, vietLoiBinh, doiSangKichBan, kiemCauTruc, kiemNguyenVan, moTaThuVien, phanCanh, vietTruyen, type Phieu, type Truyen, type YTruyen } from '../lib/ai.mts'
 import { vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
@@ -147,6 +147,8 @@ export default async (req: Request) => {
     // 14/12 (P-031: 6 lần kể, 0,30 USD phí): bản ĐẠT chất lượng mà chỉ quá dài thì giữ bản NGẮN NHẤT; kể gọn mà không ngắn hơn
     // thì DỪNG ngay — truyện đã giữ đủ tình tiết thì GPT không gọn thêm được, gọi tiếp chỉ tốn tiền.
     let gonNhat: { ban: Record<string, unknown>; giay: number } | null = null
+    // 14/12 (TR-08): bản chỉ trượt "mở đầu bằng xung đột" được kể lại TỐI ĐA 1 lần; lần đó không đạt trọn thì trả bản ấy lên C1 kèm nhãn
+    let moDau: Record<string, unknown> | null = null
     for (let lan = 1; lan <= SO_LAN; lan++) {
       await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: đang kể lại truyện…` })
       const v = await vietTruyen(body.phieu, undefined, gopY, banTruoc, body.y_chon, body.ghi_chu_y)
@@ -162,12 +164,14 @@ export default async (req: Request) => {
       cuoi = { ...v.truyen, dung: c.dung, cham: c.cham, diem_hay: c.diem_hay, nhan_xet_hay: c.nhan_xet_hay, ket_luan: ketLuan, nhan_xet: c.nhan_xet, so_chu: c.so_chu, lan, chi_phi_usd: chiPhi, mo_hinh: v.mo_hinh,
         qua_dai: quaDai ? giayHien(uoc.giay) : undefined, sat_tran: uoc.sat_tran || undefined }
       if (ketLuan === 'dat') break
+      if (moDau) { cuoi = { ...moDau, ket_luan: 'dat', lan, chi_phi_usd: chiPhi }; break } // đã kể lại 1 lần vì TR-08 mà chưa đạt trọn → lên C1 bản chỉ vướng mở đầu
+      if (chiVuongMoDau(cuoi as never)) { const m = c.cham.find((x) => x.ma === 'TR-08'); moDau = { ...cuoi, mo_dau_chua_dat: m ? `${m.ly_do} (trích: "${m.bang_chung}")` : 'Câu đầu chưa nêu xung đột' } }
       if (c.dung) { if (gonNhat) cuoi = { ...gonNhat.ban, lan, chi_phi_usd: chiPhi }; break } // trọng tâm trượt: viết lại không chữa được; đã có bản đạt chất lượng (chỉ vướng độ dài) thì trả bản đó, không bỏ
       if (chiVuongDoDai(cuoi as never)) {
         if (gonNhat && uoc.giay >= gonNhat.giay) { cuoi = { ...gonNhat.ban, lan, chi_phi_usd: chiPhi, khong_gon_duoc: true }; break } // không gọn hơn → dừng, giữ bản ngắn nhất
         gonNhat = { ban: cuoi, giay: uoc.giay }
       } else if (gonNhat) { cuoi = { ...gonNhat.ban, lan, chi_phi_usd: chiPhi } } // lần này trượt chất lượng → vẫn trả bản đạt chất lượng ngắn nhất đã có
-      if (lan === SO_LAN) break
+      if (lan === SO_LAN) { if (moDau) cuoi = { ...moDau, ket_luan: 'dat', lan, chi_phi_usd: chiPhi }; break } // hết lượt: bản chỉ vướng mở đầu vẫn lên C1 kèm nhãn
       gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`),
         ...(quaDai ? [`TR-06 trượt (mã đo): truyện này ${uoc.chu_truyen} chữ, ước cả phim (kèm lời bình ngắn nhất) ${giayHien(uoc.giay)} giây > ${GIAY_UOC_TOI_DA} giây. Kể gọn lại còn khoảng ${uoc.ngan_sach_chu} chữ (tối đa ${uoc.ngan_sach_chu_toi_da} chữ) bằng câu chữ (bỏ từ thừa, gộp câu, thoại ngắn lại), GIỮ ĐỦ mọi tình tiết, nhân vật, lời thoại then chốt và cách kết.`] : [])].join('\n')
       banTruoc = v.truyen.ban_chu

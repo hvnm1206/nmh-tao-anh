@@ -157,7 +157,7 @@ export async function chamTruyen(truyen: Truyen, _luat?: Luat[], khoId?: string,
 // ---------------- Trạm 3 · Phân cảnh ----------------
 // GPT chỉ quyết phần cần đọc hiểu (chia câu, ai nói, cảnh tranh hay hoạt hình, biểu cảm, mô tả ảnh, thẻ quản trị).
 // Bố trí vị trí, chiều cao, máy quay do mã tính theo Visual Bible v2; lời phải trùng nguyên văn bản chữ (mã kiểm PC-01).
-const LUAT_PC = LUAT_DK.filter((l) => l.ma === 'PC-05' || l.ma === 'PC-06' || l.ma === 'PC-07')
+const LUAT_PC = LUAT_DK.filter((l) => l.ma === 'PC-05' || l.ma === 'PC-06' || l.ma === 'PC-07' || l.ma === 'PC-08')
 export const HUONG_DAN_PHAN_CANH = `Bạn là người phân cảnh của dự án "NMH Ngụ ngôn Quản trị" (hoạt hình phong cách HÌNH KHỐI màu trầm: mỗi nhân vật thu về một khối chủ đạo cường điệu đặc tính loài, mỗi cảnh một nền màu sẫm, chỉ vẽ thứ truyện cần).
 Chuyển bản chữ ĐÃ DUYỆT thành phân cảnh. Quy tắc:
 1. Lời (loi): chia bản chữ thành từng câu hoặc cụm câu ngắn để đọc, theo đúng thứ tự, GIỮ NGUYÊN VĂN từng chữ, không thêm, không bớt, không sửa. Lời thoại (mở bằng dấu gạch "–" hoặc "—", ở đầu dòng hay ngay sau dấu hai chấm) bỏ dấu gạch đó và gán ai = mã nhân vật nói; lời kể gán ai = "ke". Câu chốt cuối truyện là lời kể.
@@ -224,6 +224,11 @@ export function kiemCauTruc(pc: PhanCanh, ten = '') {
   const maNv = new Set(pc.nhan_vat.map((n) => n.id))
   for (const l of pc.loi) if (l.ai !== 'ke' && !maNv.has(l.ai)) loi.push(`Lời ${l.ma} của "${l.ai}" nhưng không có trong danh sách nhân vật`)
   if (pc.canh[0] && pc.canh[0].kieu !== 'nv') loi.push('PC-07: cảnh đầu phải là cảnh nhân vật ("nv") có nhân vật chính, không mở phim bằng tranh')
+  { // PC-08 (14/12): nhân vật đầu tiên của cảnh đầu động ngay ở lời đầu tiên — hình có chuyển động khi câu móc hiện
+    const c0 = pc.canh[0], l0 = c0?.loi[0], n0 = c0?.kieu === 'nv' ? c0.nv[0] : undefined
+    if (c0?.kieu === 'nv' && !(n0 && l0 && (n0.dong ?? []).some((d) => d.luc === l0 && d.tre >= 0 && d.tre <= SO.phim.dong_dau_tre_toi_da)))
+      loi.push(`PC-08: nhân vật chính (ghi đầu tiên trong cảnh đầu) phải có một động tác mốc ở lời đầu tiên ${l0 ?? ''}, trễ ≤ ${SO.phim.dong_dau_tre_toi_da} giây`)
+  }
   for (const c of pc.canh) {
     if (c.kieu === 'tranh' && c.loi.some((m) => pc.loi.find((l) => l.ma === m)?.ai !== 'ke')) loi.push(`PC-02: cảnh tranh chứa lời thoại (${c.loi.join(',')}) — lời thoại phải ở cảnh nhân vật`)
     if (c.kieu === 'nv' && c.nv.length === 0) loi.push('Cảnh nhân vật không có nhân vật')

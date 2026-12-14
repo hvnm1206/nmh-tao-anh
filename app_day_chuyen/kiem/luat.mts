@@ -127,4 +127,13 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   const rg29: Record<string, number> = { '20': 0.3817, '36': 0.3105, '37': 0.2737 }
   kq('Giữ chân theo % phim: 50% = điểm 20, 90% = điểm 36, nội suy giữa hai điểm, thiếu đường → không có số', Math.round(LD.giuPhan(rg29, 50)!) === 38 && Math.round(LD.giuPhan(rg29, 90)!) === 31 && Math.abs(LD.giuPhan(rg29, 91.25)! - 29.21) < 0.01 && LD.giuPhan(null, 50) === null)
 }
+{ // 14/12 TR-08 + PC-08 (thiết kế claude/THIET_KE_3_giay_dau.md): luật có đủ hai phía; cổng cấu trúc chặn đúng
+  const L = (await import('../src/du_lieu/luat.ts')).LUAT, tr8 = L.find((l) => l.ma === 'TR-08'), pc8 = L.find((l) => l.ma === 'PC-08'), pc5 = L.find((l) => l.ma === 'PC-05')
+  const AI = await import('../netlify/lib/ai.mts')
+  kq('TR-08 áp cho cả người viết lẫn giám khảo; PC-08 cho người phân cảnh + mã; câu móc (PC-05) hỏi đúng xung đột của lời đầu', !!tr8 && tr8.ap.includes('viet') && tr8.ap.includes('cham') && !!pc8 && pc8.ap.includes('viet') && pc8.ap.includes('ma') && /ĐÚNG xung đột/.test(pc5!.noi_dung) && AI.HUONG_DAN_PHAN_CANH.includes('PC-08'))
+  const loi = [{ ma: 'l1', ai: 'ke', chu: 'a' }, { ma: 'l2', ai: 'soi', chu: 'b' }]
+  const pc = (dong: any[]) => ({ moc: 'Sói đói sao chưa vồ?', loi, canh: [{ kieu: 'nv', loi: ['l1', 'l2'], nen: 'b', mo_ta_anh: '', nv_trong_tranh: [], nv: [{ id: 'soi', bieu: 'thuong', dong }, { id: 'cho', bieu: 'thuong', dong: [] }], hieu_ung: [] }], nhan_vat: [{ id: 'soi' }, { id: 'cho' }], boi_canh: [], the: {} } as any)
+  const co = (dong: any[]) => AI.kiemCauTruc(pc(dong), 'Sói và chó').some((x: string) => x.startsWith('PC-08'))
+  kq('PC-08 chặn: không động tác / động tác ở lời sau / trễ quá ngưỡng; cho qua: động tác ở lời đầu, trễ trong ngưỡng', co([]) && co([{ luc: 'l2', kieu: 'gat_dau', tre: 0 }]) && co([{ luc: 'l1', kieu: 'gat_dau', tre: SO.phim.dong_dau_tre_toi_da + 0.1 }]) && !co([{ luc: 'l1', kieu: 'buoc_toi', tre: 0.2 }]))
+}
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

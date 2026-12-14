@@ -15,7 +15,7 @@ const bo = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ
 
 export default function KhoTruyen() {
   const kho = useKho()
-  const [tim, setTim] = useState(''), [loc, setLoc] = useState<'tat_ca' | 'chua' | 'xong'>('chua'), [ban, setBan] = useState(''), [loi, setLoi] = useState('')
+  const [mo, setMo] = useState<Record<string, boolean>>({}), [tim, setTim] = useState(''), [loc, setLoc] = useState<'tat_ca' | 'chua' | 'xong'>('chua'), [ban, setBan] = useState(''), [loi, setLoi] = useState('')
   const tt = useMemo(() => trangThaiTruyen(kho.tap), [kho.tap])
   const dangDo = tapDo(kho.tap)
   const ds = DANH_SACH_VANG.filter((v) => !v.an)
@@ -58,7 +58,10 @@ export default function KhoTruyen() {
                   {s?.loai === 'xong' ? <Nhan mau="xanh">Đã làm · {s.tap!.ma}</Nhan> : s?.loai === 'dang' ? <Nhan mau="vang">Đang làm · {s.tap!.ma}</Nhan> : <Nhan>Chưa làm</Nhan>}
                 </div>
                 <p className="font-serif text-[13px] leading-5 text-stone-700">{v.vi_sao}</p>
+                {mo[v.id] && <div className="rounded-lg bg-stone-50 p-2 font-serif text-[13px] leading-5 text-stone-800"><div className="mb-1 font-sans text-xs font-semibold text-stone-500">Tóm tắt truyện</div>{v.tom_tat}<div className="mt-1 font-sans text-xs text-stone-500">Nguồn: {v.nguon}</div></div>}
                 <div className="flex flex-wrap gap-2">
+                  <NutPhu onClick={() => setMo((m) => ({ ...m, [v.id]: !m[v.id] }))}>{mo[v.id] ? 'Ẩn tóm tắt' : 'Đọc tóm tắt'}</NutPhu>
+                  <a className="self-center text-sm text-[var(--nau)] underline" href={`/api/nguyen-van?id=${v.id}&doc=1`} target="_blank" rel="noreferrer">Bản gốc ↗</a>
                   {s ? <NutPhu onClick={() => di(`/tap/${s.tap!.ma}/${s.tap!.tram}`)}>Mở {s.tap!.ma}</NutPhu> : null}
                   {s?.loai !== 'dang' && <NutChinh disabled={!!ban} onClick={() => void lam(v)}>{ban === v.id ? 'Đang đặt phiếu…' : s ? 'Làm lại phim truyện này' : 'Làm phim truyện này'}</NutChinh>}
                 </div>

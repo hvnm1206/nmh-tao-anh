@@ -80,24 +80,27 @@ function anhNV(c, n, t) { // [ảnh cần vẽ, ảnh gốc của biểu cảm] 
 // Động tác nhân vật theo dữ liệu kịch bản: n.dong = [{luc: mã lời, kieu, tre}] — mốc là lúc bắt đầu câu đó + tre giây
 const ez = x => { x = cl(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
 function moc(c, d) { const ci = D.canh.indexOf(c), l = D.loi.find(l => l.ma === d.luc && l.canh === ci); return [(l ? l.bd : c.bd) + (d.tre ?? -.3), l ? l.kt : c.kt]; }
+// Biên độ tối đa của từng động tác (độ xoay, độ giãn ngang) — MỘT nguồn cho cả dongTac lẫn bố cục bản dọc doc():
+// 15/12 (P-032 trượt DU-02: động tác 'cui' xoay 7° làm hộp bao nhân vật nằm ngang rộng hơn dải dọc 6 điểm — bố cục dọc trước đây chỉ tính dáng đứng thẳng)
+const BIEN = { vao_trai: { rot: 2.5 }, vao_phai: { rot: 2.5 }, ra_trai: { rot: 2.5 }, ra_phai: { rot: 2.5 }, buoc_toi: { rot: 2, sx: 1.05 }, dung_len: { sx: 1.05 }, gat_dau: { rot: 4 }, lac_dau: { rot: 3 }, giat_minh: { rot: 3, sx: 1.05 }, nhay: {}, cui: { rot: 7 }, run: { rot: 1.2, dx: 3 } };
 function dongTac(c, n, t) { // trả độ dời, xoay, co giãn và hướng mặt tạm (khi đi)
   const o = { dx: 0, dy: 0, rot: 0, sx: 1, sy: 1, mat: 0 }, f = matHuong(c, n, t);
   for (const d of n.dong || []) {
     const [t0, t1] = moc(c, d), s = t - t0, k = d.kieu;
     if (k === 'vao_trai' || k === 'vao_phai') { const xa = k === 'vao_trai' ? -(n.x + 420) : 1920 - n.x + 420, T = 1.3;
-      if (s < T) { o.dx += lp(xa, 0, ez(s / T)); if (s > 0) { o.dy -= Math.abs(Math.sin(s * 11)) * 16; o.rot += Math.sin(s * 11) * 2.5; } o.mat = k === 'vao_trai' ? 1 : -1; } }
+      if (s < T) { o.dx += lp(xa, 0, ez(s / T)); if (s > 0) { o.dy -= Math.abs(Math.sin(s * 11)) * 16; o.rot += Math.sin(s * 11) * BIEN[k].rot; } o.mat = k === 'vao_trai' ? 1 : -1; } }
     // đã ra rồi lại vào (vao_* đứng sau trong n.dong): từ lúc bắt đầu vào, bỏ độ dời của lần ra
     if ((k === 'ra_trai' || k === 'ra_phai') && (n.dong || []).some(e => (e.kieu === 'vao_trai' || e.kieu === 'vao_phai') && moc(c, e)[0] > t0 && t >= moc(c, e)[0])) continue;
     if (k === 'ra_trai' || k === 'ra_phai') { const xa = k === 'ra_trai' ? -(n.x + 420) : 1920 - n.x + 420, T = 1.3;
-      if (s > 0) { o.dx += lp(0, xa, ez(s / T)); if (s < T) { o.dy -= Math.abs(Math.sin(s * 11)) * 16; o.rot += Math.sin(s * 11) * 2.5; } o.mat = k === 'ra_trai' ? -1 : 1; } }
-    if (k === 'buoc_toi' && s > 0) { const T = .8; o.dx += f * 150 * ez(s / T); o.sx *= 1 + .05 * ez(s / T); o.sy *= 1 + .05 * ez(s / T); if (s < T) { o.dy -= Math.abs(Math.sin(s * 3.93 * 2)) * 14; o.rot += f * Math.sin(s * 7.85) * 2; } }
-    if (k === 'dung_len') { if (s < 0) { o.sy *= .84; o.sx *= 1.05; } else if (s < .8) { const y = s < .35 ? lp(.84, 1.06, ez(s / .35)) : lp(1.06, 1, ez((s - .35) / .45)); o.sy *= y; o.sx *= lp(1.05, 1, ez(s / .35)); } }
-    if (k === 'gat_dau' && s > 0 && s < .9) { o.rot += f * 4 * Math.max(0, Math.sin(s * Math.PI / .45)); o.dy += 4 * Math.max(0, Math.sin(s * Math.PI / .45)); }
-    if (k === 'lac_dau' && s > 0 && s < .9) o.rot += Math.sin(s * 22) * 3 * (1 - s / .9);
-    if (k === 'giat_minh' && s > 0 && s < .7) { if (s < .32) o.dy -= 55 * Math.sin(Math.PI * s / .32); else { const q = (s - .32) / .38; o.sy *= 1 - .07 * Math.sin(Math.PI * q); o.sx *= 1 + .05 * Math.sin(Math.PI * q); o.rot += Math.sin(s * 60) * 3 * (1 - q); } }
+      if (s > 0) { o.dx += lp(0, xa, ez(s / T)); if (s < T) { o.dy -= Math.abs(Math.sin(s * 11)) * 16; o.rot += Math.sin(s * 11) * BIEN[k].rot; } o.mat = k === 'ra_trai' ? -1 : 1; } }
+    if (k === 'buoc_toi' && s > 0) { const T = .8; o.dx += f * 150 * ez(s / T); o.sx *= 1 + (BIEN.buoc_toi.sx - 1) * ez(s / T); o.sy *= 1 + .05 * ez(s / T); if (s < T) { o.dy -= Math.abs(Math.sin(s * 3.93 * 2)) * 14; o.rot += f * Math.sin(s * 7.85) * BIEN.buoc_toi.rot; } }
+    if (k === 'dung_len') { if (s < 0) { o.sy *= .84; o.sx *= BIEN.dung_len.sx; } else if (s < .8) { const y = s < .35 ? lp(.84, 1.06, ez(s / .35)) : lp(1.06, 1, ez((s - .35) / .45)); o.sy *= y; o.sx *= lp(BIEN.dung_len.sx, 1, ez(s / .35)); } }
+    if (k === 'gat_dau' && s > 0 && s < .9) { o.rot += f * BIEN.gat_dau.rot * Math.max(0, Math.sin(s * Math.PI / .45)); o.dy += 4 * Math.max(0, Math.sin(s * Math.PI / .45)); }
+    if (k === 'lac_dau' && s > 0 && s < .9) o.rot += Math.sin(s * 22) * BIEN.lac_dau.rot * (1 - s / .9);
+    if (k === 'giat_minh' && s > 0 && s < .7) { if (s < .32) o.dy -= 55 * Math.sin(Math.PI * s / .32); else { const q = (s - .32) / .38; o.sy *= 1 - .07 * Math.sin(Math.PI * q); o.sx *= 1 + (BIEN.giat_minh.sx - 1) * Math.sin(Math.PI * q); o.rot += Math.sin(s * 60) * BIEN.giat_minh.rot * (1 - q); } }
     if (k === 'nhay' && s > 0 && s < .9) o.dy -= 42 * Math.abs(Math.sin(s * Math.PI / .45));
-    if (k === 'cui' && s > 0) o.rot += f * 7 * ez(s / .4) * (1 - ez((t - t1 - .2) / .4));
-    if (k === 'run' && s > 0 && t < t1 + .3) { o.dx += Math.sin(t * 55) * 3; o.rot += Math.sin(t * 47) * 1.2; }
+    if (k === 'cui' && s > 0) o.rot += f * BIEN.cui.rot * ez(s / .4) * (1 - ez((t - t1 - .2) / .4));
+    if (k === 'run' && s > 0 && t < t1 + .3) { o.dx += Math.sin(t * 55) * BIEN.run.dx; o.rot += Math.sin(t * 47) * BIEN.run.rot; }
   }
   return o; }
 // Hướng mặt: người nghe quay về người đang nói; người nói quay về phía người nghe; n.huong là hướng của ảnh gốc
@@ -125,7 +128,10 @@ const Z_DOC = 1.035; // máy quay bản dọc đẩy tối đa 3,5% (mayNV) — 
 function doc(c) {
   if (!D.doc || c.kieu !== 'nv') return null; if (c._doc) return c._doc;
   const ds = [...c.nv].sort((a, b) => a.x - b.x);
-  const rong0 = ds.map(n => { const b = B[D.nv[n.id][n.bieu || 'thuong'][0]]; return b ? Math.min(n.h / b.h, 1000 / b.w) * b.w : n.h * .8; });
+  // bề rộng hộp bao lớn nhất trong cảnh: tính cả độ xoay và độ giãn ngang của động tác nhân vật có trong cảnh (BIEN), như cách cổng DU-02 đo
+  const rong0 = ds.map(n => { const b = B[D.nv[n.id][n.bieu || 'thuong'][0]]; if (!b) return n.h * .8; const k = Math.min(n.h / b.h, 1000 / b.w), bs = (n.dong || []).map(d => BIEN[d.kieu] || {});
+    const rot = Math.max(0, ...bs.map(x => x.rot || 0)) * Math.PI / 180, sx = Math.max(1, ...bs.map(x => x.sx || 1)), dx = Math.max(0, ...bs.map(x => x.dx || 0));
+    return b.w * k * sx * Math.cos(rot) + b.h * k * Math.sin(rot) + 2 * dx; });
   // quãng đi trong cảnh (buoc_toi dời 150 điểm mỗi lần theo hướng mặt): tính vào bề rộng để khi đi vẫn nằm trong khung dọc
   const di = ds.map(n => (n.dong || []).filter(d => d.kieu === 'buoc_toi').length * 150 * ((n.nhin || n.huong) === 'phai' ? 1 : -1));
   const rong = rong0.map((w, k) => w + Math.abs(di[k]) + 2 * 8); // + biên rung 8 điểm mỗi bên (14/12), để kẹp mép hiếm khi phải dời nhân vật

@@ -293,6 +293,16 @@ const d10b = await lenh({ lenh: 'chay_tram45', ma: m10 })
 kq('…sau khi sửa, gửi vẽ lại không bị hỏi "vẽ lại toàn bộ" (thư mục cũ chưa vẽ ảnh nào)', d10b.s === 200 && d10b.d.tap.gh === 'tai_san', `${d10b.s} ${d10b.d.loi ?? ''}`)
 
 await sv.stop()
+// 14/12 (P-031): phim đã duyệt mà được dựng lại ngoài app → app trỏ bản mới nếu đạt cổng tự kiểm; giữ trạng thái duyệt
+{
+  const { apDungLai } = await import('../netlify/lib/chuyen.mts')
+  const t0: any = { ma: 'X', tram: 6, trang_thai: 'xong', thu_muc: 'X-1', phim: { url: 'u1', run: 'r1', doc: 'd1', bia: 'b1', kiem: [], mep: [] }, lich_su: [] }
+  const k = { buoc: 'dung', trang_thai: 'xong', run: 'r2', phim: 'u2', phim_doc: 'd2', phim_bia: 'b2', thoi_luong: 59.6, kiem: [], mep: [] }
+  const a = apDungLai(t0, k)
+  kq('Dựng lại phim đã duyệt, đạt tự kiểm → app trỏ bản mới, vẫn "xong"', a?.phim?.run === 'r2' && a.phim.doc === 'd2' && a.trang_thai === 'xong' && a.tram === 6 && a.lich_su.length === 1)
+  kq('…lần dựng mới CHƯA đạt tự kiểm (kiem/mép) → giữ bản cũ', apDungLai(t0, { ...k, kiem: ['DU-01'] }) === null && apDungLai(t0, { ...k, mep: [{}] }) === null)
+  kq('…cùng lần chạy / đang chạy GitHub / chưa xong → không đổi (áp lại không sinh trùng)', apDungLai(t0, { ...k, run: 'r1' }) === null && apDungLai({ ...t0, gh: 'dung' }, k) === null && apDungLai(t0, { ...k, trang_thai: 'cho_chay_lai' }) === null && apDungLai(a!, k) === null)
+}
 globalThis.fetch = gocFetch
 console.log(`\n${ok} đạt, ${sai} trượt`)
 if (sai) process.exit(1)

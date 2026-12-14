@@ -5,7 +5,7 @@
 // - Tổng chi phí vượt trần: cảnh báo.
 import { TRAN_USD } from '../../src/du_lieu/gia.ts'
 import { chayWorkflow, docTep, ghiTep } from './gh.mts'
-import { apKetQuaGh, apKetQuaViec, bayGio, danhDauQuaDai, dsTap, khoTap, khoViec, suaTap } from './chuyen.mts'
+import { apKetQuaGh, apKetQuaViec, bayGio, danhDauQuaDai, dongBoDungLai, dsTap, khoTap, khoViec, suaTap } from './chuyen.mts'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type BaoCao = { luc: string; canh_bao: { ma: string; noi_dung: string; luc: string }[]; nhat_ky: { ma: string; viec: string; luc: string }[]; thay: Record<string, number>; thu_lai: Record<string, number> }
@@ -26,6 +26,8 @@ export async function dieuPhoi(): Promise<BaoCao> {
     if (!t0 || t0.mau) continue
     const ma = t0.ma
     try {
+      // 0 (14/12). Phim đã có mà được dựng lại ngoài app → trỏ bản mới nếu đạt cổng tự kiểm
+      if (!t0.gh && t0.phim && t0.tram === 6 && t0.thu_muc) { const m = await dongBoDungLai(ma, goc); if (m?.phim?.run !== t0.phim.run) nhat(ma, `App trỏ sang lần dựng lại ${m?.phim?.run}`) }
       // A. Việc nền (trạm 2, 3, viết lại lời bình)
       if (t0.viec) {
         const id = t0.viec

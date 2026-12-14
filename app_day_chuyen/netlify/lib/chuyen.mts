@@ -262,9 +262,28 @@ export function apKetQuaGh(t: Tap, buoc: 'tai_san' | 'dung', k: any): Tap | null
     lich_su: ls(t, { tu: 6, den: 6, ghi_chu: `Trạm 6 xong: phim ${Math.round(k.thoi_luong ?? 0)} giây. ${kiem.length ? `CỔNG TỰ KIỂM CHƯA ĐẠT: ${kiem.join('; ')}` : 'Cổng tự kiểm đạt.'} Chờ C3.` }) }
 }
 
+// 14/12 (P-031): phim đã có mà được DỰNG LẠI ngoài nút của app (sửa máy dựng rồi dựng lại miễn phí) → app vẫn trỏ lần dựng cũ.
+// Áp lần dựng mới nhất nếu nó ĐẠT cổng tự kiểm; giữ nguyên trạng thái duyệt (C3 đã duyệt vẫn là đã duyệt). Lần dựng mới chưa đạt thì giữ bản cũ.
+export function apDungLai(t: Tap, k: any): Tap | null {
+  if (t.gh || !t.phim || t.tram !== 6 || !k || k.buoc !== 'dung' || k.trang_thai !== 'xong' || !k.run || String(k.run) === String(t.phim.run)) return null
+  if ((k.kiem ?? []).length || (k.mep ?? []).length) return null
+  return { ...t, phim: { ...t.phim, url: k.phim, thoi_luong: k.thoi_luong ?? t.phim.thoi_luong, run: k.run, doc: k.phim_doc, bia: k.phim_bia, kiem: [], mep: [] } as any,
+    lich_su: ls(t, { ghi_chu: `Phim được dựng lại (không tốn tiền, lần chạy ${k.run}, ${Math.round(k.thoi_luong ?? 0)} giây, cổng tự kiểm đạt): app đã trỏ sang bản mới.` }) }
+}
+const lamNongCdn = async (k: any, goc?: string) => { if (goc) for (const u of [k.phim_bia, k.phim_doc, k.phim]) { const ten = tenPhim(u); if (ten) await fetch(`${goc}/xem-phim/${ten}?v=${k.run}`).then((r) => r.arrayBuffer()).catch(() => {}) } }
+export async function dongBoDungLai(ma: string, goc?: string) {
+  const t = await docTap(ma)
+  if (!t || t.gh || !t.phim || !t.thu_muc || t.tram !== 6) return t
+  const raw = await docTep(`phim/${t.thu_muc}/ket_qua_dung.json`), k = raw ? JSON.parse(raw) : null
+  const moi = await suaTap(ma, (x) => apDungLai(x, k))
+  if (moi && moi.phim?.run === k?.run && String(t.phim.run) !== String(k?.run)) await lamNongCdn(k, goc)
+  return moi ?? t
+}
+
 // Hỏi GitHub và áp kết quả nếu có. Trả cả kết quả thô để giao diện báo tiến độ.
 export async function dongBoGh(ma: string, goc?: string) {
   const t = await docTap(ma)
+  if (!t?.gh && t?.phim && t.tram === 6) return { tap: await dongBoDungLai(ma, goc), k: null }
   if (!t?.gh || !t.thu_muc) return { tap: t, k: null }
   const raw = await docTep(`phim/${t.thu_muc}/ket_qua_${t.gh}.json`)
   const k = raw ? JSON.parse(raw) : null

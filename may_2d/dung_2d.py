@@ -212,17 +212,34 @@ if '--khong-doc' not in sys.argv:
     chay('ffmpeg', '-loglevel', 'error', '-y', '-i', OUT + '/hinh_doc.mp4', '-vf', f"sendcmd=f={OUT}/cat_doc.txt,crop={CW}:{BD['cat_cao']}:{(1920 - CW) // 2}:{BD['cat_y']},scale=1080:{2 * round(BD['cat_cao'] * 1080 / CW / 2)}", '-an',
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', RA + '.canh_doc.mp4')  # (khung cắt: xem CAT_DOC)  # bản trung gian: nén nhẹ để bản dọc cuối không vỡ hai lần
 
-# Tiếng: các câu đặt đúng giây; tổng -14 LUFS. 13/12: apad có độ dài hữu hạn (whole_dur) — apad vô hạn + loudnorm làm ffmpeg trên máy GitHub treo ở P-030 (2 lần × 300 s). 11/12 (anh Hải, Q4): BỎ nhạc nền soạn bằng mã ("nhà quê", "hở ra là chèn")
-# cho đến khi anh chọn nhạc thật có giấy phép.
+# Tiếng: các câu đặt đúng giây; tổng -14 LUFS. 13/12: apad có độ dài hữu hạn (whole_dur) — apad vô hạn + loudnorm làm ffmpeg trên máy GitHub treo ở P-030 (2 lần × 300 s). 11/12 (anh Hải, Q4): BỎ nhạc nền soạn bằng mã ("nhà quê", "hở ra là chèn").
+# 14/12: anh chọn 5 bản nhạc thật có giấy phép (Meta Sound Collection) → trộn ở dưới.
 cau = [(l['ma'], l['bd']) for l in loi] + am_the
 ins, fl = [], []
 for i, (ma, bd) in enumerate(cau):
     ins += ['-i', f'{OUT}/a/{ma}.wav']; fl.append(f'[{i}:a]adelay={int(bd * 1000)}:all=1[v{i}]')
 n = len(cau); ins += ['-i', OUT + '/hinh.mp4']
-fl.append(''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={tong:.3f},atrim=0:{tong:.3f},alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
+# 14/12: nhạc nền thật có giấy phép (may_2d/nhac/danh_sach.json — Meta Sound Collection, anh Hải chọn). Một bản cho cả phim, lặp nếu ngắn hơn phim,
+# đặt ở mức nền (muc_nen_lufs), tự hạ thêm khi có giọng (sidechaincompress theo tiếng lời), vào 1 giây, ra 2,5 giây.
+NS = json.load(open(os.path.join(DAY, 'nhac', 'danh_sach.json'), encoding='utf-8')); BAN = {b['ma']: b for b in NS['ban']}
+ma_nhac = K.get('nhac') or SPEC.get('nhac')
+if not ma_nhac:
+    import re
+    so_tap = re.match(r'P-(\d+)', os.path.basename(TAP)); ma_nhac = NS['ban'][int(so_tap.group(1)) % len(NS['ban'])]['ma'] if so_tap else NS['ban'][0]['ma']
+if ma_nhac != 'khong' and ma_nhac not in BAN: raise SystemExit(f'nhạc "{ma_nhac}" không có trong may_2d/nhac/danh_sach.json')
+giong = ''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={tong:.3f},atrim=0:{tong:.3f}'
+if ma_nhac == 'khong':
+    fl.append(giong + ',alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
+else:
+    b = BAN[ma_nhac]; ins += ['-stream_loop', '-1', '-i', os.path.join(DAY, 'nhac', ma_nhac + '.m4a')]
+    fl.append(giong + ',asplit=2[gi][sc]')
+    fl.append(f"[{n + 1}:a]aresample=48000,atrim=0:{tong:.3f},asetpts=N/SR/TB,volume={NS['muc_nen_lufs'] - b['lufs']:.1f}dB,afade=t=in:d=1,afade=t=out:st={max(0, tong - 2.5):.3f}:d=2.5[nh]")
+    fl.append('[nh][sc]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=500[nd]')
+    fl.append('[gi][nd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[out]')
+print('nhạc nền:', ma_nhac, flush=True)
 chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl), '-map', f'{n}:v', '-map', '[out]',
      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', f'{tong:.3f}', '-movflags', '+faststart', RA)
-json.dump({'tong': tong, 'mep': MEP, 'atv': ATV}, open(RA + '.kiem.json', 'w'), ensure_ascii=False)
+json.dump({'tong': tong, 'mep': MEP, 'atv': ATV, 'nhac': ma_nhac}, open(RA + '.kiem.json', 'w'), ensure_ascii=False)
 print('vùng an toàn câu móc:', 'đạt' if not ATV else ATV)
 print('mép khung:', 'không có' if not MEP else MEP)
 print('xong', RA)

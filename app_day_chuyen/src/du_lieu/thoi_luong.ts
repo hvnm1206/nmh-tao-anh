@@ -28,11 +28,13 @@ const NGHI_BINH = NG.truoc_binh + 2 * NG.giua_binh // giả định có cả đo
 const chiaTruyen = (banChu: string) => banChu.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((d) => d.split(/(?<=[.!?…])\s+/).filter(Boolean))
 export const uocChiTruyen = (banChu: string) => uocGiay({ canh: chiaTruyen(banChu), binh: [] })
 // Số chữ tối đa cho lời bình (đoạn đọc + câu hỏi) để cả phim ≤ trần, không vượt mức tối đa của lời bình
-// 14/12 (P-031): truyện SÁT TRẦN (vừa khi chưa tính dự phòng) thì ngân sách có dự phòng có thể < số chữ tối thiểu của lời bình (P-031: 21 < 25)
-// → người viết bị đòi điều không thể (LB-07 trượt chắc). Sàn = chu_toi_thieu; trạm 3 tính lại theo cảnh thật, trạm 4 đo thật.
+// 14/12 (P-031 lần 2): ngân sách lời bình KHÔNG trừ dự phòng. Trừ dự phòng ở đây là phạt hai lần: P-031 bị ép đúng 25 chữ cho cả 3 việc,
+// giám khảo chê "chưa giải nghĩa" 3 lần, phí 0,08 USD. Sai số ước theo đoạn đã có chốt: trạm 3 chia cảnh xong tính lại theo CẢNH THẬT
+// và viết lại lời bình gọn nếu quá trần (nganSachLoiBinhTuKichBan); trạm 4 đo giọng thật trước khi vẽ ảnh.
+// Truyện qua cổng trạm 2 ⇔ ngân sách này ≥ chu_toi_thieu (sàn chỉ để phòng thủ).
 export function nganSachLoiBinh(banChu: string) {
   const g = uocChiTruyen(banChu).giay
-  return Math.max(L.chu_toi_thieu, Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - g - NGHI_BINH) / S + 1e-9)))  // +1e-9: chống sai số số thực ngay tại trần
+  return Math.max(L.chu_toi_thieu, Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - g - NGHI_BINH) / S + 1e-9)))  // +1e-9: chống sai số số thực ngay tại trần
 }
 // 14/12 (P-031 "Sói gầy và chó béo" bị chặn 6 lần, tốn 0,30 USD): dự phòng 3,5 giây trước đây là TƯỜNG CỨNG ở trạm 2 → truyện 149 chữ
 // (ước thật ~57 giây) bị loại, trong khi P-029 158 chữ đo thật 59,4 giây. Sai số ±3 giây là của ƯỚC, không phải của truyện;

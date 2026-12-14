@@ -67,12 +67,12 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
     const base = Math.floor(tong / soCau); if (base < 1) continue
     const x = mau(Array.from({ length: soCau }, (_, i) => base + (i < tong - base * soCau ? 1 : 0)), soDoan), g = TL.uocChiTruyen(x).giay
     // 14/12 (P-031): cổng chặn theo ước KHÔNG dự phòng → qua cổng ⇔ ngân sách thô (không dự phòng) ≥ lời bình ngắn nhất;
-    // ngân sách giao người viết luôn trong [tối thiểu, ngân sách thô] — không bao giờ đòi điều không thể (< tối thiểu), không vượt chỗ thật còn lại
+    // ngân sách giao người viết = đúng chỗ còn lại (không trừ dự phòng lần hai — P-031 lần 2 bị ép 25 chữ, trượt 3 lần); ≥ tối thiểu vì đã qua cổng
     const tho = (SO.phim.giay_uoc_toi_da - g - SO.doc.nghi.truoc_binh - 2 * SO.doc.nghi.giua_binh) / SO.doc.giay_moi_chu
     if (Math.abs(tho - SO.loi_binh.chu_toi_thieu) < 1e-6) tranDung++
     const qua = TL.uocTuTruyen(x).giay <= SO.phim.giay_uoc_toi_da, ns = TL.nganSachLoiBinh(x)
     if (!lech && qua !== (Math.floor(tho + 1e-9) >= SO.loi_binh.chu_toi_thieu)) lech = `${tong} chữ, ${soCau} câu, ${soDoan} đoạn (cổng)`
-    if (!lech && qua && (ns < SO.loi_binh.chu_toi_thieu || ns > Math.floor(tho + 1e-9))) lech = `${tong} chữ, ${soCau} câu, ${soDoan} đoạn (ngân sách ${ns}, thô ${tho.toFixed(2)})`
+    if (!lech && qua && ns !== Math.min(SO.loi_binh.chu_toi_da + SO.loi_binh.hoi_chu_toi_da, Math.floor(tho + 1e-9))) lech = `${tong} chữ, ${soCau} câu, ${soDoan} đoạn (ngân sách ${ns}, thô ${tho.toFixed(2)})`
   }
   // mẫu cố định giám sát bắt được 13/12: 175 chữ, 4 câu (44-44-44-43), đoạn 2-1-1 — ước đúng 60 giây
   const caTran = [vb(44) + '. ' + vb(44) + '.', vb(44) + '.', vb(43) + '.'].join('\n\n')
@@ -80,7 +80,7 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   // sát trần = qua cổng nhưng cộng dự phòng thì vượt; ngoài vùng đó không gắn
   if (!lech) for (let n = 40; n <= 260 && !lech; n++) { const u = TL.uocTuTruyen(vb(n)); if (u.sat_tran !== (u.giay <= SO.phim.giay_uoc_toi_da && u.giay + SO.phim.du_phong_giay > SO.phim.giay_uoc_toi_da) || u.giay_du_phong !== u.giay + SO.phim.du_phong_giay) lech = `sát trần sai ở ${n} chữ` }
   const nhat = !lech && tranDung > 0
-  kq('Cổng trạm 2 nhất quán với ngân sách lời bình trạm 3 (qua cổng ⇔ còn đủ chỗ cho lời bình ngắn nhất khi chưa cộng dự phòng; ngân sách giao người viết trong [tối thiểu, chỗ thật]; nhãn sát trần đúng), quét ~19.000 cấu hình, có ca đúng tại trần', nhat, `${lech} (ca tại trần: ${tranDung})`)
+  kq('Cổng trạm 2 nhất quán với ngân sách lời bình trạm 3 (qua cổng ⇔ còn đủ chỗ cho lời bình ngắn nhất khi chưa cộng dự phòng; ngân sách giao người viết = đúng chỗ thật còn lại (không trừ dự phòng lần hai); nhãn sát trần đúng), quét ~19.000 cấu hình, có ca đúng tại trần', nhat, `${lech} (ca tại trần: ${tranDung})`)
   const lbN = (n: number, h: number) => ({ van_ban: vb(n), hoi: vb(h), khai_niem: '', ung_dung: '', lien_he: '' })
   kq('LB-07 mã: vượt ngân sách chữ của phim thì trượt, trong ngân sách thì không báo ngân sách', A.kiemLoiBinh(lbN(40, 10) as any, 45).some((x: string) => x.includes('ngân sách')) && !A.kiemLoiBinh(lbN(30, 10) as any, 45).some((x: string) => x.includes('ngân sách')))
 }

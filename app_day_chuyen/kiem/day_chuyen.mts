@@ -215,11 +215,12 @@ await khoTap().delete(`tap/${t.ma}`)
 {
   const TL = await import('../src/du_lieu/thoi_luong.ts')
   let k = 0
-  for (let x = 60; x <= 260 && !k; x++) { const u = TL.uocTuTruyen(cauDoan(x)); if (u.sat_tran && TL.nganSachLoiBinh(cauDoan(x)) === SO.loi_binh.chu_toi_thieu) k = x }
-  kq('Có ca thử sát trần mà ngân sách có dự phòng < tối thiểu lời bình (đúng ca P-031)', k > 0 && Math.floor((SO.phim.giay_uoc_toi_da - SO.phim.du_phong_giay - TL.uocChiTruyen(cauDoan(k)).giay - SO.doc.nghi.truoc_binh - 2 * SO.doc.nghi.giua_binh) / SO.doc.giay_moi_chu) < SO.loi_binh.chu_toi_thieu, String(k))
+  for (let x = 60; x <= 260 && !k; x++) { const u = TL.uocTuTruyen(cauDoan(x)); if (u.sat_tran && Math.floor((SO.phim.giay_uoc_toi_da - SO.phim.du_phong_giay - TL.uocChiTruyen(cauDoan(x)).giay - SO.doc.nghi.truoc_binh - 2 * SO.doc.nghi.giua_binh) / SO.doc.giay_moi_chu) < SO.loi_binh.chu_toi_thieu) k = x }
+  kq('Có ca thử sát trần mà ngân sách nếu trừ dự phòng < tối thiểu lời bình (đúng ca P-031)', k > 0, String(k))
   const P31 = 'Chó canh kỹ, Sói đói trơ xương. Gặp Chó ngao béo lạc đường, Sói muốn xé thịt, ngặt Chó khỏe, bèn hạ giọng khen béo.\n\n— Muốn béo như tôi thì bỏ rừng theo tôi. Ở rừng, miếng ăn phải giành giật.\n\n— Tôi phải làm gì?\n\n— Chẳng mấy: đuổi kẻ cầm gậy, người ăn xin; nịnh người nhà, chiều chủ. Tha hồ xương gà, xương bồ câu, lại được vuốt ve.\n\nSói mừng rơi nước mắt. Dọc đường, thấy cổ Chó trụi lông, Sói hỏi. Chó bảo chẳng có gì. Sói gặng, Chó mới nói chắc tại cái vòng người ta xích mình.\n\n— Xích à? Anh không được chạy đâu tùy thích?\n\n— Không phải lúc nào cũng được. Có sao?\n\n— Có chứ! Bữa ăn tôi chẳng cần. Đến kho báu tôi cũng chẳng chịu xích!\n\nNói rồi Sói chạy mất, đến giờ vẫn chạy.'
   const u31 = TL.uocTuTruyen(P31)
   kq('Bản P-031 thật (149 chữ, đạt đủ luật): qua cổng (≤ trần), gắn sát trần', u31.chu_truyen === 149 && u31.giay <= SO.phim.giay_uoc_toi_da && u31.sat_tran === true, `${u31.giay.toFixed(2)} ${u31.sat_tran}`)
+  kq('…lời bình P-031 được chỗ thật còn lại (≥ 33 chữ), không bị ép 25 chữ (P-031 lần 2: trượt 3 lần vì 25 chữ không đủ 3 việc)', TL.nganSachLoiBinh(P31) >= 33, String(TL.nganSachLoiBinh(P31)))
   if (k) {
     cheDo = { truyenChu: k, lbDayNganSach: true, doanHaiCau: true }; soLb = 0
     const g = goi, d = await lenh({ lenh: 'dat', phieu })

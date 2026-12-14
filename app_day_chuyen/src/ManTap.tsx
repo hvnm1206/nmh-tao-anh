@@ -4,7 +4,7 @@ import { Nhan, NutPhu, Trong, the } from './chung'
 import { chamTruyen, useKho, uocTram45, uocCaPhim, GIA_ANH, TRAN_USD, vietLaiLoiBinh, type KetQuaPhanCanh } from './kho'
 import { GIAY_TOI_DA, GIAY_UOC_TOI_DA, giayHien, uocTuTruyen, chiVuongDoDai } from './du_lieu/thoi_luong'
 import SO from './du_lieu/so_lieu.json' with { type: 'json' }
-import { goiYDang } from './du_lieu/lich_dang'
+import { goiYDang, gioVN } from './du_lieu/lich_dang'
 const TUONG_PHAN = SO.hinh.tuong_phan_toi_thieu
 import type { Tap as TapT } from './du_lieu/mau'
 
@@ -339,7 +339,7 @@ function LoiDang({ tap }: { tap: TapT }) {
   const chu = soanLoiDang(tap)
   const [fb, setFb] = useState<{ luc?: string; ds: { luc: string }[] } | null>(null)
   useEffect(() => { void fetch('/api/fb', { cache: 'no-store' }).then((r) => r.json()).then((d) => setFb(d?.so_lieu ?? null)).catch(() => setFb(null)) }, [])
-  const gy = fb ? goiYDang(fb.ds, Date.now()) : null, gioVN = (t: number) => new Date(t).toLocaleString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+  const gy = fb ? goiYDang(fb.ds, Date.now()) : null
   return (
     <div className="border-t border-[var(--vien)] pt-2">
       <div className="mb-1 flex items-center justify-between"><b>Lời đăng Facebook (soạn sẵn)</b>

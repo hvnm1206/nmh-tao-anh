@@ -2,9 +2,12 @@
 import SO from './so_lieu.json' with { type: 'json' }
 
 export type BaiFb = { luc: string }
+// created_time của Meta dạng '…+0000' — đổi sang 'Z' để mọi trình duyệt (kể cả Safari cũ) đọc được
+export const docGio = (luc: string) => Date.parse(String(luc).replace(/\+0000$/, 'Z'))
+export const gioVN = (t: number, o: Intl.DateTimeFormatOptions = { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) => new Date(t).toLocaleString('vi-VN', { ...o, timeZone: 'Asia/Ho_Chi_Minh' })
 // Bài Reels gần nhất (theo lần kéo số liệu) và giờ nên đăng bài kế: cách ≥ so_lieu.dang_fb.cach_toi_thieu_gio
 export function goiYDang(ds: BaiFb[], bayGio: number, gio = SO.dang_fb.cach_toi_thieu_gio) {
-  const ts = ds.map((x) => Date.parse(String(x.luc).replace(/\+0000$/, 'Z'))).filter((n) => !Number.isNaN(n))
+  const ts = ds.map((x) => docGio(x.luc)).filter((n) => !Number.isNaN(n))
   if (!ts.length) return null
   const ganNhat = Math.max(...ts), nenSau = ganNhat + gio * 3600_000
   return { ganNhat, nenSau, du: bayGio >= nenSau, conGio: Math.max(0, (nenSau - bayGio) / 3600_000) }

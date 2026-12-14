@@ -1,0 +1,235 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "tru_du",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural male Indian golden jackal, standing on all fours in left-facing profile with his left flank visible. One dominant elongated, tapered wedge forms the torso and exaggerates the jackal's lean build. His main coat color is vivid light indigo-blue, clearly lighter than the dark settings. Use simple short legs, dot eyes, tall pointed ears, a narrow muzzle and a low brush tail. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "tru_du_chua_nhuom",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "tru_du",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: chua_nhuom. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "tru_du_ngoi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "tru_du",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: ngoi. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "nai_dom",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural female Indian chital standing on all fours in right-facing profile with her right flank visible. One dominant slim oval forms her torso and emphasizes the chital's light build. Her main coat color is pale stone cream with a few subtle ivory spots, clearly lighter than the dark settings. Use short simple slender legs, dot eyes, broad alert ears, a short tail and no antlers. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "hang_ven_thanh",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Solid deep dark olive-green background for the outskirts of an ancient Indian walled town. Place a single pale sandstone outcrop with a shallow cave mouth just behind and slightly left of center, and a short muted silhouette of the earthen town rampart farther back on the center-right. Keep all essential features within the middle 49% of frame width and leave the lower center empty for one large character. Simple dry ground, restrained twilight contrast, no characters, no text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand; every prop and landmark the story needs sits inside the CENTRAL 49% of the width (the left and right parts are cut off in the vertical phone version); outside that band only sky, ground and plain scenery."
+  },
+  {
+   "ten": "bai_trieu_trong_rung",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Solid deep dark plum-slate background for a dry deciduous forest clearing in ancient India. A low pale sandstone shelf behind the center and one muted gray-beige deciduous trunk in the right midground suggest the place where the animals gather. Keep both features within the middle 49% of frame width. Leave the lower center as a broad empty patch of simple earth for the two animals to face each other. No furniture, no characters, no text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand; every prop and landmark the story needs sits inside the CENTRAL 49% of the width (the left and right parts are cut off in the vertical phone version); outside that band only sky, ground and plain scenery."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "tru_du"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); every character and the main subject sit ENTIRELY inside the central 82% of the width: leave at least 9% of the width as plain background on the LEFT and 9% on the RIGHT, at least 9% of the height empty at the TOP and 3% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible. One square image of a dyer's open earthen yard in an ancient Indian walled town at night, against a solid deep dark indigo-slate background. Capture the instant Tru Dữ tumbles headfirst over the rim of a wide earthenware dye vat near the center-left foreground. His face points toward frame-left, his visible left flank is on the foreground side, and his still sandy-beige torso, short legs and brush tail make the fall clear. One light stone-gray Indian village dog with short fur and a curled tail brakes behind him at center-right, facing frame-left. A single low mud-plaster wall in the background establishes the dyer's house. The vat is the brightest object, vivid warm amber-orange, with a small cool indigo splash at its mouth. Use muted geometric forms and strong light-dark contrast. Keep both complete animal silhouettes and the whole vat in the central area, leaving 9% of frame width empty on each side, 9% of frame height empty at the top and 3% empty at the bottom. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "tru_du",
+    "nai_dom"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); every character and the main subject sit ENTIRELY inside the central 82% of the width: leave at least 9% of the width as plain background on the LEFT and 9% on the RIGHT, at least 9% of the height empty at the TOP and 3% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible. One square image on a dry deciduous forest path in ancient India at first light, against a solid deep dark slate-teal background. Tru Dữ steps in from center-right, facing frame-left with his left flank visible in the foreground; his fur is now vivid light indigo-blue from pointed ears to brush tail. At center-left a cream-bodied spotted doe, matching the reference design, springs away toward frame-left, with a small pale gray langur fleeing behind her in the midground. A single dry trunk and a bare strip of ground establish the forest. Keep all animals large enough to read and fully within the central area; leave 9% of frame width empty on each side, 9% of frame height empty at the top and 3% empty at the bottom. Muted geometric shapes, cool dawn light, strong light-dark contrast, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "tru_du"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); every character and the main subject sit ENTIRELY inside the central 82% of the width: leave at least 9% of the width as plain background on the LEFT and 9% on the RIGHT, at least 9% of the height empty at the TOP and 3% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible. One square image of the new forest court in a dry deciduous clearing in ancient India, against a solid deep dark ochre-brown background. At center, Tru Dữ faces frame-left, his vivid light indigo-blue left flank visible in the foreground as he nudges one of several plainly separated non-graphic portions of game toward a large pale-gold Asiatic lion waiting at center-left. A light ochre Bengal tiger with dark stripes stands at center-right beside the shallow rock recess that serves as the ruler's quarters. A few ordinary pale sandy jackals recede down a background path; they are all natural male golden jackals with the same lean wedge-shaped body, pointed ears, brush tail and neutral dot eyes, varying only slightly in size. Use low afternoon light, simple ground and strong contrast; keep the sharing of portions visually dominant. Keep every animal and essential object fully within the central area, leaving 9% of frame width empty on each side, 9% of frame height empty at the top and 3% empty at the bottom. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "tru_du"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); every character and the main subject sit ENTIRELY inside the central 82% of the width: leave at least 9% of the width as plain background on the LEFT and 9% on the RIGHT, at least 9% of the height empty at the TOP and 3% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible. One square image on a bare escape path in a dry deciduous forest in ancient India, against a solid deep dark rust-brown background. At center-left, Tru Dữ lies motionless with his face toward frame-left and his light indigo-blue left flank visible on the foreground side. The pale ochre Bengal tiger stands close behind him at center-right, its striped shoulders lowered. Show only the aftermath: no blood, wounds or exposed tissue. A faint scuff on the ground marks the interrupted escape. Low dusk light separates the two muted geometric silhouettes from the background. Keep both complete bodies in the central area, leaving 9% of frame width empty on each side, 9% of frame height empty at the top and 3% empty at the bottom. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Chó rừng Tru Dữ ở hang ven thành,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "đêm đói mò vào kiếm ăn thì bị chó nhà rượt,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "ngã vào chum chàm nhà thợ nhuộm.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Nó về rừng, lông xanh lè.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Muông thú thấy màu lạ, sợ chạy.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Nó gọi:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "tru_du",
+   "text": "Thần Indra thấy rừng chưa có vua, sai ta đến cai trị. Có ta che chở, các ngươi cứ yên lòng.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.07,
+    "toc_do": 0.94,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Muông thú cúi đầu xin nhận việc.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Nó cho sư tử làm tể tướng, hổ coi phòng vua, đánh đuổi cả họ chó rừng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Sư tử cùng các con khác săn mồi về, nó chia phần cho từng con.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Một hôm đang ngồi giữa triều, nghe bầy chó rừng tru, nó mừng rỡ bật dậy tru theo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Muông thú nhận ra, bảo nhau:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "nai_dom",
+   "text": "Nó lừa chúng ta! Giết nó đi!",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 1.07,
+    "toc_do": 0.93,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Nó toan chạy, bị hổ xé xác.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Sắp xếp công việc đâu ra đấy chưa đủ để người khác tự nguyện đi theo. Trong lãnh đạo và quản lý, giữ việc chạy khác với chỉ hướng và gây dựng lòng tin. Đội ngũ có thể làm đúng phân công mà vẫn chưa tin vào hướng đi.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

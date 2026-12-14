@@ -1,0 +1,360 @@
+{
+ "ten": "Chó rừng xanh",
+ "toc_do": 1,
+ "moc": "Chó rừng đói vào thành, có thoát chó nhà?",
+ "nv": {
+  "tru_du": {
+   "thuong": [
+    "tru_du",
+    null,
+    null
+   ],
+   "chua_nhuom": [
+    "tru_du_chua_nhuom",
+    null,
+    null
+   ],
+   "ngoi": [
+    "tru_du_ngoi",
+    null,
+    null
+   ]
+  },
+  "nai_dom": {
+   "thuong": [
+    "nai_dom",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Chó rừng Tru Dữ ở hang ven thành,"
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "đêm đói mò vào kiếm ăn thì bị chó nhà rượt,"
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "ngã vào chum chàm nhà thợ nhuộm."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Nó về rừng, lông xanh lè."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Muông thú thấy màu lạ, sợ chạy."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Nó gọi:"
+  },
+  "l07": {
+   "ai": "tru_du",
+   "chu": "Thần Indra thấy rừng chưa có vua, sai ta đến cai trị. Có ta che chở, các ngươi cứ yên lòng."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Muông thú cúi đầu xin nhận việc."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Nó cho sư tử làm tể tướng, hổ coi phòng vua, đánh đuổi cả họ chó rừng."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Sư tử cùng các con khác săn mồi về, nó chia phần cho từng con."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Một hôm đang ngồi giữa triều, nghe bầy chó rừng tru, nó mừng rỡ bật dậy tru theo."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Muông thú nhận ra, bảo nhau:"
+  },
+  "l13": {
+   "ai": "nai_dom",
+   "chu": "Nó lừa chúng ta! Giết nó đi!"
+  },
+  "l14": {
+   "ai": "ke",
+   "chu": "Nó toan chạy, bị hổ xé xác."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "hang_ven_thanh",
+   "loi": [
+    "l01"
+   ],
+   "nv": [
+    {
+     "id": "tru_du",
+     "x": 960,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "cui",
+       "tre": 0.2
+      }
+     ],
+     "bieu": "chua_nhuom"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l02",
+    "l03"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ],
+   "nv_trong_tranh": [
+    "tru_du"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "la"
+   ],
+   "nv_trong_tranh": [
+    "tru_du",
+    "nai_dom"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bai_trieu_trong_rung",
+   "loi": [
+    "l06",
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "tru_du",
+     "x": 640,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "buoc_toi",
+       "tre": 0.1
+      },
+      {
+       "luc": "l07",
+       "kieu": "gat_dau",
+       "tre": 0.6
+      }
+     ]
+    },
+    {
+     "id": "nai_dom",
+     "x": 1280,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "cui",
+       "tre": 0.4
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l09",
+    "l10"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [
+    "nang"
+   ],
+   "nv_trong_tranh": [
+    "tru_du"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bai_trieu_trong_rung",
+   "loi": [
+    "l11",
+    "l12",
+    "l13"
+   ],
+   "nv": [
+    {
+     "id": "tru_du",
+     "x": 640,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l11",
+       "kieu": "dung_len",
+       "tre": 4
+      },
+      {
+       "luc": "l11",
+       "kieu": "nhay",
+       "tre": 4
+      },
+      {
+       "luc": "l13",
+       "kieu": "giat_minh",
+       "tre": 0.3
+      }
+     ],
+     "bieu": "ngoi"
+    },
+    {
+     "id": "nai_dom",
+     "x": 1280,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l12",
+       "kieu": "giat_minh",
+       "tre": 0.2
+      },
+      {
+       "luc": "l13",
+       "kieu": "buoc_toi",
+       "tre": 0.2
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l14"
+   ],
+   "may": [
+    1,
+    1.14,
+    -0.3,
+    0.2,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "tru_du"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Sắp xếp công việc đâu ra đấy chưa đủ để người khác tự nguyện đi theo.",
+  "doan": "Trong lãnh đạo và quản lý, giữ việc chạy khác với chỉ hướng và gây dựng lòng tin. Đội ngũ có thể làm đúng phân công mà vẫn chưa tin vào hướng đi.",
+  "lien_he": "Liên hệ quản trị: lãnh đạo và quản lý — Leadership và Management; VTCC MC3",
+  "hoi": "",
+  "khai_niem": "lãnh đạo và quản lý",
+  "ban_do": {
+   "vi": "C",
+   "nhan": "Móng C · Lãnh đạo, văn hóa và tư duy",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ]
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

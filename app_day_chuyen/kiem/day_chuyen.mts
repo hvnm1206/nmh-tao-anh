@@ -42,8 +42,12 @@ function traGpt(ten: string, b: any): object {
     const ban = String(b.messages[1].content).split('BẢN CHỮ ĐÃ DUYỆT:\n')[1].split('\nLỜI BÌNH')[0]
     const cs = ban.split(/(?<=\.)\s+/).filter(Boolean)
     const loi = cs.map((c, i) => ({ ma: `l${i}`, ai: 'ke', chu: c }))
-    const m = cheDo.motCauMotCanh ? 1 : 2, canh = Array.from({ length: Math.ceil(loi.length / m) }, (_, i) => ({ kieu: 'tranh', loi: loi.slice(i * m, i * m + m).map((l) => l.ma), nen: '', mo_ta_anh: 'scene', nv_trong_tranh: [], nv: [], hieu_ung: [] }))
-    return { loi, canh, nhan_vat: [], boi_canh: [], moc: 'Củ khoai to nhất nằm dưới chân ai?', the: { nhom: 'LỜI BÌNH', tieu_de: 't', doan: 'd', lien_he: '', hoi: '' } }
+    // PC-07 (14/12): cảnh đầu là cảnh nhân vật chính
+    const m = cheDo.motCauMotCanh ? 1 : 2, canh = Array.from({ length: Math.ceil(loi.length / m) }, (_, i) => i === 0
+      ? { kieu: 'nv', loi: loi.slice(0, m).map((l) => l.ma), nen: 'b1', mo_ta_anh: '', nv_trong_tranh: [], nv: [{ id: 'chinh', bieu: 'binh_thuong', dong: [] }], hieu_ung: [] }
+      : { kieu: 'tranh', loi: loi.slice(i * m, i * m + m).map((l) => l.ma), nen: '', mo_ta_anh: 'scene', nv_trong_tranh: [], nv: [], hieu_ung: [] })
+    const nhanVat = [{ id: 'chinh', loai: 'pig', mo_ta_hinh: 'a pig', huong: 'phai', co: 'vua', bieu_cam: ['binh_thuong'], giong_noi: { gioi: 'nam', tuoi: 'trung_nien', chat: 'tram_am' } }]
+    return { loi, canh, nhan_vat: nhanVat, boi_canh: [{ ten: 'b1', mo_ta: 'field' }], moc: 'Củ khoai to nhất nằm dưới chân ai?', the: { nhom: 'LỜI BÌNH', tieu_de: 't', doan: 'd', lien_he: '', hoi: '' } }
   }
   throw new Error('schema lạ ' + ten)
 }

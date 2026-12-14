@@ -61,6 +61,8 @@ export const LUAT: Luat[] = [
     noi_dung: `CÂU MÓC (moc): một câu ≤ ${P.moc_chu_toi_da} chữ hiện chữ to trên hình ngay khung đầu phim (Reels tự phát không tiếng): nêu tình huống gây tò mò của chính truyện bằng lời mộc mạc; không lộ kết, không thuật ngữ quản trị, không câu đạo lý; không trùng nguyên văn tên truyện (tên truyện đã có ở đầu khung).` },
   { ma: 'PC-06', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã kiểm khổ ảnh trong spec', nguon: 'Anh Hải 11/12 23:24 (dọc là chính, Reels)',
     noi_dung: 'TRANH KHỔ VUÔNG: cảnh "tranh" vẽ khổ vuông, chủ thể và nhân vật nằm gọn ở vùng giữa, chiếm phần lớn khung; bản dọc dùng tranh phủ kín vùng hình, bản ngang để hai bên mờ.' },
+  { ma: 'PC-07', tram: 3, ap: ['viet', 'ma'], kiem: 'Mã kiểm kiểu cảnh đầu', nguon: 'Anh Hải 14/12 (số liệu Facebook 24 phim: "Sáo và cò" là phim DUY NHẤT mở bằng cảnh nhân vật và là phim duy nhất được Facebook đẩy, 18 nghìn lượt phát; mọi phim mở bằng tranh dừng ở vài trăm). Đang thử 3 phim, chấm bằng trang Số liệu FB',
+    noi_dung: 'CẢNH ĐẦU LÀ NHÂN VẬT: cảnh thứ nhất của phim luôn là cảnh "nv" có nhân vật chính của truyện đứng lớn giữa khung (chứa các lời mở đầu, kể cả lời kể); không mở phim bằng cảnh "tranh". Các cảnh sau chọn kiểu như thường.' },
 
   // ---------- Trạm 4–6 · hình, tiếng, dựng (mã kiểm trên GitHub) ----------
   { ma: 'HI-01', tram: 4, ap: ['viet', 'ma'], kiem: 'Câu phong cách gửi kèm mọi ảnh', nguon: 'Chuẩn 1.1 mục 2 (11/12)',

@@ -44,7 +44,10 @@ const sot = TEP.flatMap((f) => { const s = readFileSync(new URL(`../${f}`, impor
 kq('Không còn ngưỡng/giá/khoảng nghỉ viết cứng ngoài so_lieu.json (và không còn nhạc tổng hợp)', !sot.length, sot.join(' | '))
 { // 15/12 (giám sát G-20261215-02): số của nhạc nền (DU-03) chỉ ở so_lieu.json mục nhac; danh_sach.json chỉ là danh mục bản nhạc
   const DS = JSON.parse(readFileSync(new URL('../../may_2d/nhac/danh_sach.json', import.meta.url), 'utf8')), PY = readFileSync(new URL('../../may_2d/dung_2d.py', import.meta.url), 'utf8')
-  kq('Nhạc nền: mức nền, san bằng, vào/ra chỉ ở so_lieu.nhac; danh_sach.json không giữ số mức; máy dựng đọc SO[\'nhac\'], không viết cứng', typeof SO.nhac?.muc_nen_lufs === 'number' && !!SO.nhac?.san_bang && !('muc_nen_lufs' in DS) && !('san_bang' in DS) && /NH = SO\['nhac'\]/.test(PY) && !/NS\['(muc_nen_lufs|san_bang)'\]|afade=t=in:d=\d/.test(PY))
+  const DONG = PY.split('\n').find((d) => d.includes('[nh]')) ?? ''
+  const thieu = ['muc_nen_lufs', 'san_bang', 'vao_giay', 'ra_giay'].filter((k) => !DONG.includes(`NH['${k}']`))
+  const cung = [/dynaudnorm=/.test(PY) && 'dynaudnorm viết cứng trong dung_2d.py', /volume=\{?\s*-?\d/.test(DONG) && 'volume số cứng', /afade=t=(in|out)[^,\[]*d=\d/.test(DONG) && 'afade số cứng', /tong\s*-\s*\d/.test(DONG) && 'tong − số cứng'].filter(Boolean)
+  kq('Nhạc nền: mức nền, san bằng, vào/ra chỉ ở so_lieu.nhac; danh_sach.json không giữ số mức; dòng lọc nhạc của máy dựng lấy đủ 4 số từ SO[\'nhac\'], không số cứng', typeof SO.nhac?.muc_nen_lufs === 'number' && !!SO.nhac?.san_bang && !('muc_nen_lufs' in DS) && !('san_bang' in DS) && /NH = SO\['nhac'\]/.test(PY) && !!DONG && !thieu.length && !cung.length && !/NS\['(muc_nen_lufs|san_bang)'\]/.test(PY), [...thieu.map((k) => `thiếu NH['${k}']`), ...cung].join(' | '))
 }
 // 6. Mã kiểm lời bình dùng đúng ngưỡng so_lieu
 const lb = (n: number) => ({ van_ban: `Muda ${vb(n - 1)}`, hoi: '', khai_niem: 'Muda', ung_dung: '', lien_he: '' })
@@ -179,5 +182,7 @@ kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ,
   const { demKho } = await import('../src/du_lieu/trang_thai_truyen.ts')
   const d = demKho(['tcnn-46', 'pan-cho-rung-xanh', 'aesop-vj-9'], { ...r, 'id-da-bo': { loai: 'xong', tap: { ma: 'P-004' } as any } })
   kq('Kho truyện: số "đã làm/đang làm" chỉ đếm truyện đang hiện (khớp số nhãn); tập cũ dùng truyện đã rời danh sách vàng đếm riêng', d.tong === 3 && d.xong === 1 && d.dang === 1 && d.ngoai.length === 1 && d.ngoai[0].ma === 'P-004')
+  const KT = (await import('node:fs')).readFileSync(new URL('../src/KhoTruyen.tsx', import.meta.url), 'utf8')
+  kq('Kho truyện: tiêu đề lấy số từ demKho (trang không tự đếm lại từ trạng thái)', /const dem = demKho\(/.test(KT) && !/Object\.(values|entries|keys)\(tt\)/.test(KT))
 }
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

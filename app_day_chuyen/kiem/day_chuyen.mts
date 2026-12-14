@@ -23,11 +23,13 @@ const V = DANH_SACH_VANG.find((v) => v.loai !== 'sang_tac' && heMe(v.kn) && timK
 const KN = timKhaiNiem(V.kn)!, HM = heMe(V.kn)!
 
 // ---------- GPT giả ----------
-let goi = 0, soLb = 0, cheDo: { truyenDai?: boolean; daiCoSua?: boolean; lbTruot?: boolean; gptLoi?: boolean; truyenChu?: number; lbDayNganSach?: boolean; motCauMotCanh?: boolean } = {}
+let goi = 0, soLb = 0, cheDo: { truyenDai?: boolean; daiCoSua?: boolean; lbTruot?: boolean; gptLoi?: boolean; truyenChu?: number; lbDayNganSach?: boolean; motCauMotCanh?: boolean; doanHaiCau?: boolean } = {}
 const chu = (n: number) => Array.from({ length: n }, (_, i) => `chữ${i}`).join(' ')
 const cau = (n: number, m = 9) => Array.from({ length: Math.ceil(n / m) }, (_, i) => `${chu(m)} câu${i}.`).join(' ')
+// Truyện chia đoạn đúng như phân cảnh giả (2 câu một cảnh) — ước theo đoạn ở trạm 2 khớp cảnh thật ở trạm 3 (truyện thật: mỗi đoạn ≈ một cảnh)
+const cauDoan = (n: number) => { const cs = cau(n).split(/(?<=\.)\s+/); return Array.from({ length: Math.ceil(cs.length / 2) }, (_, i) => cs.slice(2 * i, 2 * i + 2).join(' ')).join('\n\n') }
 function traGpt(ten: string, b: any): object {
-  if (ten === 'truyen') return { ten: V.ten, chu_de: 'c', co_che: 'cơ chế', nguon: V.nguon, vai: V.vai, ban_chu: cheDo.truyenChu ? cau(cheDo.truyenChu) : cau(cheDo.truyenDai || (cheDo.daiCoSua && !JSON.stringify(b).includes('TR-06 trượt')) ? 300 : 90), ly_do_hop_chu_de: 'l' }
+  if (ten === 'truyen') return { ten: V.ten, chu_de: 'c', co_che: 'cơ chế', nguon: V.nguon, vai: V.vai, ban_chu: cheDo.truyenChu ? (cheDo.doanHaiCau ? cauDoan(cheDo.truyenChu) : cau(cheDo.truyenChu)) : cau(cheDo.truyenDai || (cheDo.daiCoSua && !JSON.stringify(b).includes('TR-06 trượt')) ? 300 : 90), ly_do_hop_chu_de: 'l' }
   if (ten === 'cham_truyen') return { cham: Object.fromEntries(luatTR('cham').map((l) => [l.ma, { dat: true, bang_chung: 'b', ly_do: 'l' }])), diem_hay: 8, nhan_xet_hay: 'n', nhan_xet: 'n' }
   if (ten === 'loi_binh') {
     soLb++
@@ -161,8 +163,14 @@ const d7 = await lenh({ lenh: 'dat', phieu })
 const g7 = goi
 await lenh({ lenh: 'chon_y', ma: d7.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
 t = await docTap(d7.d.tap.ma)
-kq('Truyện kể gọn hết lượt vẫn quá 60 giây: dừng ở trạm 2, KHÔNG lên C1, báo chọn truyện khác', t.tram === 2 && t.trang_thai !== 'cho_duyet' && dem(t, /^Dừng \(TR-06\)/) === 1, t.lich_su.at(-1)?.ghi_chu)
-kq('…không gọi trạm 3 (không tốn tiền lời bình, phân cảnh)', !t.phan_canh && goi - g7 === 2 * 3, String(goi - g7))
+kq('Truyện kể gọn vẫn quá 60 giây: dừng ở trạm 2, KHÔNG lên C1, báo chọn truyện khác', t.tram === 2 && t.trang_thai !== 'cho_duyet' && dem(t, /^Dừng \(TR-06\)/) === 1, t.lich_su.at(-1)?.ghi_chu)
+kq('…kể gọn lần 2 KHÔNG ngắn hơn lần 1 → dừng ngay, không gọi lần 3 (14/12: P-031 tốn 6 lần vô ích)', !t.phan_canh && goi - g7 === 2 * 2 && t.truyen.khong_gon_duoc === true && /không ngắn hơn/.test(t.lich_su.at(-1)?.ghi_chu ?? ''), String(goi - g7))
+{
+  const g = goi, r = await lenh({ lenh: 'chay_tram2', ma: t.ma })
+  kq('…máy chủ TỪ CHỐI kể lại truyện đạt chất lượng chỉ vướng độ dài (không tốn thêm tiền)', r.s === 400 && /Chọn truyện khác/.test(r.d.loi ?? '') && goi === g && !(await docTap(t.ma)).viec, `${r.s} ${r.d.loi}`)
+  const x = await lenh({ lenh: 'xet_lai_do_dai', ma: t.ma })
+  kq('…"Xét lại độ dài" với truyện quá trần thật: báo vẫn quá, KHÔNG đổi gì', x.s === 400 && /Vẫn ước/.test(x.d.loi ?? '') && (await docTap(t.ma)).trang_thai !== 'cho_duyet', `${x.s} ${x.d.loi}`)
+}
 const d7c = await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' })
 kq('…C1 không duyệt được', (await docTap(t.ma)).tram === 2 && d7c.d.tap?.tram !== 3)
 await khoTap().delete(`tap/${t.ma}`)
@@ -199,6 +207,40 @@ await khoTap().delete(`tap/${t.ma}`)
     kq('…máy viết lại lời bình gọn theo cảnh thật, phim ≤ trần, đi tiếp (không dừng PC-03)', t.tram === 4 && t.phan_canh?.dat === true && t.phan_canh.uoc_giay <= SO.phim.giay_uoc_toi_da && soLb >= 2, `tram ${t.tram} uoc ${t.phan_canh?.uoc_giay} lb ${soLb} ${t.phan_canh?.kiem?.[0] ?? ''}`)
     const th = t.phan_canh?.kich_ban?.the ?? {}, soChu = `${th.tieu_de ?? ''} ${th.doan ?? ''} ${th.hoi ?? ''}`.trim().split(/\s+/).length
     kq('…thẻ lời bình trong kịch bản là lời bình MỚI, trong ngân sách theo cảnh thật', soChu <= TL.nganSachLoiBinhTuKichBan(t.phan_canh.kich_ban) && TL.uocTuKichBan(t.phan_canh.kich_ban, th).giay <= SO.phim.giay_uoc_toi_da, String(soChu))
+    await khoTap().delete(`tap/${t.ma}`)
+  }
+}
+
+// 7c (14/12, P-031 "Sói gầy và chó béo"): truyện SÁT TRẦN (vừa khi chưa cộng dự phòng) → lên C1 ngay lần 1, gắn sát trần; trạm 3 viết được lời bình (ngân sách ≥ tối thiểu)
+{
+  const TL = await import('../src/du_lieu/thoi_luong.ts')
+  let k = 0
+  for (let x = 60; x <= 260 && !k; x++) { const u = TL.uocTuTruyen(cauDoan(x)); if (u.sat_tran && TL.nganSachLoiBinh(cauDoan(x)) === SO.loi_binh.chu_toi_thieu) k = x }
+  kq('Có ca thử sát trần mà ngân sách có dự phòng < tối thiểu lời bình (đúng ca P-031)', k > 0 && Math.floor((SO.phim.giay_uoc_toi_da - SO.phim.du_phong_giay - TL.uocChiTruyen(cauDoan(k)).giay - SO.doc.nghi.truoc_binh - 2 * SO.doc.nghi.giua_binh) / SO.doc.giay_moi_chu) < SO.loi_binh.chu_toi_thieu, String(k))
+  const P31 = 'Chó canh kỹ, Sói đói trơ xương. Gặp Chó ngao béo lạc đường, Sói muốn xé thịt, ngặt Chó khỏe, bèn hạ giọng khen béo.\n\n— Muốn béo như tôi thì bỏ rừng theo tôi. Ở rừng, miếng ăn phải giành giật.\n\n— Tôi phải làm gì?\n\n— Chẳng mấy: đuổi kẻ cầm gậy, người ăn xin; nịnh người nhà, chiều chủ. Tha hồ xương gà, xương bồ câu, lại được vuốt ve.\n\nSói mừng rơi nước mắt. Dọc đường, thấy cổ Chó trụi lông, Sói hỏi. Chó bảo chẳng có gì. Sói gặng, Chó mới nói chắc tại cái vòng người ta xích mình.\n\n— Xích à? Anh không được chạy đâu tùy thích?\n\n— Không phải lúc nào cũng được. Có sao?\n\n— Có chứ! Bữa ăn tôi chẳng cần. Đến kho báu tôi cũng chẳng chịu xích!\n\nNói rồi Sói chạy mất, đến giờ vẫn chạy.'
+  const u31 = TL.uocTuTruyen(P31)
+  kq('Bản P-031 thật (149 chữ, đạt đủ luật): qua cổng (≤ trần), gắn sát trần', u31.chu_truyen === 149 && u31.giay <= SO.phim.giay_uoc_toi_da && u31.sat_tran === true, `${u31.giay.toFixed(2)} ${u31.sat_tran}`)
+  if (k) {
+    cheDo = { truyenChu: k, lbDayNganSach: true, doanHaiCau: true }; soLb = 0
+    const g = goi, d = await lenh({ lenh: 'dat', phieu })
+    await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+    t = await docTap(d.d.tap.ma)
+    kq('…sát trần: lên C1 ở lần 1 (2 lần gọi), có cảnh báo sát trần', t.tram === 2 && t.trang_thai === 'cho_duyet' && t.truyen.lan === 1 && t.truyen.sat_tran === true && goi - g === 2 && /SÁT TRẦN/.test(t.lich_su.at(-1)?.ghi_chu ?? ''), `${t.trang_thai} ${t.truyen?.lan} ${goi - g}`)
+    await lenh({ lenh: 'duyet', ma: t.ma, ghi_chu: '' }); await xongViec(); await apDonDap()
+    t = await docTap(t.ma)
+    kq('…C1 duyệt được; trạm 3 viết lời bình trong ngân sách ≥ tối thiểu, đạt, sang trạm 4', t.tram === 4 && t.phan_canh?.dat === true && t.phan_canh.uoc_giay <= SO.phim.giay_uoc_toi_da, `tram ${t.tram} ${t.phan_canh?.kiem?.join('; ') ?? ''}`)
+    await khoTap().delete(`tap/${t.ma}`)
+    // 7d. Tập bị chặn theo cách ước CŨ (cộng dự phòng) — đúng trạng thái P-031 trên máy chủ: xét lại miễn phí → lên C1, không gọi GPT
+    const d2 = await lenh({ lenh: 'dat', phieu })
+    await lenh({ lenh: 'chon_y', ma: d2.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+    t = await docTap(d2.d.tap.ma)
+    const cu = { ...t, trang_thai: 'dang_lam', truyen: { ...t.truyen, ket_luan: 'truot', qua_dai: 61, uoc_giay: 61, sat_tran: undefined, lan: 3 } }
+    await khoTap().setJSON(`tap/${t.ma}`, cu)
+    const g2 = goi, x = await lenh({ lenh: 'xet_lai_do_dai', ma: t.ma })
+    const t2 = await docTap(t.ma)
+    kq('…tập bị chặn oan theo cách ước cũ: "Xét lại độ dài" đưa lên C1, giữ nguyên bản chữ, không gọi GPT', x.s === 200 && t2.trang_thai === 'cho_duyet' && t2.truyen.ket_luan === 'dat' && t2.truyen.qua_dai == null && t2.truyen.ban_chu === cu.truyen.ban_chu && goi === g2 && /Xét lại độ dài \(không tốn tiền\)/.test(t2.lich_su.at(-1)?.ghi_chu ?? ''), `${x.s} ${x.d.loi ?? ''}`)
+    const x2 = await lenh({ lenh: 'xet_lai_do_dai', ma: t.ma })
+    kq('…xét lại lần 2 (đã lên C1): từ chối, không sinh trùng lịch sử', x2.s === 400 && dem(await docTap(t.ma), /^Xét lại độ dài/) === 1)
     await khoTap().delete(`tap/${t.ma}`)
   }
 }

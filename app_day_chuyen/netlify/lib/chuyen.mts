@@ -11,7 +11,7 @@ import type { Tap, Phieu, YTruyen } from '../../src/du_lieu/mau.ts'
 import { vangCua, vangTheoKhaiNiem } from '../../src/du_lieu/danh_sach_vang.ts'
 import { timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
 import { TRAN_USD, uocCaPhim, uocTram45, daTieuGpt } from '../../src/du_lieu/gia.ts'
-import { uocTuTruyen, giayHien, GIAY_TOI_DA, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
+import { uocTuTruyen, giayHien, chiVuongDoDai, GIAY_TOI_DA, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
 import { createHash } from 'node:crypto'
 import { chayWorkflow, docTep, dsThuMucPhim, ghiTep } from './gh.mts'
 import { themGiong, thuMucDaVe } from './giong_gh.mts'
@@ -107,6 +107,8 @@ export async function guiViec(ma: string, loai: LoaiViec, goc: string) {
   const t1 = await suaTap(ma, (t) => {
     if (t.viec || t.gh) return null
     if (loai === 'tram2' && t.tram !== 2) return null
+    // 14/12 (P-031): truyện đã ĐẠT chất lượng, chỉ vướng độ dài → kể lại không gọn hơn được, chỉ tốn tiền. Chặn ở máy chủ, không chỉ ẩn nút.
+    if (loai === 'tram2' && t.trang_thai !== 'cho_duyet' && chiVuongDoDai(t.truyen as never)) throw new Error('Truyện này đạt mọi luật chất lượng, chỉ quá dài; kể lại không gọn hơn được mà vẫn tốn tiền. Bấm "Chọn truyện khác" (không tốn tiền).')
     if (loai === 'tram3' && t.tram !== 3) return null
     if (loai === 'loi_binh_lai' && !(t.thu_muc && t.phan_canh && t.truyen)) return null
     body = { id, ma, loai, ...yeuCauViec(t, loai) }
@@ -134,11 +136,11 @@ export function apKetQuaViec(t: Tap, v: { id: string; loai: LoaiViec | 'y_truyen
     if (t.tram !== 2) return { ...t, viec: undefined }
     const dat = kq.ket_luan === 'dat'
     const uoc = uocTuTruyen(kq.ban_chu ?? '')
-    return { ...t, viec: undefined, ten: kq.ten, chu_de: kq.chu_de, truyen: { ...kq, luc, uoc_giay: giayHien(uoc.giay) }, trang_thai: dat ? 'cho_duyet' : 'dang_lam',
+    return { ...t, viec: undefined, ten: kq.ten, chu_de: kq.chu_de, truyen: { ...kq, luc, uoc_giay: giayHien(uoc.giay), sat_tran: uoc.sat_tran || undefined }, trang_thai: dat ? 'cho_duyet' : 'dang_lam',
       chi_phi: { ...t.chi_phi, t12: (t.chi_phi?.t12 ?? 0) + kq.chi_phi_usd },
-      lich_su: ls(t, { tu: 2, den: 2, ghi_chu: dat ? `Trạm 2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan} (${kq.so_chu} chữ, ước phim ~${giayHien(uoc.giay)} giây), chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
+      lich_su: ls(t, { tu: 2, den: 2, ghi_chu: dat ? `Trạm 2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan} (${kq.so_chu} chữ, ước phim ~${giayHien(uoc.giay)} giây${uoc.sat_tran ? `, SÁT TRẦN: trạm 3 tính lại theo cảnh thật, trạm 4 đo giọng thật trước khi vẽ ảnh` : ''}), chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
         : kq.dung ? `Dừng: truyện không thể hiện trọng tâm đã duyệt; viết lại không chữa được, anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
-        : kq.qua_dai ? `Dừng (TR-06): kể gọn ${kq.lan} lần vẫn ước phim ${kq.qua_dai} giây > ${GIAY_UOC_TOI_DA} giây mà phải giữ đủ tình tiết — máy không cắt truyện. Anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${kq.lan} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }) }
+        : kq.qua_dai ? `Dừng (TR-06): truyện đạt chất lượng nhưng ước phim ${kq.qua_dai} giây > ${GIAY_UOC_TOI_DA} giây${kq.khong_gon_duoc ? ' và kể gọn không ngắn hơn được' : ` sau ${kq.lan} lần kể gọn`} mà phải giữ đủ tình tiết — máy không cắt truyện, không kể lại nữa. Anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${kq.lan} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }) }
   }
   if (v.loai === 'tram3') {
     if (t.tram !== 3 || t.gh) return { ...t, viec: undefined }
@@ -185,6 +187,21 @@ export async function chonY(ma: string, chon: number, ghiChu: string) {
     }
     return x
   })
+  return t
+}
+
+// 14/12: truyện đã đạt chất lượng, bị chặn chỉ vì độ dài theo cách ước CŨ (cộng dự phòng 3,5 giây) — xét lại bằng cách ước hiện hành,
+// dùng nguyên bản chữ đã chấm, KHÔNG gọi GPT, không tốn tiền. Vẫn quá trần thì báo, không đổi gì.
+export async function xetLaiDoDai(ma: string) {
+  let loi = ''
+  const t = await suaTap(ma, (t) => {
+    if (t.tram !== 2 || t.viec || !chiVuongDoDai(t.truyen as never)) { loi = 'Tập không ở trạng thái "đạt chất lượng, chỉ vướng độ dài" ở trạm 2.'; return null }
+    const uoc = uocTuTruyen(t.truyen!.ban_chu ?? '')
+    if (uoc.giay > GIAY_UOC_TOI_DA) { loi = `Vẫn ước ${giayHien(uoc.giay)} giây > ${GIAY_UOC_TOI_DA} giây. Anh chọn truyện khác.`; return null }
+    return { ...t, trang_thai: 'cho_duyet', truyen: { ...t.truyen!, ket_luan: 'dat', qua_dai: undefined, uoc_giay: giayHien(uoc.giay), sat_tran: uoc.sat_tran || undefined } as never,
+      lich_su: ls(t, { tu: 2, den: 2, ghi_chu: `Xét lại độ dài (không tốn tiền): "${t.truyen!.ten}" ${t.truyen!.so_chu} chữ, ước phim ~${giayHien(uoc.giay)} giây ≤ ${GIAY_UOC_TOI_DA}${uoc.sat_tran ? ', SÁT TRẦN: trạm 3 tính lại theo cảnh thật, trạm 4 đo giọng thật trước khi vẽ ảnh' : ''}. Chờ C1.` }) }
+  })
+  if (loi) throw new Error(loi)
   return t
 }
 

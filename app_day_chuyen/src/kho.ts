@@ -75,6 +75,7 @@ export const traLai = (ma: string, ghiChu: string) => lenh('tra_lai', ma, { ghi_
 export const chonY = (ma: string, chon: number, ghiChu: string) => lenh('chon_y', ma, { chon, ghi_chu: ghiChu })
 export const veC0 = (ma: string) => lenh('ve_c0', ma)
 export const veC1 = (ma: string) => lenh('ve_c1', ma)
+export const xetLaiDoDai = (ma: string) => lenh('xet_lai_do_dai', ma)
 export const chayTram1 = async (ma: string, _bao?: (s: string) => void) => { await lenh('chay_tram1', ma) }
 
 // ---------------- Việc chạy nền: hỏi tiến độ, máy chủ tự áp kết quả ----------------

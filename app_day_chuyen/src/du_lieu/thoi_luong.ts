@@ -22,22 +22,36 @@ export function uocTuKichBan(kb: { loi: Record<string, { chu: string }>; canh: {
 
 // Ước sớm ở trạm 2 / C1 (chưa chia cảnh: mỗi đoạn coi là một cảnh).
 // 13/12 (P-029 lần 2): KHÔNG giả định lời bình dài tối đa nữa — truyện là phần chính, lời bình co giãn 25–50 chữ theo NGÂN SÁCH còn lại.
-// Truyện vừa ⇔ còn chỗ cho lời bình ngắn nhất (chu_toi_thieu) + dự phòng chia cảnh. Trạm 3 bắt lời bình nằm trong ngân sách (mã kiểm LB-07).
+// Truyện vừa ⇔ còn chỗ cho lời bình ngắn nhất (chu_toi_thieu). Dự phòng chia cảnh chỉ để báo "sát trần" (14/12). Trạm 3 bắt lời bình nằm trong ngân sách (mã kiểm LB-07).
 const L = SO.loi_binh, NG = SO.doc.nghi, S = SO.doc.giay_moi_chu, DU_PHONG = SO.phim.du_phong_giay
 const NGHI_BINH = NG.truoc_binh + 2 * NG.giua_binh // giả định có cả đoạn đọc và câu hỏi
 const chiaTruyen = (banChu: string) => banChu.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((d) => d.split(/(?<=[.!?…])\s+/).filter(Boolean))
 export const uocChiTruyen = (banChu: string) => uocGiay({ canh: chiaTruyen(banChu), binh: [] })
 // Số chữ tối đa cho lời bình (đoạn đọc + câu hỏi) để cả phim ≤ trần, không vượt mức tối đa của lời bình
+// 14/12 (P-031): truyện SÁT TRẦN (vừa khi chưa tính dự phòng) thì ngân sách có dự phòng có thể < số chữ tối thiểu của lời bình (P-031: 21 < 25)
+// → người viết bị đòi điều không thể (LB-07 trượt chắc). Sàn = chu_toi_thieu; trạm 3 tính lại theo cảnh thật, trạm 4 đo thật.
 export function nganSachLoiBinh(banChu: string) {
   const g = uocChiTruyen(banChu).giay
-  return Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - g - NGHI_BINH) / S + 1e-9))  // +1e-9: chống sai số số thực ngay tại trần
+  return Math.max(L.chu_toi_thieu, Math.min(L.chu_toi_da + L.hoi_chu_toi_da, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - g - NGHI_BINH) / S + 1e-9)))  // +1e-9: chống sai số số thực ngay tại trần
 }
+// 14/12 (P-031 "Sói gầy và chó béo" bị chặn 6 lần, tốn 0,30 USD): dự phòng 3,5 giây trước đây là TƯỜNG CỨNG ở trạm 2 → truyện 149 chữ
+// (ước thật ~57 giây) bị loại, trong khi P-029 158 chữ đo thật 59,4 giây. Sai số ±3 giây là của ƯỚC, không phải của truyện;
+// chỗ chắc chắn là trạm 4 (đọc giọng, đo thật, quá trần thì KHÔNG vẽ ảnh). Nên:
+//   giay      = truyện + lời bình ngắn nhất (KHÔNG cộng dự phòng) → cổng chặn (C1, trạm 2)
+//   sat_tran  = giay + dự phòng > trần → vẫn lên C1, kèm cảnh báo "sát trần"
+//   ngan_sach_chu = số chữ truyện để HẾT sát trần (mục tiêu khi máy kể gọn); ngan_sach_chu_toi_da = số chữ tối đa để qua cổng
 export function uocTuTruyen(banChu: string) {
   const r = uocChiTruyen(banChu), chuTruyen = r.chu
-  const giay = r.giay + NGHI_BINH + L.chu_toi_thieu * S + DU_PHONG // truyện + lời bình NGẮN NHẤT + dự phòng
-  return { giay, chu: chuTruyen + L.chu_toi_thieu, nghi: r.nghi + NGHI_BINH + DU_PHONG, chu_truyen: chuTruyen, ngan_sach_lb: nganSachLoiBinh(banChu),
-    ngan_sach_chu: Math.max(0, Math.floor((SO.phim.giay_uoc_toi_da - DU_PHONG - r.nghi - NGHI_BINH) / S + 1e-9) - L.chu_toi_thieu) }
+  const giay = r.giay + NGHI_BINH + L.chu_toi_thieu * S // truyện + lời bình NGẮN NHẤT
+  const chuToiDa = (duPhong: number) => Math.max(0, Math.floor((SO.phim.giay_uoc_toi_da - duPhong - r.nghi - NGHI_BINH) / S + 1e-9) - L.chu_toi_thieu)
+  return { giay, giay_du_phong: giay + DU_PHONG, sat_tran: giay <= SO.phim.giay_uoc_toi_da && giay + DU_PHONG > SO.phim.giay_uoc_toi_da,
+    chu: chuTruyen + L.chu_toi_thieu, nghi: r.nghi + NGHI_BINH, chu_truyen: chuTruyen, ngan_sach_lb: nganSachLoiBinh(banChu),
+    ngan_sach_chu: chuToiDa(DU_PHONG), ngan_sach_chu_toi_da: chuToiDa(0) }
 }
+
+// Truyện ĐẠT mọi luật chất lượng, chỉ vướng độ dài (TR-06). Một nguồn cho máy chủ (chặn kể lại vô ích) và app (đổi nút).
+export const chiVuongDoDai = (t?: { dung?: boolean; ket_luan?: string; qua_dai?: number; cham?: { dat: boolean }[] } | null) =>
+  !!t && !t.dung && t.ket_luan !== 'dat' && t.qua_dai != null && !!t.cham?.length && t.cham.every((x) => x.dat)
 
 // Ngân sách lời bình CHÍNH XÁC sau khi đã chia cảnh (trạm 3): cảnh thật, không cần dự phòng
 export function nganSachLoiBinhTuKichBan(kb: { loi: Record<string, { chu: string }>; canh: { loi: string[] }[] }) {

@@ -3,7 +3,7 @@
 import type { Config } from '@netlify/functions'
 import { coMa, tuChoi } from '../lib/khoa.mts'
 import { napKhoSangTac } from '../lib/sang_tac.mts'
-import { chayTram1, chayTram6, chonY, datPhim, docTap, dongBoGh, dongBoViec, duyet, guiTram45, guiViec, traLai, veC0, veC1 } from '../lib/chuyen.mts'
+import { chayTram1, chayTram6, chonY, datPhim, docTap, dongBoGh, dongBoViec, duyet, guiTram45, guiViec, traLai, veC0, veC1, xetLaiDoDai } from '../lib/chuyen.mts'
 import { vangCua } from '../../src/du_lieu/danh_sach_vang.ts'
 import { napKhaiNiemB } from '../lib/khai_niem_b.mts'
 
@@ -40,6 +40,7 @@ export default async (req: Request) => {
       }
       case 've_c0': tap = await veC0(ma); break
       case 've_c1': tap = await veC1(ma); break
+      case 'xet_lai_do_dai': tap = await xetLaiDoDai(ma); break
       case 'duyet': {
         const tram = tap.tram
         tap = await duyet(ma, String(b.ghi_chu ?? ''))

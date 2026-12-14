@@ -134,6 +134,18 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   const loi = [{ ma: 'l1', ai: 'ke', chu: 'a' }, { ma: 'l2', ai: 'soi', chu: 'b' }]
   const pc = (dong: any[]) => ({ moc: 'Sói đói sao chưa vồ?', loi, canh: [{ kieu: 'nv', loi: ['l1', 'l2'], nen: 'b', mo_ta_anh: '', nv_trong_tranh: [], nv: [{ id: 'soi', bieu: 'thuong', dong }, { id: 'cho', bieu: 'thuong', dong: [] }], hieu_ung: [] }], nhan_vat: [{ id: 'soi' }, { id: 'cho' }], boi_canh: [], the: {} } as any)
   const co = (dong: any[]) => AI.kiemCauTruc(pc(dong), 'Sói và chó').some((x: string) => x.startsWith('PC-08'))
-  kq('PC-08 chặn: không động tác / động tác ở lời sau / trễ quá ngưỡng; cho qua: động tác ở lời đầu, trễ trong ngưỡng', co([]) && co([{ luc: 'l2', kieu: 'gat_dau', tre: 0 }]) && co([{ luc: 'l1', kieu: 'gat_dau', tre: SO.phim.dong_dau_tre_toi_da + 0.1 }]) && !co([{ luc: 'l1', kieu: 'buoc_toi', tre: 0.2 }]))
+  kq('PC-08 chặn: không động tác / ở lời sau / trễ quá ngưỡng / động tác DỜI CHỖ (bước, vào, ra — có thể chạm mép sau khi đã vẽ ảnh); cho qua: động tác tại chỗ ở lời đầu', co([]) && co([{ luc: 'l2', kieu: 'gat_dau', tre: 0 }]) && co([{ luc: 'l1', kieu: 'gat_dau', tre: SO.phim.dong_dau_tre_toi_da + 0.1 }]) && co([{ luc: 'l1', kieu: 'buoc_toi', tre: 0.2 }]) && !co([{ luc: 'l1', kieu: 'gat_dau', tre: 0.2 }]))
+}
+{ // 14/12 rà soát toàn bộ (claude/RA_SOAT_TOAN_BO_14-12.md): luật không chặn nhau; dữ liệu vàng đủ nguyên văn
+  const L = (await import('../src/du_lieu/luat.ts')).LUAT, g = (m: string) => L.find((l) => l.ma === m)!.noi_dung
+  kq('TR-01 × TR-08 (rà soát 1.1): TR-01 không còn bắt "giữ cách mở truyện như bản gốc" trái TR-08; nói rõ gộp phần mở vào câu nêu sức căng không phạm TR-01; TR-08 cho ĐẠT khi bản gốc mở đầu không có sức căng (không bịa)',
+    !/\(cách mở truyện/.test(g('TR-01')) && /TR-08/.test(g('TR-01')) && /KHÔNG phạm TR-01/.test(g('TR-01')) && /vẫn ĐẠT/.test(g('TR-08')) && /không được bịa/.test(g('TR-08')))
+  const fs = await import('node:fs'), NV = JSON.parse(fs.readFileSync(new URL('../netlify/lib/nguyen_van.json', import.meta.url), 'utf8'))
+  const { DANH_SACH_VANG } = await import('../src/du_lieu/danh_sach_vang.ts')
+  const thieu = DANH_SACH_VANG.filter((v: any) => v.loai !== 'sang_tac' && !v.an).filter((v: any) => { const n = NV[v.id]; const t = n == null ? '' : typeof n === 'string' ? n : JSON.stringify(n); return !t.trim() || /\[…\]|\[Tóm tắt/.test(t) }).map((v: any) => v.id)
+  kq('Danh sách vàng (rà soát 3): mọi truyện sưu tầm còn hiện ở C0 đều có nguyên văn đầy đủ (không rỗng, không bị cắt "[…]", không phải tóm tắt) — giám khảo TR-01/TR-02 có bản gốc thật để chấm', thieu.length === 0, thieu.join(','))
+  const vb = await import('../src/du_lieu/danh_sach_vang.ts')
+  kq('…truyện ẩn (thiếu nguyên văn) không còn trong danh sách chọn ở C0', ['vn-can-voi', 'pan-su-tu-bo', 'pan-qua-ha-ran'].every((id) => DANH_SACH_VANG.find((v: any) => v.id === id)?.an && !vb.vangTheoKhaiNiem(DANH_SACH_VANG.find((v: any) => v.id === id)!.kn).some((v: any) => v.id === id)))
+  kq('Nút tốn tiền (rà soát 2.1–2.2): mức tối đa trạm 2/trạm 3 lấy từ số đo thật trong so_lieu, hiện trên nút C0/C1', SO.tien.luot_tram2_toi_da > 0 && SO.tien.tram3_toi_da > 0 && /TOI_DA_TRAM2/.test(fs.readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')) && /TOI_DA_TRAM3/.test(fs.readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')))
 }
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

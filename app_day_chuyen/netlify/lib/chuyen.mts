@@ -137,8 +137,10 @@ export function apKetQuaViec(t: Tap, v: { id: string; loai: LoaiViec | 'y_truyen
     const dat = kq.ket_luan === 'dat'
     const uoc = uocTuTruyen(kq.ban_chu ?? '')
     return { ...t, viec: undefined, ten: kq.ten, chu_de: kq.chu_de, truyen: { ...kq, luc, uoc_giay: giayHien(uoc.giay), sat_tran: uoc.sat_tran || undefined }, trang_thai: dat ? 'cho_duyet' : 'dang_lam',
+      bi_dung: kq.dung && kq.kho_id ? [...(t.bi_dung ?? []).filter((x) => x.kho_id !== kq.kho_id), { kho_id: kq.kho_id, vi_sao: vangCua(kq.kho_id)?.vi_sao ?? '' }] : t.bi_dung,
       chi_phi: { ...t.chi_phi, t12: (t.chi_phi?.t12 ?? 0) + kq.chi_phi_usd },
       lich_su: ls(t, { tu: 2, den: 2, ghi_chu: dat ? `Trạm 2 xong: "${kq.ten}" đạt ${kq.mo_dau_chua_dat ? 'các luật khác (mở đầu chưa đạt TR-08)' : 'đủ luật'} ở lần ${kq.lan} (${kq.so_chu} chữ, ước phim ~${giayHien(uoc.giay)} giây${uoc.sat_tran ? `, SÁT TRẦN: trạm 3 tính lại theo cảnh thật, trạm 4 đo giọng thật trước khi vẽ ảnh` : ''}), chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
+        : kq.truot_lap ? `Dừng: trượt đúng luật ${kq.truot_lap} hai lần liền — kể lại không chữa được, máy không gọi lần 3. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD. Anh xem lý do từng luật rồi trả lại kèm ghi chú hoặc chọn truyện khác.`
         : kq.dung ? `Dừng: truyện không thể hiện trọng tâm đã duyệt; viết lại không chữa được, anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
         : kq.qua_dai ? `Dừng (TR-06): truyện đạt chất lượng nhưng ước phim ${kq.qua_dai} giây > ${GIAY_UOC_TOI_DA} giây${kq.khong_gon_duoc ? ' và kể gọn không ngắn hơn được' : ` sau ${kq.lan} lần kể gọn`} mà phải giữ đủ tình tiết — máy không cắt truyện, không kể lại nữa. Anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${kq.lan} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }) }
   }
@@ -173,6 +175,10 @@ export async function chonY(ma: string, chon: number, ghiChu: string) {
   const t = await suaTap(ma, (t) => {
     if (t.tram !== 1 || t.trang_thai !== 'cho_duyet' || !t.y_truyen?.ds[chon]) return null
     const y = t.y_truyen.ds[chon]
+    { // 14/12 (rà soát 2.3; P-032 bị dừng 2 lần cùng một lý do, mất 0,072 USD): truyện đã bị cổng trọng tâm dừng thì không chọn lại khi trọng tâm chưa sửa
+      const d = (t.bi_dung ?? []).find((x) => x.kho_id === y.kho_id)
+      if (d && d.vi_sao === (vangCua(y.kho_id)?.vi_sao ?? '')) throw new Error(`Truyện "${y.ten_tam}" vừa bị dừng vì trọng tâm không thể hiện được bằng tình tiết của bản gốc; chọn lại sẽ dừng y như vậy và mất tiền. Chọn truyện khác.`)
+    }
     const x: Tap = { ...t, y_truyen: { ...t.y_truyen, chon, ghi_chu: ghiChu }, tram: 2, trang_thai: 'dang_lam', truyen: undefined,
       lich_su: [...t.lich_su, { luc: bayGio(), cong: 'C0', hanh_dong: 'duyet', ghi_chu: `Chọn: "${y.ten_tam}"${ghiChu ? ' — ' + ghiChu : ''}`, tu: 1, den: 2 }] }
     // Truyện sáng tác anh đã duyệt (11/12): dùng NGUYÊN VĂN bản đã duyệt, không cho GPT kể lại, không tốn tiền → lên C1 ngay

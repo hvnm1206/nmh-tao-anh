@@ -6,6 +6,8 @@
   },
   "phim": {
     "dong_dau_tre_toi_da": 0.5,
+    "dong_dau_cho_phep": ["dung_len", "gat_dau", "lac_dau", "giat_minh", "nhay", "cui", "run"],
+    "_dong_dau": "14/12 (rà soát 1.4): động tác đầu phim chỉ là động tác TẠI CHỖ — không bước, không vào/ra — nên không thể đẩy nhân vật chạm mép (DU-02) sau khi đã vẽ ảnh.",
     "du_phong_giay": 3.5,
     "_du_phong_giay": "13/12: cổng trạm 2 ước theo đoạn văn; ước theo cảnh thật ở trạm 3 lệch −2,8 đến +3,3 giây (đo 9 phim P-020…P-028). 14/12 (P-031): dự phòng KHÔNG còn là tường chặn ở trạm 2 — chỉ gắn nhãn sát trần; chặn theo ước không dự phòng. Trạm 3 tính lại ngân sách lời bình theo cảnh thật; trạm 4 đo giọng thật, quá trần thì không vẽ ảnh.",
     "moc_chu_toi_da": 12,
@@ -46,7 +48,10 @@
     "gpt_ra_moi_trieu": 10,
     "anh_uoc": 0.05,
     "giong_moi_cau": 0.001,
-    "giong_toi_thieu": 0.01
+    "giong_toi_thieu": 0.01,
+    "luot_tram2_toi_da": 0.05,
+    "tram3_toi_da": 0.31,
+    "_bam": "14/12 (rà soát 2.1–2.2): đo thật trên 27 lần chạy trạm 2 (mỗi lượt kể + chấm: trung vị 0,04, cao nhất 0,05 USD) và 30 lần chạy trạm 3 (trung vị 0,074, cao nhất 0,31 USD). Nút nào gửi việc tốn tiền phải hiện mức tối đa này trước khi bấm."
   },
   "nghien_cuu": {
     "_": "Động cơ B (13/12, anh Hải duyệt): nghiên cứu một hiện tượng bất kỳ bằng tìm web → kiểm chứng → câu hỏi nghiên cứu → cơ chế → hạt nhân → chấm đề tài. Số liệu giá: tìm web 0,01 USD/lần + chữ đọc được tính theo giá đầu vào của mô hình (OpenAI, trang giá 12/2026).",

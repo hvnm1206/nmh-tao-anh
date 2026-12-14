@@ -139,8 +139,8 @@ export type KetQuaPhanCanh = {
 }
 
 // ---------------- Trạm 4–6 trên GitHub ----------------
-import { NGAN_SACH_TAP, GIA_ANH, uocTram45, uocCaPhim, TRAN_USD } from './du_lieu/gia'
-export { NGAN_SACH_TAP, GIA_ANH, uocTram45, uocCaPhim, TRAN_USD }
+import { NGAN_SACH_TAP, GIA_ANH, uocTram45, uocCaPhim, TRAN_USD, TOI_DA_TRAM2, TOI_DA_TRAM3 } from './du_lieu/gia'
+export { NGAN_SACH_TAP, GIA_ANH, uocTram45, uocCaPhim, TRAN_USD, TOI_DA_TRAM2, TOI_DA_TRAM3 }
 
 export async function guiTram45(ma: string) {
   try { await lenh('chay_tram45', ma) } catch (e) {

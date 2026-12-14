@@ -140,13 +140,14 @@ export type TruyenMay = {
   lan: number; chi_phi_usd: number; luc: string; mo_hinh: string
   kho_id?: string; dung?: boolean // dung: cổng trọng tâm kết luận viết lại không chữa được (09/12)
   khai_niem?: string; uoc_giay?: number // ước thời lượng phim ở C1 (11/12)
-  qua_dai?: number; sat_tran?: boolean; khong_gon_duoc?: boolean; mo_dau_chua_dat?: string // 14/12: chỉ vướng độ dài / sát trần / kể gọn không ngắn hơn được
+  qua_dai?: number; sat_tran?: boolean; khong_gon_duoc?: boolean; mo_dau_chua_dat?: string; truot_lap?: string // 14/12: chỉ vướng độ dài / sát trần / kể gọn không ngắn hơn được
 }
 export type Tap = {
   ban?: number // số phiên bản trên máy chủ (chống ghi đè bản mới bằng bản cũ)
   truyen?: TruyenMay
   viec?: string // mã việc đang chạy nền
   y_truyen?: { ds: YTruyen[]; chon?: number; ghi_chu?: string; chi_phi_usd?: number }
+  bi_dung?: { kho_id: string; vi_sao: string }[] // 14/12 (rà soát 2.3): truyện đã bị cổng trọng tâm dừng — không cho chọn lại khi trọng tâm chưa đổi
   phan_canh?: import('../kho').KetQuaPhanCanh
   thu_muc?: string // phim/<thu_muc> trong repo nmh-tao-anh (trạm 4–6)
   gh?: 'tai_san' | 'dung' // việc đang chạy trên GitHub

@@ -12,3 +12,7 @@ export const uocCaPhim = (chi_phi: Record<string, number> | undefined, soAnh: nu
 export const soAnhToiDa = (soCau: number, daTieu = 0) => Math.max(0, Math.floor((TRAN_USD - daTieu - Math.max(SO.tien.giong_toi_thieu, soCau * SO.tien.giong_moi_cau)) / GIA_ANH))
 // Giữ tên cũ cho phần giao diện đang đọc
 export const NGAN_SACH_TAP = TRAN_USD
+
+// 14/12 (rà soát 2.1–2.2): mức tối đa MỘT lần bấm, hiện trên nút trước khi anh bấm (số đo thật, so_lieu.tien._bam)
+export const TOI_DA_TRAM2 = SO.tien.luot_tram2_toi_da * 3 // trạm 2: tối đa 3 lượt kể + chấm
+export const TOI_DA_TRAM3 = SO.tien.tram3_toi_da

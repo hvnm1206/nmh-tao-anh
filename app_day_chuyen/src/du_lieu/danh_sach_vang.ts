@@ -3,7 +3,7 @@ import { timKhaiNiem } from './khai_niem.ts'
 // v2 (05/12/2026): thêm truyện 31–94; v3 (05/12): thêm 95–117 ngụ ngôn Trung Hoa; 118–132 Krylov, 133 Trang Tử (Project: claude/DANH_SACH_VANG_v2.md), CHỜ ANH DUYỆT.
 // Máy CHỈ lấy truyện trong danh sách này. Mỗi truyện đúng 1 khái niệm (Chuẩn 1.1 mục 6). Tóm tắt viết từ nguyên văn.
 // khop: 'ro' = nghe lời bình gọi tên là khớp ngay; 'vua' = lời bình phải giải thích thêm một bước.
-export type TruyenVang = { so: number; id: string; ten: string; nguon: string; vai: string; kn: string; khop: 'ro' | 'vua'; tom_tat: string; vi_sao: string; dai?: boolean; loai?: 'suu_tam' | 'sang_tac' }
+export type TruyenVang = { so: number; id: string; ten: string; nguon: string; vai: string; kn: string; khop: 'ro' | 'vua'; tom_tat: string; vi_sao: string; dai?: boolean; loai?: 'suu_tam' | 'sang_tac'; an?: string }
 
 const NVN = 'Ôn Như Nguyễn Văn Ngọc, Truyện cổ nước Nam, quyển Muông chim (1934)'
 const NVN1 = 'Ôn Như Nguyễn Văn Ngọc, Truyện cổ nước Nam, quyển thượng Người ta (1932)'
@@ -15,7 +15,7 @@ const AE = (goc: string) => `Aesop, bản V. S. Vernon Jones (1912), "${goc}"`
 export const DANH_SACH_VANG: TruyenVang[] = [
   { so: 1, id: 'tcnn-50', ten: 'Trâu cày, trâu cột', nguon: NVN, vai: 'hai con trâu, người cày thuê, chủ ruộng', kn: 'quan_ly_tieu_chuan', khop: 'ro',
     tom_tat: 'Nhà nông có hai con trâu, xưa nay chia nhau mỗi con cày một buổi. Chủ đi vắng, người cày thuê không biết lệ, bắt con trâu vừa cày hôm trước cày tiếp. Chiều về hai con cãi nhau rồi húc nhau, cùng bị thương nặng. Chủ về mới biết chuyện.',
-    vi_sao: 'Lệ phân việc chỉ nằm trong đầu, không viết ra, nên người mới vào làm sai và hai bên quay ra đánh nhau.' },
+    vi_sao: "Lệ phân việc chỉ là thói quen ngầm; người mới không biết nên làm sai, hai bên quay ra đánh nhau." },
   { so: 2, id: 'tcnn-90', ten: 'Con thỏ, con chó và con mèo', nguon: NVN, vai: 'thỏ, chó, mèo, chuột, ông chủ', kn: 'raci', khop: 'ro',
     tom_tat: 'Chủ đi vắng, con thỏ trong lồng trốn mất. Chủ mắng chó giữ nhà; chó đi hỏi mèo; mèo đổ cho chuột, xui chó lùa chuột ra rồi vồ ăn luôn. Con thỏ vẫn chẳng ai tìm, chó đứng trơ mắt chờ bị mắng.',
     vi_sao: '"Giữ nhà" giao chung chung, không ai chịu trách nhiệm riêng con thỏ, nên mỗi bên đẩy sang bên khác.' },
@@ -51,7 +51,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
     vi_sao: 'Lo chuyện ngoài tầm tay thay vì việc của mình.' },
   { so: 13, id: 'tcnn-34', ten: 'Con công và làng chim', nguon: NVN, vai: 'công, cò, diệc, làng chim', kn: 'katz', khop: 'vua',
     tom_tat: 'Làng chim họp chọn đàn anh; cò nhường diệc, diệc đẩy sang công. Công xòe đuôi múa, bảo ai thuận thì ký. Cả làng nói: đuôi anh đẹp thật, nhưng đầu anh bé tí, không làm đàn anh được. Công cụp đuôi lủi vào xó, kêu "xấu hổ".',
-    vi_sao: 'Chọn người đứng đầu theo vẻ ngoài thay vì năng lực nhìn tổng thể.' },
+    vi_sao: "Cái đuôi đẹp không làm nên người đứng đầu; làng chim xét người dẫn dắt ở cái đầu chứ không ở dáng vẻ." },
   { so: 14, id: 'tcnn-42', ten: 'Cọp không sợ dê', nguon: NVN, vai: 'cọp, đàn dê', kn: 'tam_hien', khop: 'vua',
     tom_tat: 'Đàn dê kêu "be be", muông thú sợ chạy, cọp cũng sợ. Cọp rình mãi, thấy dê chỉ be đến thế; cọp thử gầm một tiếng, dê co rúm cứng lưỡi. Cọp biết dê nhát, xông ra bắt; từ đó không sợ dê nữa.',
     vi_sao: 'Không tin tiếng đồn, tự thử để nắm sự thật.' },
@@ -139,11 +139,11 @@ export const DANH_SACH_VANG: TruyenVang[] = [
   { so: 55, id: 'aesop-vj-118', ten: 'Người lính và con ngựa', nguon: AE('The Soldier and His Horse'), vai: 'người lính, con ngựa', kn: 'eisenhower', khop: 'vua',
     tom_tat: 'Thời chiến, lính cho ngựa ăn yến mạch, chăm kỹ. Hết chiến tranh, anh bắt ngựa làm việc nặng, chỉ cho ăn trấu. Chiến tranh lại nổ ra, ngựa quỵ dưới sức nặng: anh đã biến tôi thành lừa, không thể biến lại ngay thành ngựa.', vi_sao: 'Lúc yên không chăm, lúc cần không có.' },
   { so: 56, id: 'aesop-vj-210', ten: 'Người chăn dê và con dê', nguon: AE('The Goatherd and the Goat'), vai: 'người chăn dê, con dê', kn: 'horenso', khop: 'vua',
-    tom_tat: 'Một con dê không chịu về đàn, người chăn ném đá làm gãy sừng nó. Anh van dê đừng mách chủ. Dê đáp: tôi có im thì cái sừng gãy cũng tự nói.', vi_sao: 'Lỗi không giấu được; báo sớm còn hơn để lộ.' },
+    tom_tat: 'Một con dê không chịu về đàn, người chăn ném đá làm gãy sừng nó. Anh van dê đừng mách chủ. Dê đáp: tôi có im thì cái sừng gãy cũng tự nói.', vi_sao: "Lỗi đã thành dấu vết thì không giấu được." },
   { so: 57, id: 'aesop-vj-46', ten: 'Cậu bé chăn cừu', nguon: AE('The Shepherd’s Boy and the Wolf'), vai: 'cậu bé chăn cừu, dân làng, chó sói', kn: 'horenso', khop: 'vua',
     tom_tat: 'Cậu bé chăn cừu mấy lần kêu "sói đến" để trêu dân làng chạy tới. Khi sói đến thật, cậu kêu thế nào cũng không ai đến. Sói giết hết con này đến con khác.', vi_sao: 'Báo động sai làm hỏng cả kênh báo cáo.' },
   { so: 58, id: 'aesop-vj-64', ten: 'Cậu bé tắm sông', nguon: AE('The Boy Bathing'), vai: 'cậu bé, người qua đường', kn: 'an_toan_tam_ly', khop: 'vua',
-    tom_tat: 'Cậu bé tắm sông bị đuối. Một người nghe kêu, ra bờ đứng mắng cậu bất cẩn mà không cứu. Cậu kêu: ông cứu cháu trước, mắng sau.', vi_sao: 'Người gặp sự cố mà bị mắng trước thì lần sau không dám kêu.' },
+    tom_tat: 'Cậu bé tắm sông bị đuối. Một người nghe kêu, ra bờ đứng mắng cậu bất cẩn mà không cứu. Cậu kêu: ông cứu cháu trước, mắng sau.', vi_sao: "Người đang gặp nạn mà bị mắng trước khi được cứu: lúc ấy cái họ cần là được giúp, không phải lời trách." },
   { so: 59, id: 'aesop-vj-44', ten: 'Vua khỉ và hai người lữ hành', nguon: AE('The Apes and the Two Travellers'), vai: 'vua khỉ, bầy khỉ, hai người lữ hành', kn: 'an_toan_tam_ly', khop: 'vua',
     tom_tat: 'Vua khỉ hỏi hai người lữ hành nghĩ gì về mình. Người hay nói dối khen vua oai, được thưởng. Người thật thà đáp: ngài là con khỉ đẹp, thần dân cũng là những con khỉ đẹp. Vua nổi giận sai cào chết.', vi_sao: 'Nơi nói thật bị phạt thì chỉ còn lời khen.' },
   { so: 60, id: 'aesop-vj-75', ten: 'Cậu bé và lọ hạt dẻ', nguon: AE('The Boy and the Filberts'), vai: 'cậu bé, người đứng xem', kn: 'muri', khop: 'vua',
@@ -215,7 +215,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
   { so: 93, id: 'tcnn1-12', ten: 'Mười voi không được bát nước xáo', nguon: NVN1, vai: 'ba chàng rể, nhà vợ', kn: 'smart', khop: 'vua',
     tom_tat: 'Bố vợ mất, hai rể giàu đem lợn gà đến viếng. Rể thứ ba nghèo, chê lợn gà, hứa đi mua mười con voi về cúng. Đám xong mới về, kêu người bán chỉ có tám con, đòi đủ mười nên không mua được.', vi_sao: 'Hứa mục tiêu lớn không khả thi rồi chẳng làm được gì.' },
   { so: 94, id: 'aesop-vj-76', ten: 'Đàn ếch xin vua', nguon: AE('The Frogs Asking for a King'), vai: 'đàn ếch, thần Jupiter, khúc gỗ, con cò', kn: 'phong_cach_lanh_dao', khop: 'vua',
-    tom_tat: 'Đàn ếch xin thần ban vua. Thần ném xuống khúc gỗ; ếch sợ rồi quen, ngồi cả lên vua, lại xin vua khác. Thần gửi con cò xuống làm vua; cò bắt ếch ăn liền tay.', vi_sao: 'Một kiểu dẫn dắt cho mọi lúc: bỏ mặc hay độc đoán đều hỏng.' },
+    tom_tat: 'Đàn ếch xin thần ban vua. Thần ném xuống khúc gỗ; ếch sợ rồi quen, ngồi cả lên vua, lại xin vua khác. Thần gửi con cò xuống làm vua; cò bắt ếch ăn liền tay.', vi_sao: "Bỏ mặc hay độc đoán đều hỏng: ếch chê vua gỗ không làm gì, đòi đổi cho bằng được thì nhận về vua cò ăn thịt." },
   { so: 95, id: 'zh-thu-chu', ten: 'Ôm cây đợi thỏ', nguon: ZH('韓非子·五蠹'), vai: 'người nông dân nước Tống, con thỏ', kn: 'thien_kien_hien_trang', khop: 'ro',
     tom_tat: 'Người nước Tống đang cày, thấy con thỏ chạy đâm vào gốc cây gãy cổ chết. Anh bỏ cày, ngồi canh gốc cây chờ thỏ khác. Thỏ không đến nữa, ruộng bỏ hoang, cả nước Tống cười anh.', vi_sao: 'Giữ cách đã từng thành công một lần, chờ nó lặp lại.' },
   { so: 96, id: 'zh-tang-tu', ten: 'Tăng Tử giết lợn', nguon: ZH('韓非子·外儲說左上'), vai: 'Tăng Tử, vợ Tăng Tử, đứa con, con lợn', kn: 'lanh_dao_quan_ly', khop: 'vua',
@@ -329,7 +329,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
   { so: 144, id: "pan-tho-su-tu", ten: "Thỏ dẫn sư tử xuống giếng", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"Numskull and the Rabbit\"", vai: "sư tử Đầu Đất, các loài thú, con thỏ", kn: "bon_buoc_cai_tien", khop: "vua",
     tom_tat: "Sư tử kiêu ngạo giết thú không ngừng. Muông thú xin mỗi ngày tự nộp một con. Đến lượt thỏ, thỏ đi thong thả, đến muộn, bảo dọc đường bị một sư tử khác giữ lại, nó nói nó mới là vua rừng. Sư tử giận, bắt thỏ dẫn đi. Thỏ chỉ xuống một cái giếng. Sư tử nhìn xuống, thấy bóng mình, gầm lên, tiếng vọng gầm lại; nó nhảy xuống đánh và chết đuối.",
     vi_sao: "Kẻ mạnh thua vì đi thẳng từ cơn giận đến hành động, bỏ qua bước kiểm tra sự thật. Vấn đề chưa được xem tận nơi, tận gốc thì \"giải pháp\" có khi là tự hại mình." },
-  { so: 145, id: "pan-su-tu-bo", ten: "Sư tử, bò mộng và chó rừng gièm pha", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"Book I: The Loss of Friends (truyện khung)\"", vai: "vua sư tử, bò mộng, hai con chó rừng", kn: "xac_nhan", khop: "ro",
+  { so: 145, id: "pan-su-tu-bo", an: "14/12 rà soát: nguyên văn mới chỉ là đoạn tóm tắt — ẩn khỏi C0 đến khi bổ sung bản gốc đủ", ten: "Sư tử, bò mộng và chó rừng gièm pha", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"Book I: The Loss of Friends (truyện khung)\"", vai: "vua sư tử, bò mộng, hai con chó rừng", kn: "xac_nhan", khop: "ro",
     tom_tat: "Vua sư tử kết thân với bò mộng, tin dùng bò hơn mọi người. Chó rừng mất chỗ gần vua, sang gièm với sư tử rằng bò đang mưu cướp ngôi, rồi lại sang nói với bò rằng sư tử định giết bò. Hai bên chỉ nghe tin từ một kênh là chó rừng. Gặp nhau, mỗi bên thấy dáng vẻ của bên kia đúng như lời gièm, lao vào đánh. Sư tử giết bò, rồi hối hận vì mất người bạn tài nhất.",
     vi_sao: "Khi mọi thông tin đi qua một người trung gian, lãnh đạo chỉ thấy những gì xác nhận điều đã nghe trước; mất người giỏi nhất mà không ai cố ý nói dối trực tiếp với mình." },
   { so: 146, id: "pan-co-va-cua", ten: "Cò già và con cua", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"The Heron That Liked Crab-Meat\"", vai: "con cò già, đàn cá, con cua", kn: "kiem_soat_doc_lap", khop: "ro",
@@ -363,7 +363,7 @@ export const DANH_SACH_VANG: TruyenVang[] = [
   { so: 156, id: "zh-xuong-ngua", ten: "Nghìn vàng mua xương ngựa", nguon: "Chiến quốc sách, Yên sách (戰國策·燕策) (nguyên văn chữ Hán, Kanripo)", vai: "vị vua thời xưa, người hầu cận", kn: "thu_hut_nhan_tai", khop: "ro",
     tom_tat: "Xưa có vị vua bỏ nghìn vàng tìm ngựa thiên lý, ba năm không được. Người hầu xin đi tìm. Ba tháng sau tìm được thì ngựa đã chết; người ấy bỏ năm trăm vàng mua bộ xương mang về. Vua giận: ta cần ngựa sống, mua ngựa chết làm gì mà mất năm trăm vàng. Người ấy đáp: ngựa chết còn mua năm trăm vàng, huống hồ ngựa sống; thiên hạ sẽ biết vua thật lòng mua ngựa, ngựa sắp đến thôi. Chưa đầy một năm, ba con ngựa thiên lý tìm đến.",
     vi_sao: "Cách đối đãi người đầu tiên là thông điệp gửi cho cả thị trường nhân tài. Muốn người giỏi tự tìm đến, phải cho thấy mình thật sự trọng người giỏi." },
-  { so: 157, id: "vn-can-voi", ten: "Lương Thế Vinh cân voi", nguon: "Truyện dân gian Việt Nam về Trạng Lương Thế Vinh", vai: "sứ thần phương Bắc, Lương Thế Vinh, con voi", kn: "smart", khop: "vua",
+  { so: 157, id: "vn-can-voi", an: "14/12 rà soát: chưa có nguyên văn — ẩn khỏi C0 đến khi bổ sung bản gốc đủ", ten: "Lương Thế Vinh cân voi", nguon: "Truyện dân gian Việt Nam về Trạng Lương Thế Vinh", vai: "sứ thần phương Bắc, Lương Thế Vinh, con voi", kn: "smart", khop: "vua",
     tom_tat: "Sứ phương Bắc sang, đố triều đình cân được con voi. Quan lại lúng túng vì không có cân nào đủ lớn. Lương Thế Vinh cho dắt voi xuống một chiếc thuyền, đánh dấu mực nước ngoài mạn thuyền, rồi dắt voi lên, chất đá xuống thuyền đến đúng vạch ấy. Cân từng phần đá cộng lại là biết voi nặng bao nhiêu. Sứ giả phục.",
     vi_sao: "Thứ không đo trực tiếp được thì vẫn đo được nếu tìm đúng cách đo gián tiếp. \"Không đo được\" thường là chưa nghĩ ra cách đo, đó là chữ M của SMART." },
   { so: 158, id: "lf-soi-va-cho", ten: "Sói gầy và chó béo", nguon: "La Fontaine, Fables I.5 «Le Loup et le Chien» (nguyên văn tiếng Pháp)", vai: "con sói gầy, con chó béo", kn: "herzberg", khop: "ro",
@@ -375,14 +375,14 @@ export const DANH_SACH_VANG: TruyenVang[] = [
   // 09/12 đợt 3: 7 truyện Panchatantra giới đào tạo quản trị đang dùng (anh Hải duyệt)
   { so: 160, id: "pan-cho-rung-xanh", ten: "Chó rừng xanh", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"The Blue Jackal\"", vai: "chó rừng, muông thú, bầy chó rừng", kn: "lanh_dao_quan_ly", khop: "ro",
     tom_tat: "Chó rừng đói vào thành bị chó nhà đuổi, nhảy vào chum thuốc nhuộm của thợ nhuộm, ra ngoài thì xanh lè. Về rừng, muông thú chưa thấy con vật nào như thế, sợ hãi tôn nó làm vua. Nó cho sư tử, hổ làm quan, còn đuổi hết đồng loại chó rừng đi cho khỏi lộ. Một đêm nghe bầy chó rừng tru ở xa, nó không nhịn được, tru theo. Muông thú nhận ra nó chỉ là chó rừng, xông vào giết.",
-    vi_sao: "Uy quyền dựng trên vỏ bọc thì chỉ đứng được đến lúc bản chất lộ ra; kẻ đuổi những người hiểu mình nhất đi để giữ ghế là tự chặt chỗ dựa thật của mình." },
+    vi_sao: "Uy quyền dựng trên vỏ bọc chỉ đứng được đến lúc bản chất lộ ra, mà bản chất lộ ra từ chính điều mình không kìm được." },
   { so: 161, id: "pan-con-cay", ten: "Con cầy trung thành", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"The Loyal Mungoose\"", vai: "vợ chồng người Bà-la-môn, đứa bé, con cầy, con rắn", kn: "xac_nhan", khop: "ro",
     tom_tat: "Vợ người Bà-la-môn nuôi một con cầy như con đẻ, nhưng vẫn ngờ vực nó. Một hôm đi lấy nước, chị dặn chồng trông con; chồng lại bỏ đi xin ăn. Một con rắn đen bò đến nôi, con cầy cắn chết rắn, miệng dính máu chạy ra đón chủ khoe. Người mẹ thấy miệng cầy đầy máu, tưởng nó đã cắn con mình, đập vò nước xuống giết chết cầy. Vào nhà, chị thấy con ngủ yên và xác con rắn bị xé nát cạnh nôi.",
     vi_sao: "Một dấu hiệu khớp với điều mình vẫn ngờ là đủ để ra tay; nghi ngờ có sẵn biến bằng chứng chưa kiểm chứng thành bản án, và người bị giết lại chính là người đã cứu mình." },
   { so: 162, id: "pan-trong-tran", ten: "Chó rừng và cái trống trận", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"The Jackal and the War-Drum\"", vai: "con chó rừng đói, cái trống trận", kn: "phat_hien_van_de", khop: "ro",
     tom_tat: "Chó rừng đói đi qua bãi chiến trường cũ trong rừng, nghe tiếng ầm ầm vang dội, sợ toan bỏ chạy. Rồi nó nghĩ: chưa biết là gì thì chưa nên bỏ chỗ này. Nó lần lại gần xem, hóa ra là cái trống trận, gió lay cành cây đập vào mặt trống. Nó tưởng trong trống to thế chắc đầy mỡ, khoét chui vào, chỉ thấy gỗ và da.",
     vi_sao: "Nỗi sợ và cả kỳ vọng đều to nhất khi chưa đến tận nơi; đến xem tận mắt thì cái ầm ĩ chỉ là gỗ và da, cái tưởng béo bở cũng vậy." },
-  { so: 163, id: "pan-qua-ha-ran", ten: "Quạ cái hạ rắn đen", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"How the Crow-Hen Killed the Black Snake\"", vai: "vợ chồng quạ, con rắn đen, con chó rừng, lính hầu nhà vua", kn: "tu_duy_he_thong", khop: "ro",
+  { so: 163, id: "pan-qua-ha-ran", an: "14/12 rà soát: nguyên văn bị cắt mất đoạn kết mà trọng tâm dựa vào — ẩn khỏi C0 đến khi bổ sung bản gốc đủ", ten: "Quạ cái hạ rắn đen", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"How the Crow-Hen Killed the Black Snake\"", vai: "vợ chồng quạ, con rắn đen, con chó rừng, lính hầu nhà vua", kn: "tu_duy_he_thong", khop: "ro",
     tom_tat: "Vợ chồng quạ làm tổ trên cây đa; rắn đen trong hốc cây ăn hết trứng con. Quạ hỏi bạn chó rừng. Chó rừng bày: cắp đồ quý của nhà giàu, thả vào hang rắn. Quạ cái bay đến hồ nơi cung nữ đang tắm, cắp một chuỗi vàng bay đi; lính hầu cầm gậy đuổi theo. Quạ thả chuỗi vàng vào hốc rắn. Lính trèo lên cây thấy rắn, đánh chết, lấy lại chuỗi vàng. Từ đó vợ chồng quạ sống yên.",
     vi_sao: "Khi sức mình không đủ giải quyết vấn đề, hãy tìm cách để một hệ thống lớn hơn có lý do tự giải quyết hộ; nghĩ bằng cả hệ thống chứ không chỉ bằng sức mình." },
   { so: 164, id: "pan-chim-hai-dau", ten: "Chim một thân hai đầu", nguon: "Panchatantra, bản dịch Arthur W. Ryder (1925), \"The Bharunda Birds\"", vai: "con chim một bụng hai cổ", kn: "toi_uu_cuc_bo", khop: "ro",
@@ -404,7 +404,7 @@ export function themSangTac(ds: TruyenVang[]) {
   for (const v of ds) if (v.loai === 'sang_tac' && /^st-/.test(v.id) && !DANH_SACH_VANG.some((x) => x.id === v.id)) DANH_SACH_VANG.push(v)
 }
 // Thứ tự: truyện sưu tầm (có nguồn) luôn trước truyện sáng tác; trong mỗi nhóm, khớp rõ trước khớp vừa.
-export const vangTheoKhaiNiem = (kn: string) => DANH_SACH_VANG.filter((v) => v.kn === kn).sort((a, b) => (a.loai === 'sang_tac' ? 1 : 0) - (b.loai === 'sang_tac' ? 1 : 0) || (a.khop === 'ro' ? 0 : 1) - (b.khop === 'ro' ? 0 : 1) || a.so - b.so)
+export const vangTheoKhaiNiem = (kn: string) => DANH_SACH_VANG.filter((v) => v.kn === kn && !v.an).sort((a, b) => (a.loai === 'sang_tac' ? 1 : 0) - (b.loai === 'sang_tac' ? 1 : 0) || (a.khop === 'ro' ? 0 : 1) - (b.khop === 'ro' ? 0 : 1) || a.so - b.so)
 // Truyện vàng của một tập, theo mã truyện anh chọn ở C0 (tap.y_truyen → truyen.kho_id).
 export const vangCua = (khoId?: string) => DANH_SACH_VANG.find((v) => v.id === khoId)
 // Khái niệm hiện hành: khái niệm ở phiếu nếu còn trong danh mục; nếu đã bị tách/đổi (ví dụ '3m' tách 07/12) thì lấy khái niệm hiện hành của truyện vàng.

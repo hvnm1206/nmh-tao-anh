@@ -289,6 +289,34 @@ for (const [ten, tr, soGoi, nhan] of [['trượt TR-08 cả 2 lần', ['TR-08', 
 }
 cheDo = {}; goiCham = 0
 
+// 7g (14/12, rà soát 2.4): trượt ĐÚNG cùng luật 2 lần liền → dừng, không gọi lần 3 (luật chặn nhau thì kể lại không chữa được)
+{
+  cheDo = { chamTruot: ['TR-04', 'TR-04', 'TR-04'] }; goiCham = 0
+  const g = goi, d = await lenh({ lenh: 'dat', phieu })
+  await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+  t = await docTap(d.d.tap.ma)
+  kq('Trượt TR-04 hai lần liền: dừng sau 2 lượt (4 lần gọi, không gọi lần 3), không lên C1, ghi rõ lý do', goi - g === 4 && t.trang_thai === 'dang_lam' && t.truyen.truot_lap === 'TR-04' && /hai lần liền/.test(t.lich_su.at(-1).ghi_chu), JSON.stringify({ goi: goi - g, tl: t.truyen?.truot_lap }))
+  await khoTap().delete(`tap/${t.ma}`)
+  cheDo = { chamTruot: ['TR-04', 'TR-05', null] }; goiCham = 0
+  const g2 = goi, d2 = await lenh({ lenh: 'dat', phieu })
+  await lenh({ lenh: 'chon_y', ma: d2.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+  t = await docTap(d2.d.tap.ma)
+  kq('…trượt luật KHÁC nhau thì vẫn kể tiếp (lần 3 đạt, lên C1)', goi - g2 === 6 && t.trang_thai === 'cho_duyet' && !t.truyen.truot_lap)
+  await khoTap().delete(`tap/${t.ma}`)
+}
+// 7h (14/12, rà soát 2.3): truyện bị cổng trọng tâm dừng → không chọn lại được khi trọng tâm chưa sửa (P-032 mất 0,072 USD vì chọn lại)
+{
+  cheDo = { chamTruot: ['TR-02'] }; goiCham = 0
+  const d = await lenh({ lenh: 'dat', phieu })
+  await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()
+  const ve = await lenh({ lenh: 've_c0', ma: d.d.tap.ma })
+  const g = goi, lai = await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' })
+  t = await docTap(d.d.tap.ma)
+  kq('Chọn lại truyện vừa bị dừng vì trọng tâm: từ chối, không gửi việc, không tốn tiền', ve.s === 200 && lai.s === 400 && /vừa bị dừng vì trọng tâm/.test(lai.d.loi ?? '') && goi === g && !t.viec, JSON.stringify({ ve: ve.s, lai: lai.s, loi: lai.d?.loi }))
+  await khoTap().delete(`tap/${t.ma}`)
+}
+cheDo = {}; goiCham = 0
+
 // 8. Lời bình trượt 3 lần: dừng chờ anh; chi phí cộng 1 lần
 await khoTap().delete(`tap/${t.ma}`)
 cheDo = { lbTruot: true }

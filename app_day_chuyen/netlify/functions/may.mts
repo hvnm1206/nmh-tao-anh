@@ -149,6 +149,7 @@ export default async (req: Request) => {
     let gonNhat: { ban: Record<string, unknown>; giay: number } | null = null
     // 14/12 (TR-08): bản chỉ trượt "mở đầu bằng xung đột" được kể lại TỐI ĐA 1 lần; lần đó không đạt trọn thì trả bản ấy lên C1 kèm nhãn
     let moDau: Record<string, unknown> | null = null
+    let truocTruot = '' // 14/12 (rà soát 2.4): trượt đúng các luật như lần trước → kể lại không chữa được, dừng, không gọi lần 3
     for (let lan = 1; lan <= SO_LAN; lan++) {
       await ghi({ trang_thai: 'dang_chay', tien_do: `Lần ${lan}/${SO_LAN}: đang kể lại truyện…` })
       const v = await vietTruyen(body.phieu, undefined, gopY, banTruoc, body.y_chon, body.ghi_chu_y)
@@ -171,6 +172,9 @@ export default async (req: Request) => {
         if (gonNhat && uoc.giay >= gonNhat.giay) { cuoi = { ...gonNhat.ban, lan, chi_phi_usd: chiPhi, khong_gon_duoc: true }; break } // không gọn hơn → dừng, giữ bản ngắn nhất
         gonNhat = { ban: cuoi, giay: uoc.giay }
       } else if (gonNhat) { cuoi = { ...gonNhat.ban, lan, chi_phi_usd: chiPhi } } // lần này trượt chất lượng → vẫn trả bản đạt chất lượng ngắn nhất đã có
+      const nayTruot = c.cham.filter((x) => !x.dat).map((x) => x.ma).sort().join(',')
+      if (nayTruot && nayTruot === truocTruot && !quaDai) { cuoi = { ...(moDau ? { ...moDau, ket_luan: 'dat' } : cuoi), lan, chi_phi_usd: chiPhi, ...(moDau ? {} : { truot_lap: nayTruot }) }; break }
+      truocTruot = nayTruot
       if (lan === SO_LAN) { if (moDau) cuoi = { ...moDau, ket_luan: 'dat', lan, chi_phi_usd: chiPhi }; break } // hết lượt: bản chỉ vướng mở đầu vẫn lên C1 kèm nhãn
       gopY = [...c.cham.filter((x) => !x.dat).map((x) => `${x.ma} trượt — trích: "${x.bang_chung}" — ${x.ly_do}`),
         ...(quaDai ? [`TR-06 trượt (mã đo): truyện này ${uoc.chu_truyen} chữ, ước cả phim (kèm lời bình ngắn nhất) ${giayHien(uoc.giay)} giây > ${GIAY_UOC_TOI_DA} giây. Kể gọn lại còn khoảng ${uoc.ngan_sach_chu} chữ (tối đa ${uoc.ngan_sach_chu_toi_da} chữ) bằng câu chữ (bỏ từ thừa, gộp câu, thoại ngắn lại), GIỮ ĐỦ mọi tình tiết, nhân vật, lời thoại then chốt và cách kết.`] : [])].join('\n')

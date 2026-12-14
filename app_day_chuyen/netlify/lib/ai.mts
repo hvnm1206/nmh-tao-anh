@@ -226,8 +226,8 @@ export function kiemCauTruc(pc: PhanCanh, ten = '') {
   if (pc.canh[0] && pc.canh[0].kieu !== 'nv') loi.push('PC-07: cảnh đầu phải là cảnh nhân vật ("nv") có nhân vật chính, không mở phim bằng tranh')
   { // PC-08 (14/12): nhân vật đầu tiên của cảnh đầu động ngay ở lời đầu tiên — hình có chuyển động khi câu móc hiện
     const c0 = pc.canh[0], l0 = c0?.loi[0], n0 = c0?.kieu === 'nv' ? c0.nv[0] : undefined
-    if (c0?.kieu === 'nv' && !(n0 && l0 && (n0.dong ?? []).some((d) => d.luc === l0 && d.tre >= 0 && d.tre <= SO.phim.dong_dau_tre_toi_da)))
-      loi.push(`PC-08: nhân vật chính (ghi đầu tiên trong cảnh đầu) phải có một động tác mốc ở lời đầu tiên ${l0 ?? ''}, trễ từ 0 đến ${SO.phim.dong_dau_tre_toi_da} giây (không dùng trễ âm ở động tác này)`)
+    if (c0?.kieu === 'nv' && !(n0 && l0 && (n0.dong ?? []).some((d) => d.luc === l0 && d.tre >= 0 && d.tre <= SO.phim.dong_dau_tre_toi_da && SO.phim.dong_dau_cho_phep.includes(d.kieu))))
+      loi.push(`PC-08: nhân vật chính (ghi đầu tiên trong cảnh đầu) phải có một động tác mốc ở lời đầu tiên ${l0 ?? ''}, trễ từ 0 đến ${SO.phim.dong_dau_tre_toi_da} giây, động tác tại chỗ (${SO.phim.dong_dau_cho_phep.join(', ')})`)
   }
   for (const c of pc.canh) {
     if (c.kieu === 'tranh' && c.loi.some((m) => pc.loi.find((l) => l.ma === m)?.ai !== 'ke')) loi.push(`PC-02: cảnh tranh chứa lời thoại (${c.loi.join(',')}) — lời thoại phải ở cảnh nhân vật`)

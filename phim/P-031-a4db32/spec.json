@@ -1,0 +1,240 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "soi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural gray wolf standing on all fours and facing screen right, with its right flank toward the viewer. Build it around one long, angular, pale ash-gray wedge of a body, pinched sharply at the belly and marked by two simple rib ridges. Add short, spare legs within believable wolf proportions, erect triangular ears, a long narrow muzzle, a low brush tail and one tiny dot eye. Use flat geometric shapes and strong contrast against dark backgrounds. No clothing or carried objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural mastiff standing squarely on all fours and facing screen left, with its left flank toward the viewer. Build it around one oversized, broad, rounded block of pale straw-ochre body mass, with a heavy chest, short sturdy legs, a blunt drooping muzzle, folded ears and one tiny dot eye. Keep a narrow matte pale-pink strip of bare, rubbed skin visible across the left side of its thick neck; this identifying mark remains in every expression. No collar on the dog, no clothing and no carried objects. Use flat geometric shapes with strong contrast against dark backgrounds., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "loi_rung",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A quiet path at the edge of a rural French oak wood, on a solid deep dark olive-green background. Suggest the woodland with just two distant oak silhouettes and a simple muted earth plane. Leave a wide, empty lower-center area for two animals to face each other. No characters, no text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "ven_san",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: A farm track at the edge of a rural French oak wood, on a solid deep dark indigo-slate background. Leave a wide, empty lower-center strip of ground for the two animals. The mastiff's position is on screen right, with its worn left neck facing the viewer in the foreground. Set a low wooden tether post just behind that position in the screen-right background, well inside the frame, with an unused bright honey-gold leather collar hanging from it. The collar is the single brightest object. Keep the path toward the left foreground open; use only plain ground and a distant oak silhouette. No characters, no text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand."
+  },
+  {
+   "ten": "c01",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "soi",
+    "cho"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square full-frame geometric illustration at the edge of a rural French oak wood, with a solid deep dark slate-teal background and a single cool beam of light. Center a compact encounter that fills most of the image without touching any edge: on frame left, a pale ash-gray, rib-thin wolf faces frame right, showing its right flank to the viewer; on frame right, a broad pale ochre mastiff faces frame left, showing its left flank, with a narrow worn strip of bare skin on the visible side of its neck. The wolf has stopped a pace short of the mastiff, whose sturdy body is planted across the path. In the far background, two much smaller mastiffs guard a low farm gate; both match the main mastiff in design, build, sex and expression, with only small differences in size. Keep the ground plain and the oaks to a few silhouettes. Strong light-dark contrast, no text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "soi"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); the subject and characters fill most of the frame and sit in the central area. One square full-frame geometric illustration on a woodland trail outside a rural French farm, with a solid deep dark rust-brown background. The pale ash-gray wolf bounds toward screen left on four legs, its long angular body stretched in mid-stride and its left flank visible to the viewer. The trail opens toward the left foreground, in the direction of the leap. Behind the wolf on screen right, an unused bright honey-gold leather collar hangs from a plain low wooden tether post at the edge of the farm track. Keep the collar small but make it the single brightest object. Group the running wolf and post tightly near the center, filling most of the square with generous clearance on all four sides. A narrow wash of late light picks out the wolf against a few distant oak silhouettes and plain ground. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Chó canh kỹ, Sói đói trơ xương.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Gặp Chó ngao béo lạc đường, Sói muốn xé thịt, ngặt Chó khỏe, bèn hạ giọng khen béo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "cho",
+   "text": "Muốn béo như tôi thì bỏ rừng theo tôi.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "cho",
+   "text": "Ở rừng, miếng ăn phải giành giật.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "soi",
+   "text": "Tôi phải làm gì?",
+   "google": {
+    "giong": "Sulafat",
+    "cao_do": 0.96,
+    "toc_do": 1.04,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "cho",
+   "text": "Chẳng mấy: đuổi kẻ cầm gậy, người ăn xin; nịnh người nhà, chiều chủ.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "cho",
+   "text": "Tha hồ xương gà, xương bồ câu, lại được vuốt ve.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Sói mừng rơi nước mắt.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Dọc đường, thấy cổ Chó trụi lông, Sói hỏi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Chó bảo chẳng có gì.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Sói gặng, Chó mới nói chắc tại cái vòng người ta xích mình.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "soi",
+   "text": "Xích à? Anh không được chạy đâu tùy thích?",
+   "google": {
+    "giong": "Sulafat",
+    "cao_do": 0.96,
+    "toc_do": 1.04,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "cho",
+   "text": "Không phải lúc nào cũng được. Có sao?",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "soi",
+   "text": "Có chứ! Bữa ăn tôi chẳng cần.",
+   "google": {
+    "giong": "Sulafat",
+    "cao_do": 0.96,
+    "toc_do": 1.04,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "soi",
+   "text": "Đến kho báu tôi cũng chẳng chịu xích!",
+   "google": {
+    "giong": "Sulafat",
+    "cao_do": 0.96,
+    "toc_do": 1.04,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l16",
+   "ai": "ke",
+   "text": "Nói rồi Sói chạy mất, đến giờ vẫn chạy.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Đãi ngộ đủ giảm bất mãn; quyền chọn cách làm có thể tạo động lực. Đó là thuyết hai yếu tố Herzberg trong quản trị nguồn nhân lực.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t02",
+   "ai": "loi_binh",
+   "text": "Khi giao việc, ai quyết cách làm?",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+{
+ "ten": "Sói gầy và chó béo",
+ "toc_do": 1,
+ "moc": "Sói đói gặp chó béo, sao chưa vồ?",
+ "nv": {
+  "soi": {
+   "thuong": [
+    "soi",
+    null,
+    null
+   ]
+  },
+  "cho": {
+   "thuong": [
+    "cho",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Chó canh kỹ, Sói đói trơ xương."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Gặp Chó ngao béo lạc đường, Sói muốn xé thịt, ngặt Chó khỏe, bèn hạ giọng khen béo."
+  },
+  "l03": {
+   "ai": "cho",
+   "chu": "Muốn béo như tôi thì bỏ rừng theo tôi."
+  },
+  "l04": {
+   "ai": "cho",
+   "chu": "Ở rừng, miếng ăn phải giành giật."
+  },
+  "l05": {
+   "ai": "soi",
+   "chu": "Tôi phải làm gì?"
+  },
+  "l06": {
+   "ai": "cho",
+   "chu": "Chẳng mấy: đuổi kẻ cầm gậy, người ăn xin; nịnh người nhà, chiều chủ."
+  },
+  "l07": {
+   "ai": "cho",
+   "chu": "Tha hồ xương gà, xương bồ câu, lại được vuốt ve."
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Sói mừng rơi nước mắt."
+  },
+  "l09": {
+   "ai": "ke",
+   "chu": "Dọc đường, thấy cổ Chó trụi lông, Sói hỏi."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Chó bảo chẳng có gì."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Sói gặng, Chó mới nói chắc tại cái vòng người ta xích mình."
+  },
+  "l12": {
+   "ai": "soi",
+   "chu": "Xích à? Anh không được chạy đâu tùy thích?"
+  },
+  "l13": {
+   "ai": "cho",
+   "chu": "Không phải lúc nào cũng được. Có sao?"
+  },
+  "l14": {
+   "ai": "soi",
+   "chu": "Có chứ! Bữa ăn tôi chẳng cần."
+  },
+  "l15": {
+   "ai": "soi",
+   "chu": "Đến kho báu tôi cũng chẳng chịu xích!"
+  },
+  "l16": {
+   "ai": "ke",
+   "chu": "Nói rồi Sói chạy mất, đến giờ vẫn chạy."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "tranh",
+   "anh": "c01",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "soi",
+    "cho"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_rung",
+   "loi": [
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "soi",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "buoc_toi",
+       "tre": 0.2
+      }
+     ]
+    },
+    {
+     "id": "cho",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "gat_dau",
+       "tre": 0.5
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_rung",
+   "loi": [
+    "l06",
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "soi",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "nhay",
+       "tre": 0.3
+      }
+     ]
+    },
+    {
+     "id": "cho",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l07",
+       "kieu": "gat_dau",
+       "tre": 0.6
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "ven_san",
+   "loi": [
+    "l09",
+    "l10",
+    "l11"
+   ],
+   "nv": [
+    {
+     "id": "soi",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "cui",
+       "tre": 0.6
+      },
+      {
+       "luc": "l11",
+       "kieu": "buoc_toi",
+       "tre": 0.3
+      }
+     ]
+    },
+    {
+     "id": "cho",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "lac_dau",
+       "tre": 0.4
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "ven_san",
+   "loi": [
+    "l12",
+    "l13"
+   ],
+   "nv": [
+    {
+     "id": "soi",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l12",
+       "kieu": "giat_minh",
+       "tre": 0.1
+      }
+     ]
+    },
+    {
+     "id": "cho",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l13",
+       "kieu": "lac_dau",
+       "tre": 0.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "ven_san",
+   "loi": [
+    "l14",
+    "l15"
+   ],
+   "nv": [
+    {
+     "id": "soi",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l14",
+       "kieu": "lac_dau",
+       "tre": 0.3
+      }
+     ]
+    },
+    {
+     "id": "cho",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c07",
+   "loi": [
+    "l16"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [
+    "bui"
+   ],
+   "nv_trong_tranh": [
+    "soi"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Đãi ngộ đủ giảm bất mãn; quyền chọn cách làm có thể tạo động lực.",
+  "doan": "Đó là thuyết hai yếu tố Herzberg trong quản trị nguồn nhân lực.",
+  "lien_he": "Liên hệ quản trị: thuyết hai yếu tố Herzberg · nền tảng của quản trị nguồn nhân lực (tuyển, dùng, phát triển và giữ người) — Two-factor theory (Frederick Herzberg, 1959)",
+  "hoi": "Khi giao việc, ai quyết cách làm?",
+  "khai_niem": "thuyết hai yếu tố Herzberg",
+  "ban_do": {
+   "vi": "B",
+   "nhan": "Móng B · Con người và động lực",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "he": "quản trị nguồn nhân lực"
+  },
+  "loi": [
+   "t01",
+   "t02"
+  ]
+ }
+}

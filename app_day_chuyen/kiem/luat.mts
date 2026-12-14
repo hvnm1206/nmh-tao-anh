@@ -44,6 +44,12 @@ const sot = TEP.flatMap((f) => { const s = readFileSync(new URL(`../${f}`, impor
 kq('Không còn ngưỡng/giá/khoảng nghỉ viết cứng ngoài so_lieu.json (và không còn nhạc tổng hợp)', !sot.length, sot.join(' | '))
 { // 15/12 (giám sát G-20261215-02): số của nhạc nền (DU-03) chỉ ở so_lieu.json mục nhac; danh_sach.json chỉ là danh mục bản nhạc
   const DS = JSON.parse(readFileSync(new URL('../../may_2d/nhac/danh_sach.json', import.meta.url), 'utf8')), PY = readFileSync(new URL('../../may_2d/dung_2d.py', import.meta.url), 'utf8')
+  const KHOA_GOC = ['_ghi_chu', 'ban'], KHOA_BAN = ['ma', 'ten', 'nguon', 'giay', 'lufs', 'lra_60s']
+  const laKhoa = [...Object.keys(DS).filter((k) => !KHOA_GOC.includes(k)), ...DS.ban.flatMap((b: any) => Object.keys(b).filter((k) => !KHOA_BAN.includes(k)).map((k) => `${b.ma}.${k}`))]
+  kq('Nhạc nền: danh_sach.json chỉ là danh mục (chỉ các khóa được phép, không giữ số chỉnh nhạc)', !laKhoa.length, laKhoa.join(', '))
+  const KIEU: Record<string, string> = { muc_nen_lufs: 'number', san_bang: 'string', vao_giay: 'number', ra_giay: 'number' }
+  const saiKieu = Object.entries(KIEU).filter(([k, ki]) => typeof SO.nhac?.[k] !== ki || (ki === 'string' && !SO.nhac[k]) || (ki === 'number' && !Number.isFinite(SO.nhac[k])))
+  kq('Nhạc nền: so_lieu.nhac có đủ 4 khóa đúng kiểu (máy dựng không thể chết vì thiếu khóa)', !saiKieu.length, saiKieu.map(([k]) => k).join(', '))
   const DONG = PY.split('\n').find((d) => d.includes('[nh]')) ?? ''
   const thieu = ['muc_nen_lufs', 'san_bang', 'vao_giay', 'ra_giay'].filter((k) => !DONG.includes(`NH['${k}']`))
   const cung = [/dynaudnorm=/.test(PY) && 'dynaudnorm viết cứng trong dung_2d.py', /volume=\{?\s*-?\d/.test(DONG) && 'volume số cứng', /afade=t=(in|out)[^,\[]*d=\d/.test(DONG) && 'afade số cứng', /tong\s*-\s*\d/.test(DONG) && 'tong − số cứng'].filter(Boolean)
@@ -179,10 +185,14 @@ kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ,
   const T = (ma: string, tt: string, kho?: string, chon?: string) => ({ ma, trang_thai: tt, truyen: kho ? { kho_id: kho } : undefined, y_truyen: chon ? { chon: 0, ds: [{ kho_id: chon }] } : undefined } as any)
   const r = trangThaiTruyen([T('P-029', 'xong', 'tcnn-46'), T('P-032', 'dang_lam', undefined, 'pan-cho-rung-xanh'), T('P-040', 'dang_lam', 'tcnn-46'), { ...T('M', 'xong', 'aesop-vj-2'), mau: true }])
   kq('Kho truyện: truyện đã có phim "xong" ghi Đã làm (kể cả có tập khác đang làm lại), truyện đang ở tập dở ghi Đang làm, tập mẫu không tính', r['tcnn-46']?.loai === 'xong' && r['tcnn-46'].tap?.ma === 'P-029' && r['pan-cho-rung-xanh']?.loai === 'dang' && !r['aesop-vj-2'])
-  const { demKho } = await import('../src/du_lieu/trang_thai_truyen.ts')
-  const d = demKho(['tcnn-46', 'pan-cho-rung-xanh', 'aesop-vj-9'], { ...r, 'id-da-bo': { loai: 'xong', tap: { ma: 'P-004' } as any } })
-  kq('Kho truyện: số "đã làm/đang làm" chỉ đếm truyện đang hiện (khớp số nhãn); tập cũ dùng truyện đã rời danh sách vàng đếm riêng', d.tong === 3 && d.xong === 1 && d.dang === 1 && d.ngoai.length === 1 && d.ngoai[0].ma === 'P-004')
+  const { demKho, tieuDeKho } = await import('../src/du_lieu/trang_thai_truyen.ts')
+  // mẫu: 4 truyện hiện; 5 tập thật (2 tập cũ cùng dùng MỘT truyện đã rời danh sách) + 1 tập mẫu — số khóa trạng thái ≠ số truyện hiện
+  const DS = [T('P-029', 'xong', 'tcnn-46'), T('P-032', 'dang_lam', undefined, 'pan-cho-rung-xanh'), T('P-040', 'dang_lam', 'tcnn-46'), T('P-004', 'xong', 'id-da-bo'), T('P-009', 'xong', 'id-da-bo'), { ...T('M', 'xong', 'aesop-vj-2'), mau: true }]
+  const d = demKho(['tcnn-46', 'pan-cho-rung-xanh', 'aesop-vj-9', 'aesop-vj-10'], DS)
+  kq('Kho truyện: số "đã làm/đang làm" chỉ đếm truyện đang hiện; tập cũ dùng truyện đã rời danh sách đếm riêng theo từng tập; tập mẫu không tính', d.tong === 4 && d.xong === 1 && d.dang === 1 && d.ngoai.map((x: any) => x.ma).sort().join() === 'P-004,P-009', JSON.stringify({ ...d, ngoai: d.ngoai.map((x: any) => x.ma) }))
+  const td = tieuDeKho(d)
+  kq('Kho truyện: tiêu đề luôn nêu số tập cũ và mã từng tập (không ẩn)', /4 truyện · 1 đã làm xong · 1 đang làm · 2 tập cũ .*P-004, P-009/.test(td), td)
   const KT = (await import('node:fs')).readFileSync(new URL('../src/KhoTruyen.tsx', import.meta.url), 'utf8')
-  kq('Kho truyện: tiêu đề lấy số từ demKho (trang không tự đếm lại từ trạng thái)', /const dem = demKho\(/.test(KT) && !/Object\.(values|entries|keys)\(tt\)/.test(KT))
+  kq('Kho truyện: trang dùng demKho + tieuDeKho với ĐÚNG danh sách truyện đang hiện (cùng biến với danh sách), không tự đếm lại', /const hien = DANH_SACH_VANG\.filter\(\(v\) => !v\.an\)/.test(KT) && /const ds = hien\b/.test(KT) && /const dem = demKho\(hien\.map\(\(v\) => v\.id\), kho\.tap\)/.test(KT) && /phu=\{tieuDeKho\(dem\)\}/.test(KT) && !/Object\.(values|entries|keys)\(tt\)/.test(KT))
 }
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

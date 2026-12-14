@@ -45,6 +45,23 @@ export function giuChan(rg: Record<string, number> | undefined, dai: number, s: 
   return (va + (vb - va) * (vi - a)) * 100
 }
 
+// Khớp bài Facebook ↔ phim trong app (14/12: khớp theo thời lượng ±0,6 giây nhầm P-028 thành P-026 vì cùng 39,3 giây, bỏ sót P-030).
+// Thứ tự ưu tiên (thử trên 24 bài thật ngày 14/12):
+//   1) thời lượng khớp (≤ 0,6 giây) và đã duyệt C3 trước giờ đăng → phim duyệt C3 gần giờ đăng nhất (P-026/P-028 cùng 39,3 giây);
+//   2) lệch ≤ 3 giây và đã duyệt C3 trước giờ đăng → như trên (bản đăng là lần dựng khác, P-030);
+//   3) thời lượng khớp, không cần C3 (phim cũ thiếu dấu C3 hoặc duyệt sau khi đăng) → lệch ít nhất.
+const gioC3 = (t: any) => { const h = [...(t.lich_su ?? [])].reverse().find((x: any) => x.cong === 'C3' && x.hanh_dong === 'duyet'); return h ? Date.parse(`${h.luc.slice(0, 16)}:00+07:00`) : NaN }
+export function khopPhim(taps: any[], dai: number, dang: string) {
+  const luc = Date.parse(String(dang).replace(/\+0000$/, 'Z'))
+  if (!dai || Number.isNaN(luc)) return undefined
+  const ds = taps.map((t) => ({ t, c3: gioC3(t), lech: Math.abs((t.phim?.thoi_luong ?? 0) - dai) }))
+  const truoc = (x: { c3: number }) => !Number.isNaN(x.c3) && x.c3 <= luc + 60_000
+  const theoC3 = (a: { c3: number; lech: number }, b: { c3: number; lech: number }) => b.c3 - a.c3 || a.lech - b.lech
+  return (ds.filter((x) => x.lech <= 0.6 && truoc(x)).sort(theoC3)[0]
+    ?? ds.filter((x) => x.lech <= 3 && truoc(x)).sort(theoC3)[0]
+    ?? ds.filter((x) => x.lech <= 0.6).sort((a, b) => a.lech - b.lech)[0])?.t
+}
+
 export async function keo() {
   const kn = (await khoFb().get('ket_noi', { type: 'json' })) as KetNoi | null
   if (!kn) throw new Error('Chưa kết nối trang Facebook.')
@@ -58,10 +75,8 @@ export async function keo() {
     }))
     let tuongTac: any = null
     try { tuongTac = await goi(r.id, { access_token: kn.token, fields: 'likes.summary(true).limit(0),comments.summary(true).limit(0)' }) } catch { /* không bắt buộc */ }
-    // Khớp phim trong app: thời lượng lệch ≤ 0,6 giây, đăng sau khi phim dựng xong; nhiều ứng viên thì lấy lệch ít nhất
     const dai = Number(r.length) || 0
-    const ung = taps.map((t) => ({ t, lech: Math.abs((t.phim?.thoi_luong ?? 0) - dai) })).filter((x) => dai && x.lech <= 0.6).sort((a, b) => a.lech - b.lech)
-    const t = ung[0]?.t
+    const t = khopPhim(taps as any, dai, r.created_time)
     const kb = t?.phan_canh?.kich_ban as any
     ds.push({
       id: r.id, mo_ta: r.description ?? '', luc: r.created_time, dai, link: r.permalink_url,

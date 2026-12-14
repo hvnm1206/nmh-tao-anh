@@ -323,7 +323,7 @@ kq('…sau khi sửa, gửi vẽ lại không bị hỏi "vẽ lại toàn bộ"
 // 14/12: số liệu Facebook — kết nối một lần, kéo chỉ đọc, khớp phim theo thời lượng, không lộ mã trang
 {
   const fb = (await import('../netlify/functions/fb.mts')).default as any, F = await import('../netlify/lib/fb.mts')
-  const ma = 'P-FB1'; await khoTap().setJSON(`tap/${ma}`, { ma, ten: 'Sáo và cò', tram: 6, trang_thai: 'xong', phim: { url: 'u', run: 'r', thoi_luong: 59.4 }, phan_canh: { kich_ban: { moc: 'Vừa về nhà cò, sao sáo chỉ kêu «chiu chiu»?', canh: [{ kieu: 'nv' }] } }, lich_su: [] })
+  const ma = 'P-FB1'; await khoTap().setJSON(`tap/${ma}`, { ma, ten: 'Sáo và cò', tram: 6, trang_thai: 'xong', phim: { url: 'u', run: 'r', thoi_luong: 59.4 }, phan_canh: { kich_ban: { moc: 'Vừa về nhà cò, sao sáo chỉ kêu «chiu chiu»?', canh: [{ kieu: 'nv' }] } }, lich_su: [{ luc: '2026-12-13T16:50', cong: 'C3', hanh_dong: 'duyet' }] })
   const goiFb = (b: object, coMa = true) => fb(new Request('http://x/api/fb', { method: 'POST', headers: coMa ? { 'x-ma-nmh': MA, 'Content-Type': 'application/json' } : {}, body: JSON.stringify(b) }))
   kq('Số liệu FB: không có mã truy cập NMH thì không kết nối được', (await goiFb({ lenh: 'ket_noi', ma_ngan: 'MA_NGAN_'.padEnd(30, 'x') }, false)).status === 401)
   const r = await goiFb({ lenh: 'ket_noi', ma_ngan: 'MA_NGAN_'.padEnd(30, 'x') }), d = await r.json()
@@ -333,6 +333,12 @@ kq('…sau khi sửa, gửi vẽ lại không bị hỏi "vẽ lại toàn bộ"
   kq('…khớp đúng phim trong app theo thời lượng (lệch ≤ 0,6 giây), kèm câu móc và cảnh đầu', dong?.tap?.ma === ma && dong.tap.canh_dau === 'nv' && /chiu chiu/.test(dong.tap.moc))
   const g3 = F.giuChan(Object.fromEntries(Array.from({ length: 41 }, (_, i) => [String(i), 1 - i * 0.02])), 60, 3), g6 = F.giuChan({ '0': 1, '1': 0.5 }, 10, 5)
   kq('…đường giữ chân quy ra % còn xem ở giây s (nội suy theo thời lượng)', Math.abs((dong?.giu_3 ?? 0) - (100 - 3 / 59.6 * 40 * 2)) < 0.01 && Math.abs(g3! - 96) < 1e-9 && Math.abs(g6! - 75) < 1e-9, `${dong?.giu_3} ${g3} ${g6}`)
+  { // khớp đúng ca thật 14/12: P-026 và P-028 cùng 39,3 giây; P-030 bản đăng 36,9 giây
+    const T = (ma: string, tl: number, c3: string) => ({ ma, phim: { thoi_luong: tl }, lich_su: [{ luc: c3, cong: 'C3', hanh_dong: 'duyet' }] })
+    const ds = [T('P-026', 39.33, '2026-12-11T19:20'), T('P-028', 39.29, '2026-12-12T17:56'), T('P-030', 38.83, '2026-12-13T22:22'), T('P-029', 59.4, '2026-12-13T21:20'), T('P-008', 47.9, '2026-12-04T21:10')]
+    const k = (dai: number, dang: string) => F.khopPhim(ds, dai, dang)?.ma
+    kq('…khớp phim theo giờ duyệt C3 trước giờ đăng + thời lượng ≤ 3 giây (ca thật P-026/P-028/P-030, P-008 đăng lại)', k(39.3, '2026-12-11T12:38:00+0000') === 'P-026' && k(39.3, '2026-12-12T11:03:00+0000') === 'P-028' && k(36.9, '2026-12-13T15:25:00+0000') === 'P-030' && k(59.4, '2026-12-13T14:35:00+0000') === 'P-029' && k(48.0, '2026-12-12T18:10:00+0000') === 'P-008' && k(48.0, '2026-12-01T00:00:00+0000') === undefined)
+  }
   kq('…mã ngắn sai → báo lỗi, không ghi gì', (await goiFb({ lenh: 'ket_noi', ma_ngan: 'SAI'.padEnd(30, 'y') })).status === 400)
   await khoTap().delete(`tap/${ma}`)
 }

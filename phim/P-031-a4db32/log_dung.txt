@@ -1,0 +1,35 @@
+giọng ke: Achird gốc 167 Hz → 167 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 142 Hz → 142 Hz (mục tiêu -), cao độ ×1.00
+giọng cho: Iapetus gốc 136 Hz → 127 Hz (mục tiêu 127), cao độ ×0.94
+giọng soi: Sulafat gốc 264 Hz → 250 Hz (mục tiêu 250), cao độ ×0.95
+KIỂM PHÂN BIỆT GIỌNG: đạt
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 59.6s, 7 cảnh, 16 câu
+GiveMotion index.html lần 1: mã 0 sau 76 s
+GiveMotion index_doc.html lần 1: mã 0 sau 51 s
+ffmpeg xong sau 11 s
+ffmpeg xong sau 1 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+xong /tmp/goc.mp4
+vùng an toàn: 37 khung chữ đều trong x 65–1015, y 269–1248
+doc_916: ghép bản dọc…
+khung hình: 1080x1920, điểm ảnh 1:1
+xong bản dọc /tmp/P-031-a4db32-doc.mp4 19 khung chữ

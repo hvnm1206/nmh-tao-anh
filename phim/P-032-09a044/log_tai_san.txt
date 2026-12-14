@@ -1,0 +1,29 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+giọng phim/P-032-09a044/tai_san/l01.wav Achird
+giọng phim/P-032-09a044/tai_san/l02.wav Achird
+giọng phim/P-032-09a044/tai_san/l03.wav Achird
+giọng phim/P-032-09a044/tai_san/l04.wav Achird
+giọng phim/P-032-09a044/tai_san/l05.wav Achird
+giọng phim/P-032-09a044/tai_san/l06.wav Achird
+giọng phim/P-032-09a044/tai_san/l07.wav Iapetus
+giọng phim/P-032-09a044/tai_san/l08.wav Achird
+giọng phim/P-032-09a044/tai_san/l09.wav Achird
+giọng phim/P-032-09a044/tai_san/l10.wav Achird
+giọng phim/P-032-09a044/tai_san/l11.wav Achird
+giọng phim/P-032-09a044/tai_san/l12.wav Achird
+giọng phim/P-032-09a044/tai_san/l13.wav Kore
+giọng phim/P-032-09a044/tai_san/l14.wav Achird
+giọng phim/P-032-09a044/tai_san/t01.wav Rasalgethi
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-032-09a044/tai_san/tru_du.png 16.6s {"input_tokens":464,"input_tokens_details":{"image_tokens":0,"text_tokens":464},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1913}
+tạo phim/P-032-09a044/tai_san/tru_du_chua_nhuom.png 14.3s {"input_tokens":1386,"input_tokens_details":{"image_tokens":1024,"text_tokens":362},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2835}
+tạo phim/P-032-09a044/tai_san/tru_du_ngoi.png 18.1s {"input_tokens":1383,"input_tokens_details":{"image_tokens":1024,"text_tokens":359},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2832}
+tạo phim/P-032-09a044/tai_san/nai_dom.png 19.4s {"input_tokens":463,"input_tokens_details":{"image_tokens":0,"text_tokens":463},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1912}
+tạo phim/P-032-09a044/tai_san/hang_ven_thanh.png 13.0s {"input_tokens":491,"input_tokens_details":{"image_tokens":0,"text_tokens":491},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1623}
+tạo phim/P-032-09a044/tai_san/bai_trieu_trong_rung.png 18.3s {"input_tokens":488,"input_tokens_details":{"image_tokens":0,"text_tokens":488},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1620}
+tạo phim/P-032-09a044/tai_san/c02.png 27.8s {"input_tokens":1715,"input_tokens_details":{"image_tokens":1024,"text_tokens":691},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":3164}
+tạo phim/P-032-09a044/tai_san/c03.png 24.9s {"input_tokens":2708,"input_tokens_details":{"image_tokens":2048,"text_tokens":660},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":4157}
+tạo phim/P-032-09a044/tai_san/c05.png 27.4s {"input_tokens":1716,"input_tokens_details":{"image_tokens":1024,"text_tokens":692},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":3165}
+tạo phim/P-032-09a044/tai_san/c07.png 23.4s {"input_tokens":1657,"input_tokens_details":{"image_tokens":1024,"text_tokens":633},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":3106}

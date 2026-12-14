@@ -88,8 +88,22 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
 {
   const fs = await import('node:fs')
   const tr = fs.readFileSync(new URL('../../may_2d/trang.html', import.meta.url), 'utf8'), ai = fs.readFileSync(new URL('../netlify/lib/ai.mts', import.meta.url), 'utf8')
-  kq('Bản dọc: dải nhân vật lấy lề từ so_lieu.ban_doc.an_toan.le (không số cứng), kiểm mép đo theo dải này, máy quay theo độ phóng', /KD_LE = D\.at_doc \? D\.at_doc\.le \* 896 \/ 1080/.test(tr) && /const x0 = dd \? KD\.l : 0, x1 = dd \? KD\.r : 1920/.test(tr) && /L0 = dd \? M\.cx \+ \(KD\.l - 960\) \/ M\.z/.test(tr))
-  kq('Tranh vuông: lệnh vẽ và lệnh phân cảnh đòi chủ thể nằm trọn vùng giữa theo so_lieu.hinh.tranh_giua_phan_tram', (ai.match(/SO\.hinh\.tranh_giua_phan_tram/g) ?? []).length >= 2 && SO.hinh.tranh_giua_phan_tram > 0 && SO.hinh.tranh_giua_phan_tram <= 80 && !/fill most of the frame/.test(ai))
+  kq('Bản dọc: dải nhân vật lấy lề từ so_lieu.ban_doc.an_toan.le (không số cứng), kiểm mép đo theo dải an toàn tính độc lập (tính cả góc xoay, rung), máy quay theo độ phóng', /KD_LE = D\.at_doc \? D\.at_doc\.le \* 896 \/ 1080/.test(tr) && /const x0 = dd \? AT_L : 0, x1 = dd \? AT_R : 1920/.test(tr) && /AT_L = D\.at_doc \? 512 \+ D\.at_doc\.le \* 896 \/ 1080/.test(tr) && /Math\.sin\(rr\)/.test(tr) && /L0 = dd \? M\.cx \+ \(KD\.l - 960\) \/ M\.z/.test(tr))
+  const KDc = await import('../src/du_lieu/khung_doc.ts'), v = KDc.vungTranhDoc(), py = fs.readFileSync(new URL('../../may_2d/dung_2d.py', import.meta.url), 'utf8')
+  kq('Tranh vuông: lệnh vẽ + lệnh phân cảnh lấy vùng thấy được TÍNH từ khung phim (khung_doc.ts), không số ước chừng', /\$\{cauVungTranh\(\)\}/.test(ai) && /vungTranhDoc\(\)\.le/.test(ai) && !/tranh_giua_phan_tram|fill most of the frame/.test(ai), JSON.stringify(v))
+  kq('…trang.html và dung_2d.py dùng ĐÚNG các số mà phép tính giả định (không lia, phóng = tranh_phong, khung cắt cat_rong)', /zd = \(1 \+ \(D\.at_doc\.tranh_phong - 1\) \* e\) \* \(1 \+ \.012 \* reo\)/.test(tr) && /ctx\.drawImage\(img, cx - S \/ 2, cy - S \/ 2 - 6 \* reo, S, S\)/.test(tr) && /CW = 896/.test(py) && SO.ban_doc.cat_rong === 896 && /tranh_phong=BD\['tranh_phong'\]/.test(py) && KDc.RUNG_PHONG === 1.012 && KDc.RUNG_DAY === 6)
+  { // tự tính lại độc lập bằng mô phỏng điểm ảnh: mọi điểm tranh trong vùng cho phép, ở mọi độ phóng/rung, đều rơi vào phần Facebook giữ lại
+    let sai = ''
+    for (let zi = 0; zi <= 20 && !sai; zi++) for (const reo of [0, 1]) {
+      const zd = (1 + (SO.ban_doc.tranh_phong - 1) * zi / 20) * (1 + .012 * reo), S = 900 * zd, k = SO.ban_doc.rong / SO.ban_doc.cat_rong
+      for (const [u, w] of [[v.le / 100, .5], [1 - v.le / 100, .5], [.5, v.tren / 100], [.5, 1 - v.duoi / 100]]) {
+        const xs = 960 - S / 2 + u * S, ys = SO.ban_doc.cat_y + 450 - S / 2 - 6 * reo + w * S
+        const xf = (xs - 512) * k, yf = SO.ban_doc.hinh_y + (ys - SO.ban_doc.cat_y) * k
+        if (xf < SO.ban_doc.an_toan.le - 1e-6 || xf > SO.ban_doc.rong - SO.ban_doc.an_toan.le + 1e-6 || yf < -1e-6 || ys > SO.ban_doc.cat_y + SO.ban_doc.cat_cao + 1e-6) sai = `z=${zd.toFixed(3)} reo=${reo} u=${u} w=${w} → phim (${xf.toFixed(1)}, ${yf.toFixed(1)})`
+      }
+    }
+    kq('…mô phỏng: mép vùng cho phép của tranh luôn nằm trong phần Facebook giữ lại, ở mọi độ phóng và rung', !sai, sai)
+  }
 }
 
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

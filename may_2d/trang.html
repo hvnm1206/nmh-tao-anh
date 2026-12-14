@@ -120,6 +120,7 @@ function phu(img, z, ox, oy) { const k = Math.max(1920 / img.width, 1080 / img.h
 // 14/12 (P-031 trên Facebook: đuôi sói, thân chó bị cắt): Facebook phóng phim dọc ~1,15 lần, mất ~49/1080 điểm mỗi bên. Lề cũ 22 điểm sân khấu
 // (~26 điểm phim) nhỏ hơn phần bị cắt. Nhân vật dùng CHUNG lề an toàn với chữ (so_lieu.ban_doc.an_toan.le = 65 điểm phim), một nguồn.
 const KD_LE = D.at_doc ? D.at_doc.le * 896 / 1080 : 22, KD = { l: 512 + KD_LE, r: 1408 - KD_LE };
+const AT_L = D.at_doc ? 512 + D.at_doc.le * 896 / 1080 : 512, AT_R = D.at_doc ? 1408 - D.at_doc.le * 896 / 1080 : 1408; // cổng kiểm mép (DU-02), một nguồn an_toan.le
 const Z_DOC = 1.035; // máy quay bản dọc đẩy tối đa 3,5% (mayNV) — xếp nhóm vừa dải an toàn Ở ĐỘ PHÓNG LỚN NHẤT
 function doc(c) {
   if (!D.doc || c.kieu !== 'nv') return null; if (c._doc) return c._doc;
@@ -127,7 +128,7 @@ function doc(c) {
   const rong0 = ds.map(n => { const b = B[D.nv[n.id][n.bieu || 'thuong'][0]]; return b ? Math.min(n.h / b.h, 1000 / b.w) * b.w : n.h * .8; });
   // quãng đi trong cảnh (buoc_toi dời 150 điểm mỗi lần theo hướng mặt): tính vào bề rộng để khi đi vẫn nằm trong khung dọc
   const di = ds.map(n => (n.dong || []).filter(d => d.kieu === 'buoc_toi').length * 150 * ((n.nhin || n.huong) === 'phai' ? 1 : -1));
-  const rong = rong0.map((w, k) => w + Math.abs(di[k]));
+  const rong = rong0.map((w, k) => w + Math.abs(di[k]) + 2 * 8); // + biên rung 8 điểm mỗi bên (14/12), để kẹp mép hiếm khi phải dời nhân vật
   const sau = ds.map((n, k) => ds.length > 2 && k % 2 === 1), he = ds.map((n, k) => sau[k] ? .86 : 1);
   const buoc = (k) => rong[k] * he[k] * (ds.length > 2 ? .74 : .9);
   const tong = rong.reduce((a, w, k) => a + (k < rong.length - 1 ? buoc(k) : w * he[k]), 0);
@@ -188,9 +189,10 @@ function veCanh(c, t, a) {
   if (vuong) { const img = I[c.anh], m = c.may, e = ez(p), reo = (c.hieu_ung || []).includes('reo') ? Math.abs(Math.sin(s * 7)) : 0;
     const z = (1 + .05 * e) * (1 + .015 * (1 - ez(s / .7))) * (1 + .012 * reo), px = cl(lp(m[2], m[3], e), -1, 1), py = cl(lp(m[4], m[5], e), -1, 1);
     if (D.doc) { // bản dọc: tranh vuông phủ kín vùng hình (896×900 từ y=CAT_Y) — hình chiếm gần trọn màn hình điện thoại
-      const S = 900 * z, cx = 960, cy = CAT_Y + 450;
+      // 14/12: chỉ đẩy máy nhẹ tới tranh_phong (so_lieu), KHÔNG lia — vùng tranh thấy được trên Facebook tính chính xác ở src/du_lieu/khung_doc.ts
+      const zd = (1 + (D.at_doc.tranh_phong - 1) * e) * (1 + .012 * reo), S = 900 * zd, cx = 960, cy = CAT_Y + 450;
       ctx.save(); ctx.beginPath(); ctx.rect(512, CAT_Y, 896, 1080 - CAT_Y); ctx.clip();
-      ctx.drawImage(img, cx - S / 2 + px * (S - 896) / 2, cy - S / 2 + py * (S - 900) / 2 - 6 * reo, S, S); ctx.restore();
+      ctx.drawImage(img, cx - S / 2, cy - S / 2 - 6 * reo, S, S); ctx.restore();
     } else { // bản ngang: tranh vuông cao trọn khung, hai bên là chính tranh đó làm mờ
       ctx.save(); ctx.filter = 'blur(30px) brightness(.45)'; phu(img, 1.9, 0, 0); ctx.restore();
       const S = 1080 * z; ctx.save(); ctx.beginPath(); ctx.rect(420, 0, 1080, 1080); ctx.clip();
@@ -221,10 +223,12 @@ function veCanh(c, t, a) {
       const lr = D.loi.find(l => l.rung && l.ai === n.id && t > l.bd && t < l.bd + .5); if (lr) rung = Math.sin(t * 70) * 8 * (1 - (t - lr.bd) / .5);
       const o = dongTac(c, n, t), fl = o.mat ? o.mat * (n.huong === 'phai' ? 1 : -1) : lat(c, n, t); n._x = NX + o.dx * (dd ? dd.sc[n.id] : 1); n._y = NY;
       // không để nhân vật bị cắt mép khung (trừ lúc đang đi vào/ra khỏi cảnh): khung dọc là dải giữa KD, khung ngang là vùng máy quay đang thấy
-      if (!o.mat) { const hw = b.w * k * Math.abs(o.sx) / 2, L0 = dd ? M.cx + (KD.l - 960) / M.z : M.cx - 960 / M.z + 8, R0 = dd ? M.cx + (KD.r - 960) / M.z : M.cx + 960 / M.z - 8; /* 14/12: dải an toàn đổi về tọa độ thế giới theo máy quay (trước đây bỏ qua độ phóng) */ if (R0 - L0 > 2 * hw) n._x = cl(n._x, L0 + hw, R0 - hw);
+      // 14/12 (giám sát G-20261214-03): bề rộng nửa tính cả góc xoay (hộp bao của hình xoay) và biên độ rung 8 điểm — trước đây chỉ hộp thẳng
+      const rr = Math.abs(o.rot) * Math.PI / 180, RUNG = 8;
+      if (!o.mat) { const hw = (b.w * k * Math.abs(o.sx) * Math.cos(rr) + b.h * k * Math.abs(o.sy) * Math.sin(rr)) / 2 + (dd ? RUNG : 0), L0 = dd ? M.cx + (KD.l - 960) / M.z : M.cx - 960 / M.z + 8, R0 = dd ? M.cx + (KD.r - 960) / M.z : M.cx + 960 / M.z - 8; /* 14/12: dải an toàn đổi về tọa độ thế giới theo máy quay (trước đây bỏ qua độ phóng) */ if (R0 - L0 > 2 * hw) n._x = cl(n._x, L0 + hw, R0 - hw);
         // Cổng tự kiểm DU-02 (11/12): ghi mọi lần nhân vật ra ngoài khung nhìn thấy (ngang: cả màn; dọc: dải giữa 512–1408, từ y=CAT_Y), trừ lúc cố ý đi vào/ra
         if (!IM) { const sx0 = 960 + (n._x - hw - M.cx) * M.z, sx1 = 960 + (n._x + hw - M.cx) * M.z, hh = b.h * k * Math.abs(o.sy), sy0 = 540 + (CY + NY - nhun + o.dy - hh - M.cy) * M.z, sy1 = 540 + (CY + NY + o.dy - M.cy) * M.z;
-          const x0 = dd ? KD.l : 0, x1 = dd ? KD.r : 1920, /* 14/12: bản dọc đo theo dải an toàn Facebook, không theo mép phim */ y0 = dd ? CAT_Y : 0, ra = sx0 < x0 - 2 || sx1 > x1 + 2 || sy0 < y0 - 2 || sy1 > 1082;
+          const x0 = dd ? AT_L : 0, x1 = dd ? AT_R : 1920, /* 14/12: bản dọc đo theo dải an toàn Facebook tính THẲNG từ so_lieu (AT_L/AT_R), độc lập với dải xếp KD — sửa KD sai thì kiểm vẫn bắt */ y0 = dd ? CAT_Y : 0, ra = sx0 < x0 - 2 || sx1 > x1 + 2 || sy0 < y0 - 2 || sy1 > 1082;
           const khoa = D.canh.indexOf(c) + ':' + n.id; if (ra && !MEP.has(khoa)) { MEP.add(khoa); console.log('MEP ' + JSON.stringify({ ban: dd ? 'doc' : 'ngang', canh: D.canh.indexOf(c) + 1, nv: n.id, giay: +t.toFixed(1), x: [Math.round(sx0), Math.round(sx1)], y: [Math.round(sy0), Math.round(sy1)] })); } } }
       ctx.fillStyle = 'rgba(40,25,10,' + (.22 * (1 + o.dy / 200)) + ')'; ctx.beginPath(); ctx.ellipse(n._x, CY + 6 + NY, b.w * k * .4 * o.sx * (1 + o.dy / 300), 20, 0, 0, 7); ctx.fill();
       ctx.save(); ctx.translate(n._x + rung, CY + NY - nhun + o.dy); ctx.rotate(o.rot * Math.PI / 180); ctx.scale(k * o.sx * fl, k * tho * o.sy); ctx.drawImage(img, -(b.x0 + b.w / 2), -b.y1); ctx.restore();

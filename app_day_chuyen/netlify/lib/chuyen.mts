@@ -138,7 +138,7 @@ export function apKetQuaViec(t: Tap, v: { id: string; loai: LoaiViec | 'y_truyen
     const uoc = uocTuTruyen(kq.ban_chu ?? '')
     return { ...t, viec: undefined, ten: kq.ten, chu_de: kq.chu_de, truyen: { ...kq, luc, uoc_giay: giayHien(uoc.giay), sat_tran: uoc.sat_tran || undefined }, trang_thai: dat ? 'cho_duyet' : 'dang_lam',
       chi_phi: { ...t.chi_phi, t12: (t.chi_phi?.t12 ?? 0) + kq.chi_phi_usd },
-      lich_su: ls(t, { tu: 2, den: 2, ghi_chu: dat ? `Trạm 2 xong: "${kq.ten}" đạt đủ luật ở lần ${kq.lan} (${kq.so_chu} chữ, ước phim ~${giayHien(uoc.giay)} giây${uoc.sat_tran ? `, SÁT TRẦN: trạm 3 tính lại theo cảnh thật, trạm 4 đo giọng thật trước khi vẽ ảnh` : ''}), chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
+      lich_su: ls(t, { tu: 2, den: 2, ghi_chu: dat ? `Trạm 2 xong: "${kq.ten}" đạt ${kq.mo_dau_chua_dat ? 'các luật khác (mở đầu chưa đạt TR-08)' : 'đủ luật'} ở lần ${kq.lan} (${kq.so_chu} chữ, ước phim ~${giayHien(uoc.giay)} giây${uoc.sat_tran ? `, SÁT TRẦN: trạm 3 tính lại theo cảnh thật, trạm 4 đo giọng thật trước khi vẽ ảnh` : ''}), chờ C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
         : kq.dung ? `Dừng: truyện không thể hiện trọng tâm đã duyệt; viết lại không chữa được, anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.`
         : kq.qua_dai ? `Dừng (TR-06): truyện đạt chất lượng nhưng ước phim ${kq.qua_dai} giây > ${GIAY_UOC_TOI_DA} giây${kq.khong_gon_duoc ? ' và kể gọn không ngắn hơn được' : ` sau ${kq.lan} lần kể gọn`} mà phải giữ đủ tình tiết — máy không cắt truyện, không kể lại nữa. Anh chọn truyện khác. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` : `Trượt luật sau ${kq.lan} lần viết, không đưa lên C1. Chi phí ${kq.chi_phi_usd.toFixed(3)} USD.` }) }
   }

@@ -277,7 +277,7 @@ cheDo = {}; goiCham = 0
 
 // 7f (14/12, TR-08 — thiết kế claude/THIET_KE_3_giay_dau.md): trượt CHỈ vì mở đầu chưa nêu xung đột → kể lại tối đa 1 lần,
 // rồi lên C1 kèm nhãn để anh quyết; không bao giờ thành vòng tốn tiền. Đạt ở lần kể lại thì lên C1 bình thường, không nhãn.
-for (const [ten, tr, soGoi, nhan] of [['trượt TR-08 cả 2 lần', ['TR-08', 'TR-08', 'TR-08'], 4, true], ['lần 2 đạt trọn', ['TR-08', null], 4, false], ['lần 2 lại trượt luật khác (TR-04)', ['TR-08', 'TR-04'], 4, true]] as const) {
+for (const [ten, tr, soGoi, nhan] of [['trượt TR-08 cả 2 lần', ['TR-08', 'TR-08', 'TR-08'], 4, true], ['lần 2 đạt trọn', ['TR-08', null], 4, false], ['lần 2 lại trượt luật khác (TR-04)', ['TR-08', 'TR-04'], 4, true], ['lần 2 bị dừng trọng tâm (TR-02): bản trượt trọng tâm KHÔNG lên C1', ['TR-08', 'TR-02'], 4, true]] as const) {
   cheDo = { chamTruot: [...tr] }; goiCham = 0
   const g = goi, d = await lenh({ lenh: 'dat', phieu })
   await lenh({ lenh: 'chon_y', ma: d.d.tap.ma, chon: iV, ghi_chu: '' }); await xongViec()

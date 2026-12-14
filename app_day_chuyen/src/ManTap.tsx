@@ -35,7 +35,10 @@ function LuuVaoMay({ url, run, ten, nhan }: { url: string; run: string; ten: str
   const bam = () => {
     if (phan !== null) return
     if (!tep) { void tai(); return }
-    if (navigator.canShare?.({ files: [tep] })) {
+    // 14/12 (anh Hải: trên máy tính bấm Lưu chỉ mở bảng Chia sẻ của Windows, không có chỗ lưu): bảng Chia sẻ chỉ dùng trên điện thoại/máy tính bảng
+    // (màn cảm ứng — trên iPhone đó là đường lưu duy nhất); máy tính dùng chuột thì tải thẳng về thư mục Tải về.
+    const dienThoai = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+    if (dienThoai && navigator.canShare?.({ files: [tep] })) {
       navigator.share({ files: [tep] }).then(() => setTt('Đã mở bảng Chia sẻ.')).catch((e) => { if ((e as Error).name !== 'AbortError') setTt('Lỗi: ' + (e as Error).message + ' — bấm lại nút.') })
       return
     }

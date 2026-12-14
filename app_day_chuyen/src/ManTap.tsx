@@ -385,9 +385,11 @@ export function ChonYTruyen({ tap, chon, datChon }: { tap: TapT; chon?: number; 
       {ds.map((y, i) => {
         const dangChon = datChon ? chon === i : daChon === i
         const daBo = !!y.kho_id && !vangCua(y.kho_id) // truyện đã bỏ khỏi danh sách vàng (09/12): không cho chọn
+        const an = y.kho_id ? vangCua(y.kho_id)?.an : undefined // 14/12: truyện tạm ẩn (rà soát) — danh sách C0 lập trước đó vẫn có, không cho chọn
         return (
-          <button key={i} type="button" disabled={!datChon || daBo} onClick={() => datChon?.(i)} className={`rounded-xl border-2 bg-white p-4 text-left text-sm ${daBo ? 'opacity-50' : ''} ${dangChon ? 'border-[var(--nau)] shadow-md' : 'border-[var(--vien)]'} ${datChon ? 'hover:border-[var(--nau)]' : ''}`}>
+          <button key={i} type="button" disabled={!datChon || daBo || !!an} onClick={() => datChon?.(i)} className={`rounded-xl border-2 bg-white p-4 text-left text-sm ${daBo || an ? 'opacity-50' : ''} ${dangChon ? 'border-[var(--nau)] shadow-md' : 'border-[var(--vien)]'} ${datChon ? 'hover:border-[var(--nau)]' : ''}`}>
             <div className="mb-1 flex items-center gap-2"><span className="rounded bg-[var(--nau)] px-1.5 text-xs font-bold text-white">Ý {i + 1}</span>{y.loai === 'suu_tam' ? <Nhan mau="xanh">Sưu tầm</Nhan> : <Nhan>Sáng tác</Nhan>}{dangChon && <Nhan mau="nau">Đã chọn</Nhan>}{daBo && <Nhan mau="do">Đã bỏ khỏi kho</Nhan>}</div>
+            {an && <div className="mb-1 rounded bg-amber-50 p-1 text-xs font-semibold text-amber-900">Tạm ẩn — không chọn được: {an}</div>}
             <div className="text-base font-bold">{y.ten_tam}</div>
             <div className="mt-0.5 text-xs text-stone-500">{y.vai} · {y.nguon}</div>
             <p className="mt-2 font-serif leading-6">{y.cot_truyen}</p>

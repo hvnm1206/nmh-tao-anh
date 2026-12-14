@@ -164,4 +164,5 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   const sai = (dau: string) => AI.kiemCauTruc(pc(dau), 'Sói và chó').some((x: string) => x.startsWith('PC-07/PC-08'))
   kq('…mã: lời đầu là lời thoại của "soi" thì "soi" phải ghi đầu cảnh đầu (đặt "cho" lên đầu → chặn)', sai('cho') && !sai('soi'))
 }
+kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ, ghi "Tạm ẩn", không bấm chọn được', /disabled=\{!datChon \|\| daBo \|\| !!an\}/.test((await import('node:fs')).readFileSync(new URL('../src/ManTap.tsx', import.meta.url), 'utf8')))
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

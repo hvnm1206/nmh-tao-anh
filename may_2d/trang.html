@@ -161,8 +161,9 @@ function nhaKhung(t) {
   nhaDat(NHA_CV.lon, r, hien * (1 - mo)); nhaDat(NHA_CV.mo, r, hien * mo);
   nhaDat(NHA_CV.khoanh, r, u < 0 ? 0 : sm(u, NP.khoanh_giay, NP.khoanh_giay + .4) * (1 - sm(u, NP.giu_giay - .3, NP.giu_giay)));
 }
+function nhaTruoc() { NHA_TRUOC = true; try { for (let i = 0; i <= Math.ceil(D.tong * 10); i++) KHUNG(i / 10); } finally { NHA_TRUOC = false; } }
 if (CO_NHA) gm.wait(Promise.all([ANH_XONG, NHA_VE_XONG]).then(() => { // lượt trước: chạy từng 0,1 giây, ghi lúc bản đồ nhỏ chạm nhân vật / bong bóng
-  NHA_TRUOC = true; try { for (let i = 0; i <= Math.ceil(D.tong * 10); i++) KHUNG(i / 10); } finally { NHA_TRUOC = false; }
+  nhaTruoc();
   const n = Math.max(1, Math.floor(Math.min(D.the.bd, D.tong) * 10)), hien = Array.from({ length: n }, (_, i) => nhaAn(i / 10) < .5); // cùng công thức với phim
   console.log('NHA ' + JSON.stringify({ hien: Math.round(100 * hien.filter(Boolean).length / n), giay_dau: nhaAn(.6) < .5 }));
 }));
@@ -382,5 +383,5 @@ function KHUNG(t) {
   if (D.the.doan) { T.querySelector('.d').style.opacity = sm(t, D.the.t1 - .2, D.the.t1 + .5) * (1 - sm(t, D.the.t2 - .7, D.the.t2 - .1)); T.querySelector('.lh').style.opacity = sm(t, D.the.t2 - .3, D.the.t2 + .3); }
 }
 gm.onFrame(KHUNG);
-window.__nha = { NVHOP, R_NHO, R_LON, NHA_CV, KHUNG, NP, D, nhaNenRo }; // cho bộ kiểm hành vi (kiem/trang_nha.py) đọc — không dùng khi dựng
+window.__nha = { NVHOP, R_NHO, R_LON, NHA_CV, KHUNG, NP, D, nhaNenRo, nhaTruoc }; // cho bộ kiểm hành vi (kiem/trang_nha.py) đọc — không dùng khi dựng
 }</script></body></html>

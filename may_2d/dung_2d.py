@@ -189,7 +189,7 @@ json.dump({'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'canh_doc': None if '--khon
 if '--chi-trang' in sys.argv: sys.exit()
 
 # Hình: GiveMotion dựng trang thành video (không tiếng)
-MEP, ATV, NHA_TK = [], [], []  # NHA_TK: thống kê bản đồ nhỏ Ngôi nhà (bản dọc ghi đè bản ngang)
+MEP, ATV, NHA_TK = [], [], {}  # NHA_TK: thống kê bản đồ nhỏ Ngôi nhà theo từng trang (index.html = bản ngang, index_doc.html = bản dọc)
 def dung_trang(trang, ra):  # GiveMotion dựng trang; trang tự ghi 'MEP {…}' mỗi lần nhân vật ra ngoài khung nhìn thấy (DU-02)
     # 12/12: GiveMotion (Chrome không giao diện) thỉnh thoảng treo trên máy GitHub, không in gì. Mỗi lần dựng có hạn giờ;
     # quá hạn thì giết cả nhóm tiến trình (kể cả Chrome con), in phần nhật ký đã có để tìm gốc, rồi dựng lại (dựng không tốn tiền).
@@ -210,7 +210,7 @@ def dung_trang(trang, ra):  # GiveMotion dựng trang; trang tự ghi 'MEP {…}
     for dong in log.splitlines():
         if 'MEP {' in dong: MEP.append(json.loads(dong.split('MEP ', 1)[1]))
         if 'ATV {' in dong: ATV.append(json.loads(dong.split('ATV ', 1)[1]))
-        if 'NHA {' in dong and not NHA_TK: NHA_TK.append(json.loads(dong.split('NHA ', 1)[1]))
+        if 'NHA {' in dong: NHA_TK.setdefault(os.path.basename(trang), json.loads(dong.split('NHA ', 1)[1]))
 dung_trang(OUT + '/index.html', OUT + '/hinh.mp4')
 if '--khong-doc' not in sys.argv:
     dung_trang(OUT + '/index_doc.html', OUT + '/hinh_doc.mp4')
@@ -248,5 +248,6 @@ chay('ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(fl)
 json.dump({'tong': tong, 'mep': MEP, 'atv': ATV, 'nhac': ma_nhac}, open(RA + '.kiem.json', 'w'), ensure_ascii=False)
 print('vùng an toàn câu móc:', 'đạt' if not ATV else ATV)
 print('mép khung:', 'không có' if not MEP else MEP)
-if NHA_TK: print(f"bản đồ nhỏ Ngôi nhà: hiện {NHA_TK[-1]['hien']}% thời gian trước lời bình; ảnh bìa (giây 0,6) {'có' if NHA_TK[-1]['giay_dau'] else 'không có'} bản đồ")
+for _ten, _b in (('index_doc.html', 'bản dọc'), ('index.html', 'bản ngang')):
+    if _ten in NHA_TK: print(f"bản đồ nhỏ Ngôi nhà ({_b}): hiện {NHA_TK[_ten]['hien']}% thời gian trước lời bình; giây 0,6 {'có' if NHA_TK[_ten]['giay_dau'] else 'không có'} bản đồ" + (' (ảnh bìa lấy từ bản dọc)' if _ten == 'index_doc.html' else ''))
 print('xong', RA)

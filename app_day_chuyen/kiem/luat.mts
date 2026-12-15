@@ -221,6 +221,7 @@ kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ,
   kq('Máy dựng chép may_2d/ve (rough.js, phông) vào thư mục dựng, dừng nếu thiếu; truyền nha_phim từ so_lieu', /shutil\.copytree\(os\.path\.join\(DAY, 've'\)/.test(PY) && /'nha_phim': SO\['nha_phim'\]/.test(PY) && ['rough.js', 'pangolin-vi.woff2', 'pangolin-latin.woff2'].every((f) => fs.existsSync(new URL('../../may_2d/ve/' + f, import.meta.url))))
   kq('Bản đồ nhỏ tránh nhân vật theo bảng chạm tính trước (không nhớ khung trước — số máy dựng song song không làm đổi phim); lượt trước không ghi MEP', /NHA_DE\[Math\.round\(t \* 10\)\] = de/.test(TR) && /ra && !NHA_TRUOC && !MEP\.has\(khoa\)/.test(TR) && !/let nhoA|nhoT/.test(TR))
   kq('Bản đồ nhỏ không đè cảnh tranh (nhân vật vẽ liền trong tranh): cảnh tranh tính là vật cản phủ cả khung', /if \(c\.kieu === 'tranh'\) NVHOP\.push\(\[0, 0, 1920, 1080, a\]\)/.test(TR))
+  kq('Bản đồ nhỏ không che hình rõ nét của cảnh (con vật vẽ trong ảnh nền): đọc điểm ảnh khung vừa vẽ, ngưỡng nen_ro từ so_lieu', /NHA_DE\[Math\.round\(t \* 10\)\] = de \|\| nhaNenRo\(\)/.test(TR) && /ro \/ n > NP\.nen_ro/.test(TR) && NP.nen_ro > 0 && NP.nen_ro < .2)
   kq('Ngôi nhà vẽ một lần với hạt giống cố định (nét không rung theo khung)', /seed: \+\+sd/.test(TR) && /NHA_VE_XONG/.test(TR))
 }
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

@@ -138,11 +138,17 @@ const NHA_VE_XONG = !CO_NHA ? Promise.resolve() : document.fonts.load('30px Pang
 });
 gm.wait(NHA_VE_XONG);
 function nhaDat(cv, r, a) { cv.style.left = r.x + 'px'; cv.style.top = r.y + 'px'; cv.style.width = r.w + 'px'; cv.style.height = r.h + 'px'; cv.style.opacity = a; }
+// Chỗ bản đồ nhỏ có hình rõ nét của cảnh không (con vật, đồ vật vẽ trong ảnh nền / tranh)? Đọc thẳng điểm ảnh khung vừa vẽ (lượt trước):
+// tỷ lệ điểm có độ chênh sáng (bước 2 điểm) > 40 vượt nha_phim.nen_ro thì ẩn. Đo 15/12 trên P-032: nền trơn 0, thân cây 0,02, tường thành xa 0,037, con hổ 0,056–0,062, ô cửa có đèn 0,069.
+function nhaNenRo() {
+  const x = Math.round(R_NHO.x), y = Math.round(R_NHO.y), w = Math.round(R_NHO.w), h = Math.round(R_NHO.h), d = ctx.getImageData(x, y, w, h).data, L = (i) => .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2];
+  let n = 0, ro = 0; for (let j = 0; j + 2 < h; j++) for (let i = 0; i + 2 < w; i++) { const p = (j * w + i) * 4; n++; if (Math.abs(L(p + 8) - L(p)) + Math.abs(L(p + 2 * w * 4) - L(p)) > 40) ro++; }
+  return ro / n > NP.nen_ro; }
 function nhaChamNho(t) { const i = Math.round(t * 10); return !!NHA_DE[i]; }
 function nhaKhung(t) {
   if (!CO_NHA || !NHA_CV.nho) return;
   const de = NVHOP.some(([x0, y0, x1, y1, a]) => a > .3 && x0 < R_NHO.x + R_NHO.w + 6 && x1 > R_NHO.x - 6 && y0 < R_NHO.y + R_NHO.h + 6 && y1 > R_NHO.y - 6);
-  if (NHA_TRUOC) { NHA_DE[Math.round(t * 10)] = de; return; }
+  if (NHA_TRUOC) { NHA_DE[Math.round(t * 10)] = de || nhaNenRo(); return; }
   // bản đồ nhỏ: mờ dần trong an_giay quanh lúc chạm (tính từ bảng chạm đã tính trước, không nhớ khung trước)
   let an = 0; const w = NP.an_giay; for (let d = -w; d <= w + 1e-9; d += .1) if (nhaChamNho(t + d)) an = Math.max(an, 1 - Math.abs(d) / (w + .1));
   const bd = D.the.bd < 1e5 ? D.the.bd : null, u = bd == null ? -1 : t - bd;
@@ -156,6 +162,7 @@ function nhaKhung(t) {
 }
 if (CO_NHA) gm.wait(Promise.all([ANH_XONG, NHA_VE_XONG]).then(() => { // lượt trước: chạy từng 0,1 giây, ghi lúc bản đồ nhỏ chạm nhân vật / bong bóng
   NHA_TRUOC = true; try { for (let i = 0; i <= Math.ceil(D.tong * 10); i++) KHUNG(i / 10); } finally { NHA_TRUOC = false; }
+  const truoc = NHA_DE.slice(0, Math.max(1, Math.floor(Math.min(D.the.bd, D.tong) * 10))); console.log('NHA ' + JSON.stringify({ hien: Math.round(100 * truoc.filter((x) => !x).length / truoc.length), giay_dau: !NHA_DE[6] }));
 }));
 const T = $('the'); T.querySelector('.n').textContent = D.the.nhom; T.querySelector('h1').textContent = D.the.tieu_de; T.querySelector('.h').textContent = D.the.hoi;
 if (D.the.doan) { T.classList.add('co_doan'); T.querySelector('.d').textContent = D.the.doan; T.querySelector('.lh').textContent = D.the.lien_he || ''; }

@@ -106,6 +106,8 @@
     "khoanh_giay": 1.4,
     "giu_giay": 4.6,
     "an_giay": 0.3,
+    "nen_ro": 0.045,
+    "_nen_ro": "15/12: chỗ bản đồ nhỏ có hình rõ nét của cảnh (con vật, đồ vật vẽ trong ảnh nền hay tranh) thì bản đồ ẩn. Chỉ số = tỷ lệ điểm có độ chênh sáng (bước 2 điểm) > 40 trong ô bản đồ, đọc thẳng từ khung đã vẽ. Đo trên khung sân khấu P-032: nền trơn 0; thân cây, vách 0,02; tường thành xa 0,037; con hổ trong ảnh nền 0,056–0,062; ô cửa có đèn 0,069.",
     "_nha_phim": "15/12 (anh Hải): Ngôi nhà quản trị trong phim. nho_*: bản đồ nhỏ ở góc suốt phim [x, y, rộng, cao] — bản dọc tính theo khung dọc 1080×1920 (phải nằm trong vùng an toàn ban_doc.an_toan), bản ngang theo sân khấu 1920×1080; tự ẩn trong an_giay khi nhân vật hay bong bóng đi vào chỗ nó. lon_*: ngôi nhà lớn đầu lời bình — phóng từ góc trong mo_giay, các phần khác mờ đi rồi khoanh đỏ viên của truyện ở khoanh_giay, giữ tới giu_giay rồi thu về góc (không đứng suốt lời bình: Chuẩn 1.1 không có màn đứng yên). Tỷ lệ phải khớp cỡ vẽ gốc trong trang.html: nhà lớn 950×600, bản đồ nhỏ 210×160. lon_doc phải nằm trên dải phụ đề dài nhất (kiểm ở kiem/luat.mts)."
   }
 }

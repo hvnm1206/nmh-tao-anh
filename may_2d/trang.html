@@ -280,6 +280,7 @@ function veMoc(chu, a) {
     if (sx0 < AT.le || sx1 > 1080 - AT.le || sy0 < AT.tren || sy1 > AT.duoi) { ATV = true; console.log('ATV ' + JSON.stringify({ chu: 'câu móc', hop: [sx0, sy0, sx1, sy1].map(Math.round) })) } }
 }
 function veCanh(c, t, a) {
+  if (c.kieu === 'tranh') NVHOP.push([0, 0, 1920, 1080, a]); // cảnh tranh: nhân vật vẽ liền trong tranh, chủ thể ở đâu cũng có thể — bản đồ nhỏ không hiện đè lên tranh
   ctx.save(); ctx.globalAlpha = a; const s = t - c.bd, p = cl((t - c.bd) / (c.kt - c.bd));
   const vuong = c.kieu === 'tranh' && I[c.anh].width / I[c.anh].height < 1.2; // 12/12: tranh vẽ khổ VUÔNG (dọc là chính, Reels)
   if (vuong) { const img = I[c.anh], m = c.may, e = ez(p), reo = (c.hieu_ung || []).includes('reo') ? Math.abs(Math.sin(s * 7)) : 0;

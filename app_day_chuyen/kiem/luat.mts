@@ -205,7 +205,8 @@ kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ,
   const v = (id: string) => tat.find((x) => x.id === id)!
   kq('Bản đồ kho: tập xong → sáng; tập dở, tập mẫu, khái niệm lạ → không tính; phim đang làm → sáng + đánh dấu, chỉ một viên', v(idA).co && !v(idA).hien && v(idB).co && v(idB).hien && !v(idC).co && tat.filter((x) => x.hien).length === 1 && tat.filter((x) => x.co).length === 2)
   const CH = fs.readFileSync(new URL('../netlify/lib/chuyen.mts', import.meta.url), 'utf8')
-  kq('App ghi trạng thái kho vào kịch bản lúc gửi trạm 4–5 (máy dựng không gọi mạng)', /kb\.the\.ban_do\.kho = khoNha\(await dsTap\(\), t\.phieu\?\.khai_niem\)/.test(CH))
+  { const iDoc = CH.indexOf('const dsKho = await dsTap()'), iKhoa = CH.indexOf('const khoa = await s.setJSON(`ve/${ma}/${bamAnh}`'), iGan = CH.indexOf('kb.the.ban_do.kho = khoNha(dsKho, t.phieu?.khai_niem)')
+    kq('App ghi trạng thái kho vào kịch bản lúc gửi trạm 4–5; đọc kho TRƯỚC khi khóa bộ ảnh (đọc lỗi không làm kẹt tập)', iDoc > 0 && iKhoa > iDoc && iGan > iKhoa && CH.slice(iDoc, iKhoa).split('await').length === 2) }
   const NP = SO.nha_phim, AT = SO.ban_doc.an_toan, W = SO.ban_doc.rong
   const trongVung = (r: number[]) => r[0] >= AT.le && r[0] + r[2] <= W - AT.le && r[1] >= AT.tren && r[1] + r[3] <= AT.duoi
   kq('Ngôi nhà bản dọc: bản đồ nhỏ và nhà lớn nằm trong vùng an toàn Reels', trongVung(NP.nho_doc) && trongVung(NP.lon_doc), JSON.stringify([NP.nho_doc, NP.lon_doc]))
@@ -224,4 +225,9 @@ kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ,
   kq('Bản đồ nhỏ không che hình rõ nét của cảnh (con vật vẽ trong ảnh nền): đọc điểm ảnh khung vừa vẽ, ngưỡng nen_ro từ so_lieu', /NHA_DE\[Math\.round\(t \* 10\)\] = de \|\| nhaNenRo\(\)/.test(TR) && /ro \/ n > NP\.nen_ro/.test(TR) && NP.nen_ro > 0 && NP.nen_ro < .2)
   kq('Ngôi nhà vẽ một lần với hạt giống cố định (nét không rung theo khung)', /seed: \+\+sd/.test(TR) && /NHA_VE_XONG/.test(TR))
 }
+// 15/12 (giám sát G-20261215-09): kiểm HÀNH VI Ngôi nhà trên trang phim thật — dựng trang P-029, chạy từng 0,1 giây trong Chromium, đối chiếu cái trang hiện với luật (0 USD, không gọi mạng)
+{ const { spawnSync } = await import('node:child_process')
+  const r = spawnSync('python3', [new URL('./trang_nha.py', import.meta.url).pathname], { encoding: 'utf-8', timeout: 900000 })
+  let j: any = null; try { j = JSON.parse((r.stdout || '').trim().split('\n').pop() || '') } catch {}
+  kq('Ngôi nhà trên trang phim (hành vi, P-029 dọc+ngang): bản đồ nhỏ né nhân vật/bong bóng/nền rõ, vẫn có lúc hiện; nhà lớn phóng–mờ–khoanh–thu đúng giây; đúng vị trí so_lieu; có nhãn', !!j && j.loi.length === 0, j ? j.loi.join(' | ') : (r.stderr || r.stdout || '').slice(-300)) }
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

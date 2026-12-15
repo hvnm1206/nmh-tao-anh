@@ -357,13 +357,14 @@ export async function guiTram45(ma: string, veLai: boolean) {
     const boQua = new Set(khoaCu.filter((x) => x?.qua_dai).map((x) => x!.thu_muc))
     const thuMucCu = (await dsThuMucPhim()).filter((x) => x.startsWith(`${ma}-`) && !boQua.has(x))
     if ((thuMucCu.length || khoaCu.some((x) => !x?.qua_dai)) && !veLai) { const e = new Error(`Tập ${ma} đã từng vẽ ảnh (${thuMucCu.map((x) => 'phim/' + x).join(', ') || daGui.length + ' lần'}). Vẽ lại toàn bộ ${spec.anh.length} ảnh, ước cả phim ${uoc.toFixed(2)} USD — cần anh xác nhận.`); (e as any).ma_loi = 'can_xac_nhan'; throw e }
+    // 15/12: bản đồ Ngôi nhà — đọc trạng thái kho TRƯỚC khi khóa bộ ảnh (đọc lỗi thì chưa khóa gì, bấm lại được; giám sát G-20261215-09)
+    const dsKho = await dsTap()
     const khoa = await s.setJSON(`ve/${ma}/${bamAnh}`, { luc: new Date().toISOString(), so_anh: spec.anh.length, uoc }, { onlyIfNew: true })
     if (!khoa.modified) throw new Error('Bộ ảnh này vừa được gửi vẽ.')
     thuMuc = `${ma}-${crypto.randomUUID().slice(0, 6)}`
     await s.setJSON(`ve/${ma}/${bamAnh}`, { luc: new Date().toISOString(), so_anh: spec.anh.length, uoc, thu_muc: thuMuc })
     const { kb, giong } = themGiong(pc.kich_ban as any, (pc.nhan_vat ?? []) as any)
-    // 15/12: bản đồ Ngôi nhà — chốt trạng thái kho lúc gửi (mỗi khái niệm một viên, sáng khi đã có phim); máy dựng chỉ đọc, không gọi mạng
-    if (kb.the?.ban_do) kb.the.ban_do.kho = khoNha(await dsTap(), t.phieu?.khai_niem)
+    if (kb.the?.ban_do) kb.the.ban_do.kho = khoNha(dsKho, t.phieu?.khai_niem)
     try {
       await ghiTep({ [`phim/${thuMuc}/kich_ban.json`]: JSON.stringify(kb, null, 1), [`phim/${thuMuc}/spec.json`]: JSON.stringify({ ...spec, giong }, null, 1) }, `app: ${thuMuc} gửi trạm 4–5`)
       await chayWorkflow(thuMuc, 'tai_san')

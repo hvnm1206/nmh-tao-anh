@@ -138,11 +138,15 @@ for ma in K['nv']:  # lịch chớp mắt riêng cho từng nhân vật
 anh = sorted({x for c in canh for x in ([c.get('anh')] if c['kieu'] == 'tranh' else [c['nen']]) } |
              {x for nv in K['nv'].values() for b in nv.values() for x in b if x})
 for a in anh: shutil.copy(f'{TS}/{a}.png', f'{OUT}/a/{a}.png')
+# 15/12: Ngôi nhà quản trị vẽ tay trong phim (trang.html) — thư viện nét vẽ rough.js + phông Pangolin nằm sẵn trong may_2d/ve (không tải mạng lúc dựng)
+for f in ('rough.js', 'pangolin-vi.woff2', 'pangolin-latin.woff2'):
+    if not os.path.exists(os.path.join(DAY, 've', f)): raise SystemExit(f'thiếu may_2d/ve/{f} (Ngôi nhà quản trị)')
+shutil.copytree(os.path.join(DAY, 've'), f'{OUT}/ve', dirs_exist_ok=True)
 # Dòng bản quyền: chủ sở hữu là anh Phạm Hải (NMH chưa đăng ký pháp nhân; anh Hải chốt 05/12/2026)
 import datetime
 BAN_QUYEN = KENH.get('ban_quyen') or f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
 D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten'], 'mon': MON, 'moc': MOC or K['ten'], 'moc_rieng': bool(MOC), 'moc_kt': MOC_KT, 'cat_y': BD['cat_y'], 'at_doc': dict(BD['an_toan'], hinh_y=BD['hinh_y'], tranh_phong=BD['tranh_phong']), 'nen_doc': {'x': (1920 - BD['cat_rong']) // 2 - BD['nen_le'], 'y': BD['cat_y'] - BD['nen_le'], 'w': BD['cat_rong'] + 2 * BD['nen_le'], 'h': 1080 - BD['cat_y'] + 2 * BD['nen_le']},
-     'khong_bong_doc': K.get('khong_bong_doc', True)}  # 11/12 DU-04: bản dọc đã có phụ đề lớn bên dưới → bỏ bong bóng (trước đây lặp đúng câu phụ đề)
+     'khong_bong_doc': K.get('khong_bong_doc', True), 'nha_phim': SO['nha_phim']}  # 11/12 DU-04: bản dọc đã có phụ đề lớn bên dưới → bỏ bong bóng (trước đây lặp đúng câu phụ đề)
 MAU = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__TONG__', f'{tong:.3f}')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(D, ensure_ascii=False)))
 open(OUT + '/index_doc.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(dict(D, doc=True), ensure_ascii=False)))  # bản dọc: cùng cảnh, không chữ

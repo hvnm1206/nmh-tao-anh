@@ -10,6 +10,7 @@ import { getStore } from '@netlify/blobs'
 import type { Tap, Phieu, YTruyen } from '../../src/du_lieu/mau.ts'
 import { vangCua, vangTheoKhaiNiem } from '../../src/du_lieu/danh_sach_vang.ts'
 import { timKhaiNiem } from '../../src/du_lieu/khai_niem.ts'
+import { khoNha } from '../../src/du_lieu/ban_do_kho.ts'
 import { TRAN_USD, uocCaPhim, uocTram45, daTieuGpt } from '../../src/du_lieu/gia.ts'
 import { uocTuTruyen, giayHien, chiVuongDoDai, GIAY_TOI_DA, GIAY_UOC_TOI_DA } from '../../src/du_lieu/thoi_luong.ts'
 import { createHash } from 'node:crypto'
@@ -361,6 +362,8 @@ export async function guiTram45(ma: string, veLai: boolean) {
     thuMuc = `${ma}-${crypto.randomUUID().slice(0, 6)}`
     await s.setJSON(`ve/${ma}/${bamAnh}`, { luc: new Date().toISOString(), so_anh: spec.anh.length, uoc, thu_muc: thuMuc })
     const { kb, giong } = themGiong(pc.kich_ban as any, (pc.nhan_vat ?? []) as any)
+    // 15/12: bản đồ Ngôi nhà — chốt trạng thái kho lúc gửi (mỗi khái niệm một viên, sáng khi đã có phim); máy dựng chỉ đọc, không gọi mạng
+    if (kb.the?.ban_do) kb.the.ban_do.kho = khoNha(await dsTap(), t.phieu?.khai_niem)
     try {
       await ghiTep({ [`phim/${thuMuc}/kich_ban.json`]: JSON.stringify(kb, null, 1), [`phim/${thuMuc}/spec.json`]: JSON.stringify({ ...spec, giong }, null, 1) }, `app: ${thuMuc} gửi trạm 4–5`)
       await chayWorkflow(thuMuc, 'tai_san')

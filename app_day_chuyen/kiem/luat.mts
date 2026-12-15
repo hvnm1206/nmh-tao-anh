@@ -195,4 +195,31 @@ kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ,
   const KT = (await import('node:fs')).readFileSync(new URL('../src/KhoTruyen.tsx', import.meta.url), 'utf8')
   kq('Kho truyện: trang dùng demKho + tieuDeKho với ĐÚNG danh sách truyện đang hiện (cùng biến với danh sách), không tự đếm lại', /const hien = DANH_SACH_VANG\.filter\(\(v\) => !v\.an\)/.test(KT) && /const ds = hien\b/.test(KT) && /const dem = demKho\(hien\.map\(\(v\) => v\.id\), kho\.tap\)/.test(KT) && /phu=\{tieuDeKho\(dem\)\}/.test(KT) && !/Object\.(values|entries|keys)\(tt\)/.test(KT))
 }
+{ // 15/12 Ngôi nhà quản trị trong phim (bản đồ nhỏ suốt phim + nhà lớn đầu lời bình): dữ liệu kho, số vị trí, máy dựng
+  const fs = await import('node:fs'), { khoNha } = await import('../src/du_lieu/ban_do_kho.ts'), { VI_TRI, NHA } = await import('../src/du_lieu/khai_niem.ts')
+  const T = (ma: string, tt: string, kn?: string, mau = false) => ({ ma, trang_thai: tt, phieu: kn ? { khai_niem: kn } : undefined, mau } as any)
+  const idA = Object.keys(VI_TRI)[0], idB = Object.keys(VI_TRI)[5], idC = Object.keys(VI_TRI)[9]
+  const k = khoNha([T('X-1', 'xong', idA), T('X-2', 'dang_lam', idB), T('X-3', 'xong', idC, true), T('X-4', 'xong', 'khong_co_id')], idB)
+  const tat = Object.values(k).flat()
+  kq('Bản đồ kho: mỗi khái niệm có vị trí là đúng một viên, nằm đúng ô (VI_TRI); ô nào cũng có mặt', tat.length === Object.keys(VI_TRI).length && Object.entries(k).every(([ma, ds]) => ds.every((v) => VI_TRI[v.id].vi === ma)) && NHA.every((n) => n.ma in k))
+  const v = (id: string) => tat.find((x) => x.id === id)!
+  kq('Bản đồ kho: tập xong → sáng; tập dở, tập mẫu, khái niệm lạ → không tính; phim đang làm → sáng + đánh dấu, chỉ một viên', v(idA).co && !v(idA).hien && v(idB).co && v(idB).hien && !v(idC).co && tat.filter((x) => x.hien).length === 1 && tat.filter((x) => x.co).length === 2)
+  const CH = fs.readFileSync(new URL('../netlify/lib/chuyen.mts', import.meta.url), 'utf8')
+  kq('App ghi trạng thái kho vào kịch bản lúc gửi trạm 4–5 (máy dựng không gọi mạng)', /kb\.the\.ban_do\.kho = khoNha\(await dsTap\(\), t\.phieu\?\.khai_niem\)/.test(CH))
+  const NP = SO.nha_phim, AT = SO.ban_doc.an_toan, W = SO.ban_doc.rong
+  const trongVung = (r: number[]) => r[0] >= AT.le && r[0] + r[2] <= W - AT.le && r[1] >= AT.tren && r[1] + r[3] <= AT.duoi
+  kq('Ngôi nhà bản dọc: bản đồ nhỏ và nhà lớn nằm trong vùng an toàn Reels', trongVung(NP.nho_doc) && trongVung(NP.lon_doc), JSON.stringify([NP.nho_doc, NP.lon_doc]))
+  // dải phụ đề dài nhất của doc_916: chữ 50 (cỡ lớn nhất) × chu_dong_toi_da dòng + nhãn khái niệm 30 + khoảng cách, canh đáy vùng an toàn
+  const dai = SO.ban_doc.chu_dong_toi_da * Math.floor(50 * 1.25) + Math.floor(30 * 1.25) + 8, dinh = AT.duoi - SO.ban_doc.chu_cach_le - dai - 18
+  const DOC = fs.readFileSync(new URL('../../may_2d/doc_916.py', import.meta.url), 'utf8')
+  kq(`Ngôi nhà lớn bản dọc nằm trên dải phụ đề dài nhất (đáy ${NP.lon_doc[1] + NP.lon_doc[3]} ≤ đỉnh dải ${dinh}); doc_916 vẫn dùng đúng các cỡ chữ này`, NP.lon_doc[1] + NP.lon_doc[3] <= dinh && /\(50, 46, 42, 38, 34, 30\)/.test(DOC) && /fn = font\(True, 30\)/.test(DOC) && /y - 18, X1, Y1 - 4/.test(DOC))
+  const TR = fs.readFileSync(new URL('../../may_2d/trang.html', import.meta.url), 'utf8'), m = TR.match(/NW = (\d+), NH = (\d+), MW = (\d+), MH = (\d+)/)
+  const tl = (r: number[], w: number, h: number) => Math.abs(r[2] / r[3] - w / h) / (w / h) < .01
+  kq('Ngôi nhà: tỷ lệ các khung trong so_lieu khớp cỡ vẽ gốc của trang.html (không méo)', !!m && tl(NP.lon_doc, +m[1], +m[2]) && tl(NP.lon_ngang, +m[1], +m[2]) && tl(NP.nho_doc, +m[3], +m[4]) && tl(NP.nho_ngang, +m[3], +m[4]), m ? m[0] : 'không thấy cỡ vẽ')
+  kq('Ngôi nhà lớn chỉ hiện vài giây đầu lời bình rồi thu về góc (không thành màn đứng yên)', NP.giu_giay <= 6 && NP.mo_giay > 0 && NP.khoanh_giay > NP.mo_giay && NP.khoanh_giay < NP.giu_giay)
+  const PY = fs.readFileSync(new URL('../../may_2d/dung_2d.py', import.meta.url), 'utf8')
+  kq('Máy dựng chép may_2d/ve (rough.js, phông) vào thư mục dựng, dừng nếu thiếu; truyền nha_phim từ so_lieu', /shutil\.copytree\(os\.path\.join\(DAY, 've'\)/.test(PY) && /'nha_phim': SO\['nha_phim'\]/.test(PY) && ['rough.js', 'pangolin-vi.woff2', 'pangolin-latin.woff2'].every((f) => fs.existsSync(new URL('../../may_2d/ve/' + f, import.meta.url))))
+  kq('Bản đồ nhỏ tránh nhân vật theo bảng chạm tính trước (không nhớ khung trước — số máy dựng song song không làm đổi phim); lượt trước không ghi MEP', /NHA_DE\[Math\.round\(t \* 10\)\] = de/.test(TR) && /ra && !NHA_TRUOC && !MEP\.has\(khoa\)/.test(TR) && !/let nhoA|nhoT/.test(TR))
+  kq('Ngôi nhà vẽ một lần với hạt giống cố định (nét không rung theo khung)', /seed: \+\+sd/.test(TR) && /NHA_VE_XONG/.test(TR))
+}
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

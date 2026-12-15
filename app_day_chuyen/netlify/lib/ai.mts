@@ -179,7 +179,7 @@ export type PhanCanh = {
   nhan_vat: { id: string; loai: string; mo_ta_hinh: string; huong: 'trai' | 'phai'; co: 'lon' | 'vua' | 'nho'; bieu_cam: string[]; giong_noi: GiongNoi }[]
   boi_canh: { ten: string; mo_ta: string }[]
   moc: string
-  the: { nhom: string; tieu_de: string; doan: string; lien_he: string; hoi: string; khai_niem?: string; ban_do?: { vi: string; nhan: string; nha: { ma: string; khu: string; ten: string }[]; he?: string } }
+  the: { nhom: string; tieu_de: string; doan: string; lien_he: string; hoi: string; khai_niem?: string; ban_do?: { vi: string; nhan: string; nha: { ma: string; khu: string; ten: string }[]; he?: string; kho?: Record<string, { id: string; co: boolean; hien: boolean }[]> } }
 }
 
 export async function phanCanh(truyen: Truyen, thuVien: string, gopY?: string, loiBinh?: string, anhToiDa?: number) {

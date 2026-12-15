@@ -69,7 +69,8 @@ with sync_playwright() as p:
                          " c.fillStyle = '#222'; for (let x = r.x; x < r.x + r.w; x += 8) c.fillRect(x, r.y, 3, r.h); const soc = N.nhaNenRo(); c.restore(); return [tron, soc] }")
         if nr != [False, True]: xau.append(f'phép đo nền rõ sai: nền trơn → {nr[0]} (cần false), nền sọc → {nr[1]} (cần true)')
         chu = pg.evaluate('window.__chu')
-        if bd is not None and not any(c.startswith('Truyện vừa xem: ') for c in chu): xau.append('thiếu nhãn "Truyện vừa xem: …"')
+        kn = (D['the'].get('khai_niem') or ''); nhan = 'Truyện vừa xem: ' + kn[:1].upper() + kn[1:]
+        if bd is not None and (not kn or nhan not in chu): xau.append(f'thiếu nhãn đúng tên truyện "{nhan}"')
         loi += [f'{ten}: {x}' for x in xau[:6]] + ([f'{ten}: … và {len(xau) - 6} lỗi nữa'] if len(xau) > 6 else [])
         pg.close()
     b.close()

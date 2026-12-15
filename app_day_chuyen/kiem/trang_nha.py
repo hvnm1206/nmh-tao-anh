@@ -63,6 +63,11 @@ with sync_playwright() as p:
         if bd is not None:  # 'mo' phải thật sự mờ các phần khác: tổng độ đậm nét vẽ (tối × alpha, giấy có nền) của canvas mờ phải nhỏ hơn rõ canvas lớn
             am = pg.evaluate("() => { const s = (k) => { const c = window.__nha.NHA_CV[k], d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += (255 - (.299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2])) * d[i + 3] / 255; return t }; return [s('lon'), s('mo')] }")
             if not am[0] or am[1] > .85 * am[0]: xau.append(f'bản "mờ các phần khác" không mờ hơn bản lớn (đậm {am[1]:.0f} so với {am[0]:.0f})')
+        # phép đo nền rõ (hai tập thật hiện chưa có lúc nào nền rõ mà không có nhân vật che sẵn, nên kiểm trực tiếp): sọc đậm → phải ẩn, nền trơn → không ẩn
+        nr = pg.evaluate("() => { const N = window.__nha, c = document.getElementById('cv').getContext('2d'), r = N.R_NHO; c.save(); c.setTransform(1, 0, 0, 1, 0, 0);"
+                         " c.fillStyle = '#f3ead8'; c.fillRect(r.x, r.y, r.w, r.h); const tron = N.nhaNenRo();"
+                         " c.fillStyle = '#222'; for (let x = r.x; x < r.x + r.w; x += 8) c.fillRect(x, r.y, 3, r.h); const soc = N.nhaNenRo(); c.restore(); return [tron, soc] }")
+        if nr != [False, True]: xau.append(f'phép đo nền rõ sai: nền trơn → {nr[0]} (cần false), nền sọc → {nr[1]} (cần true)')
         chu = pg.evaluate('window.__chu')
         if bd is not None and not any(c.startswith('Truyện vừa xem: ') for c in chu): xau.append('thiếu nhãn "Truyện vừa xem: …"')
         loi += [f'{ten}: {x}' for x in xau[:6]] + ([f'{ten}: … và {len(xau) - 6} lỗi nữa'] if len(xau) > 6 else [])

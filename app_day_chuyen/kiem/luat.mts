@@ -227,7 +227,9 @@ kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ,
 }
 // 15/12 (giám sát G-20261215-09): kiểm HÀNH VI Ngôi nhà trên trang phim thật — dựng trang P-029, chạy từng 0,1 giây trong Chromium, đối chiếu cái trang hiện với luật (0 USD, không gọi mạng)
 { const { spawnSync } = await import('node:child_process')
-  const r = spawnSync('python3', [new URL('./trang_nha.py', import.meta.url).pathname], { encoding: 'utf-8', timeout: 900000 })
-  let j: any = null; try { j = JSON.parse((r.stdout || '').trim().split('\n').pop() || '') } catch {}
-  kq('Ngôi nhà trên trang phim (hành vi, P-029 dọc+ngang): bản đồ nhỏ né nhân vật/bong bóng/nền rõ, vẫn có lúc hiện; nhà lớn phóng–mờ–khoanh–thu đúng giây; đúng vị trí so_lieu; có nhãn', !!j && j.loi.length === 0, j ? j.loi.join(' | ') : (r.stderr || r.stdout || '').slice(-300)) }
+  // P-029: có cảnh tranh + cò sát góc; P-032: con hổ vẽ trong nền (không phải nhân vật) — chỉ phép đo nền rõ mới né được
+  for (const tap of ['P-029-d11a21', 'P-032-09a044']) {
+    const r = spawnSync('python3', [new URL('./trang_nha.py', import.meta.url).pathname, new URL(`../../phim/${tap}`, import.meta.url).pathname], { encoding: 'utf-8', timeout: 900000 })
+    let j: any = null; try { j = JSON.parse((r.stdout || '').trim().split('\n').pop() || '') } catch {}
+    kq(`Ngôi nhà trên trang phim ${tap.slice(0, 5)} (hành vi, dọc+ngang): bản đồ nhỏ né nhân vật/bong bóng/nền rõ, vẫn có lúc hiện; nhà lớn phóng–mờ–khoanh–thu đúng giây; đúng vị trí so_lieu; có nhãn`, !!j && j.loi.length === 0, j ? j.loi.join(' | ') : (r.stderr || r.stdout || '').slice(-300)) } }
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

@@ -1,0 +1,179 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "chu_kho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One middle-aged Vietnamese merchant standing upright and facing screen right. His dominant geometric mass is a broad, slightly forward-leaning trapezoid torso in a light sand-colored traditional plain cross-collar tunic. Give him a small head with dot eyes, a short neat topknot, short simple trousered legs and simple cloth shoes. Keep his silhouette practical and easy to read against a dark background., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chu_kho_nghiem",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "chu_kho",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: nghiem. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "meo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult domestic cat standing naturally on four short simplified paws, facing screen left. Its dominant mass is a low, elongated pale oatmeal lozenge torso. Use small upright triangular ears, a compact muzzle with dot eyes, and a long gently tapered tail. Keep the pale coat clearly legible against a dark background, with no clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "kho_moi",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Solid deep dark slate-teal background for a newly built traditional timber storehouse in rural Vietnam. Inside the central 49% of the frame width, a pale timber doorway stands in the upper background, with a single bright apricot-gold woven grain sack just inside on screen right. The sack is the brightest accent; the timber is clearly lighter than the background but more muted. Keep a broad clear patch of packed earth at lower center for the merchant. No figures, animals or text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand; every prop and landmark the story needs sits inside the CENTRAL 49% of the width (the left and right parts are cut off in the vertical phone version); outside that band only sky, ground and plain scenery."
+  },
+  {
+   "ten": "san_kho",
+   "size": "1536x1024",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Solid deep dark aubergine background for the packed-earth yard of the same rural Vietnamese timber storehouse. Fit the pale doorway and its threshold entirely within the central 49% of the frame width, set back in the upper right of that zone. The apricot-gold woven grain sack just inside the doorway is the brightest accent; the timber is lighter than the background but subdued. Leave the lower center bare and wide enough to stage the merchant on screen left and the cat listening on screen right. No figures, animals or text. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs, with a clear empty ground area in the lower middle for characters to stand; every prop and landmark the story needs sits inside the CENTRAL 49% of the width (the left and right parts are cut off in the vertical phone version); outside that band only sky, ground and plain scenery."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "chu_kho",
+    "meo"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); every character and the main subject sit ENTIRELY inside the central 82% of the width: leave at least 9% of the width as plain background on the LEFT and 9% on the RIGHT, at least 9% of the height empty at the TOP and 3% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible. One square geometric illustration at the threshold of a traditional timber storehouse in rural Vietnam, against a solid deep dark olive-green background. In soft dusk light the merchant stands just behind the threshold on screen left, looking right toward three low, alert guard cats. The cats face screen left, showing their left flanks toward the viewer as they watch the empty approach in the foreground. All three follow the same reference design and alert expression; only their sizes vary slightly. No rats are visible. An apricot-gold woven grain sack just inside the doorway is the brightest accent; the merchant, cats and pale timber stand clearly against the dark ground but are less bright. Keep the complete figures, sack and doorway grouped in the center, leaving 9% of the frame empty at each side, 9% at the top, and 3% at the bottom. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "meo"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); every character and the main subject sit ENTIRELY inside the central 82% of the width: leave at least 9% of the width as plain background on the LEFT and 9% on the RIGHT, at least 9% of the height empty at the TOP and 3% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible. One square geometric illustration inside the rural Vietnamese timber storehouse at night, with a solid deep dark indigo-slate background. A single guard cat in the center faces screen right, showing its right flank to the viewer. Its muzzle has reached a spill of grain at the open seam of an apricot-gold woven sack in the right foreground; one forepaw rests beside the spill, and its hind paws remain grounded. The cat follows the guard reference design exactly. A thin wash of cool moonlight picks out the cat and threshold; the sack remains the brightest warm shape. No other animals. Keep the full cat, spill, sack and threshold inside the central area, leaving 9% of the frame empty at each side, 9% at the top, and 3% at the bottom. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1024",
+   "background": "opaque",
+   "tu": [
+    "meo"
+   ],
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); every character and the main subject sit ENTIRELY inside the central 82% of the width: leave at least 9% of the width as plain background on the LEFT and 9% on the RIGHT, at least 9% of the height empty at the TOP and 3% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible. One square geometric illustration on the packed-earth apron of the traditional rural Vietnamese storehouse, with a solid deep dark plum-brown background. Three pale guard cats hurry together toward screen left across the foreground, low on four paws, their visible left flanks facing the viewer. All match the same reference design and expression, with only slight size differences; do not single out the thief. In the right background the open, unattended doorway frames the apricot-gold woven grain sack, still the brightest accent. A narrow band of cool light separates the fully visible cats from the plain earth. Keep the cats, doorway and sack together in the central area, leaving 9% of the frame empty at each side, 9% at the top, and 3% at the bottom. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); every character and the main subject sit ENTIRELY inside the central 82% of the width: leave at least 9% of the width as plain background on the LEFT and 9% on the RIGHT, at least 9% of the height empty at the TOP and 3% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible. One square geometric illustration of the unguarded storehouse threshold in rural Vietnam, with a solid deep dark slate-teal background. Three small pale ash-gray rats stream from the left foreground across the threshold toward the apricot-gold woven grain sack just inside on screen right. They face screen right with their right flanks visible, all with the same low teardrop bodies, round ears, narrow muzzles, thin tails and alert dot-eye expressions; only their sizes differ slightly. Soft side light catches the pale rats and timber sill, but the sack is the brightest shape. No cats or people. Keep every rat including its tail, the threshold and the sack fully in the central area, leaving 9% of the frame empty at each side, 9% at the top, and 3% at the bottom. No text."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1024",
+   "background": "opaque",
+   "prompt": "Single full-frame SQUARE illustration of one continuous scene (no panels, no grid, no borders, no split screen); every character and the main subject sit ENTIRELY inside the central 82% of the width: leave at least 9% of the width as plain background on the LEFT and 9% on the RIGHT, at least 9% of the height empty at the TOP and 3% at the BOTTOM (these strips are cut off on the phone screen); no head, ear, tail, limb or key object may enter those strips; within the allowed area the characters are as large as possible. One square geometric illustration of the emptied rural Vietnamese storehouse, with a solid deep dark rust-brown background. Center the same apricot-gold woven sack on the plain floor; it lies flattened with its mouth open toward the viewer, showing that it is empty. Behind it, bare pale timber walls and an empty storage floor make the loss clear. Two pale ash-gray rats with identical low teardrop bodies, round ears, narrow muzzles, thin tails and dot-eye expressions, differing only slightly in size, sniff the bare floor beside the sack. Muted daylight grazes the floor; the empty sack is the brightest accent. Keep both rats, their tails and the entire sack in the central area, leaving 9% of the frame empty at each side, 9% at the top, and 3% at the bottom. No text."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Một ông lái buôn dựng kho chứa hàng ăn,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "sợ chuột phá nên giao lũ mèo canh giữ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Mèo canh ngày đêm, chuột chẳng bén mảng,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "cho đến khi trong đám mèo có đứa ăn trộm.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Ông chủ không rình bắt đứa trộm mà sai đánh đòn cả lũ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Nghe lệnh, mèo ngay lẫn mèo gian vội bỏ đi hết.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Lũ chuột chỉ chờ có thế.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Mèo vừa đi, chúng liền ùa vào kho.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Chỉ hai ba tuần, chúng ăn sạch hàng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Nghi tất cả đều gian, dễ mất cả người ngay. Trong thuyết X và thuyết Y, lối X dẫn đến kiểm soát chặt vì không tin người ta tự giác. Ở doanh nghiệp, phạt cả đội dễ khiến người vẫn làm tròn việc muốn rời đi.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

@@ -46,7 +46,7 @@ export function cauVungNen() {
 // Tranh và nền vẽ khổ dọc (so_lieu.hinh.kho_tranh_doc / kho_nen_doc). Trang dọc cao, khung cắt 896 × goc.cat_cao từ y = goc.cat_y,
 // phóng thẳng 1080×1920 (hinh_y = 0): KÍN khung, không viền. Nhân vật vẫn đứng ở mặt đất CY = 1035 sân khấu như cũ (trang.html CY).
 // Vùng cho phép của chủ thể: bỏ lề an_toan.le hai bên (Facebook cắt), bỏ phần trên bị cắt khi phóng/rung; dưới mặt đất nhân vật đứng
-// (CY) là dải phụ đề + nút của Facebook → chỉ để mặt đất trơn. Giống luật bản cũ (chữ mới phải vào vùng an toàn, hình thì không).
+// (CY) là dải phụ đề + nút của Facebook → không đặt nhân vật/vật quan trọng, nhưng CẢNH VẪN KÉO DÀI TỰ NHIÊN, có vân (16/12 anh Hải: không phải cảnh nào cũng có đất; P-034 ra mảng màu phẳng trông như viền). Giống luật bản cũ (chữ mới phải vào vùng an toàn, hình thì không).
 export const CY = 1035
 const G = BD.goc, KG = BD.rong / BD.cat_rong
 const yPhim = (ySan: number) => (ySan - G.cat_y) * KG                     // sân khấu → phim (hinh_y = 0)
@@ -68,7 +68,7 @@ export function vungTranhDocGoc() {
 }
 export function cauVungTranhGoc() {
   const v = vungTranhDocGoc()
-  return `VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central ${v.ngang}% of the width (leave ${v.le}% plain background on the LEFT and ${v.le}% on the RIGHT) and between ${v.tren}% and ${v.dat}% of the height from the top: the top ${v.tren}% is only sky, ceiling or plain backdrop (cut off on the phone), and everything below ${v.dat}% is only plain foreground ground or floor continuing to the bottom edge, low detail, no characters, no key objects (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible`
+  return `VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central ${v.ngang}% of the width (leave ${v.le}% plain background on the LEFT and ${v.le}% on the RIGHT) and between ${v.tren}% and ${v.dat}% of the height from the top: the top ${v.tren}% may be cut off on the phone, so nothing important there; below ${v.dat}% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible`
 }
 export function nenDocGoc() {
   const L = BD.nen_le
@@ -82,5 +82,5 @@ export function vungNenDocGoc() {
 }
 export function cauVungNenGoc() {
   const v = vungNenDocGoc()
-  return `VERTICAL 2:3 portrait background filling the whole frame; the ground line where characters will stand is at about ${v.dat}% of the image height from the top, with a clear empty ground area there in the middle; below it the same ground or floor continues toward the viewer down to the bottom edge, plain and low detail (subtitles sit there); every prop and landmark the story needs sits inside the CENTRAL ${v.ngang}% of the width and above the ground line; outside that only sky, ground and plain scenery`
+  return `VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about ${v.dat}% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL ${v.ngang}% of the width and above the ground line; outside that only sky, ground and plain scenery`
 }

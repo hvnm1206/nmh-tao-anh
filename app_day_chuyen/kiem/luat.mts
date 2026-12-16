@@ -146,6 +146,10 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
     kq('…máy dựng: dung_2d theo kich_ban.kho_doc dùng ban_doc.goc (trang dọc cao, khung cắt phóng thẳng 1080×1920), trang vẽ tranh phủ kín HC, doc_916 không lót nền cho phim dọc gốc; phim cũ giữ số cũ',
       /DG = bool\(K\.get\('kho_doc'\)\)/.test(py) && /cat_y=BD\['goc'\]\['cat_y'\], cat_cao=BD\['goc'\]\['cat_cao'\], hinh_y=0/.test(py) && /data-height="\{CAO_DOC\}"/.test(py) && /scale=1080:\{BD\['cao'\] if DG else/.test(py)
       && /const HC = cv\.height/.test(tr) && /if \(D\.doc_goc\)/.test(tr) && /ctx\.rect\(512, CAT_Y, RW, RH\)/.test(tr) && /\(W, H, 0\) if CANH and L\.get\('doc_goc'\)/.test(d916)) }
+  { // 16/12 (anh Hải: không phải cảnh nào cũng có đất; P-034 nửa dưới là mảng màu phẳng trông như viền): lệnh vẽ dọc gốc không được đòi đất trơn/ít chi tiết
+    const lenh = KDc.cauVungTranhGoc() + ' ' + KDc.cauVungNenGoc(), aiTxt = fs.readFileSync(new URL('../netlify/lib/ai.mts', import.meta.url), 'utf8')
+    kq('Dọc gốc: phần dưới khung là cảnh kéo dài tự nhiên có vân — lệnh vẽ không đòi "plain/low detail/flat ground", có câu cấm mảng màu phẳng; lệnh nền không còn "flat ground plane"',
+      !/plain foreground|low detail|plain and low|flat ground/i.test(lenh) && (lenh.match(/never an empty flat band/g) ?? []).length === 2 && !/flat ground plane/.test(aiTxt) && !/mặt đất trơn/.test(aiTxt)) }
   { // 14/12 (anh Hải: bản dọc cắt hết cảnh quan): nền cảnh nv ở bản dọc phủ theo khung cắt, lệnh vẽ nền giữ đồ vật trong dải giữa TÍNH được
     const r = KDc.nenDoc(), nd = KDc.vungNenDoc()
     // mô phỏng: máy quay bản dọc (tâm 960, cy 560, phóng 1 → Z_DOC, rung ±8) không bao giờ để lộ mép nền trong khung cắt 512–1408 × cat_y–1080

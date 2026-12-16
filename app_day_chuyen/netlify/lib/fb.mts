@@ -32,7 +32,8 @@ export async function ketNoi(maNgan: string, trangId?: string) {
   return { trang: t.name }
 }
 
-const CHI_SO = ['blue_reels_play_count', 'fb_reels_total_plays', 'fb_reels_replay_count', 'post_impressions_unique', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_social_actions', 'post_video_retention_graph']
+const CHI_SO = ['blue_reels_play_count', 'fb_reels_total_plays', 'fb_reels_replay_count', 'post_impressions_unique', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_social_actions', 'post_video_retention_graph', 'post_video_views']
+// 16/12: post_video_views = lượt xem ≥3 giây (Meta). Thử thêm — Reels có thể không trả; mỗi chỉ số kéo riêng, lỗi chỉ ghi vào loi_chi_so, không làm hỏng chỉ số khác.
 
 // Đường giữ chân → % còn xem ở giây s. Meta trả các điểm chia đều thời lượng (khóa 0…n-1); quy ra giây theo độ dài phim.
 export function giuChan(rg: Record<string, number> | undefined, dai: number, s: number) {
@@ -84,7 +85,10 @@ export async function keo() {
       id: r.id, mo_ta: r.description ?? '', luc: r.created_time, dai, link: r.permalink_url,
       luot_phat: cs.blue_reels_play_count ?? cs.fb_reels_total_plays ?? null, nguoi_xem: cs.post_impressions_unique ?? null, phat_lai: cs.fb_reels_replay_count ?? null,
       xem_tb_giay: cs.post_video_avg_time_watched != null ? cs.post_video_avg_time_watched / 1000 : null,
-      giu_3: giuChan(cs.post_video_retention_graph, dai, 3), giu_6: giuChan(cs.post_video_retention_graph, dai, 6),
+      giu_3: giuChan(cs.post_video_retention_graph, dai, 3), giu_6: giuChan(cs.post_video_retention_graph, dai, 6), giu_10: giuChan(cs.post_video_retention_graph, dai, 10),
+      // 16/12 (phân tích claude/PHAN_TICH_giu_chan_16-12.md): tỷ lệ dừng lướt = lượt xem ≥3 giây / lượt phát; phim bùng ~51–53%, phim không lên 33–39%
+      xem_3s: typeof cs.post_video_views === 'number' ? cs.post_video_views : null,
+      dung_luot: typeof cs.post_video_views === 'number' && (cs.blue_reels_play_count ?? cs.fb_reels_total_plays) ? (cs.post_video_views / (cs.blue_reels_play_count ?? cs.fb_reels_total_plays)) * 100 : null,
       thich: tuongTac?.likes?.summary?.total_count ?? null, binh_luan: tuongTac?.comments?.summary?.total_count ?? null,
       theo_doi_moi: cs.post_video_followers ?? null, hanh_dong: cs.post_video_social_actions ?? null,
       giu_chan: cs.post_video_retention_graph ?? null, loi_chi_so: loi,

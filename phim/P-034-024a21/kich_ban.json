@@ -1,0 +1,797 @@
+{
+ "ten": "Bốn chàng làm sống lại sư tử",
+ "kho_doc": true,
+ "toc_do": 1,
+ "moc": "Sao vừa lên đường, hai chàng đã bảo bạn về?",
+ "nv": {
+  "it_chu": {
+   "thuong": [
+    "it_chu",
+    null,
+    null
+   ]
+  },
+  "chang_mot": {
+   "thuong": [
+    "chang_mot",
+    null,
+    null
+   ]
+  },
+  "chang_hai": {
+   "thuong": [
+    "chang_hai",
+    null,
+    null
+   ]
+  },
+  "chang_ba": {
+   "thuong": [
+    "chang_ba",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Bốn bạn Bà-la-môn lên đường kiếm tiền;"
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "đi chưa xa, hai chàng đã chê bạn ít chữ, bảo anh quay về."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Chàng thứ ba nhắc tình bạn thuở nhỏ, giữ anh lại, hứa chia tiền."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Gặp xương sư tử trong rừng, ba chàng học rộng liền thử tài:"
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "người ráp xương, người đắp da thịt, thêm máu."
+  },
+  "l06": {
+   "ai": "ke",
+   "chu": "Chàng thứ ba sắp thổi hơi sống thì anh ít chữ can:"
+  },
+  "l07": {
+   "ai": "it_chu",
+   "chu": "Sư tử đấy! Nó sống dậy thì cả bọn mất mạng!"
+  },
+  "l08": {
+   "ai": "chang_ba",
+   "chu": "Đồ dốt! Chẳng lẽ để sở học uổng công?"
+  },
+  "l09": {
+   "ai": "it_chu",
+   "chu": "Vậy chờ tôi trèo cây đã."
+  },
+  "l10": {
+   "ai": "ke",
+   "chu": "Anh trèo lên rồi, chàng kia làm sư tử sống dậy."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Nó giết cả ba."
+  },
+  "l12": {
+   "ai": "ke",
+   "chu": "Đợi nó đi khỏi, anh xuống cây về nhà."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "loi_vao_rung",
+   "loi": [
+    "l01",
+    "l02",
+    "l03"
+   ],
+   "nv": [
+    {
+     "id": "it_chu",
+     "x": 460,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "gat_dau",
+       "tre": 0.2
+      },
+      {
+       "luc": "l02",
+       "kieu": "cui",
+       "tre": 0.9
+      }
+     ]
+    },
+    {
+     "id": "chang_mot",
+     "x": 1000,
+     "h": 700,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "lac_dau",
+       "tre": 0.5
+      }
+     ]
+    },
+    {
+     "id": "chang_hai",
+     "x": 1290,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "gat_dau",
+       "tre": 1.4
+      }
+     ]
+    },
+    {
+     "id": "chang_ba",
+     "x": 1560,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "buoc_toi",
+       "tre": 0.6
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l04",
+    "l05"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "chang_mot",
+    "chang_hai",
+    "chang_ba",
+    "it_chu"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "khoang_rung_hoi_song",
+   "loi": [
+    "l06",
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "it_chu",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "buoc_toi",
+       "tre": 1.4
+      },
+      {
+       "luc": "l07",
+       "kieu": "lac_dau",
+       "tre": 0.5
+      }
+     ]
+    },
+    {
+     "id": "chang_ba",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "cui",
+       "tre": 0.7
+      },
+      {
+       "luc": "l08",
+       "kieu": "lac_dau",
+       "tre": 0.2
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "goc_cay",
+   "loi": [
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "it_chu",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "buoc_toi",
+       "tre": 1
+      }
+     ]
+    },
+    {
+     "id": "chang_ba",
+     "x": 1280,
+     "h": 600,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c05",
+   "loi": [
+    "l10",
+    "l11"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "it_chu",
+    "chang_mot",
+    "chang_hai",
+    "chang_ba"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c06",
+   "loi": [
+    "l12"
+   ],
+   "may": [
+    1.12,
+    1,
+    0,
+    0,
+    0.3,
+    -0.2
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "it_chu"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Làm được không có nghĩa là nên làm.",
+  "doan": "Trong tư duy nhóm, khi đã đồng lòng làm cho được, cả nhóm dễ gạt lời can vì cho rằng người nói kém chuyên môn. Khi duyệt phương án, năng lực triển khai dễ lấn át câu hỏi có đáng làm không.",
+  "lien_he": "Liên hệ quản trị: tư duy nhóm — Groupthink (Irving Janis, 1972)",
+  "hoi": "",
+  "khai_niem": "tư duy nhóm",
+  "ban_do": {
+   "vi": "C",
+   "nhan": "Móng C · Lãnh đạo, văn hóa và tư duy",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "kho": {
+    "M": [
+     {
+      "id": "khach_hang",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tang_truong_ben_vung",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "gia_tri_vong_doi",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "vai_tro_xa_hoi",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V1": [
+     {
+      "id": "dinh_huong",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "nang_luc_cot_loi",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tam_nhin",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "dai_duong_xanh",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "hieu_qua_truoc_hieu_suat",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "swot",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V2": [
+     {
+      "id": "okr",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "smart",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "5w2h",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "breakdown",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "chinh_sach",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "eisenhower",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "qcdmse",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V3": [
+     {
+      "id": "pdca",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "5s",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "chi_dan_cong_viec",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "horenso",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kyt",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "loi_nguyen_tri_thuc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_ly_bang_mat",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_ly_tieu_chuan",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "ranh_gioi_nang_luc_cong_nghe_go_ghe",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "tam_hien",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V4": [
+     {
+      "id": "quan_tri_rui_ro",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "chi_phi_chat_luong",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "dst_pdca",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "goodhart",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kiem_soat_doc_lap",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "lay_mau",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V5": [
+     {
+      "id": "5why",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "7qc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "benchmarking",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "bon_buoc_cai_tien",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "brainstorm",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "diem_nghen",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kaizen",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "muda",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "mura",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "muri",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "pareto",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "phat_hien_van_de",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "qc_story",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "A": [
+     {
+      "id": "nguoi_ngoai_cuoc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phong_cach_lanh_dao",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phu_thuoc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "xung_dot",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "y_lai_nhom",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "brooks",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "katz",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "lang_nghe",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_he_cv_tc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "raci",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "teamwork",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "uy_quyen",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "B": [
+     {
+      "id": "diem_manh",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "herzberg",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "maslow",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "thuyet_xy",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "dong_co",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "nguyen_ly_peter",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "pygmalion",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "reaching_out",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thu_hut_nhan_tai",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "vong_anh_huong",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "y_thuc_hoan_thanh",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "C": [
+     {
+      "id": "an_toan_tam_ly",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "lanh_dao_quan_ly",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "luat_cai_bua",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "noi_quy_y_thuc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "toi_uu_cuc_bo",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tu_duy_nhom",
+      "co": true,
+      "hien": true
+     },
+     {
+      "id": "chi_phi_chim",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "cua_so_vo",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "hang_rao_chesterton",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "khong_the_bac_bo",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thien_kien_hien_trang",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thien_kien_song_sot",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "tu_duy_he_thong",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "xac_nhan",
+      "co": false,
+      "hien": false
+     }
+    ]
+   }
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

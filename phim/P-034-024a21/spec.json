@@ -1,0 +1,216 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "it_chu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult male Brahmin traveler from ancient India, standing naturally in a right-facing profile. His dominant form is a narrow upright oval, with slightly sloped shoulders. Warm light ochre skin, a pale oatmeal cotton dhoti, a short undyed shoulder cloth neatly crossed over his chest, a small low topknot, simple bare feet and one dot eye. The compact oval silhouette is his main identifier., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chang_mot",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult male Brahmin scholar from ancient India, standing naturally in a right-facing profile. His dominant form is a tall narrow rectangle, with a long straight torso. Warm light ochre skin, a pale stone-beige cotton dhoti, a straight shoulder drape, a high narrow topknot, simple bare feet and one dot eye., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chang_hai",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult male Brahmin scholar from ancient India, standing naturally in a left-facing profile. His dominant form is a broad squat oval emphasizing his rounded torso. Light golden-ochre skin, a pale wheat cotton dhoti with a wide folded waistband, a small round topknot, simple bare feet and one dot eye., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "chang_ba",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult male Brahmin scholar from ancient India, standing naturally in a left-facing profile. His dominant form is an inverted triangle, with broad squared shoulders tapering to a slim waist. Light ochre skin, a pale cream cotton dhoti, a diagonal pale clay shoulder wrap, a swept-back topknot, simple bare feet and one dot eye. His silhouette carries an assured bearing., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "loi_vao_rung",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background plate for an ancient Indian footpath at the edge of dry deciduous woodland, in geometric shapes on a solid deep dark olive-green background. Within the central 66% of the frame, use a short bend in the sandy trail and one simple teak trunk at the rear. Keep the top 4% clear and leave a broad clear standing area in the middle, with the foot line at 50% of full image height. Below that line, only uninterrupted plain earth. The trail is lighter than the background but muted enough for pale characters to stand out. No figures or lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the ground line where characters will stand is at about 50% of the image height from the top, with a clear empty ground area there in the middle; below it the same ground or floor continues toward the viewer down to the bottom edge, plain and low detail (subtitles sit there); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the ground line; outside that only sky, ground and plain scenery."
+  },
+  {
+   "ten": "khoang_rung_hoi_song",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background plate of a sparse dry teak clearing in ancient India, on a solid deep dark indigo-slate background. Within the central 66% of image width and above the 50% ground line, place the completed but inert lion remains low in the center foreground, with a clear standing spot on either side for the two speakers to face one another. Render the remains as one low honey-colored mass with a luminous warm amber-ivory muzzle, the brightest object, no wounds or blood. Keep the top 4% empty and the entire lower half plain earth. No living figures or lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the ground line where characters will stand is at about 50% of the image height from the top, with a clear empty ground area there in the middle; below it the same ground or floor continues toward the viewer down to the bottom edge, plain and low detail (subtitles sit there); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the ground line; outside that only sky, ground and plain scenery."
+  },
+  {
+   "ten": "goc_cay",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background plate at the edge of an ancient Indian teak clearing, on a solid deep dark slate-teal background. Place the pale ochre trunk and reachable low fork just left of center in the background, entirely within the central 66% of image width, between the clear top 4% and the ground line at 50% of full image height. Keep the foreground standing area open so the less-schooled friend can step toward the trunk. Only uninterrupted plain earth below the ground line. No figures or lettering. One solid deep dark muted background color, a simple flat ground plane, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the ground line where characters will stand is at about 50% of the image height from the top, with a clear empty ground area there in the middle; below it the same ground or floor continues toward the viewer down to the bottom edge, plain and low detail (subtitles sit there); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the ground line; outside that only sky, ground and plain scenery."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "chang_mot",
+    "chang_hai",
+    "chang_ba",
+    "it_chu"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% is only sky, ceiling or plain backdrop (cut off on the phone), and everything below 50% is only plain foreground ground or floor continuing to the bottom edge, low detail, no characters, no key objects (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. A single full-frame vertical 2:3 geometric illustration in a dry deciduous forest of ancient India, with a solid deep dark moss-green background and two spare teak trunks. Measured from the full image, leave the outer 16% on each side and the top 4% empty; the lower 50% is uninterrupted plain earth. Keep all four men and the lion remains fully inside the safe upper-middle area. In the center foreground, one partly reassembled Asiatic lion lies motionless: the exposed skull and a few fitted ribs are luminous warm amber ivory, the brightest element, while muted honey-colored hide already covers the hindquarters. Keep the unfinished joins simple and non-graphic, with no exposed wounds. At viewer-left, the tall first scholar presses a rib into place. At viewer-right, the broad second scholar smooths the hide into place. The third scholar leans in behind the remains, while the less-schooled friend stands a pace apart, watching. Maintain each man's reference design, with pale cloth and warm ochre skin clearly lit against the dark clearing. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "it_chu",
+    "chang_mot",
+    "chang_hai",
+    "chang_ba"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% is only sky, ceiling or plain backdrop (cut off on the phone), and everything below 50% is only plain foreground ground or floor continuing to the bottom edge, low detail, no characters, no key objects (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. A single full-frame vertical 2:3 geometric illustration of the same ancient Indian teak clearing, with a solid deep dark slate-indigo background. Leave the outer 16% on each side and the top 4% empty, measured from the full image; the lower 50% is plain flat earth. Fit every figure entirely inside the safe upper-middle area. In the center foreground stands the now-living adult male Asiatic lion, a low, powerful tawny shoulder block with a short ochre mane. Its luminous warm amber-ivory brow and muzzle carry the color of the skull from the earlier scenes and form the brightest accent. The three learned friends lie motionless behind it in their distinct pale garments, fully visible and without wounds or blood. At viewer-right in the background, their less-schooled friend clings to a low fork of the teak, his entire figure visible above the lion's reach. Use a small amount of directional light to separate the silhouettes. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "it_chu"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% is only sky, ceiling or plain backdrop (cut off on the phone), and everything below 50% is only plain foreground ground or floor continuing to the bottom edge, low detail, no characters, no key objects (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. A single full-frame vertical 2:3 geometric illustration at the edge of the same dry Indian teak forest, on a solid deep dark rust-brown background. Leave the outer 16% on each side and the top 4% empty, measured from the full image. Below the 50% height line show only plain flat earth. Keep both the man and the visible low fork of the tree fully in the safe upper-middle area. The less-schooled friend has just set both feet on the ground and lets go of the low branch behind him at viewer-right. Facing viewer-left, his visible left side is closest to the viewer and his first step leads toward the open dirt track in the left foreground, above the midpoint of the frame. Soft light picks up his pale oatmeal cloth and ochre skin. The lion is already gone. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Bốn bạn Bà-la-môn lên đường kiếm tiền;",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "đi chưa xa, hai chàng đã chê bạn ít chữ, bảo anh quay về.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Chàng thứ ba nhắc tình bạn thuở nhỏ, giữ anh lại, hứa chia tiền.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Gặp xương sư tử trong rừng, ba chàng học rộng liền thử tài:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "người ráp xương, người đắp da thịt, thêm máu.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Chàng thứ ba sắp thổi hơi sống thì anh ít chữ can:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "it_chu",
+   "text": "Sư tử đấy! Nó sống dậy thì cả bọn mất mạng!",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "chang_ba",
+   "text": "Đồ dốt! Chẳng lẽ để sở học uổng công?",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.32,
+    "toc_do": 0.76,
+    "hz": 234
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "it_chu",
+   "text": "Vậy chờ tôi trèo cây đã.",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Anh trèo lên rồi, chàng kia làm sư tử sống dậy.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Nó giết cả ba.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Đợi nó đi khỏi, anh xuống cây về nhà.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Làm được không có nghĩa là nên làm. Trong tư duy nhóm, khi đã đồng lòng làm cho được, cả nhóm dễ gạt lời can vì cho rằng người nói kém chuyên môn. Khi duyệt phương án, năng lực triển khai dễ lấn át câu hỏi có đáng làm không.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

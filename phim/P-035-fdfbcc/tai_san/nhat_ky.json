@@ -1,0 +1,234 @@
+[
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l01",
+  "ky_tu": 70,
+  "giay": 4.659
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l02",
+  "ky_tu": 44,
+  "giay": 0.51
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l03",
+  "ky_tu": 56,
+  "giay": 0.655
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l04",
+  "ky_tu": 11,
+  "giay": 0.305
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l05",
+  "ky_tu": 24,
+  "giay": 0.393
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l06",
+  "ky_tu": 24,
+  "giay": 0.471
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l07",
+  "ky_tu": 22,
+  "giay": 0.429
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l08",
+  "ky_tu": 66,
+  "giay": 0.718
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l09",
+  "ky_tu": 76,
+  "giay": 0.812
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "t01",
+  "ky_tu": 234,
+  "giay": 2.068
+ },
+ {
+  "loai": "anh",
+  "ten": "ca_mang",
+  "giay": 15.362,
+  "usage": {
+   "input_tokens": 480,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 480
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1929
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "ca_mang_nam_nghieng_ha_mieng_thoi_thop_duoi_cut",
+  "giay": 19.533,
+  "usage": {
+   "input_tokens": 1398,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 374
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2847
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "vaska",
+  "giay": 15.173,
+  "usage": {
+   "input_tokens": 460,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 460
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1909
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "bo_ao_oliu",
+  "giay": 20.856,
+  "usage": {
+   "input_tokens": 644,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 644
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1776
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "bo_ao_xanh_da",
+  "giay": 22.188,
+  "usage": {
+   "input_tokens": 630,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 630
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1762
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "kho_xam_cham",
+  "giay": 22.699,
+  "usage": {
+   "input_tokens": 643,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 643
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1775
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c03",
+  "giay": 28.126,
+  "usage": {
+   "input_tokens": 2809,
+   "input_tokens_details": {
+    "image_tokens": 2048,
+    "text_tokens": 761
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 3941
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c04",
+  "giay": 23.981,
+  "usage": {
+   "input_tokens": 1743,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 719
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 2875
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c06",
+  "giay": 23.324,
+  "usage": {
+   "input_tokens": 2815,
+   "input_tokens_details": {
+    "image_tokens": 2048,
+    "text_tokens": 767
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 3947
+  }
+ }
+]

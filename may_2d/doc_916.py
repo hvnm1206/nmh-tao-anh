@@ -58,7 +58,7 @@ def lop_chu(chu, la_binh, la_moc=False):
 def nen():  # lớp trong suốt phủ trên nền mờ: chỉ dòng bản quyền
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     day = PY + PH  # mép dưới của hình: dải tối mờ dần để mép hình hòa vào nền, không thành vệt cắt ngang
-    for i in range(-80, 60): d.line([(0, day + i), (W, day + i)], fill=(12, 10, 8, int(150 * (1 - abs(i) / (80 if i < 0 else 60)))))
+    for i in (range(-80, 60) if PY + PH < H else ()): d.line([(0, day + i), (W, day + i)], fill=(12, 10, 8, int(150 * (1 - abs(i) / (80 if i < 0 else 60)))))
     if L.get('bq'):  # dòng bản quyền: không phải chữ cần đọc, được phép nằm dưới vùng an toàn
         f = font(False, 22); w = d.textlength(L['bq'], font=f); d.text(((W - w) / 2, H - 70), L['bq'], font=f, fill=NHAN)
     return im

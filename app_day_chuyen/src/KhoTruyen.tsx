@@ -15,7 +15,7 @@ const bo = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ
 
 export default function KhoTruyen() {
   const kho = useKho()
-  const [mo, setMo] = useState<Record<string, boolean>>({}), [tim, setTim] = useState(''), [loc, setLoc] = useState<'tat_ca' | 'chua' | 'xong'>('chua'), [ban, setBan] = useState(''), [loi, setLoi] = useState('')
+  const [mo, setMo] = useState<Record<string, boolean>>({}), [tim, setTim] = useState(''), [loc, setLoc] = useState<'tat_ca' | 'chua' | 'xong'>('chua'), [ban, setBan] = useState(''), [loi, setLoi] = useState(''), [loiO, setLoiO] = useState('')
   const tt = useMemo(() => trangThaiTruyen(kho.tap), [kho.tap])
   const dangDo = tapDo(kho.tap)
   const hien = DANH_SACH_VANG.filter((v) => !v.an) // truyện đang hiện: một nguồn cho cả danh sách lẫn số đếm
@@ -27,7 +27,7 @@ export default function KhoTruyen() {
   const dem = demKho(hien.map((v) => v.id), kho.tap)
 
   const lam = async (v: TruyenVang) => {
-    setLoi(''); setBan(v.id)
+    setLoi(''); setLoiO(v.id); setBan(v.id)
     try {
       // Tập dở đang ở C0 (chưa chọn truyện) cùng khái niệm: dùng luôn tập đó, khỏi xóa
       const c0 = dangDo.find((t) => t.tram === 1 && t.trang_thai === 'cho_duyet' && t.y_truyen?.ds.some((y) => y.kho_id === v.id))
@@ -66,6 +66,8 @@ export default function KhoTruyen() {
                   {s ? <NutPhu onClick={() => di(`/tap/${s.tap!.ma}/${s.tap!.tram}`)}>Mở {s.tap!.ma}</NutPhu> : null}
                   {s?.loai !== 'dang' && <NutChinh disabled={!!ban} onClick={() => void lam(v)}>{ban === v.id ? 'Đang đặt phiếu…' : s ? 'Làm lại phim truyện này' : 'Làm phim truyện này'}</NutChinh>}
                 </div>
+                {/* 16/12 (anh Hải bấm mà tưởng nút không chạy: lỗi chỉ hiện ở đầu trang, đã cuộn xuống thì không thấy) — báo ngay dưới nút vừa bấm, kèm đường mở tập đang dở */}
+                {loi && loiO === v.id && <p className="text-sm font-semibold text-red-700">{loi} {dangDo.map((t) => <a key={t.ma} className="ml-1 underline" href={`#/tap/${t.ma}/${t.tram}`}>Mở {t.ma}</a>)}</p>}
               </div>) })}
           </div>
         </div>

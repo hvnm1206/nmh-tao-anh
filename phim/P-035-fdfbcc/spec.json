@@ -1,0 +1,177 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "ca_mang",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One northern pike in a natural horizontal right-facing profile, with its right flank visible. Use one dominant elongated torpedo block exaggerating the pike's length, with a broad flattened snout and a tiny dot eye. The body is pale silver-sage, clearly lighter than a dark background. Instead of legs, use small simple fins, with the dorsal fin set far back. The intact tail fin has a warm honey-ochre color, brighter than every other body feature. No human accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "ca_mang_nam_nghieng_ha_mieng_thoi_thop_duoi_cut",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ca_mang",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: nam_nghieng_ha_mieng_thoi_thop_duoi_cut. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "vaska",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male domestic shorthair cat in a natural left-facing standing pose on all four paws, with its left flank visible. Use one dominant supple arch-shaped body block that exaggerates the cat's flexible back. The body is pale cool limestone against a dark background, with short simple legs, pointed ears, a long tapering tail and a tiny dot eye. No clothes, collar or human accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bo_ao_oliu",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 geometric backdrop of an old rural Russian pond edge, with one solid deep dark olive-green background. Leave the middle open for a large pike just under the water surface at center-left and its listener on the right bank. The bank's standing line is at approximately y=50% of the full frame. Keep the readable shoreline within the central 66% of the full image width and set back from the top 4%; no protruding props. Soft early light, with no bright accent competing with the fish's tail. Below y=50%, quiet water ripples and fine wet-bank texture run naturally to the bottom edge, with no objects. No animals, people or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "bo_ao_xanh_da",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 geometric backdrop of the same old rural Russian pond edge, with one solid deep dark slate-teal background. Preserve the clear open center, water on the left, low bank on the right and the bank's standing line at approximately y=50% of the full frame. Keep the readable shoreline within the central 66% of the full image width and clear of the top 4%. A slightly sharper cool light marks the exchange without competing with the fish's warm tail. Below y=50%, soft ripples and wet-bank texture continue naturally to the bottom, with no objects. No animals, people or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "kho_xam_cham",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 geometric backdrop inside an old rural Russian timber storehouse, with one solid deep dark blue-gray background. Leave the middle open for the pike lying at center-left and Vaska approaching from the right. Put the floor contact line at approximately y=50% of the full frame. Keep the faint wall-base join within the central 66% of the full image width and leave the top 4% clear of key details. Cool, dim light leaves the actors and the warm remnant of the pike's tail clearly legible. Below y=50%, the worn plank floor and its fine grain extend naturally to the bottom edge without objects. No animals, people or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "vaska",
+    "ca_mang"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 geometric illustration inside an old rural Russian timber storehouse, with a solid deep dark indigo-slate background. Keep the complete figures and every key detail between x=16% and x=84% and between y=4% and y=50%, measured from the full image edges; leave those outer margins clear of subjects. Just after entering, Vaska crouches low on the right, facing frame-left with its left flank visible, and the pike lies low on the left, facing frame-right with its right flank visible. Both watch the same narrow gap at the base of the back wall, visible between their heads. A thin wash of cool doorway light separates the pale limestone cat and pale silver-sage fish from the dark interior. The pike's intact honey-ochre tail fin is the single brightest warm accent. Below the 50% line, the plank floor continues naturally all the way to the bottom with subdued wood grain and no figures or important objects. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "vaska"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 geometric illustration in the same old rural Russian timber storehouse, with a solid deep dark muted plum background. Keep every figure and all key details fully within x=16% to x=84% and y=4% to y=50%, measured from the full image edges. Show Vaska alone at the end of the meal, settled naturally on all fours with an easy, contented squint, facing frame-left with its left flank visible. A short, pale curved rat tail on the boards beside its forepaws quietly signals what it caught; no blood or exposed remains. The pale limestone cat is clearly picked out by soft, cool light. No other furnishings are needed. Below y=50%, the floor extends to the bottom edge with quiet plank grain and soft shadow, with no figures or important objects. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "vaska",
+    "ca_mang"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 geometric illustration on the muddy bank of a rural Russian pond, with a solid deep dark rust-brown background. Keep both animals completely in view, including paws and tail base, between x=16% and x=84% and between y=4% and y=50%, measured from the full image edges. Vaska is on the right, facing frame-left with its left flank visible, backing toward a shallow inlet in the right foreground. The cat holds the limp pike just behind the head and draws it toward the water. The pike trails across the left side, facing frame-right with its right flank visible and its body slack against the mud. Its tail fin is gone; the small, non-graphic honey-ochre tail base remains the single brightest warm accent. Soft late light keeps the pale cat and fish distinct from the dark bank. Below y=50%, the wet mud and shallow pond ripples continue naturally with fine texture to the bottom edge, with no figures or important objects. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Cá măng vốn quen bắt cá, nay lại xin theo mèo Vaska vào kho bắt chuột.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "vaska",
+   "text": "Chị có thạo việc ấy không? Coi chừng bẽ mặt!",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ca_mang",
+   "text": "Ôi dào, bắt chuột có gì khó! Cá rô gai tôi còn bắt được!",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 230
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "vaska",
+   "text": "Thế thì đi!",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Cả hai vào kho nằm rình.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Vaska bắt chuột ăn no nê",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "rồi sang thăm cá măng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Cá măng nằm há miệng, thoi thóp, đuôi đã bị lũ chuột cống gặm cụt.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Thấy cá măng không kham nổi việc ấy, Vaska kéo nó về ao, mình nó đã mềm oặt.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Bỏ sở trường để chạy theo việc người khác làm giỏi thì dễ thua. Trong quản trị chiến lược, năng lực cốt lõi là nền tảng: điều mình làm vượt trội và đối thủ khó bắt chước. Khi chọn hướng mới, doanh nghiệp dễ quên xét sở trường giúp gì.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

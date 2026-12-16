@@ -43,6 +43,7 @@ const NVHOP = []; let NHA_TRUOC = false; // NHA_TRUOC: đang chạy lượt trư
 // Tên kênh lấy từ kịch bản (D.kenh); mặc định giữ chữ của Ngụ ngôn Quản trị
 if (D.kenh) { const k = D.kenh.toUpperCase(); document.getElementById('nh').textContent = k; document.querySelector('#td i').textContent = k; document.querySelector('#the .l').textContent = k; }
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), $ = id => document.getElementById(id);
+const HC = cv.height; // chiều cao sân khấu đang vẽ: 1080, hoặc trang dọc gốc cao hơn (16/12, dung_2d CAO_DOC) — mọi lớp phủ cả khung dùng HC
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = (t, a, b) => { const x = cl((t - a) / (b - a)); return x * x * (3 - 2 * x); }, lp = (a, b, x) => a + (b - a) * x;
 function hop(img) { // khung bao phần có hình (bỏ nền trong suốt) để đặt chân nhân vật đúng mặt đất
   const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
@@ -266,7 +267,7 @@ function hieuUng(ds, s, a) {
       ctx.fillStyle = h === 'la' ? (u > .5 ? '#5f9e3a' : '#7fb84a') : (u > .5 ? '#d9a23a' : '#c9762f'); ctx.strokeStyle = '#1d1d1f'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.ellipse(0, 0, 26, 12, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
     if (h === 'bui') for (const [p, q, r, u] of HAT.slice(0, 70)) {
-      const x = md(p * 1920 + s * (8 + r * 14), 1920), y = md(q * 1080 - s * (6 + u * 10), 1080);
+      const x = md(p * 1920 + s * (8 + r * 14), 1920), y = md(q * HC - s * (6 + u * 10), HC);
       ctx.fillStyle = 'rgba(255,240,200,' + (.25 + .35 * Math.abs(Math.sin(s * (1 + r) + p * 20))) + ')'; ctx.beginPath(); ctx.arc(x, y, 1.5 + r * 2.5, 0, 7); ctx.fill(); }
     if (h === 'gio_bui') for (const [p, q, r] of HAT.slice(0, 60)) {
       const x = md(p * 2400 + s * (260 + r * 260), 2400) - 240, y = 640 + q * 440 + Math.sin(s * 2 + p * 9) * 12;
@@ -275,8 +276,8 @@ function hieuUng(ds, s, a) {
       const x = 960 + p * 260 - 130 + Math.sin(s * (4 + r * 5) + p * 9) * (70 + q * 60), y = 640 + q * 120 - 60 + Math.cos(s * (5 + q * 4) + q * 9) * 45;
       ctx.fillStyle = '#16120f'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(x - 4, y - 5, 5, 3, Math.sin(s * 60 + p) , 0, 7); ctx.ellipse(x + 4, y - 5, 5, 3, -Math.sin(s * 60 + p), 0, 7); ctx.fill(); }
-    if (h === 'nang') { ctx.fillStyle = 'rgba(255,214,140,' + (.08 + .04 * Math.sin(s * .9)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
-    if (h === 'nong') { ctx.fillStyle = 'rgba(255,110,30,' + (.06 + .03 * Math.sin(s * 3)) + ')'; ctx.fillRect(0, 0, 1920, 1080); }
+    if (h === 'nang') { ctx.fillStyle = 'rgba(255,214,140,' + (.08 + .04 * Math.sin(s * .9)) + ')'; ctx.fillRect(0, 0, 1920, HC); }
+    if (h === 'nong') { ctx.fillStyle = 'rgba(255,110,30,' + (.06 + .03 * Math.sin(s * 3)) + ')'; ctx.fillRect(0, 0, 1920, HC); }
     ctx.restore(); } }
 function veMoc(chu, a) {
   // 13/12: bản dọc đặt câu móc theo vùng an toàn Reels (so_lieu ban_doc.an_toan) — khung cắt 896 rộng phóng thành 1080 (k), đặt ở hinh_y
@@ -290,7 +291,7 @@ function veMoc(chu, a) {
     if (sx0 < AT.le || sx1 > 1080 - AT.le || sy0 < AT.tren || sy1 > AT.duoi) { ATV = true; console.log('ATV ' + JSON.stringify({ chu: 'câu móc', hop: [sx0, sy0, sx1, sy1].map(Math.round) })) } }
 }
 function veCanh(c, t, a) {
-  if (c.kieu === 'tranh') NVHOP.push([0, 0, 1920, 1080, a]); // cảnh tranh: nhân vật vẽ liền trong tranh, chủ thể ở đâu cũng có thể — bản đồ nhỏ không hiện đè lên tranh
+  if (c.kieu === 'tranh') NVHOP.push([0, 0, 1920, HC, a]); // cảnh tranh: nhân vật vẽ liền trong tranh, chủ thể ở đâu cũng có thể — bản đồ nhỏ không hiện đè lên tranh
   ctx.save(); ctx.globalAlpha = a; const s = t - c.bd, p = cl((t - c.bd) / (c.kt - c.bd));
   const vuong = c.kieu === 'tranh' && I[c.anh].width / I[c.anh].height < 1.2; // 12/12: tranh vẽ khổ VUÔNG (dọc là chính, Reels)
   if (vuong) { const img = I[c.anh], m = c.may, e = ez(p), reo = (c.hieu_ung || []).includes('reo') ? Math.abs(Math.sin(s * 7)) : 0;
@@ -298,8 +299,12 @@ function veCanh(c, t, a) {
     if (D.doc) { // bản dọc: tranh vuông phủ kín vùng hình (896×900 từ y=CAT_Y) — hình chiếm gần trọn màn hình điện thoại
       // 14/12: chỉ đẩy máy nhẹ tới tranh_phong (so_lieu), KHÔNG lia — vùng tranh thấy được trên Facebook tính chính xác ở src/du_lieu/khung_doc.ts
       const zd = (1 + (D.at_doc.tranh_phong - 1) * e) * (1 + .012 * reo), S = 900 * zd, cx = 960, cy = CAT_Y + 450;
+      if (D.doc_goc) { // 16/12 dọc gốc: tranh khổ dọc phủ KÍN khung cắt 896 × (HC − CAT_Y), cùng phép đẩy máy; vùng thấy được tính ở khung_doc.ts vungTranhDocGoc
+        const RW = 896, RH = HC - CAT_Y, k0 = Math.max(RW / img.width, RH / img.height), w = img.width * k0 * zd, h = img.height * k0 * zd, gy = CAT_Y + RH / 2;
+        ctx.save(); ctx.beginPath(); ctx.rect(512, CAT_Y, RW, RH); ctx.clip(); ctx.drawImage(img, cx - w / 2, gy - h / 2 - 6 * reo, w, h); ctx.restore();
+      } else {
       ctx.save(); ctx.beginPath(); ctx.rect(512, CAT_Y, 896, 1080 - CAT_Y); ctx.clip();
-      ctx.drawImage(img, cx - S / 2, cy - S / 2 - 6 * reo, S, S); ctx.restore();
+      ctx.drawImage(img, cx - S / 2, cy - S / 2 - 6 * reo, S, S); ctx.restore(); }
     } else { // bản ngang: tranh vuông cao trọn khung, hai bên là chính tranh đó làm mờ
       ctx.save(); ctx.filter = 'blur(30px) brightness(.45)'; phu(img, 1.9, 0, 0); ctx.restore();
       const S = 1080 * z; ctx.save(); ctx.beginPath(); ctx.rect(420, 0, 1080, 1080); ctx.clip();
@@ -349,7 +354,7 @@ function veCanh(c, t, a) {
   ctx.restore(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); hieuUng(c.hieu_ung, s, a); ctx.restore(); }
 const bb = $('bb'), du = $('du'), bs = bb.firstChild;
 function KHUNG(t) {
-  NVHOP.length = 0; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, 1080);
+  NVHOP.length = 0; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, HC);
   const cuoi = D.canh[D.canh.length - 1], i0 = D.canh.findIndex(c => t >= c.bd && t < c.kt), i = i0 < 0 && t >= cuoi.kt ? D.canh.length - 1 : i0, c = D.canh[i];
   if (D.mon && t >= D.mon.bd) { // DU-03 (11/12): suốt lời bình, các cảnh của truyện chạy lại nhẹ phía sau — không còn màn đứng yên
     const M = D.mon, k = Math.min(M.ds.length - 1, Math.floor((t - M.bd) / M.dt)), u = cl((t - M.bd - k * M.dt) / M.dt), X = .45;
@@ -358,7 +363,7 @@ function KHUNG(t) {
   } else if (c) { veCanh(c, t, 1); const n = D.canh[i + 1], X = .4; if (n && t > c.kt - X) veCanh(n, t, sm(t, c.kt - X, c.kt)); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // Reels: khung đầu phải có hình và tên truyện ngay, không mở bằng màn đen (người xem quyết định lướt trong 1–3 giây)
-  ctx.fillStyle = 'rgba(0,0,0,' + cl(0.42 * sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillStyle = 'rgba(0,0,0,' + cl(0.42 * sm(t, D.the.bd - .7, D.the.bd)) + ')'; ctx.fillRect(0, 0, 1920, HC);
   // Câu móc (12/12, PC-05): chữ to giữa hình ngay từ khung đầu tiên (Reels tự phát không tiếng; khung đầu cũng là ảnh bìa tự động), tắt dần trước moc_kt (dung_2d MOC_KT); bản dọc vẽ ở dải chữ dưới (doc_916)
   if (D.moc && !D.doc && t < D.moc_kt) { const a = 1 - sm(t, D.moc_kt - .6, D.moc_kt); veMoc(D.moc, a); }  // 13/12: bản dọc không vẽ câu móc lên hình (từng che đầu nhân vật) — doc_916 đặt nó ở dải chữ dưới, cùng chỗ phụ đề
   $('td').style.opacity = D.moc_rieng ? sm(t, 3.0, 3.4) * (1 - sm(t, D.td_kt - .5, D.td_kt)) : 0; // câu móc chiếm 3 giây đầu; tên truyện hiện sau (phim cũ không có câu móc: tên truyện chính là câu móc)

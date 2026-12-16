@@ -27,7 +27,8 @@ const pcMoc = (moc: string, ten = '') => A.kiemCauTruc({ loi: [], canh: [], nhan
 kq('Mã kiểm câu móc trùng nguyên văn tên truyện thì trượt, khác thì đạt', pcMoc('Khoai dưới đất!', 'Khoai dưới đất').length === 1 && pcMoc('Củ khoai to nhất là công của ai?', 'Khoai dưới đất').length === 0)
 { const pc = { loi: [{ ma: 'L1', ai: 'ke', chu: 'Đàn lợn đào khoai.' }], canh: [{ kieu: 'tranh', loi: ['L1'], nen: '', mo_ta_anh: 'pigs digging', nv_trong_tranh: [], nv: [], hieu_ung: [] }], nhan_vat: [], boi_canh: [], moc: 'Ai đào được củ to?', the: { nhom: '', tieu_de: '', doan: '', lien_he: '', hoi: '' } }
   const kb = A.doiSangKichBan(pc as any, 'Thử'), tranh = kb.spec.anh.filter((a: any) => kb.kich_ban.canh.some((c: any) => c.kieu === 'tranh' && c.anh === a.ten))
-  kq(`PC-06 mã: cảnh tranh trong spec đúng khổ ${SO.hinh.kho_tranh}; câu móc vào kịch bản`, tranh.length === 1 && tranh.every((a: any) => a.size === SO.hinh.kho_tranh) && kb.kich_ban.moc === 'Ai đào được củ to?') }
+  kq(`PC-06 mã: phim mới DỌC GỐC — cảnh tranh trong spec đúng khổ ${SO.hinh.kho_tranh_doc}, kịch bản có kho_doc; câu móc vào kịch bản`, tranh.length === 1 && tranh.every((a: any) => a.size === SO.hinh.kho_tranh_doc) && (kb.kich_ban as any).kho_doc === true && kb.kich_ban.moc === 'Ai đào được củ to?')
+  kq(`…nền cảnh nhân vật của phim mới cũng khổ dọc ${SO.hinh.kho_nen_doc}`, (() => { const k2 = A.doiSangKichBan({ ...pc, canh: [{ kieu: 'nv', loi: ['L1'], nen: 'n1', mo_ta_anh: '', nv_trong_tranh: [], nv: [], hieu_ung: [] }], boi_canh: [{ ten: 'n1', mo_ta: 'a field' }] } as any, 'Thử'); const n = k2.spec.anh.find((a: any) => a.ten === 'n1'); return !!n && n.size === SO.hinh.kho_nen_doc })()) }
 { const vo = (kieu: 'tranh' | 'nv') => A.kiemCauTruc({ loi: [{ ma: 'L1', ai: 'ke', chu: 'Lợn đào khoai.' }], canh: [{ kieu, loi: ['L1'], nen: 'b1', mo_ta_anh: 'x', nv_trong_tranh: [], nv: kieu === 'nv' ? [{ id: 'lon', bieu: 'vui', dong: [] }] : [], hieu_ung: [] }], nhan_vat: [{ id: 'lon' }], boi_canh: [{ ten: 'b1', mo_ta: 'f' }], moc: 'Ai đào được củ to?', the: { nhom: '', tieu_de: '', doan: '', lien_he: '', hoi: '' } } as any, 'Thử').filter((x: string) => x.startsWith('PC-07'))
   kq('PC-07 mã: mở phim bằng tranh thì trượt, mở bằng cảnh nhân vật thì đạt; luật có trong lệnh phân cảnh', vo('tranh').length === 1 && vo('nv').length === 0 && A.HUONG_DAN_PHAN_CANH.includes('PC-07')) }
 const pcMa = (moc: string) => A.kiemCauTruc({ loi: [], canh: [], nhan_vat: [], boi_canh: [], moc, the: { nhom: '', tieu_de: '', doan: '', lien_he: '', hoi: '' } } as any).some((x: string) => x.startsWith('PC-05'))
@@ -105,7 +106,7 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   const tr = fs.readFileSync(new URL('../../may_2d/trang.html', import.meta.url), 'utf8'), ai = fs.readFileSync(new URL('../netlify/lib/ai.mts', import.meta.url), 'utf8')
   kq('Bản dọc: dải nhân vật lấy lề từ so_lieu.ban_doc.an_toan.le (không số cứng), kiểm mép đo theo dải an toàn tính độc lập (tính cả góc xoay, rung), máy quay theo độ phóng', /KD_LE = D\.at_doc \? D\.at_doc\.le \* 896 \/ 1080/.test(tr) && /const x0 = dd \? AT_L : 0, x1 = dd \? AT_R : 1920/.test(tr) && /AT_L = D\.at_doc \? 512 \+ D\.at_doc\.le \* 896 \/ 1080/.test(tr) && /Math\.sin\(rr\)/.test(tr) && /L0 = dd \? M\.cx \+ \(KD\.l - 960\) \/ M\.z/.test(tr))
   const KDc = await import('../src/du_lieu/khung_doc.ts'), v = KDc.vungTranhDoc(), py = fs.readFileSync(new URL('../../may_2d/dung_2d.py', import.meta.url), 'utf8')
-  kq('Tranh vuông: lệnh vẽ + lệnh phân cảnh lấy vùng thấy được TÍNH từ khung phim (khung_doc.ts), không số ước chừng', /\$\{cauVungTranh\(\)\}/.test(ai) && /vungTranhDoc\(\)\.le/.test(ai) && !/tranh_giua_phan_tram|fill most of the frame/.test(ai), JSON.stringify(v))
+  kq('Tranh dọc gốc: lệnh vẽ + lệnh phân cảnh lấy vùng thấy được TÍNH từ khung phim (khung_doc.ts), không số ước chừng', /\$\{cauVungTranhGoc\(\)\}/.test(ai) && /vungTranhDocGoc\(\)\.le/.test(ai) && /vungTranhDocGoc\(\)\.dat/.test(ai) && !/tranh_giua_phan_tram|fill most of the frame/.test(ai), JSON.stringify(v))
   kq('…trang.html và dung_2d.py dùng ĐÚNG các số mà phép tính giả định (không lia, phóng = tranh_phong, khung cắt cat_rong)', /zd = \(1 \+ \(D\.at_doc\.tranh_phong - 1\) \* e\) \* \(1 \+ \.012 \* reo\)/.test(tr) && /ctx\.drawImage\(img, cx - S \/ 2, cy - S \/ 2 - 6 \* reo, S, S\)/.test(tr) && /CW = 896/.test(py) && SO.ban_doc.cat_rong === 896 && /tranh_phong=BD\['tranh_phong'\]/.test(py) && KDc.RUNG_PHONG === 1.012 && KDc.RUNG_DAY === 6)
   { // tự tính lại độc lập bằng mô phỏng điểm ảnh: mọi điểm tranh trong vùng cho phép, ở mọi độ phóng/rung, đều rơi vào phần Facebook giữ lại
     let sai = ''
@@ -119,6 +120,32 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
     }
     kq('…mô phỏng: mép vùng cho phép của tranh luôn nằm trong phần Facebook giữ lại, ở mọi độ phóng và rung', !sai, sai)
   }
+  { // 16/12 DỌC GỐC: mô phỏng độc lập — (1) tranh và nền khổ dọc phủ KÍN khung cắt ở mọi độ phóng/rung (không viền), (2) mép vùng cho phép của tranh rơi vào phần Facebook giữ lại,
+    //   (3) trang dọc cao chẵn, khung cắt phóng đúng 1080×1920, (4) nhân vật đứng đúng chỗ như bản cũ trên màn (lệch < 1 điểm)
+    const G = SO.ban_doc.goc, BDd = SO.ban_doc, kG = BDd.rong / BDd.cat_rong, vg = KDc.vungTranhDocGoc(), [tw, th] = SO.hinh.kho_tranh_doc.split('x').map(Number)
+    let sai = ''
+    const RH = G.cat_y + G.cat_cao - G.cat_y, k0 = Math.max(896 / tw, RH / th)
+    for (let zi = 0; zi <= 20 && !sai; zi++) for (const reo of [0, 1]) {
+      const zd = (1 + (BDd.tranh_phong - 1) * zi / 20) * (1 + .012 * reo), w = tw * k0 * zd, h = th * k0 * zd, x0 = 960 - w / 2, y0 = G.cat_y + RH / 2 - h / 2 - 6 * reo
+      if (x0 > 512 + 1e-6 || x0 + w < 1408 - 1e-6 || y0 > G.cat_y + 1e-6 || y0 + h < G.cat_y + G.cat_cao - 1e-6) sai = `tranh không phủ kín ở z=${zd.toFixed(3)} reo=${reo}`
+      for (const [u, v] of [[vg.le / 100, .3], [1 - vg.le / 100, .3], [.5, vg.tren / 100], [.5, vg.dat / 100]]) {
+        const xf = (x0 + u * w - 512) * kG, yf = (y0 + v * h - G.cat_y) * kG
+        if (xf < BDd.an_toan.le - 1e-6 || xf > BDd.rong - BDd.an_toan.le + 1e-6 || yf < -1e-6 || yf > 1920 / 2 + 60) sai = `mép vùng tranh u=${u} v=${v} z=${zd.toFixed(3)} → phim (${xf.toFixed(1)}, ${yf.toFixed(1)})`
+      }
+    }
+    const rg = KDc.nenDocGoc(), [nw, nh] = SO.hinh.kho_nen_doc.split('x').map(Number), kn = Math.max(rg.w / nw, rg.h / nh)
+    for (const z of [1, KDc.Z_DOC]) for (const dx of [-8, 8]) for (const dy of [-8, 8]) { // máy quay bản dọc: tâm (960, 560) → (960, 540), phóng z, rung ±8
+      const wx0 = 960 + (512 - 960) / z + dx, wx1 = 960 + (1408 - 960) / z + dx, wy0 = 560 + (G.cat_y - 540) / z + dy, wy1 = 560 + (G.cat_y + G.cat_cao - 540) / z + dy
+      const nx0 = rg.x + (rg.w - nw * kn) / 2, ny0 = rg.y + (rg.h - nh * kn) / 2
+      if (wx0 < nx0 || wx1 > nx0 + nw * kn || wy0 < ny0 || wy1 > ny0 + nh * kn) sai = `nền lộ mép ở z=${z} dx=${dx} dy=${dy}`
+    }
+    const cao = G.cat_y + G.cat_cao, lech = Math.abs((BDd.hinh_y + (1035 - BDd.cat_y) * kG) - (1035 - G.cat_y) * kG)
+    if (cao % 2 || Math.abs(G.cat_cao * kG - 1920) > 2 || lech >= 1) sai = `trang cao ${cao}, phóng ra ${G.cat_cao * kG}, nhân vật lệch ${lech.toFixed(2)} điểm`
+    kq('Dọc gốc: tranh/nền khổ dọc phủ kín khung 9:16 ở mọi độ phóng/rung (không viền); mép vùng cho phép nằm trong phần Facebook giữ lại; nhân vật đứng đúng chỗ như cũ', !sai, sai || JSON.stringify(vg))
+    const d916 = fs.readFileSync(new URL('../../may_2d/doc_916.py', import.meta.url), 'utf8')
+    kq('…máy dựng: dung_2d theo kich_ban.kho_doc dùng ban_doc.goc (trang dọc cao, khung cắt phóng thẳng 1080×1920), trang vẽ tranh phủ kín HC, doc_916 không lót nền cho phim dọc gốc; phim cũ giữ số cũ',
+      /DG = bool\(K\.get\('kho_doc'\)\)/.test(py) && /cat_y=BD\['goc'\]\['cat_y'\], cat_cao=BD\['goc'\]\['cat_cao'\], hinh_y=0/.test(py) && /data-height="\{CAO_DOC\}"/.test(py) && /scale=1080:\{BD\['cao'\] if DG else/.test(py)
+      && /const HC = cv\.height/.test(tr) && /if \(D\.doc_goc\)/.test(tr) && /ctx\.rect\(512, CAT_Y, RW, RH\)/.test(tr) && /\(W, H, 0\) if CANH and L\.get\('doc_goc'\)/.test(d916)) }
   { // 14/12 (anh Hải: bản dọc cắt hết cảnh quan): nền cảnh nv ở bản dọc phủ theo khung cắt, lệnh vẽ nền giữ đồ vật trong dải giữa TÍNH được
     const r = KDc.nenDoc(), nd = KDc.vungNenDoc()
     // mô phỏng: máy quay bản dọc (tâm 960, cy 560, phóng 1 → Z_DOC, rung ±8) không bao giờ để lộ mép nền trong khung cắt 512–1408 × cat_y–1080
@@ -128,7 +155,7 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
       if (wx0 < r.x || wx1 > r.x + r.w || wy0 < r.y || wy1 > r.y + r.h) ho = JSON.stringify({ z, dx, dy })
     }
     kq('Bản dọc: nền cảnh nv phủ khung cắt nới nen_le (trang.html + dung_2d.py một nguồn so_lieu), máy đẩy/rung không lộ mép nền', /D\.doc && D\.nen_doc/.test(tr) && /'nen_doc':.*BD\['nen_le'\]/.test(py) && tr.includes(`const Z_DOC = ${KDc.Z_DOC};`) && tr.includes(': 560, 540 - H + 540 / z') && !ho, ho) // Z_DOC và cy=560 của mô phỏng phải khớp trang.html
-    kq(`…lệnh vẽ nền + luật phân cảnh mục 5 giữ đồ vật truyện cần trong ${nd.ngang}% giữa (tính từ khung, không áng chừng)`, /\$\{cauVungNen\(\)\}/.test(ai) && /\$\{vungNenDoc\(\)\.ngang\}% bề ngang ở giữa/.test(ai) && nd.ngang > 40 && nd.ngang < 60)
+    kq(`…lệnh vẽ nền + luật phân cảnh mục 5 giữ đồ vật truyện cần trong ${nd.ngang}% giữa (tính từ khung, không áng chừng)`, /\$\{cauVungNenGoc\(\)\}/.test(ai) && /\$\{vungNenDocGoc\(\)\.ngang\}% bề ngang ở giữa/.test(ai) && nd.ngang > 40 && nd.ngang < 60)
   }
 }
 
@@ -221,7 +248,7 @@ kq('C0: truyện tạm ẩn trong danh sách lập trước đó bị làm mờ,
   const PY = fs.readFileSync(new URL('../../may_2d/dung_2d.py', import.meta.url), 'utf8')
   kq('Máy dựng chép may_2d/ve (rough.js, phông) vào thư mục dựng, dừng nếu thiếu; truyền nha_phim từ so_lieu', /shutil\.copytree\(os\.path\.join\(DAY, 've'\)/.test(PY) && /'nha_phim': SO\['nha_phim'\]/.test(PY) && ['rough.js', 'pangolin-vi.woff2', 'pangolin-latin.woff2'].every((f) => fs.existsSync(new URL('../../may_2d/ve/' + f, import.meta.url))))
   kq('Bản đồ nhỏ tránh nhân vật theo bảng chạm tính trước (không nhớ khung trước — số máy dựng song song không làm đổi phim); lượt trước không ghi MEP', /NHA_DE\[Math\.round\(t \* 10\)\] = de/.test(TR) && /ra && !NHA_TRUOC && !MEP\.has\(khoa\)/.test(TR) && !/let nhoA|nhoT/.test(TR))
-  kq('Bản đồ nhỏ không đè cảnh tranh (nhân vật vẽ liền trong tranh): cảnh tranh tính là vật cản phủ cả khung', /if \(c\.kieu === 'tranh'\) NVHOP\.push\(\[0, 0, 1920, 1080, a\]\)/.test(TR))
+  kq('Bản đồ nhỏ không đè cảnh tranh (nhân vật vẽ liền trong tranh): cảnh tranh tính là vật cản phủ cả khung', /if \(c\.kieu === 'tranh'\) NVHOP\.push\(\[0, 0, 1920, HC, a\]\)/.test(TR))
   kq('Bản đồ nhỏ không che hình rõ nét của cảnh (con vật vẽ trong ảnh nền): đọc điểm ảnh khung vừa vẽ, ngưỡng nen_ro từ so_lieu', /NHA_DE\[Math\.round\(t \* 10\)\] = de \|\| nhaNenRo\(\)/.test(TR) && /ro \/ n > NP\.nen_ro/.test(TR) && NP.nen_ro > 0 && NP.nen_ro < .2)
   kq('Ngôi nhà vẽ một lần với hạt giống cố định (nét không rung theo khung)', /seed: \+\+sd/.test(TR) && /NHA_VE_XONG/.test(TR))
 }

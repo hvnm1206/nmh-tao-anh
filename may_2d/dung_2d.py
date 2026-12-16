@@ -11,6 +11,11 @@ DAY = os.path.dirname(os.path.abspath(__file__)); FPS = 24
 SO = json.load(open(os.path.join(DAY, '..', 'app_day_chuyen', 'src', 'du_lieu', 'so_lieu.json'), encoding='utf-8'))
 NGHI, BD = SO['doc']['nghi'], SO['ban_doc']
 K = json.load(open(os.path.join(TAP, 'kich_ban.json'), encoding='utf-8'))
+# 16/12 DỌC GỐC (kich_ban.kho_doc, so_lieu.ban_doc.goc): tranh/nền vẽ khổ dọc; trang dọc cao goc.cat_y + goc.cat_cao, khung cắt 896 × goc.cat_cao
+# phóng thẳng 1080×1920 (hinh_y = 0) — kín khung, không dải lót. Phim cũ (không kho_doc) giữ nguyên số cũ.
+DG = bool(K.get('kho_doc'))
+if DG: BD = dict(BD, cat_y=BD['goc']['cat_y'], cat_cao=BD['goc']['cat_cao'], hinh_y=0)
+CAO_DOC = BD['cat_y'] + BD['cat_cao'] if DG else 1080  # chiều cao trang bản dọc (sân khấu kéo dài xuống dưới; bản ngang vẫn 1080)
 TS = os.path.join(TAP, 'tai_san'); OUT = RA + '.dung'; shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/a')
 
 def chay(*a, han=300):
@@ -145,11 +150,11 @@ shutil.copytree(os.path.join(DAY, 've'), f'{OUT}/ve', dirs_exist_ok=True)
 # Dòng bản quyền: chủ sở hữu là anh Phạm Hải (NMH chưa đăng ký pháp nhân; anh Hải chốt 05/12/2026)
 import datetime
 BAN_QUYEN = KENH.get('ban_quyen') or f'© {datetime.date.today().year} Phạm Hải · NMH Ngụ ngôn Quản trị'
-D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten'], 'mon': MON, 'moc': MOC or K['ten'], 'moc_rieng': bool(MOC), 'moc_kt': MOC_KT, 'cat_y': BD['cat_y'], 'at_doc': dict(BD['an_toan'], hinh_y=BD['hinh_y'], tranh_phong=BD['tranh_phong']), 'nen_doc': {'x': (1920 - BD['cat_rong']) // 2 - BD['nen_le'], 'y': BD['cat_y'] - BD['nen_le'], 'w': BD['cat_rong'] + 2 * BD['nen_le'], 'h': 1080 - BD['cat_y'] + 2 * BD['nen_le']},
+D = {'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'td_kt': TD_KT, 'tong': tong, 'canh': canh, 'loi': loi, 'nv': K['nv'], 'chop': chop, 'the': the, 'anh': anh, 'ten': K['ten'], 'mon': MON, 'moc': MOC or K['ten'], 'moc_rieng': bool(MOC), 'moc_kt': MOC_KT, 'cat_y': BD['cat_y'], 'at_doc': dict(BD['an_toan'], hinh_y=BD['hinh_y'], tranh_phong=BD['tranh_phong']), 'nen_doc': {'x': (1920 - BD['cat_rong']) // 2 - BD['nen_le'], 'y': BD['cat_y'] - BD['nen_le'], 'w': BD['cat_rong'] + 2 * BD['nen_le'], 'h': CAO_DOC - BD['cat_y'] + 2 * BD['nen_le']}, 'doc_goc': DG, 'cao_doc': CAO_DOC,
      'khong_bong_doc': K.get('khong_bong_doc', True), 'nha_phim': SO['nha_phim']}  # 11/12 DU-04: bản dọc đã có phụ đề lớn bên dưới → bỏ bong bóng (trước đây lặp đúng câu phụ đề)
 MAU = open(os.path.join(DAY, 'trang.html'), encoding='utf-8').read().replace('__TONG__', f'{tong:.3f}')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(D, ensure_ascii=False)))
-open(OUT + '/index_doc.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(dict(D, doc=True), ensure_ascii=False)))  # bản dọc: cùng cảnh, không chữ
+open(OUT + '/index_doc.html', 'w', encoding='utf-8').write(MAU.replace('__D__', json.dumps(dict(D, doc=True), ensure_ascii=False)).replace('data-height="1080"', f'data-height="{CAO_DOC}"').replace('<canvas id="cv" width="1920" height="1080">', f'<canvas id="cv" width="1920" height="{CAO_DOC}">'))  # bản dọc: cùng cảnh, không chữ
 
 # Bản dọc toàn màn hình: cắt một khung dọc từ cảnh ngang, khung bám theo người đang nói (cảnh nhân vật), giữa khung với cảnh tranh.
 # Tính gần đúng theo máy quay của trang (mayNV): tâm máy quay dịch 45% về người nói, phóng nhẹ.
@@ -182,7 +187,7 @@ with open(OUT + '/cat_doc.txt', 'w') as f:
 print(f'tong {tong:.1f}s, {len(canh)} cảnh, {len(loi)} câu')
 # Lịch chữ cho bản dọc 9:16 (may_2d/doc_916.py): mỗi câu đọc + thời điểm.
 chu_the = [f"{K['the'].get('tieu_de', '')} {K['the'].get('doan', '')}".strip(), K['the'].get('hoi', '')]
-json.dump({'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'canh_doc': None if '--khong-doc' in sys.argv else RA + '.canh_doc.mp4', 'ban_do': K['the'].get('ban_do'), 'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'khai_niem': K['the'].get('khai_niem', ''), 'tong': tong, 'moc': MOC or K['ten'], 'moc_kt': MOC_KT,
+json.dump({'kenh': KENH.get('ten'), 'bq': BAN_QUYEN, 'doc_goc': DG, 'canh_doc': None if '--khong-doc' in sys.argv else RA + '.canh_doc.mp4', 'ban_do': K['the'].get('ban_do'), 'ten': K['ten'], 'hoi': K['the'].get('hoi', ''), 'khai_niem': K['the'].get('khai_niem', ''), 'tong': tong, 'moc': MOC or K['ten'], 'moc_kt': MOC_KT,
            'cau': [{'bd': l['bd'], 'kt': l['kt'], 'chu': l['chu'], 'ai': l['ai']} for l in loi]
                   + [{'bd': round(b, 3), 'kt': round(b + d, 3), 'chu': c, 'ai': 'loi_binh'} for (_, b), d, c in zip(am_the, dai_the, chu_the)], 'tieng_long': [m for m, v in K['loi'].items() if v.get('long')]},
           open(RA + '.thoi_gian.json', 'w', encoding='utf-8'), ensure_ascii=False)
@@ -214,7 +219,7 @@ def dung_trang(trang, ra):  # GiveMotion dựng trang; trang tự ghi 'MEP {…}
 dung_trang(OUT + '/index.html', OUT + '/hinh.mp4')
 if '--khong-doc' not in sys.argv:
     dung_trang(OUT + '/index_doc.html', OUT + '/hinh_doc.mp4')
-    chay('ffmpeg', '-loglevel', 'error', '-y', '-i', OUT + '/hinh_doc.mp4', '-vf', f"sendcmd=f={OUT}/cat_doc.txt,crop={CW}:{BD['cat_cao']}:{(1920 - CW) // 2}:{BD['cat_y']},scale=1080:{2 * round(BD['cat_cao'] * 1080 / CW / 2)}", '-an',
+    chay('ffmpeg', '-loglevel', 'error', '-y', '-i', OUT + '/hinh_doc.mp4', '-vf', f"sendcmd=f={OUT}/cat_doc.txt,crop={CW}:{BD['cat_cao']}:{(1920 - CW) // 2}:{BD['cat_y']},scale=1080:{BD['cao'] if DG else 2 * round(BD['cat_cao'] * 1080 / CW / 2)},setsar=1", '-an',
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', RA + '.canh_doc.mp4')  # (khung cắt: xem CAT_DOC)  # bản trung gian: nén nhẹ để bản dọc cuối không vỡ hai lần
 
 # Tiếng: các câu đặt đúng giây; tổng -14 LUFS. 13/12: apad có độ dài hữu hạn (whole_dur) — apad vô hạn + loudnorm làm ffmpeg trên máy GitHub treo ở P-030 (2 lần × 300 s). 11/12 (anh Hải, Q4): BỎ nhạc nền soạn bằng mã ("nhà quê", "hở ra là chèn").

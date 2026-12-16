@@ -28,7 +28,9 @@ def sang_nen(ten, vung=True):
     if not os.path.exists(p): return None
     l = lum(np.array(Image.open(p).convert('RGB')))
     h, w = l.shape
-    return float(np.median(l[int(h * .35):int(h * .95), int(w * .15):int(w * .85)] if vung else l))
+    # 16/12 nền khổ dọc (dọc gốc): nhân vật đứng trên mặt đất ở khoảng 50% chiều cao (khung_doc.ts vungNenDocGoc) → đo dải 20–52%, không đo phần đất trơn bên dưới
+    r0, r1 = (.20, .52) if h > w else (.35, .95)
+    return float(np.median(l[int(h * r0):int(h * r1), int(w * .15):int(w * .85)] if vung else l))
 
 def ti(a, b):
     hi, lo = max(a, b), min(a, b); return (hi + .05) / (lo + .05)

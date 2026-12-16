@@ -41,3 +41,46 @@ export function vungNenDoc() {
 export function cauVungNen() {
   return `every prop and landmark the story needs sits inside the CENTRAL ${vungNenDoc().ngang}% of the width (the left and right parts are cut off in the vertical phone version); outside that band only sky, ground and plain scenery`
 }
+
+// ===== 16/12: DỌC GỐC (phim mới, kich_ban.kho_doc = true) =====
+// Tranh và nền vẽ khổ dọc (so_lieu.hinh.kho_tranh_doc / kho_nen_doc). Trang dọc cao, khung cắt 896 × goc.cat_cao từ y = goc.cat_y,
+// phóng thẳng 1080×1920 (hinh_y = 0): KÍN khung, không viền. Nhân vật vẫn đứng ở mặt đất CY = 1035 sân khấu như cũ (trang.html CY).
+// Vùng cho phép của chủ thể: bỏ lề an_toan.le hai bên (Facebook cắt), bỏ phần trên bị cắt khi phóng/rung; dưới mặt đất nhân vật đứng
+// (CY) là dải phụ đề + nút của Facebook → chỉ để mặt đất trơn. Giống luật bản cũ (chữ mới phải vào vùng an toàn, hình thì không).
+export const CY = 1035
+const G = BD.goc, KG = BD.rong / BD.cat_rong
+const yPhim = (ySan: number) => (ySan - G.cat_y) * KG                     // sân khấu → phim (hinh_y = 0)
+export function vungTranhDocGoc() {
+  const [tw, th] = SO.hinh.kho_tranh_doc.split('x').map(Number)
+  const zMax = BD.tranh_phong * RUNG_PHONG
+  const k0 = Math.max(BD.cat_rong / tw, G.cat_cao / th)                     // phủ kín khung cắt ở phóng 1
+  const tam = G.cat_y + G.cat_cao / 2
+  // tỷ lệ trong tranh (0–1) của một điểm sân khấu ở độ phóng z, rung đẩy lên tối đa RUNG_DAY
+  const fx = (x: number, z: number) => .5 + (x - 960) / (tw * k0 * z)
+  const fy = (y: number, z: number, day: number) => .5 + (y - tam + day) / (th * k0 * z)
+  const traiThay = (1920 - BD.cat_rong) / 2 + BD.an_toan.le / KG
+  const tranThay = G.cat_y                                                  // mép trên phim (như bản cũ: chỉ tính phần bị cắt, hình được nằm dưới thanh trên của Reels)
+  // mép cho phép phải đúng ở MỌI độ phóng 1 → zMax và mọi mức rung: lấy trường hợp xấu nhất
+  const le = Math.ceil(Math.max(fx(traiThay, 1), fx(traiThay, zMax)) * 100 - 1e-9)
+  const tren = Math.ceil(Math.max(...[1, zMax].flatMap((z) => [0, RUNG_DAY].map((d) => fy(tranThay, z, d)))) * 100 - 1e-9)
+  const dat = Math.floor(Math.min(...[1, zMax].flatMap((z) => [0, RUNG_DAY].map((d) => fy(CY, z, d)))) * 100 + 1e-9)
+  return { le, tren, dat, ngang: 100 - 2 * le, doc: dat - tren, y_dat_phim: Math.round(yPhim(CY)) }
+}
+export function cauVungTranhGoc() {
+  const v = vungTranhDocGoc()
+  return `VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central ${v.ngang}% of the width (leave ${v.le}% plain background on the LEFT and ${v.le}% on the RIGHT) and between ${v.tren}% and ${v.dat}% of the height from the top: the top ${v.tren}% is only sky, ceiling or plain backdrop (cut off on the phone), and everything below ${v.dat}% is only plain foreground ground or floor continuing to the bottom edge, low detail, no characters, no key objects (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible`
+}
+export function nenDocGoc() {
+  const L = BD.nen_le
+  return { x: (1920 - BD.cat_rong) / 2 - L, y: G.cat_y - L, w: BD.cat_rong + 2 * L, h: G.cat_cao + 2 * L }
+}
+export function vungNenDocGoc() {
+  const [nw, nh] = SO.hinh.kho_nen_doc.split('x').map(Number), r = nenDocGoc(), k = Math.max(r.w / nw, r.h / nh)
+  const thay = (BD.cat_rong - 2 * BD.an_toan.le * BD.cat_rong / BD.rong) / Z_DOC
+  const dinh = r.y + (r.h - nh * k) / 2
+  return { ngang: Math.floor((thay / (nw * k)) * 100 + 1e-9), dat: Math.round(((CY - dinh) / (nh * k)) * 100) }
+}
+export function cauVungNenGoc() {
+  const v = vungNenDocGoc()
+  return `VERTICAL 2:3 portrait background filling the whole frame; the ground line where characters will stand is at about ${v.dat}% of the image height from the top, with a clear empty ground area there in the middle; below it the same ground or floor continues toward the viewer down to the bottom edge, plain and low detail (subtitles sit there); every prop and landmark the story needs sits inside the CENTRAL ${v.ngang}% of the width and above the ground line; outside that only sky, ground and plain scenery`
+}

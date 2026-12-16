@@ -309,7 +309,7 @@ export function PhimXem({ tap }: { tap: TapT }) {
           <div><b>Thẻ quản trị:</b> {kb.the.tieu_de}</div>
           {tap.phim.doc && <LuuVaoMay url={tap.phim.doc} run={tap.phim.run} ten={`${tap.ma}-doc.mp4`} nhan="Lưu bản dọc vào điện thoại (đăng Reels)" />}
           {tap.phim.bia && <LuuVaoMay url={tap.phim.bia} run={tap.phim.run} ten={`${tap.ma}-bia.jpg`} nhan="Lưu ảnh bìa Reels (chọn làm ảnh bìa khi đăng)" />}
-          <LuuVaoMay url={tap.phim.url} run={tap.phim.run} ten={`${tap.ma}.mp4`} nhan="Lưu bản ngang vào điện thoại" />
+          {!tap.phim.doc && <LuuVaoMay url={tap.phim.url} run={tap.phim.run} ten={`${tap.ma}.mp4`} nhan="Lưu bản ngang vào điện thoại" />}{/* 16/12 anh Hải: chưa bao giờ dùng bản ngang — chỉ hiện khi tập không có bản dọc */}
           <div className="text-xs text-stone-600">Bấm lần 1: app tải phim (hiện %). Bấm lần 2: bảng Chia sẻ mở, chọn "Lưu video" → phim vào mục Ảnh. Trên máy tính: phim tải về mục Tải về.</div>
           <div><a className="underline" target="_blank" rel="noopener" href={`https://github.com/hvnm1206/nmh-tao-anh/actions/runs/${tap.phim.run}`}>nhật ký dựng</a></div>
           <VietLaiLoiBinh ma={tap.ma} />

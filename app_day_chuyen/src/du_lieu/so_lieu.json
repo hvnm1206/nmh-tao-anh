@@ -67,6 +67,9 @@
   "hinh": {
     "kho_tranh": "1024x1024",
     "kho_nen": "1536x1024",
+    "kho_tranh_doc": "1024x1536",
+    "kho_nen_doc": "1024x1536",
+    "_kho_doc": "16/12 (anh Hải: chưa bao giờ dùng bản ngang; Facebook chấm trừ phim có viền): phim mới làm DỌC GỐC — tranh và nền vẽ khổ dọc, máy dựng xuất thẳng 1080×1920 kín hình (kich_ban.kho_doc = true). Phim cũ (không có kho_doc) dựng như cũ.",
     "_kho_tranh": "Khổ cảnh tranh (12/12: vuông, dọc là chính — Reels). Cảnh nv giữ nền 1536x1024.",
     "tuong_phan_toi_thieu": 3.0,
     "_tuong_phan": "Tỷ lệ độ sáng (L1+0,05)/(L2+0,05) giữa nhân vật và nền (cách đo WCAG). Đo 11/12 (vùng giữa–dưới của nền, nơi nhân vật đứng): P-024 dê già 1,1 (anh chê tối trên Facebook); THU-HK-HXB 3,4–4,8 đạt; P-025 có Klimých 2,4 và Foka 2,3 dưới ngưỡng."
@@ -76,6 +79,7 @@
     "cao": 1920,
     "an_toan": { "tren": 269, "duoi": 1248, "le": 65 },
     "_an_toan": "13/12 (sửa tận gốc lỗi chữ bị giao diện Facebook che, anh Hải nhắc nhiều lần): vùng an toàn Reels theo hướng dẫn quảng cáo của Meta — chừa 14% trên (269), 35% dưới (từ y=1248 trở xuống) và 6% mỗi bên (65). MỌI chữ phải nằm trong khung x 65–1015, y 269–1248; máy dựng tự đo từng khung chữ, sai thì không xuất bản dọc (C3 bị khóa). Chỉ dòng bản quyền được nằm ngoài.",
+    "goc": {"cat_y": 230, "cat_cao": 1594, "_": "16/12 dọc gốc: khung cắt 896×1594 từ y=230 (trang dọc cao 1824, số chẵn cho bộ mã hóa) phóng thẳng 1080×1920, hinh_y = 0 — nhân vật đứng ĐÚNG chỗ như bản cũ trên màn (cũ: y_phim = −60 + (y − 180)·k ≈ (y − 230)·k), chỉ nền/tranh kéo kín xuống đáy, không còn dải lót."},
     "cat_y": 180,
     "cat_cao": 900,
     "hinh_y": -60,

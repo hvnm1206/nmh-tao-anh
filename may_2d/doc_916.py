@@ -13,7 +13,7 @@ W, H = BD['rong'], BD['cao']
 AT = BD['an_toan']; X0, X1, Y0, Y1 = AT['le'], W - AT['le'], AT['tren'], AT['duoi']  # vùng an toàn Reels (Meta 14/35/6%)
 CANH = L.get('canh_doc') if L.get('canh_doc') and os.path.exists(L['canh_doc']) else None
 # Hình: cảnh dọc riêng 1080×1084 đặt ở hinh_y (phần mép trên chỉ là nền tranh, chữ không nằm đó); phim cũ không có cảnh dọc thì đặt bản ngang 1080×608 giữa vùng an toàn.
-PW, PH, PY = (1080, 2 * round(BD['cat_cao'] * 1080 / 896 / 2), BD['hinh_y']) if CANH else (1080, 608, Y0 + 40)
+PW, PH, PY = (W, H, 0) if CANH and L.get('doc_goc') else (1080, 2 * round(BD['cat_cao'] * 1080 / 896 / 2), BD['hinh_y']) if CANH else (1080, 608, Y0 + 40)  # 16/12 dọc gốc: cảnh dọc đã kín 1080×1920, không lót nền
 NEN, CHU, PHU, NHAN = (26, 21, 16), (250, 245, 235), (232, 196, 120), (190, 175, 150)
 def font(dam, co):
     for f in ([

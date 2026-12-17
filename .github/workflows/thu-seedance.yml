@@ -1,0 +1,22 @@
+# Thử video Seedance ngoài dây chuyền, chỉ chạy trên nhánh thu-seedance. Không đụng main.
+name: thu-seedance
+on:
+  push:
+    branches: [thu-seedance]
+    paths: ['thu_seedance/chay.json', 'thu_seedance/chay.mjs']
+permissions:
+  contents: write
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tạo video
+        env: { BYTEPLUS_API_KEY: '${{ secrets.BYTEPLUS_API_KEY }}' }
+        run: node thu_seedance/chay.mjs 2>&1 | tee thu_seedance/ra_log.txt
+      - name: Lưu
+        if: always()
+        run: |
+          git config user.name nmh-bot; git config user.email nmh-bot@users.noreply.github.com
+          git add thu_seedance; git commit -qm "thu_seedance: ket qua" || true; git push -q origin HEAD:thu-seedance

@@ -33,8 +33,9 @@ kq('Mã kiểm câu móc trùng nguyên văn tên truyện thì trượt, khác 
   kq('PC-07 mã: mở phim bằng tranh thì trượt, mở bằng cảnh nhân vật thì đạt; luật có trong lệnh phân cảnh', vo('tranh').length === 1 && vo('nv').length === 0 && A.HUONG_DAN_PHAN_CANH.includes('PC-07')) }
 const pcMa = (moc: string) => A.kiemCauTruc({ loi: [], canh: [], nhan_vat: [], boi_canh: [], moc, the: { nhom: '', tieu_de: '', doan: '', lien_he: '', hoi: '' } } as any).some((x: string) => x.startsWith('PC-05'))
 kq(`Mã kiểm câu móc: ${SO.phim.moc_chu_toi_da} chữ đạt, ${SO.phim.moc_chu_toi_da + 1} chữ trượt, rỗng trượt`, !pcMa(vb(SO.phim.moc_chu_toi_da)) && pcMa(vb(SO.phim.moc_chu_toi_da + 1)) && pcMa(''))
-// 3. Lời bình: 3 việc (Q1) có đủ; không còn nghĩa vụ "đông người / lớn lên" trong phần đọc
-kq('Lời bình có đủ 3 việc (LB-03, LB-04, LB-05)', ['LB-03', 'LB-04', 'LB-05'].every((m) => luatLB('viet').some((l) => l.ma === m) && luatLB('cham').some((l) => l.ma === m)))
+// 3. Lời bình: 2 câu trong phim (17/12; câu việc thật ở bài đăng) có đủ luật; không còn nghĩa vụ "đông người / lớn lên" trong phần đọc
+kq('TR-09 (nhịp kể) chỉ là hướng dẫn viết — không vào giám khảo, không thêm vòng chấm tốn tiền', luatTR('viet').some((l) => l.ma === 'TR-09') && !luatTR('cham').some((l) => l.ma === 'TR-09'))
+kq('Lời bình có đủ luật 2 câu + việc thật ở bài đăng (LB-03, LB-04, LB-05)', ['LB-03', 'LB-04', 'LB-05'].every((m) => luatLB('viet').some((l) => l.ma === m) && luatLB('cham').some((l) => l.ma === m)))
 kq('Phần đọc lời bình không còn bắt buộc nói "kinh nghiệm/lớn lên/đông người"', !/đông người, biến động|vỡ trận khi|kinh nghiệm được việc lúc nhỏ/.test(A.HUONG_DAN_LOI_BINH))
 // 4. Không còn luật cũ mâu thuẫn Chuẩn 1.1: đổi người thành vật
 kq('Không còn lệnh "chuyển người sang loài vật"', !/chuyển sang loài vật|chuyển người thành loài vật|ghi "phỏng theo"/.test(A.HUONG_DAN_VIET + LUAT.map((l) => l.noi_dung).join(' ')))

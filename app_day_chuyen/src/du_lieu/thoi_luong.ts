@@ -21,14 +21,14 @@ export function uocTuKichBan(kb: { loi: Record<string, { chu: string }>; canh: {
 }
 
 // Ước sớm ở trạm 2 / C1 (chưa chia cảnh: mỗi đoạn coi là một cảnh).
-// 13/12 (P-029 lần 2): KHÔNG giả định lời bình dài tối đa nữa — truyện là phần chính, lời bình co giãn 25–50 chữ theo NGÂN SÁCH còn lại.
+// 13/12 (P-029 lần 2): KHÔNG giả định lời bình dài tối đa nữa — truyện là phần chính, lời bình co giãn theo NGÂN SÁCH còn lại (so_lieu.loi_binh; 17/12: 16–34 chữ, 2 câu).
 // Truyện vừa ⇔ còn chỗ cho lời bình ngắn nhất (chu_toi_thieu). Dự phòng chia cảnh chỉ để báo "sát trần" (14/12). Trạm 3 bắt lời bình nằm trong ngân sách (mã kiểm LB-07).
 const L = SO.loi_binh, NG = SO.doc.nghi, S = SO.doc.giay_moi_chu, DU_PHONG = SO.phim.du_phong_giay
 const NGHI_BINH = NG.truoc_binh + 2 * NG.giua_binh // giả định có cả đoạn đọc và câu hỏi
 const chiaTruyen = (banChu: string) => banChu.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((d) => d.split(/(?<=[.!?…])\s+/).filter(Boolean))
 export const uocChiTruyen = (banChu: string) => uocGiay({ canh: chiaTruyen(banChu), binh: [] })
 // Số chữ tối đa cho lời bình (đoạn đọc + câu hỏi) để cả phim ≤ trần, không vượt mức tối đa của lời bình
-// 14/12 (P-031 lần 2): ngân sách lời bình KHÔNG trừ dự phòng. Trừ dự phòng ở đây là phạt hai lần: P-031 bị ép đúng 25 chữ cho cả 3 việc,
+// 14/12 (P-031 lần 2): ngân sách lời bình KHÔNG trừ dự phòng. Trừ dự phòng ở đây là phạt hai lần: P-031 bị ép đúng 25 chữ cho cả 3 việc (luật lúc đó),
 // giám khảo chê "chưa giải nghĩa" 3 lần, phí 0,08 USD. Sai số ước theo đoạn đã có chốt: trạm 3 chia cảnh xong tính lại theo CẢNH THẬT
 // và viết lại lời bình gọn nếu quá trần (nganSachLoiBinhTuKichBan); trạm 4 đo giọng thật trước khi vẽ ảnh.
 // Truyện qua cổng trạm 2 ⇔ ngân sách này ≥ chu_toi_thieu (sàn chỉ để phòng thủ).

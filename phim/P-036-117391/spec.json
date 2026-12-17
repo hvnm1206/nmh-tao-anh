@@ -1,0 +1,256 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "trong",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male rock pigeon standing naturally on both feet, facing frame-right and showing his right flank to the viewer. His dominant mass is a broad, pale stone-gray teardrop with an exaggerated rounded pigeon chest. A small head, short beak with a pale cere, two muted slate wing bars, and a tapered tail preserve the species silhouette. Short simple pinkish legs and a tiny dot eye. His light body contrasts strongly with a dark ground. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "trong_gian",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "trong",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: gian. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "trong_hoi_han",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "trong",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: hoi_han. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "mai",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult female rock pigeon standing naturally on both feet, facing frame-left and showing her left flank to the viewer. Her dominant mass is a compact, pale cream-gray oval with the rounded breast and smoothly tapered rear of a pigeon. She is slightly smaller than the male, with a neat head, short beak with a pale cere, two muted slate wing bars, a short tapered tail, simplified short pinkish legs, and a tiny dot eye. Her light body contrasts strongly with a dark ground. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "to_thu",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Portrait 2:3, solid deep dark olive-green background behind a simple rock ledge in temperate Eurasian foothills. Soft early-autumn light. A shallow twig nest rests on the ledge in the near foreground, just right of the center line, with a half load of small wrinkled fruit clearly below the rim. The fruit is the brightest accent, in warm amber. Keep the central standing strip behind the nest empty, with ground contact at about y=50%. The whole nest and fruit stay within x=17–83% and above y=50%. Below that line, extend the naturally grained stone to the bottom with no objects. No characters, lettering, or decorative detail. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "to_cham",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Portrait 2:3, solid deep dark indigo-slate background behind the same temperate foothill rock ledge, with cool restrained light. The same shallow twig nest sits on the ledge in the near foreground, just right of the center line. Its warm amber shriveled fruit reaches only halfway up and is the brightest accent. Leave the central standing strip behind the nest clear, with ground contact around y=50%. Keep the entire nest and fruit within x=17–83% and above y=50%. Below that line, the ledge continues naturally in subtle stone grain, with no objects. No characters, lettering, or decorative detail. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "to_lam_reu",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Portrait 2:3, solid deep dark slate-teal background behind the same temperate foothill rock ledge, with soft cool daylight. The shallow twig nest sits on the ledge in the near foreground, just right of the center line. Show the same half load of warm amber wrinkled fruit, brightest in the frame, and the clearly exposed upper inner wall of the nest. Keep the central standing strip behind the nest open, with ground contact around y=50%. Fit the entire nest and fruit within x=17–83% and above y=50%. Extend the naturally grained stone to the bottom edge below y=50%, with no objects there. No characters, lettering, or decorative detail. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "to_sau_mua",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Portrait 2:3, solid deep dark umber background behind the same wet rock ledge in temperate Eurasian foothills. Soft overcast light after rain. The shallow twig nest rests on the ledge in the near foreground just right of center; the now plump fruit reaches its rim, warm golden amber and clearly brighter than anything else. Leave the central standing strip behind the nest clear, especially toward viewer-right, with ground contact around y=50%. Keep the whole nest and fruit within x=17–83% and above y=50%. Below that line, wet stone grain extends naturally to the bottom with no objects. No characters, lettering, or decorative detail. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "to_lang",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Portrait 2:3, solid deep dark plum-gray background behind the same rock ledge in temperate Eurasian foothills, under fading overcast light. On the ledge in the near foreground just right of center, the shallow twig nest remains full to its rim with plump warm golden-amber fruit, the brightest accent. Leave the central standing strip unobstructed behind the nest and let the empty space on viewer-right open into the background. Ground contact is around y=50%; keep the whole nest and fruit within x=17–83% and above y=50%. Continue the faintly damp, naturally grained ledge to the bottom edge with no objects in the lower half. No characters, lettering, or decorative detail. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "trong"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. A single full-frame portrait 2:3 view of the same sheltered rock ledge in temperate Eurasian foothills, with a solid deep dark rust-brown background and soft late-afternoon light. Show only the quiet aftermath: the male pigeon (trong) stands at viewer-left, facing frame-right, his visible right flank toward the viewer and his far left flank toward the background. He looks toward the conspicuously vacant standing place at viewer-right. In the near foreground between them, the shallow twig nest still holds a half load of wrinkled fruit, the brightest accent in warm muted amber. No other bird, contact, or injury is shown. Keep the entire bird and nest inside x=16–84% and y=4–49% of the frame, with the outer 16% on each side and top 4% clear of subjects. Below y=50%, continue the ledge naturally to the bottom edge with subtle stone grain and no objects. Muted geometric shapes, strong light-dark contrast, no lettering or border. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. A single full-frame portrait 2:3 close view of heavy rain falling on a shallow twig nest resting on the same exposed lip of a rock ledge in temperate Eurasian foothills. Solid deep dark slate-teal background, diffuse storm light. At center, the same fruit has swollen all the way to the rim; plump rounded shapes and a few softened wrinkles make the change clear. The wet fruit is warm golden amber, brighter than the rain, nest, or stone. No birds. Place the entire nest and fruit within x=16–84% and y=4–49% of the frame, leaving the outer 16% on both sides and top 4% clear of subjects. Below y=50%, continue the rain-darkened ledge to the bottom edge with natural stone grain and fine runoff, with no important objects. Restrained geometric forms, no lettering or border."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Đôi bồ câu chung tổ, quả hái đầy tổ mùa thu nay chỉ còn nửa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Con trống nổi giận:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "trong",
+   "text": "Hái quả nhọc công, cô ăn một mình, còn có nửa tổ!",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 0.95,
+    "toc_do": 1.05,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Con mái đáp:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "mai",
+   "text": "Tôi đâu có ăn một mình.",
+   "google": {
+    "giong": "Achernar",
+    "cao_do": 1.01,
+    "toc_do": 0.99,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "mai",
+   "text": "Quả tự vơi đi đấy chứ!",
+   "google": {
+    "giong": "Achernar",
+    "cao_do": 1.01,
+    "toc_do": 0.99,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Con trống không tin:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "trong",
+   "text": "Cô không ăn một mình thì sao quả lại vơi?",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 0.95,
+    "toc_do": 1.05,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Nó mổ chết con mái.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Mấy hôm sau, mưa to.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Quả khô ngấm nước, nở đầy tổ như trước.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Bấy giờ con trống mới hối hận:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "trong",
+   "text": "Cô ấy có ăn đâu.",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 0.95,
+    "toc_do": 1.05,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "trong",
+   "text": "Ta giết oan cô ấy rồi!",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 0.95,
+    "toc_do": 1.05,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "ke",
+   "text": "Nó cất tiếng gọi thảm thiết:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l16",
+   "ai": "trong",
+   "text": "Mình đi đâu rồi?",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 0.95,
+    "toc_do": 1.05,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Thấy dấu hiệu chưa phải là biết nguyên nhân. Trong TQM, nguyên tắc ba hiện là kiểm chứng tại chỗ điều thực sự xảy ra trước khi kết luận.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

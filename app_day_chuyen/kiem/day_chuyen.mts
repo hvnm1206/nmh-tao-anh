@@ -33,8 +33,8 @@ function traGpt(ten: string, b: any): object {
   if (ten === 'cham_truyen') { const tr = cheDo.chamTruot?.[goiCham++] ?? null; return { cham: Object.fromEntries(luatTR('cham').map((l) => [l.ma, { dat: l.ma !== tr, bang_chung: 'b', ly_do: 'l' }])), diem_hay: 8, nhan_xet_hay: 'n', nhan_xet: 'n' } } // chamTruot[k]: luật trượt ở lần chấm thứ k
   if (ten === 'loi_binh') {
     soLb++
-    const dau = `Quy luật chung của truyện. ${KN.ten} là một phần của ${HM.he}.`, ns = Number(String(b.messages[1].content).match(/tổng tối đa (\d+) chữ/)?.[1] ?? 0)
-    const them = cheDo.lbDayNganSach && ns ? Math.max(1, Math.min(ns, SO.loi_binh.chu_toi_da) - dau.split(/\s+/).length) : 20 // người viết dùng hết ngân sách được báo
+    const dau = `Quy luật chung. ${KN.ten} thuộc ${HM.he}.` /* 17/12: lời bình 2 câu, 16–34 chữ */, ns = Number(String(b.messages[1].content).match(/tổng tối đa (\d+) chữ/)?.[1] ?? 0)
+    const them = cheDo.lbDayNganSach && ns ? Math.max(1, Math.min(ns, SO.loi_binh.chu_toi_da) - dau.split(/\s+/).length) : Math.max(1, Math.min(14, SO.loi_binh.chu_toi_da - dau.split(/\s+/).length)) // người viết dùng hết ngân sách được báo
     return { van_ban: `${dau} ${chu(them)}.`, hoi: '', khai_niem: KN.ten, ung_dung: chu(70), lien_he: '' }
   }
   if (ten === 'cham_loi_binh') return { cham: Object.fromEntries(luatLB('cham').map((l) => [l.ma, { dat: !cheDo.lbTruot, bang_chung: 'b', ly_do: 'l' }])), nhan_xet: 'n' }
@@ -237,7 +237,7 @@ await khoTap().delete(`tap/${t.ma}`); await khoTap().delete('truyen_bi_chan') /*
   kq('Có ca thử sát trần mà ngân sách nếu trừ dự phòng < tối thiểu lời bình (đúng ca P-031)', k > 0, String(k))
   const P31 = 'Chó canh kỹ, Sói đói trơ xương. Gặp Chó ngao béo lạc đường, Sói muốn xé thịt, ngặt Chó khỏe, bèn hạ giọng khen béo.\n\n— Muốn béo như tôi thì bỏ rừng theo tôi. Ở rừng, miếng ăn phải giành giật.\n\n— Tôi phải làm gì?\n\n— Chẳng mấy: đuổi kẻ cầm gậy, người ăn xin; nịnh người nhà, chiều chủ. Tha hồ xương gà, xương bồ câu, lại được vuốt ve.\n\nSói mừng rơi nước mắt. Dọc đường, thấy cổ Chó trụi lông, Sói hỏi. Chó bảo chẳng có gì. Sói gặng, Chó mới nói chắc tại cái vòng người ta xích mình.\n\n— Xích à? Anh không được chạy đâu tùy thích?\n\n— Không phải lúc nào cũng được. Có sao?\n\n— Có chứ! Bữa ăn tôi chẳng cần. Đến kho báu tôi cũng chẳng chịu xích!\n\nNói rồi Sói chạy mất, đến giờ vẫn chạy.'
   const u31 = TL.uocTuTruyen(P31)
-  kq('Bản P-031 thật (149 chữ, đạt đủ luật): qua cổng (≤ trần), gắn sát trần', u31.chu_truyen === 149 && u31.giay <= SO.phim.giay_uoc_toi_da && u31.sat_tran === true, `${u31.giay.toFixed(2)} ${u31.sat_tran}`)
+  kq('Bản P-031 thật (149 chữ, đạt đủ luật): qua cổng (≤ trần) — 17/12 lời bình ngắn hơn nên không còn sát trần', u31.chu_truyen === 149 && u31.giay <= SO.phim.giay_uoc_toi_da, `${u31.giay.toFixed(2)} ${u31.sat_tran}`)
   kq('…lời bình P-031 được chỗ thật còn lại (≥ 33 chữ), không bị ép 25 chữ (P-031 lần 2: trượt 3 lần vì 25 chữ không đủ 3 việc)', TL.nganSachLoiBinh(P31) >= 33, String(TL.nganSachLoiBinh(P31)))
   if (k) {
     cheDo = { truyenChu: k, lbDayNganSach: true, doanHaiCau: true }; soLb = 0

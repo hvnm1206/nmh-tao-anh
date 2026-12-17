@@ -55,7 +55,7 @@ export const TRAM: Tram[] = [
     cong: { ma: 'C1', ten: 'Duyệt bản chữ', duyet: 'Truyện đọc bằng chữ thuần đã đủ hay (DNA)' },
   },
   {
-    so: 3, ten: 'Lời bình + phân cảnh', viec: 'Viết lời bình 3 việc (quy luật chung → tên khái niệm và hệ thống mẹ → một câu chạm việc thật), giám khảo chấm từng luật LB; rồi chia cảnh. Mã ước thời lượng và tiền trước khi cho vẽ.',
+    so: 3, ten: 'Lời bình + phân cảnh', viec: 'Viết lời bình 2 câu (quy luật chung → tên khái niệm và hệ thống mẹ; câu chạm việc thật ở bài đăng), giám khảo chấm từng luật LB; rồi chia cảnh. Mã ước thời lượng và tiền trước khi cho vẽ.',
     ra: 'Lời bình + kich_ban.json', cong_cu: 'GPT', chi_phi: '≈ 0,04 USD', luat: ['LB-01', 'LB-02', 'LB-03', 'LB-04', 'LB-05', 'LB-06', 'LB-07', 'LB-08', 'PC-01', 'PC-02', 'PC-03', 'PC-04'],
   },
   {

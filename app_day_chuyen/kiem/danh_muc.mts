@@ -13,6 +13,6 @@ kq('Tập cũ đặt "3m" (P-016, Kéo lạc đà) → Muda', knHieuLuc('3m', 'b
 kq('Trọng tâm lấy theo mã truyện, không theo tên', A.trongTamCua({ ten: 'tên khác', kho_id: 'bdk-41' } as any)?.includes('Muda') === true && A.trongTamCua({ ten: 'Kéo lạc đà lên lầu mài dao' } as any) === undefined)
 kq('Nếm từng quả xoài → kiểm tra lấy mẫu (không còn gán bảy công cụ QC)', vangCua('bdk-40')?.kn === 'lay_mau')
 kq('SMART: trọng tâm Bầy chó và tấm da là "khả thi"', /khả thi/.test(vangCua('aesop-vj-245')?.vi_sao ?? ''))
-const lbMuda = { van_ban: 'Treo cả con lạc đà lên lầu cho đỡ đi lại: công nhiều mà việc chẳng tiến thêm. Trong Lean, người Nhật gọi phần ấy là Muda, lãng phí. Bận rộn chưa chắc đã tạo ra giá trị cho khách hàng.', hoi: '', khai_niem: 'Muda', ung_dung: '', lien_he: '' }
+const lbMuda = { van_ban: 'Công nhiều mà việc chẳng tiến thêm thì chỉ là bận rộn. Trong Lean, người Nhật gọi phần ấy là Muda, lãng phí.' /* 17/12: lời bình 2 câu */, hoi: '', khai_niem: 'Muda', ung_dung: '', lien_he: '' }
 kq('Lời bình nói tự nhiên về Muda trong Lean qua mã kiểm', A.kiemLoiBinh(lbMuda).length === 0, A.kiemLoiBinh(lbMuda).join('; '))
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)

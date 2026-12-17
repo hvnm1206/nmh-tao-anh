@@ -25,15 +25,17 @@
   "truyen": {
     "chu_toi_thieu": 60,
     "chu_muc_tieu": 110,
+    "chu_cau_ke_toi_da": 16,
+    "_chu_cau_ke_toi_da": "17/12 nhịp kể (TR-09): mỗi câu kể ngắn, mang một sự việc mới — khoảng 2–4 giây đọc.",
     "_chu_muc_tieu": "Mục tiêu khi kể lại (anh Hải 11/12: đồng ý gọn hơn nhưng KHÔNG được giảm chất lượng truyện). Vượt mục tiêu để giữ đủ tình tiết thì được; máy chỉ chặn khi ước cả phim > giay_uoc_toi_da.",
     "diem_hay_toi_thieu": 7
   },
   "loi_binh": {
-    "chu_toi_thieu": 25,
-    "chu_toi_da": 50,
+    "chu_toi_thieu": 16,
+    "chu_toi_da": 34,
     "hoi_chu_toi_da": 18,
     "ung_dung_chu": [60, 120],
-    "_": "Anh Hải 11/12 (Q1): phần đọc chỉ làm 3 việc nên 25–50 chữ là đủ."
+    "_": "Anh Hải 11/12 (Q1): 25–50 chữ, 3 việc. 17/12 (anh Hải duyệt cách kể mới, claude/NGHIEN_CUU_noi_dung_17-12.md; người xem rời nhiều ở đoạn lời bình, P-029 mất 17 điểm): phần đọc còn 2 câu — quy luật + tên khái niệm; câu chạm việc thật chuyển sang bài đăng."
   },
   "sang_tac": {
     "chu_viet": [60, 100],

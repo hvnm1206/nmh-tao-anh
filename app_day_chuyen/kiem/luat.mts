@@ -74,8 +74,8 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
   const gon = 'Xưa có con sáo mỏ vàng hót hay mà ít hót. Cò nghe tiếng, hỏi cưới về làm vợ. Mới về, sáo thẹn, chỉ kêu «chiu chiu». Cò tưởng sáo xưng tên, bảo:\n\n— Sao không nói «sáo sáo» mà cứ «chiu chiu»?\n\nSáo vẫn kêu. Cò ngỡ vợ ngọng, đâm ghét. Bạn đến mừng, cò thẹn, bảo vợ im. Sáo càng kêu, bạn bật cười. Bạn về, cò mắng:\n\n— Chiu cho cha mày, mẹ mày, cả nhà cả họ mày!\n\nSáo vẫn kêu. Cò kéo sáo về trả cha mẹ, bảo vợ ngọng khiến bạn cười. Thấy cha mẹ đang tắm, sáo mừng rỡ hót như rót vào tai. Cò biết lầm, nằn nì xin đón về. Sáo chẳng chịu, cha mẹ cũng giữ lại. Cò mất người vợ hót hay.'
   const u = TL.uocTuTruyen(gon)
   kq(`Truyện kể gọn đủ tình tiết (133 chữ) qua cổng thời lượng, lời bình còn ${u.ngan_sach_lb} chữ`, u.giay <= SO.phim.giay_uoc_toi_da && u.ngan_sach_lb >= SO.loi_binh.chu_toi_thieu, `${u.giay}`)
-  const dai = vb(200)
-  kq('Truyện 200 chữ một đoạn: trượt cổng thời lượng', TL.uocTuTruyen(dai).giay > SO.phim.giay_uoc_toi_da)
+  const dai = vb(215) // 17/12: lời bình tối thiểu 25 → 16 chữ nên trần truyện lên ~205 chữ; 215 chữ phải trượt
+  kq('Truyện 215 chữ một đoạn: trượt cổng thời lượng', TL.uocTuTruyen(dai).giay > SO.phim.giay_uoc_toi_da)
   // quét dày: tổng chữ × số câu × số đoạn, gồm cả các ca nằm ĐÚNG tại trần (ngân sách thô = đúng số chữ tối thiểu) — chỗ dễ lệch do sai số số thực
   const mau = (w: number[], soDoan: number) => { const c = w.map((n) => vb(n) + '.'); const per = Math.ceil(c.length / soDoan); return Array.from({ length: soDoan }, (_, i) => c.slice(i * per, i * per + per).join(' ')).filter(Boolean).join('\n\n') }
   let lech = '', tranDung = 0

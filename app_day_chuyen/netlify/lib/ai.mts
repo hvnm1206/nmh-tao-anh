@@ -325,7 +325,7 @@ export function doiSangKichBan(pc: PhanCanh, ten: string) {
 }
 
 // ---------------- Lời bình (sau C1) ----------------
-// 11/12 (anh Hải duyệt Q1): phần đọc chỉ làm 3 việc — quy luật chung → tên khái niệm + hệ thống mẹ → một câu chạm việc thật.
+// 11/12 (anh Hải duyệt Q1): phần đọc làm 3 việc; 17/12: còn 2 câu — quy luật chung → tên khái niệm + hệ thống mẹ; câu chạm việc thật chuyển sang bài đăng (LB-05, LB-08).
 // "Kinh nghiệm → nguyên lý" và vị trí Ngôi nhà quản trị chuyển sang phần bài đăng (ung_dung) và hình Ngôi nhà trong phim.
 // Người viết và giám khảo nhận CÙNG bộ luật LB và CÙNG ngữ cảnh (ngCanhLoiBinh).
 const CHAM_LB = luatLB('cham')

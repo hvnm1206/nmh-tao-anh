@@ -28,7 +28,7 @@ Mưa kéo dài thêm ba ngày.
 Khi trời quang, trên nhánh cây cũ chỉ còn vài sợi tơ phất phơ trong gió.
 Dòng suối vẫn chảy.`
 
-// Lời bình mẫu anh chọn: học GIỌNG điềm đạm, sắc; độ dài và 3 việc của phần đọc theo luật LB (11/12), không theo độ dài của mẫu.
+// Lời bình mẫu anh chọn: học GIỌNG điềm đạm, sắc; độ dài và 2 câu của phần đọc theo luật LB (17/12), không theo độ dài của mẫu.
 export const LOI_BINH_MAU = `LỜI BÌNH MẪU (học giọng điềm đạm, sắc; KHÔNG theo độ dài hay số câu của mẫu — độ dài theo luật hiện hành):
 Kinh nghiệm là tài sản, nhưng cũng có thể trở thành rào cản của nhận thức.
 Con nhện không thiếu năng lực, cũng không thiếu sự chăm chỉ. Điều nó thiếu là khả năng nhận ra rằng hoàn cảnh đã thay đổi.

@@ -1,0 +1,233 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "tho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male miller from an old rural European watermill, standing upright in left-facing profile with his left side visible. Build him around one broad, slightly top-heavy trapezoid torso, with a plain pale stone-beige linen work shirt, muted oat breeches on short simple legs, and plain work shoes. A compact rounded nose, a low tousled hair shape and one small dot eye define his silhouette. Use strong light-against-dark separation and no handheld prop., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "tho_cuong",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "tho",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: cuong. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "tieng_nhac",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: Off-screen speaking role; never place this figure in a shot. If a reference is required, depict a single young adult woman from an old rural European village, standing in right-facing profile. Use one light oat-colored narrow trapezoid silhouette formed by a plain period linen dress, with simple short legs and a dot eye. No props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "ga",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural adult domestic hen standing on two short, simple bird legs in right-facing profile, with her right side visible. One exaggerated compact pear-shaped body is the dominant mass, widest at the rump. Light cream feathers contrast clearly with a dark setting. A low tail, small muted coral comb, tiny beak and one dot eye give a recognizable hen silhouette. No clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "dap_ro_nho",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of a rough stone mill dam in old rural Europe, with one solid deep dark olive-green background. Leave an ample open center for the miller to appear large, with a clear gravel standing line at y=50% of the full image. On screen-left in the foreground, show the small stone seam and a thread of escaping water where his visible left side faces; the impounded water is behind the wall in the background. The exposed golden-ochre face of the dam at the seam is the single brightest warm accent. Keep all key features grounded within x=17–83% and above y=50%, clear of the top 4%. Continue the fine gravel and damp soil texture naturally to the bottom edge without important objects. No figures or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "loi_vao_coi",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 exterior at the entrance of an old rural European watermill, with one solid deep dark walnut-brown background. Set the subdued, lighter timber edge of the entrance on screen-right in the background. The warning comes from off-screen on the left; leave that side uncluttered and show no speaker. The dam is out of view. Keep the center open with a firm earthen standing line at y=50% of the full image. Confine the grounded entrance and other key features to x=17–83% and above y=50%, clear of the top 4%. Carry low-contrast packed-earth texture naturally through the lower half to the bottom. No figures or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "sat_cho_ro",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background close to the old rural European stone mill dam, with one solid deep dark storm-blue background. Leave the central gravel footing empty for the miller, with the standing line at y=50% of the full image. Place the widened breach on screen-left in the near foreground, directly in the direction of the miller's visible left side when he bends to look. The lowered impoundment sits behind the dam in the background. The exposed golden-ochre face at the breach is the single brightest warm accent. Keep the opening and its dwindling outflow entirely within x=17–83% and y=4–50%. Below y=50%, continue only the textured damp gravel and faint downstream ripples to the bottom. No figures or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "bo_song_duoi_dap",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 view of the downstream bank beside an old rural European watermill, with one solid deep dark slate-teal background. Leave open ground at center for the miller and an open, slightly nearer spot at center-left for the hen, with the sip of shallow water just to the hen's screen-right in the foreground. The screen-left-facing miller shows his left side toward the hen. Keep the end of the dam farther back on screen-right, away from his line of attention; the exposed golden-ochre face at the breach is the single brightest warm accent. Ground contact sits at about y=50% of the full image, and all key features stay within x=17–83% and y=4–50%. Carry subtle wet gravel and shallow riverbed texture along the lower half to the bottom, without important objects. No figures or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 illustration of an old rural European mill dam, built from rough stone. Use one solid deep dark indigo-slate background and subdued side light. Center-left in the foreground, water pours through a wide opening in the dam and breaks into blunt, pale geometric shapes. The exposed golden-ochre stone face at the opening is the single brightest warm accent; keep the foam paler in hue but lower in value. The higher water behind the dam sits in the background. No figures. Keep the entire opening, falling water and impact within x=16–84% and y=4–50% of the full image. Leave the side margins and top clear of subjects. Below y=50%, continue the downstream surface naturally to the bottom edge with low-contrast ripples and reflected stone texture. No text or borders."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous full-frame vertical 2:3 view of an old rural European watermill and its dam at first light, in simplified geometric masses against one solid deep dark blue-green background. At center-left in the foreground, the last pooled water visibly spills through the dam opening into the lower river instead of entering the shallow millrace beside it. Center-right in the background, a broad limestone grinding stone sits completely still beneath the open timber shelter of the mill; show a crisp, unmoving rim. The miller is asleep out of sight. The exposed golden-ochre face of the dam at the opening is the single brightest warm accent; the stone and water remain clearly legible but dimmer. Fit the complete opening, spill and millstone within x=16–84% and y=4–50% of the full image, leaving the margins clear of subjects. Below y=50%, carry quiet rippled water and the textured edge of the millrace down to the frame edge in low contrast. No visible figures, text or borders."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "tho",
+    "ga"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 illustration of the shallow downstream riverbank of an old rural European watermill, in bold simple blocks of color against one solid deep dark aubergine background. At center-right, the miller in pale stone-beige period workwear faces screen-left, showing his left side, upright just after releasing a single piece of firewood. The wood is already in the air over the center-left foreground shallows, between him and three startled hens. The hens step left away from the splash line; show no impact. All three are adult cream hens with the same compact pear-shaped silhouette, small muted comb, natural build and startled dot-eye expression as the hen reference; vary only their size slightly. Farther back, show just the end of the same dam, with its exposed golden-ochre face at the breach as the single brightest warm accent. Use restrained side light, keeping the miller, hens and firewood distinct and lighter than the background but dimmer than that ochre. Keep every figure and important object wholly within x=16–84% and y=4–50% of the full image. Below y=50%, extend the riverbank and shallows naturally to the bottom with subtle pebble impressions and ripples, without important objects. No text or borders. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c08",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "tho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 illustration beside an old rural European watermill, against one solid deep dark rust-brown background. The solitary miller in pale stone-beige period workwear faces screen-left, with his left side visible, as he reaches the millhouse threshold at mid-depth. The former millrace beside him is dry, with a pale silt line where the water used to stand. In the background, the drained dam still shows its exposed golden-ochre face at the breach, the single brightest warm accent in the scene. No hens and no water anywhere. Muted low side light keeps the figure, simple timber threshold and dry channel clear against the dark field. Place the entire figure and all key features within x=16–84% and y=4–50% of the full image, away from the edges. Below y=50%, continue the dry channel naturally down to the bottom with subtle striations and fine gravel texture. No text or borders. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Đập cối xay mới rò tí nước, người thợ cứ mặc.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Ngày một rò to, nước tuôn như xối.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "tieng_nhac",
+   "text": "Này bác thợ, lo vá đi!",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 1.07,
+    "toc_do": 0.93,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "tho",
+   "text": "Tôi có cần cả biển nước đâu!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "tho",
+   "text": "Cối nhà tôi cả đời chẳng thiếu nước.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Bác cứ ngủ, nước cứ tuôn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Rồi đá xay đứng hẳn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Bác cuống lên, ra đập xem chỗ rò.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Thấy lũ gà xuống sông uống nước, bác quát:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "tho",
+   "text": "Lũ gà chết tiệt!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "tho",
+   "text": "Tao đã thiếu nước, chúng mày còn đến uống cho cạn!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Bác ném khúc củi vào lũ gà.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Bác về nhà, chẳng còn gà, cũng chẳng còn nước.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Mải chặn thất thoát nhỏ, ta dễ bỏ qua nguồn tổn thất lớn. Trong TQM, nguyên lý Pareto ưu tiên xử lý vài nguyên nhân gây tổn thất lớn nhất.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

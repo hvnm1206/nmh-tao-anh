@@ -9,11 +9,12 @@ const ds = (m.data || []).map(x => x.id).filter(x => /seedance/i.test(x)); conso
 const model = ds.find(x => new RegExp(C.dong_mau).test(x)); if (!model) throw new Error('không thấy mô hình ' + C.dong_mau);
 console.log('dùng', model);
 const nk = []; let tong = 0; const ngu = ms => new Promise(r => setTimeout(r, ms));
-async function mot(id, prompt) {
+async function mot(id, pv) {
+  const prompt = typeof pv === 'string' ? pv : pv.p, co = typeof pv === 'string' ? C.co : pv.co;
   const ra = `thu_seedance/ra/${id}.mp4`; if (fs.existsSync(ra)) return;
   if (tong > C.tran_token) return console.error(id, 'DỪNG: chạm trần token');
   const img = 'data:image/png;base64,' + fs.readFileSync(`thu_seedance/vao/${id}.png`).toString('base64');
-  const r = await fetch(BASE + '/contents/generations/tasks', { method: 'POST', headers: H, body: JSON.stringify({ model, content: [{ type: 'text', text: prompt + ' ' + C.co }, { type: 'image_url', image_url: { url: img } }] }) });
+  const r = await fetch(BASE + '/contents/generations/tasks', { method: 'POST', headers: H, body: JSON.stringify({ model, content: [{ type: 'text', text: prompt + ' ' + co }, { type: 'image_url', image_url: { url: img } }] }) });
   const j = await r.json(); if (!r.ok || !j.id) { console.error(id, r.status, JSON.stringify(j).slice(0, 400)); process.exitCode = 1; return; }
   const t0 = Date.now();
   for (;;) {

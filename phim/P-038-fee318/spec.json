@@ -1,0 +1,223 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "lang_chim",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural red-whiskered bulbul standing on two short, simple bird legs and facing viewer-right, showing its right side. Its dominant geometric mass is one pale warm stone-colored teardrop body that exaggerates the species' compact chest and tapering silhouette. A pointed crest, a slim tail, a tiny muted red cheek mark and a dot eye identify the species. No clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "co",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural little egret standing on both feet and facing viewer-left, showing its left side. Its dominant geometric mass is a narrow ivory spindle-shaped body that exaggerates its light, slender build. A slim S-curved neck, a fine straight bill and one dot eye identify it. Use simple thin legs, long enough to preserve the egret silhouette. No clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "diec",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural gray heron standing on both feet and facing viewer-right, showing its right side. Its dominant geometric mass is a broad pale ash-gray wedge of folded wings and shoulders, exaggerating the width of its shoulders. A tucked S-curved neck, a straight spear-shaped bill, a small swept crest and one dot eye identify it. Use simple long wading legs. No clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cong",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural male green peafowl standing on two short, simple bird legs and facing viewer-left, showing its left side, with wings tucked and train folded. Its dominant geometric mass is a long tapered block of pale jade-green folded train, exaggerated in length. A very small crested head, a dot eye and sparse muted turquoise eyespot markings identify it. No clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cong_xoe_duoi_giuong_canh",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cong",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: xoe_duoi_giuong_canh. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "bai_hop_oliu",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of a rural Vietnamese wetland clearing in a solid deep dark olive-green. Leave a broad empty central standing area with the ground line near 50% of frame height. At x=35–44%, y=44–48%, lay one blank honey-gold voting sheet flat on bare mud in the left foreground beside the standing area. The warm sheet is the brightest object, with nothing as bright. Low-contrast mud grain extends naturally through the lower half to the bottom edge, without objects. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "bai_hop_xanh_da",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 view of the same rural Vietnamese wetland clearing from a slightly different angle, with a solid deep dark slate-teal background. Frame the patch of ground beside the voting sheet, leaving the sheet outside this view. Keep the central 66% open for the birds, with the standing ground line near 50% of frame height. Soft natural silt grain continues through the lower half and all the way to the bottom edge, without objects. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "bai_hop_cham",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of the same rural Vietnamese wetland clearing in a solid deep dark indigo-slate. Leave a broad empty central standing area with the ground line near 50% of frame height. The same blank honey-gold sheet lies flat on bare mud in the left foreground at x=35–44%, y=44–48%, still the brightest object. Very subdued mud grooves and silt texture extend naturally through the lower half to the bottom edge, without objects. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "xo_bai",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of a sheltered nook at the edge of the same rural Vietnamese wetland clearing in a solid deep dark rust-brown. A single low clump of muted pale sedge grows from the rear ground on viewer-left, wholly inside x=19–34% and y=31–47%. Leave the sheltered ground beside it empty at center, with the standing ground line near 50% of frame height. Fine dry-mud ridges and natural mottling continue all the way to the bottom edge, with no objects in the lower half. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 geometric-shape illustration of a rural Vietnamese wetland clearing with a solid deep dark plum-brown background. In the middle ground, the last few village birds are already walking away from one another along the bank, one small bulbul, one white egret and one pale gray heron, all naturally posed and rendered in simple light body shapes. The unsigned voting sheet lies untouched on bare mud in the foreground, slightly left of center. Its warm luminous honey-gold is the brightest accent, with no other element as bright. Soft fading daylight separates the birds from the dark ground. Keep every bird and the entire sheet strictly inside x=16–84% and y=4–50%, measured from the top left. The same mottled mud and fine natural silt grooves extend through the bottom half to the lower edge, with no birds or important objects there. No lettering anywhere."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Làng chim họp chọn đàn anh lo việc làng,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "nhiều anh cử cò, cò vội chối.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Cò chê mình khăn áo trắng, xin nhường diệc vai rộng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Diệc sợ nói chẳng ai nghe, bèn cử công giàu có, áo đẹp.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Công hả dạ, giương cánh, xòe đuôi múa:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "cong",
+   "text": "Làng đã bảo, tôi đâu dám tránh. Ai thuận thì ký vào giấy!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Làng chim đồng thanh:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "lang_chim",
+   "text": "Đuôi anh đẹp thật, nhưng đầu loắt choắt, chúng tôi không thuận!",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 1.16,
+    "toc_do": 0.86,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Công chữa thẹn:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "cong",
+   "text": "Tưởng làng đã thuận, ai ngờ người nghe ít, người chê nhiều!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Chẳng ai buồn nghe, cả làng giải tán.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Công cụp đuôi, thu cánh, lủi vào xó, kêu:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "cong",
+   "text": "Xấu hổ! Xấu hổ!",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 0.98,
+    "toc_do": 1.02,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ke",
+   "text": "Từ đó, công vẫn kêu hai tiếng ấy mãi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Gây ấn tượng chưa đủ để người khác muốn đi theo. Trong lãnh đạo và quản lý, lãnh đạo là vạch hướng đi và khiến người khác muốn theo.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

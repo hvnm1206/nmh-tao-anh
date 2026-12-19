@@ -1,0 +1,35 @@
+giọng ke: Achird gốc 158 Hz → 158 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 148 Hz → 148 Hz (mục tiêu -), cao độ ×1.00
+giọng cong: Iapetus gốc 132 Hz → 127 Hz (mục tiêu 127), cao độ ×0.96
+giọng lang_chim: Kore gốc 232 Hz → 270 Hz (mục tiêu 270), cao độ ×1.16
+KIỂM PHÂN BIỆT GIỌNG: đạt
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 52.3s, 7 cảnh, 14 câu
+GiveMotion index.html lần 1: mã 0 sau 74 s
+GiveMotion index_doc.html lần 1: mã 0 sau 80 s
+ffmpeg xong sau 18 s
+nhạc nền: love_language
+ffmpeg xong sau 1 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+bản đồ nhỏ Ngôi nhà (bản dọc): hiện 44% thời gian trước lời bình; giây 0,6 có bản đồ (ảnh bìa lấy từ bản dọc)
+bản đồ nhỏ Ngôi nhà (bản ngang): hiện 63% thời gian trước lời bình; giây 0,6 có bản đồ
+xong /tmp/goc.mp4
+vùng an toàn: 32 khung chữ đều trong x 65–1015, y 269–1248
+doc_916: ghép bản dọc…
+khung hình: 1080x1920, điểm ảnh 1:1
+xong bản dọc /tmp/P-038-fee318-doc.mp4 17 khung chữ

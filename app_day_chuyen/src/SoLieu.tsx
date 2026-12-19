@@ -10,7 +10,7 @@ const so = (x: number | null, d = 0) => (x == null ? '—' : x.toLocaleString('v
 
 export default function SoLieu() {
   const [du, setDu] = useState<Du | null>(null), [ma, setMa] = useState(''), [loi, setLoi] = useState(''), [ban, setBan] = useState(false)
-  const [chon, setChon] = useState<{ id: string; ten: string }[] | null>(null)
+  const [chon, setChon] = useState<{ id: string; ten: string }[] | null>(null), [doi, setDoi] = useState(false)  // 19/12: đổi mã khi cần thêm quyền (A/B test)
   const tai = () => fetch('/api/fb', { cache: 'no-store' }).then((r) => r.json()).then(setDu).catch(() => setLoi('Không tải được số liệu'))
   useEffect(() => { void tai() }, [])
   const gui = async (b: object) => {
@@ -18,18 +18,18 @@ export default function SoLieu() {
     try {
       const r = await fetch('/api/fb', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
       const d = await r.json(); if (!r.ok) throw new Error(d.loi ?? `HTTP ${r.status}`)
-      if (d.can_chon) setChon(d.can_chon); else { setChon(null); setMa(''); await tai() }
+      if (d.can_chon) setChon(d.can_chon); else { setChon(null); setMa(''); setDoi(false); await tai() }
     } catch (e) { setLoi((e as Error).message) } finally { setBan(false) }
   }
   const ds = [...(du?.so_lieu?.ds ?? [])].sort((a, b) => b.luc.localeCompare(a.luc))
   return (
     <div className="space-y-5">
       <TieuDe chinh="Số liệu Facebook" phu={du?.ket_noi ? `Trang "${du.ket_noi.trang}" · kéo lần cuối ${du.so_lieu ? new Date(du.so_lieu.luc).toLocaleString('vi-VN') : '—'} · máy tự kéo mỗi 6 giờ` : 'Chưa kết nối trang'}
-        phai={du?.ket_noi && <NutPhu disabled={ban} onClick={() => void gui({ lenh: 'keo' })}>{ban ? 'Đang kéo…' : 'Kéo ngay'}</NutPhu>} />
+        phai={du?.ket_noi && <div className="flex gap-2"><NutPhu disabled={ban} onClick={() => setDoi((x) => !x)}>{doi ? 'Đóng' : 'Đổi mã kết nối'}</NutPhu><NutPhu disabled={ban} onClick={() => void gui({ lenh: 'keo' })}>{ban ? 'Đang kéo…' : 'Kéo ngay'}</NutPhu></div>} />
       {loi && <p className="text-sm font-semibold text-red-700">{loi}</p>}
-      {(!du?.ket_noi || chon) && (
+      {(!du?.ket_noi || chon || doi) && (
         <div className={the('space-y-3 p-4')}>
-          <p className="text-sm">Dán mã lấy từ Graph API Explorer (bước 3 trong hướng dẫn). Máy đổi sang mã trang không hết hạn, chỉ dùng để <b>đọc</b> số liệu.</p>
+          <p className="text-sm">Dán mã lấy từ Graph API Explorer (bước 3 trong hướng dẫn). Máy đổi sang mã trang không hết hạn và thay mã cũ. Mã mang đúng các quyền anh đã tích khi tạo.</p>
           <textarea value={ma} onChange={(e) => setMa(e.target.value)} rows={3} className="w-full rounded-lg border border-[var(--vien)] p-2 text-xs" placeholder="EAAG…" />
           {chon ? chon.map((t) => <NutChinh key={t.id} disabled={ban} onClick={() => void gui({ lenh: 'ket_noi', ma_ngan: ma, trang_id: t.id })}>Chọn trang: {t.ten}</NutChinh>)
             : <NutChinh disabled={ban || ma.length < 20} onClick={() => void gui({ lenh: 'ket_noi', ma_ngan: ma })}>{ban ? 'Đang kết nối…' : 'Kết nối trang'}</NutChinh>}

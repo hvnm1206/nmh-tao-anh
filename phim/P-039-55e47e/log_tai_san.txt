@@ -1,0 +1,29 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+giọng phim/P-039-55e47e/tai_san/l01.wav Achird
+giọng phim/P-039-55e47e/tai_san/l02.wav Achird
+giọng phim/P-039-55e47e/tai_san/l03.wav Achird
+giọng phim/P-039-55e47e/tai_san/l04.wav Achird
+giọng phim/P-039-55e47e/tai_san/l05.wav Kore
+giọng phim/P-039-55e47e/tai_san/l06.wav Kore
+giọng phim/P-039-55e47e/tai_san/l07.wav Achird
+giọng phim/P-039-55e47e/tai_san/l08.wav Achird
+giọng phim/P-039-55e47e/tai_san/l09.wav Achird
+giọng phim/P-039-55e47e/tai_san/l10.wav Achird
+giọng phim/P-039-55e47e/tai_san/l11.wav Achird
+giọng phim/P-039-55e47e/tai_san/l12.wav Achird
+giọng phim/P-039-55e47e/tai_san/t01.wav Rasalgethi
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-039-55e47e/tai_san/qua_cai.png 17.2s {"input_tokens":468,"input_tokens_details":{"image_tokens":0,"text_tokens":468},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1917}
+tạo phim/P-039-55e47e/tai_san/qua_cai_lo.png 16.5s {"input_tokens":1382,"input_tokens_details":{"image_tokens":1024,"text_tokens":358},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2831}
+tạo phim/P-039-55e47e/tai_san/qua_chong.png 15.8s {"input_tokens":455,"input_tokens_details":{"image_tokens":0,"text_tokens":455},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1904}
+tạo phim/P-039-55e47e/tai_san/cho_rung.png 20.2s {"input_tokens":450,"input_tokens_details":{"image_tokens":0,"text_tokens":450},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1899}
+tạo phim/P-039-55e47e/tai_san/to_tren_cay_da.png 21.2s {"input_tokens":637,"input_tokens_details":{"image_tokens":0,"text_tokens":637},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1769}
+tạo phim/P-039-55e47e/tai_san/chang_da.png 21.9s {"input_tokens":615,"input_tokens_details":{"image_tokens":0,"text_tokens":615},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1747}
+tạo phim/P-039-55e47e/tai_san/bia_rung.png 18.3s {"input_tokens":611,"input_tokens_details":{"image_tokens":0,"text_tokens":611},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1743}
+tạo phim/P-039-55e47e/tai_san/c04.png 21.9s {"input_tokens":2824,"input_tokens_details":{"image_tokens":2048,"text_tokens":776},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3956}
+tạo phim/P-039-55e47e/tai_san/c05.png 21.5s {"input_tokens":1765,"input_tokens_details":{"image_tokens":1024,"text_tokens":741},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2897}
+tạo phim/P-039-55e47e/tai_san/c06.png 23.1s {"input_tokens":1753,"input_tokens_details":{"image_tokens":1024,"text_tokens":729},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2885}
+tạo phim/P-039-55e47e/tai_san/c07.png 23.8s {"input_tokens":700,"input_tokens_details":{"image_tokens":0,"text_tokens":700},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1832}
+tạo phim/P-039-55e47e/tai_san/c08.png 21.3s {"input_tokens":2774,"input_tokens_details":{"image_tokens":2048,"text_tokens":726},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3906}

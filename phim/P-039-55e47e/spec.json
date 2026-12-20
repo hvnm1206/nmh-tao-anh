@@ -1,0 +1,227 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "qua_cai",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A single female Indian house crow perched naturally on both feet, facing viewer-left with her left flank visible. One compact tapered wedge is the dominant body mass, exaggerated at the pointed beak and narrow tail. Use pale soft ash-gray plumage with a slightly lighter neck collar and mid-gray bill, translating the natural markings into a light-valued palette with clear contrast against dark backgrounds. Short simple gripping legs, a dot eye, and no accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "qua_cai_lo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "qua_cai",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: lo. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "qua_chong",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A single male Indian house crow perched naturally on both feet, facing viewer-right with his right flank visible. One long, broad pale ash-gray wedge dominates the silhouette, with a slightly lighter neck collar, a stout mid-gray pointed bill and a straight narrow tail. His wedge is broader and longer than the female's. Short simple gripping legs, a dot eye, and no accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cho_rung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: A single Indian golden jackal standing naturally on all fours, facing viewer-left with the left flank visible. One elongated pale sand-beige wedge forms the dominant body mass, tapering toward a sharp muzzle; two erect triangular ears and a low bushy tail distinguish the silhouette. Simple short stylized legs, a dot eye, and no clothes or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "to_tren_cay_da",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of a mature Indian banyan with a solid deep dark olive-green background. Leave a large clear space at center for a single crow, with the broad branch's standing surface at about y=50% of the source frame. Within the central 66% of frame width, place a small plain twig nest on the left foreground shoulder of that branch and the hollow above the branch on the trunk's recessed right side in the background. Use pale muted bark on the nest support and contrasting stone-gray bark around the hollow. Below y=50%, continue only the trunk and branch in subdued natural bark grain to the bottom edge. No characters or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "chang_da",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background at another angle of the same Indian banyan, with a solid deep dark muted indigo background. An open horizontal limb provides two clear standing places around center at y=50% of the source frame. Within the central 66% of frame width, show only the bend of the trunk and a sliver of pale bark marking the recessed hollow in the right background, clear of the standing places. Below y=50%, the trunk and soft aerial-root fibers continue naturally to the bottom edge without essential objects. No characters or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "bia_rung",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background at the edge of a dry Indian woodland, with a solid deep dark muted umber background. Keep the central standing area open, with firm earth at y=50% of the source frame. A faint pale patch of earth at that ground line distinguishes the standing area without acting as a prop; any defined ground detail stays within the central 66% of frame width. Below y=50%, uninterrupted earth recedes naturally to the bottom edge with fine dusty texture and no objects. No characters, architecture or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "qua_cai",
+    "qua_chong"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 image at a quiet bathing pool in ancient India, with a solid deep dark slate-teal background. Keep every figure and essential object fully within x=16–84% and y=4–49% of the source frame, measured from the left and top. On the near bank at center-left, qua_cai flies low toward frame left, her visible left flank turned toward the viewer, lifting a necklace clear of the bank in her beak. Qua_chong flies a little higher in the background on the right, his larger ash-gray wedge silhouette clear of hers. A palace attendant bathes discreetly in the background pool, wearing a simple period-appropriate draped bathing cloth. The necklace is vivid warm honey-gold, the brightest object by far; the birds, the cloth and the bank stay light enough to read but distinctly less bright. Soft side light, simplified geometric forms, no buildings or extra props. Below y=50%, unoccupied water and shoreline continue naturally to the bottom edge with muted ripples and fine silt texture. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "qua_cai"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 view of a short stretch of riverbank in ancient India, with a solid deep dark plum-brown background. Keep every figure and essential object fully within x=16–84% and y=4–49% of the source frame, measured from the left and top. Qua_cai flies toward frame left in the foreground, her left flank visible and the necklace held in her beak. A royal servant in a pale wrapped dhoti and a second servant in subdued stone-beige follow from the right background; the nearer servant has just snatched up a plain wooden stick and runs with it held low. Their eyes follow the bird. A narrow band of light separates the figures from the background. The necklace is vivid warm honey-gold and is the sole brightest object. Use spare geometric shapes and no architecture. Below y=50%, the empty bank continues to the bottom edge in textured damp sand with a faint waterline. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "qua_cai"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 image at the old Indian banyan, with a solid deep dark indigo-slate background. Keep the complete bird, necklace and hollow opening within x=16–84% and y=4–49% of the source frame, measured from the left and top. The hollow opens on the foreground face of the trunk at center-left, its rim picked out in pale stone-gray bark. Just to its right, qua_cai swoops toward frame left with her left flank visible, opening her beak as the necklace drops through the near-facing mouth of the hollow. The vivid warm honey-gold necklace is the sole brightest object; a subdued sidelight defines the bird against the indigo. No other figures or props. Below y=50%, the banyan trunk and aerial-root fibers continue to the bottom edge as natural, subdued bark texture with no essential detail. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 view of the same Indian banyan, with a solid deep dark slate-green background. Keep both servants, the hollow opening, the lowered stick and the necklace fully within x=16–84% and y=4–49% of the source frame, measured from the left and top. At center-left in the foreground, a royal servant in a pale wrapped dhoti braces on a broad fork and lifts the necklace out of the near-facing hollow. His companion, in subdued stone-beige, stands slightly farther back and to frame right in the same fork, holding the stick down at rest. Show only the quiet moment of retrieval, with no blow or injury on view. Soft side light brings out the men's hands and the pale bark; the vivid warm honey-gold necklace is the sole brightest object. Below y=50%, the banyan's empty trunk and trailing roots carry fine natural texture to the bottom edge. No text."
+  },
+  {
+   "ten": "c08",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "qua_cai",
+    "qua_chong"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 image in the fork of the old Indian banyan, with a solid deep dark rust-brown background. Keep both entire birds and the nest fully within x=16–84% and y=4–49% of the source frame, measured from the left and top. Qua_cai rests to frame right of the simple twig nest, facing left with her left flank visible. Qua_chong perches on the left, facing right with his right flank visible. Both birds have relaxed wings and quietly lowered shoulders. Soft late-afternoon light sets their pale ash silhouettes apart from the dark background without making any object gleam. Show only the birds, the nest and the supporting fork. Below y=50%, the empty trunk and strands of aerial root extend naturally to the bottom edge with muted bark grain. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Vợ chồng quạ làm tổ trên cây đa, nhưng rắn đen trong hốc cứ ăn quạ con.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Quạ cái xin dời tổ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Quạ chồng chẳng nỡ bỏ cây, mà sức không địch nổi rắn độc.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Nó tìm bạn chó rừng hỏi kế.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "cho_rung",
+   "text": "Cắp chuỗi vàng rồi thả vào hốc.",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 230
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "cho_rung",
+   "text": "Người đuổi theo lấy của sẽ giết rắn.",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 230
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Đôi quạ bay đi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Gặp cung nữ đang tắm, quạ cái cắp chuỗi vàng trên bờ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Người hầu vua vớ gậy đuổi theo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Quạ thả chuỗi vàng vào hốc.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Họ trèo lên, thấy rắn liền đập chết, rồi lấy lại chuỗi vàng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Từ đó vợ chồng quạ sống yên.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Việc tưởng quá sức có thể được giải khi thấy việc này dẫn đến việc kia. Đó là tư duy hệ thống: nhìn cách hành động của bên này tác động đến bên khác.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "bo",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult ox standing naturally on all four hooves in left-facing profile, with its left flank visible. A single elongated, low limestone-cream body block exaggerates the projecting hips and gives the ox a heavy silhouette. Short simple legs with cloven hooves, modest upward-curving horns, a broad bovine muzzle, one small dot eye, and a thin tufted tail. Natural bovine anatomy, no clothes or accessories. The light body reads clearly against a dark background., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "lua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult female donkey standing naturally on all four hooves in right-facing profile, with her right flank visible. A single compact upright block of pale ash-beige forms the torso and emphasizes the silhouette of two extremely long upright ears. Short simple legs with small hooves, a brief stiff mane, a blunt pale muzzle, one small dot eye, and a slim tufted tail. Natural donkey anatomy, no clothes or accessories. The light body reads clearly against a dark background., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bo_khoi_hanh",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 geometric background with a solid deep dark olive-green base color, set at a simple muddy rural river landing just past noon. No characters. Leave the center clear for the ox and donkey, with their standing surface at approximately y=50% of the full frame. At viewer-right in the background, the bank curves to a small muted pale-bamboo raft resting against it, carrying compact tied straw bundles in vivid warm straw-orange, the brightest object in the frame. Keep the raft and cargo within the central 66% of frame width and above y=50%, set naturally at the waterline, clear of the central standing space. The river beyond is subdued. Continue the muddy near bank naturally down to the bottom edge with fine silt grain and irregular damp textures, without objects below y=50%. No lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "lua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 geometric illustration of a quiet rural river landing, with a solid deep dark slate-teal background. The low muddy departure bank enters from viewer-right, and a small bamboo raft lies flush against it. The main donkey stands on the raft at center-left facing viewer-right, its right flank visible toward the foreground, mouth slightly open as it calls to the herd at the landing. A few matching donkeys step straight onto the raft on four hooves; one that is already aboard awkwardly holds a slender bamboo pole crosswise in its mouth. All donkeys match the reference in sex, body shape, and expression, with only slight natural variations in size. The pale straw-orange cargo bundles are the brightest warm shape; the muted beige raft and poles are clearly lighter than the background but less bright than the straw. Use short midday shadows. Keep all characters, the entire raft, the poles, and the loading point fully within x=16–84% and y=4–50% of the full frame. Side margins and top clearance contain only subdued scenery. Below y=50%, continue unbroken water and muddy shoreline textures down to the bottom edge, with no important subjects. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "bo",
+    "lua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 geometric illustration with a solid deep dark indigo-slate background. The bamboo raft has just cleared the same muddy departure bank on viewer-right. On the right half of the raft, the ox faces viewer-left, its left flank visible toward the foreground. It lifts a slender bamboo pole in its mouth and angles the raised tip toward a visible patch of shallow riverbed in the foreground, just left of its muzzle but still on the right half of the frame. The main donkey and a few matching herd donkeys crowd onto that same foreground edge to see, facing viewer-right toward the demonstration with their right flanks visible. All donkeys match the reference in sex, body shape, and expression, with only slight natural variations in size. The back half of the raft has no animals, only the cargo; its warm straw-orange bundles are brighter than everything else. Hard daylight isolates the pale animal shapes and muted bamboo from the dark river. Keep all animals, the pole, the marked-out patch of shallow riverbed, and the whole raft within x=16–84% and y=4–50% of the full frame. Below y=50%, continue the river naturally with fine current and silt textures down to the bottom edge, with no important objects. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "bo",
+    "lua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 geometric illustration with a solid deep dark plum-brown background. On a rural river just off the muddy bank at viewer-right, the narrow bamboo raft tips down toward its crowded foreground edge on viewer-right; the rear edge lifts visibly. Gravity carries several tied straw bundles down the sloping bamboo past the donkeys' hooves. Show the foremost bundle half in the water and the next sliding off the lip, with small muted cream ripples at the point of contact. The warm straw-orange bundles are the brightest objects. The ox faces viewer-left with its left flank visible toward the foreground. The main donkey and the few herd donkeys face viewer-right with their right flanks visible, all matching the reference in sex, body shape, and expression and differing only slightly in size. Use crisp daylight on the pale animal shapes against the dark water. Keep the animals, entire raft, straw bundles, and splash fully within x=16–84% and y=4–50% of the full frame. Below y=50%, carry the river surface down naturally with subtle current texture and no important objects. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "bo",
+    "lua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 geometric illustration with a solid deep dark olive-brown background. The bamboo raft is back against the original muddy landing on viewer-right. The ox stands aboard at center-left facing viewer-left, its left flank visible toward the foreground, bracing a bamboo pole into the near shallows to keep the raft beside the bank. The donkeys disembark toward viewer-right on four hooves, their visible right flanks turned toward the foreground. The lead donkey is already on the mud while the next steps across the small gap. All donkeys match the reference in sex, body shape, and expression, with only slight natural variations in size. A few fallen bundles still float nearby; their warm straw-orange color is the brightest accent, above the muted limestone, ash-beige, and bamboo shapes. Show slanting afternoon light. Keep the whole raft, animals, pole, disembarking point, and floating bundles within x=16–84% and y=4–50% of the full frame. Continue lightly rippled water and silt textures through the lower half to the bottom edge, without important objects there. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "bo",
+    "lua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 geometric illustration with a solid deep dark rust-brown background. In late-afternoon light, the same small bamboo raft rests flush against the unmistakably same muddy departure landing on viewer-right, with the far bank still separated from it by open water. All straw bundles are back aboard in one compact stack, with a few muted droplets falling between bamboo slats and no bundles left afloat. Make the wet straw a vivid warm straw-orange, brighter than the ox, donkey, or raft. The ox stands at center-left aboard the raft, facing viewer-left with its left flank visible toward the foreground. The main donkey stands on the landing facing viewer-right with its right flank visible toward the foreground. Low light picks out their pale geometric animal forms and casts long soft shadows. Keep the entire raft, both animals, the cargo, and the point where the raft meets its original bank within x=16–84% and y=4–50% of the full frame. Below y=50%, extend textured water and muddy bank naturally to the bottom edge, without any important object. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Đã quá trưa mà Bò với Lừa còn một chuyến rơm chưa đưa sang sông.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Lừa gọi cả đàn lên bè chống sào cho chóng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Đám Lừa mới cầm sào lần đầu.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Bò đang đẩy bè ra phải nhấc sào lên, chỉ cho chúng chỗ tì sào xuống đáy.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Cả đàn dồn sang một mé để nhìn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Bè nghiêng, mấy bó rơm tuột xuống nước.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Bò phải ghé lại bờ cho chúng xuống.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Vớt đủ rơm lên thì đã xế chiều, bè vẫn ở bờ cũ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Đông người chưa chắc làm việc nhanh hơn. Theo định luật Brooks, việc đang trễ có thể trễ thêm nếu chỗ làm đã chật mà người mới chưa thạo việc.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

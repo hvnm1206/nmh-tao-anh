@@ -1,0 +1,27 @@
+giọng ke: Achird gốc 151 Hz → 151 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 142 Hz → 142 Hz (mục tiêu -), cao độ ×1.00
+KIỂM PHÂN BIỆT GIỌNG: đạt
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 36.7s, 6 cảnh, 8 câu
+GiveMotion index.html lần 1: mã 0 sau 113 s
+GiveMotion index_doc.html lần 1: mã 0 sau 62 s
+ffmpeg xong sau 16 s
+nhạc nền: a_place_we_knew
+ffmpeg xong sau 1 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+bản đồ nhỏ Ngôi nhà (bản dọc): hiện 16% thời gian trước lời bình; giây 0,6 có bản đồ (ảnh bìa lấy từ bản dọc)
+bản đồ nhỏ Ngôi nhà (bản ngang): hiện 16% thời gian trước lời bình; giây 0,6 có bản đồ
+xong /tmp/goc.mp4
+vùng an toàn: 22 khung chữ đều trong x 65–1015, y 269–1248
+doc_916: ghép bản dọc…
+khung hình: 1080x1920, điểm ảnh 1:1
+xong bản dọc /tmp/P-040-6a0dd9-doc.mp4 11 khung chữ

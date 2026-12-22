@@ -1,0 +1,32 @@
+giọng ke: Achird gốc 162 Hz → 162 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 140 Hz → 140 Hz (mục tiêu -), cao độ ×1.00
+giọng nguoi: Zubenelgenubi gốc 170 Hz → 159 Hz (mục tiêu 127), cao độ ×0.94
+giọng su_tu: Sadachbia gốc 167 Hz → 227 Hz (mục tiêu 227), cao độ ×1.36
+KIỂM PHÂN BIỆT GIỌNG: CẢNH BÁO các vai gần nhau [('nguoi', 'ke', 1.02)]
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 36.6s, 5 cảnh, 11 câu
+GiveMotion index.html lần 1: mã 0 sau 53 s
+GiveMotion index_doc.html lần 1: mã 0 sau 47 s
+ffmpeg xong sau 11 s
+nhạc nền: awakening_nature
+ffmpeg xong sau 1 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+bản đồ nhỏ Ngôi nhà (bản dọc): hiện 17% thời gian trước lời bình; giây 0,6 có bản đồ (ảnh bìa lấy từ bản dọc)
+bản đồ nhỏ Ngôi nhà (bản ngang): hiện 22% thời gian trước lời bình; giây 0,6 không có bản đồ
+xong /tmp/goc.mp4
+vùng an toàn: 24 khung chữ đều trong x 65–1015, y 269–1248
+doc_916: ghép bản dọc…
+khung hình: 1080x1920, điểm ảnh 1:1
+xong bản dọc /tmp/P-041-660ad6-doc.mp4 14 khung chữ

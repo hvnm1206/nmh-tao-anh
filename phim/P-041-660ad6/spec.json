@@ -1,0 +1,194 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "nguoi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult male traveler from ancient rural Greece, standing upright in right-facing profile, with his right side visible. His dominant geometric mass is a tall, slightly tapered pale sand block formed by his plain belted linen tunic. Use light ochre skin, compact simplified limbs, thin leather sandals, a small dark hair shape and one dot eye. Keep his silhouette very light against dark scenery. No bag or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nguoi_dac_y",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "nguoi",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: dac_y. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "su_tu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male lion standing naturally on all four paws in left-facing profile, with his left flank visible. Its dominant geometric mass is a broad rounded pale ochre mane and shoulder block, accentuating the lion's heavy forequarters. A light cream body tapers naturally toward the hips; use four compact simple legs, a feline muzzle, small rounded ears, one dot eye and a long tail ending in a muted ochre tuft. Keep the body clearly lighter than the dark scenery. No clothing or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "su_tu_diem_tinh",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "su_tu",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: diem_tinh. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "duong_dat",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 geometric background of an empty dirt track in the dry limestone foothills of ancient Greece, against a solid deep dark olive-green background. Keep the middle clear for the traveler and lion, with the foreground standing line at approximately 50% of image height and all defining trail contours inside the central 66% of image width. Soft daylight grazes the track. Below the standing line, the same packed soil continues naturally to the bottom edge with fine grain and faint wear, not a flat fill. No characters, statue, lettering or decorative props. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "nga_tu_nau_gi",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 geometric background of an unpaved crossroads in the dry limestone foothills of ancient Greece, against a solid deep dark rust-brown background. In the background at upper center, a single warm honey-gold stone statue depicts a human gripping a lion by the neck. Its low integral plinth rests directly on the farther track surface. Keep the entire statue and plinth inside the central 66% of frame width and above the 50% height line, with their silhouette visible above and between the empty foreground standing places. The statue is the brightest feature; nothing else catches an equally bright highlight. Leave the middle foreground clear for actors at approximately 50% of frame height. Textured packed earth extends naturally below that line to the bottom edge, with no objects there. No live figures, inscriptions or decoration. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "nga_tu_xanh_da",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 geometric background of the same ancient Greek dirt crossroads, against a solid deep dark slate-teal background. Preserve the upper-center position and scale of the single luminous warm honey-gold stone statue: a human gripping a lion by the neck, with its low integral plinth grounded on the farther track. Keep the whole sculpture inside the central 66% of frame width and strictly above the midpoint. Soft side light picks out the carving, the brightest feature, above and between the two empty foreground standing places. Set the foreground standing line at approximately 50% of frame height. Below it, the same subtly grained packed earth continues naturally to the bottom edge, with no objects. No live figures, inscriptions or decoration. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "nga_tu_tim_da",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 geometric background of the same ancient Greek dirt crossroads, against a solid deep dark plum-slate background. Keep the original single warm honey-gold stone statue in the same upper-center background position and scale: the human grips the lion by the neck, and the low integral plinth rests on the farther track. No additional or imagined statues. The entire carving and plinth sit inside the central 66% of frame width and above 50% of frame height, visible above and between the empty actor places. The honey-gold carving remains the brightest feature. Leave the middle foreground empty at the 50% standing line. Below it, let the worn, finely textured earth continue naturally to the bottom edge without objects. No live figures, inscriptions or decoration. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "nguoi",
+    "su_tu"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous full-frame vertical 2:3 scene at an unpaved crossroads in the dry limestone foothills of ancient Greece, in muted geometric shapes against a solid deep dark indigo-slate background. In the foreground, the pale sand-clad traveler stands at frame left facing frame right in visible right-side profile, and the cream male lion stands at frame right facing frame left in visible left-side profile. They still face each other as they reach the crossing. Behind them, centered higher in the frame and clear of both silhouettes, a single statue on a low integral plinth shows a human gripping a lion by the neck. Carve both figures from the same luminous warm honey-gold stone; this is the brightest subject and the only object picked out by directional daylight. The live figures read clearly against the dark backdrop but remain less bright than the statue. Keep both live figures, the complete statue and its plinth entirely between 16% and 84% of the image width and between 4% and 50% of its height, measured from the left and top edges. Leave the outer side strips and top strip free of subjects. Below the 50% line, the crossroads continues naturally to the bottom edge as textured packed earth with faint limestone grit, without figures or key objects. No lettering, inscriptions, borders or decoration. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Người và sư tử cùng đi đường, ai cũng khoe mình khỏe hơn, gan hơn.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Đến ngã tư, hai bên vẫn cãi hăng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Ở đấy có pho tượng người bóp cổ sư tử.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Người đắc ý nói:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "nguoi",
+   "text": "Đấy, anh xem!",
+   "google": {
+    "giong": "Zubenelgenubi",
+    "cao_do": 0.91,
+    "toc_do": 1.1,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "nguoi",
+   "text": "Thế chẳng đủ biết loài người khỏe hơn các anh ư?",
+   "google": {
+    "giong": "Zubenelgenubi",
+    "cao_do": 0.91,
+    "toc_do": 1.1,
+    "hz": 127
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Sư tử đáp:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "su_tu",
+   "text": "Khoan nào, anh bạn!",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.27,
+    "toc_do": 0.78,
+    "hz": 227
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "su_tu",
+   "text": "Đấy chỉ là cách các anh nhìn thôi.",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.27,
+    "toc_do": 0.78,
+    "hz": 227
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "su_tu",
+   "text": "Nếu sư tử chúng tôi biết tạc tượng thì khác.",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.27,
+    "toc_do": 0.78,
+    "hz": 227
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "su_tu",
+   "text": "Trong phần lớn các pho tượng, anh sẽ thấy người nằm dưới!",
+   "google": {
+    "giong": "Sadachbia",
+    "cao_do": 1.27,
+    "toc_do": 0.78,
+    "hz": 227
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Bằng chứng từ một phía chỉ cho thấy cách phía ấy nhìn sự việc. Ta mắc thiên kiến xác nhận khi tin bằng chứng ấy chỉ vì nó hợp ý mình.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

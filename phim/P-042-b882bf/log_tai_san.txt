@@ -1,0 +1,26 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+giọng phim/P-042-b882bf/tai_san/l01.wav Achird
+giọng phim/P-042-b882bf/tai_san/l02.wav Zubenelgenubi
+giọng phim/P-042-b882bf/tai_san/l03.wav Achird
+giọng phim/P-042-b882bf/tai_san/l04.wav Zubenelgenubi
+giọng phim/P-042-b882bf/tai_san/l05.wav Achird
+giọng phim/P-042-b882bf/tai_san/l06.wav Achird
+giọng phim/P-042-b882bf/tai_san/l07.wav Zubenelgenubi
+giọng phim/P-042-b882bf/tai_san/l08.wav Achird
+giọng phim/P-042-b882bf/tai_san/l09.wav Achird
+giọng phim/P-042-b882bf/tai_san/l10.wav Achird
+giọng phim/P-042-b882bf/tai_san/t01.wav Rasalgethi
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-042-b882bf/tai_san/cho_rung.png 16.3s {"input_tokens":474,"input_tokens_details":{"image_tokens":0,"text_tokens":474},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1923}
+tạo phim/P-042-b882bf/tai_san/cho_rung_hoang_hot.png 19.2s {"input_tokens":1384,"input_tokens_details":{"image_tokens":1024,"text_tokens":360},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2833}
+tạo phim/P-042-b882bf/tai_san/cho_rung_hao_huc.png 20.5s {"input_tokens":1384,"input_tokens_details":{"image_tokens":1024,"text_tokens":360},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2833}
+tạo phim/P-042-b882bf/tai_san/cho_rung_bo_thap_cuoi_nguong.png 19.3s {"input_tokens":1390,"input_tokens_details":{"image_tokens":1024,"text_tokens":366},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2839}
+tạo phim/P-042-b882bf/tai_san/loi_vao_bai_tran.png 23.0s {"input_tokens":628,"input_tokens_details":{"image_tokens":0,"text_tokens":628},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1760}
+tạo phim/P-042-b882bf/tai_san/thay_trong.png 22.6s {"input_tokens":651,"input_tokens_details":{"image_tokens":0,"text_tokens":651},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1783}
+tạo phim/P-042-b882bf/tai_san/sat_mat_trong.png 19.3s {"input_tokens":630,"input_tokens_details":{"image_tokens":0,"text_tokens":630},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1762}
+tạo phim/P-042-b882bf/tai_san/trong_rach.png 23.2s {"input_tokens":642,"input_tokens_details":{"image_tokens":0,"text_tokens":642},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1774}
+tạo phim/P-042-b882bf/tai_san/c03.png 29.8s {"input_tokens":1781,"input_tokens_details":{"image_tokens":1024,"text_tokens":757},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2913}
+tạo phim/P-042-b882bf/tai_san/c04.png 24.3s {"input_tokens":1761,"input_tokens_details":{"image_tokens":1024,"text_tokens":737},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2893}
+tạo phim/P-042-b882bf/tai_san/c06.png 26.4s {"input_tokens":1770,"input_tokens_details":{"image_tokens":1024,"text_tokens":746},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":2902}

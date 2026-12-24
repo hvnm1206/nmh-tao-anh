@@ -1,0 +1,199 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "cho_rung",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: Exactly one natural golden jackal standing on all fours, facing frame left with its left flank and near eye visible. Use a single dominant elongated, tapering wedge for the pale sandy-cream body, exaggerating the jackal's lean silhouette. Give it a narrow pointed muzzle, large upright triangular ears, a low bushy tail, short simplified legs with natural canine joints, and tiny dot eyes. Use simple geometric shapes and strong light-dark contrast. No clothes or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cho_rung_hoang_hot",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cho_rung",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: hoang_hot. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "cho_rung_hao_huc",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cho_rung",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: hao_huc. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "cho_rung_bo_thap_cuoi_nguong",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cho_rung",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: bo_thap_cuoi_nguong. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "loi_vao_bai_tran",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 character background at the entrance to a deserted old battlefield clearing in a dry deciduous woodland in India. Solid deep dark olive-green background. A few muted pale woodland trunks in the background and a strip of dry grass define the opening, all confined to the central 66% of the frame width. Leave a broad, empty central standing area for a large on-screen jackal, with paw contact at about y=50% from the top. Below that line, extend the clearing naturally to the bottom with fine packed-earth and leaf-litter texture, no discrete objects. No characters, drum, or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "thay_trong",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 character background in a deserted clearing in dry deciduous Indian woodland. Solid deep dark indigo-slate background. Within the central 66% of the frame width, place a huge cylindrical wooden war drum resting on its side to the viewer's left, set slightly back from the empty standing area. Its nearer intact hide head is angled toward the foreground and a little toward frame right. The hide is bright honey amber, the strongest highlight. Leave the center and center-right open for the jackal, with paw contact at about y=50% from the top. Keep all props above that line, and extend the dry clearing to the bottom with natural scuffed-soil and leaf-litter textures. No characters or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "sat_mat_trong",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 character background in the same dry Indian woodland clearing. Solid deep dark umber background. Place the same fallen cylindrical wooden war drum to the viewer's left, fully within the central 66% of the frame width. Its intact nearer hide head angles toward the foreground and slightly toward frame right, close to the empty standing space at center-right. Make the warm honey-amber hide the brightest accent. Leave the standing area clear, with paw contact at about y=50% from the top. Below that point, dry soil and fine leaf-litter texture extend naturally to the bottom without props. No characters or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "trong_rach",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 character background in the same dry Indian woodland clearing. Solid deep dark rust-brown background. Within the central 66% of the frame width, place the same fallen cylindrical wooden war drum to the viewer's left. Its chewed opening faces the foreground and slightly toward frame right, just beside an empty standing area at center-right. Soft daylight reveals only bare wood and hide inside; the warm honey-amber torn rim is the brightest accent. Set paw contact at about y=50% from the top and keep the drum above that line. Below, the clearing floor runs naturally to the bottom with scuffed soil and dry leaf textures, without props. No characters or text. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "cho_rung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 illustration in a dry deciduous woodland clearing in India, with a solid deep dark olive-green background. Keep the entire jackal, drum, and striking grass blade between x=16% and x=84% and y=4% and y=50%, measured from the frame edges. On the viewer's left, a huge fallen cylindrical wooden war drum rests on its side, with taut hide heads at both ends and the nearer head angled toward the viewer. Its sunlit honey-amber hide is the brightest accent. A single stiff pale-straw grass blade bends from the foreground and visibly touches the hide, with its tip flexed at the point of impact. On the viewer's right, the pale sandy-cream jackal stands back, facing frame left with its left flank and dot eye visible, watching that exact point. A little side light separates the grass from the hide. Below y=50%, dry soil and faint leaf-litter texture continue naturally to the bottom, without subjects or significant objects. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "cho_rung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 illustration of the same dry Indian woodland clearing, with a solid deep dark slate-teal background and muted side light. Keep the complete jackal and drum between x=16% and x=84% and y=4% and y=50%, measured from the frame edges. Show the huge cylindrical war drum lying diagonally on its side from the viewer's upper left to lower right: its far hide head is partly hidden beyond the barrel in the background, while the nearer head faces into the foreground. The nearer honey-amber hide is the brightest accent. On the viewer's right, the pale sandy-cream jackal faces frame left, its left flank visible, leaning cautiously on three paws as its lifted forepaw taps the nearer head. Depict one instant only. Below y=50%, the clearing floor continues to the bottom with natural packed-earth and dry leaf textures, without subjects or significant objects. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "cho_rung"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 illustration in the same dry deciduous woodland clearing in India, on a solid deep dark plum-slate background. Keep the entire drum and jackal between x=16% and x=84% and y=4% and y=50%, measured from the frame edges. The fallen cylindrical war drum sits on the viewer's left, with its ragged, chewed hide opening facing the foreground and slightly toward frame right. The pale sandy-cream jackal crouches just inside the opening, facing frame left with its left side visible through the tear. The opening is wide enough to show the bare inner wooden staves around the jackal and the inner surface of the far hide head: there is nothing else inside. A shaft of daylight grazes the interior, leaving the torn honey-amber rim the brightest accent. Below y=50%, the dry woodland floor continues naturally to the bottom with fine soil and leaf textures, without subjects or significant objects. No text. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Chó rừng đói đi kiếm ăn, tới bãi chiến trận trong rừng thì nghe tiếng ầm ầm.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "cho_rung",
+   "text": "Chết mất! Con gì kêu thế?",
+   "google": {
+    "giong": "Zubenelgenubi",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Nó ngó quanh, thấy một cái trống trận to như núi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "cho_rung",
+   "text": "Trống tự kêu hay có gì đập vào?",
+   "google": {
+    "giong": "Zubenelgenubi",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Nó nhìn kỹ: trống chỉ kêu lúc gió lay ngọn cỏ đập vào mặt trống.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Nó mon men lại, gõ thử cả hai mặt.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "cho_rung",
+   "text": "A, trong này hẳn đầy thịt với mỡ!",
+   "google": {
+    "giong": "Zubenelgenubi",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Nó gặm thủng mặt trống rồi chui vào.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Chỉ có gỗ với da.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Nó bò lùi ra, tự cười mình.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Chưa tận mắt thấy, ta dễ lo quá mức hoặc kỳ vọng quá cao. Trong Kaizen, kỹ năng cảm nhận hiện trường là đến tận nơi, hỏi và quan sát để kiểm chứng.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

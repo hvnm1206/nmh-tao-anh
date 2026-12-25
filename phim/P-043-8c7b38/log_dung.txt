@@ -1,0 +1,29 @@
+giọng ke: Achird gốc 151 Hz → 151 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 147 Hz → 147 Hz (mục tiêu -), cao độ ×1.00
+giọng nguoi_nha_que: Kore gốc 244 Hz → 230 Hz (mục tiêu 230), cao độ ×0.94
+giọng cho_san: Schedar gốc 149 Hz → 186 Hz (mục tiêu 138), cao độ ×1.25
+KIỂM PHÂN BIỆT GIỌNG: đạt
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 31.3s, 4 cảnh, 8 câu
+GiveMotion index.html lần 1: mã 0 sau 43 s
+GiveMotion index_doc.html lần 1: mã 0 sau 38 s
+ffmpeg xong sau 8 s
+nhạc nền: love_language
+ffmpeg xong sau 1 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+bản đồ nhỏ Ngôi nhà (bản dọc): hiện 14% thời gian trước lời bình; giây 0,6 có bản đồ (ảnh bìa lấy từ bản dọc)
+bản đồ nhỏ Ngôi nhà (bản ngang): hiện 74% thời gian trước lời bình; giây 0,6 có bản đồ
+xong /tmp/goc.mp4
+vùng an toàn: 20 khung chữ đều trong x 65–1015, y 269–1248
+doc_916: ghép bản dọc…
+khung hình: 1080x1920, điểm ảnh 1:1
+xong bản dọc /tmp/P-043-8c7b38-doc.mp4 11 khung chữ

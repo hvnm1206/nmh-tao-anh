@@ -1,0 +1,706 @@
+{
+ "ten": "Thỏ và chó săn",
+ "kho_doc": true,
+ "toc_do": 1,
+ "moc": "Chó săn có đuổi kịp con thỏ không?",
+ "nv": {
+  "cho_san": {
+   "thuong": [
+    "cho_san",
+    null,
+    null
+   ]
+  },
+  "tho": {
+   "thuong": [
+    "tho",
+    null,
+    null
+   ]
+  },
+  "nguoi_nha_que": {
+   "thuong": [
+    "nguoi_nha_que",
+    null,
+    null
+   ],
+   "gieu": [
+    "nguoi_nha_que_gieu",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Chó săn xua thỏ bật khỏi chỗ nằm rồi đuổi theo."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Đuổi được một quãng, chó thấy thỏ mỗi lúc một xa."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Nó thôi không đuổi nữa."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Lúc quay về, chó gặp một người nhà quê đã trông thấy cuộc đuổi bắt."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Người ấy buông lời giễu:"
+  },
+  "l06": {
+   "ai": "nguoi_nha_que",
+   "chu": "Con thỏ bé tí mà mày cũng chịu thua!"
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Chó săn đáp:"
+  },
+  "l08": {
+   "ai": "cho_san",
+   "chu": "Ờ, nhưng đừng quên: ta chạy kiếm bữa ăn, còn nó chạy để giữ mạng."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "cho_tho_nam",
+   "loi": [
+    "l01"
+   ],
+   "nv": [
+    {
+     "id": "cho_san",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "cui",
+       "tre": 0.2
+      },
+      {
+       "luc": "l01",
+       "kieu": "buoc_toi",
+       "tre": 2.1
+      }
+     ]
+    },
+    {
+     "id": "tho",
+     "x": 1280,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "giat_minh",
+       "tre": 1
+      },
+      {
+       "luc": "l01",
+       "kieu": "ra_phai",
+       "tre": 1.6
+      }
+     ]
+    }
+   ],
+   "hieu_ung": [
+    "bui"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "loi": [
+    "l02",
+    "l03"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "cho_san",
+    "tho"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_ve",
+   "loi": [
+    "l04",
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "cho_san",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "vao_trai",
+       "tre": 0.3
+      }
+     ]
+    },
+    {
+     "id": "nguoi_nha_que",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "cui",
+       "tre": 0.5
+      }
+     ],
+     "bieu": "gieu"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "loi_ve_can",
+   "loi": [
+    "l07",
+    "l08"
+   ],
+   "nv": [
+    {
+     "id": "cho_san",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "gat_dau",
+       "tre": 0.15
+      }
+     ]
+    },
+    {
+     "id": "nguoi_nha_que",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Cùng một việc, lý do làm khác nhau thì sức bỏ ra cũng khác nhau.",
+  "doan": "Động cơ làm việc là lý do khiến ta dốc sức nhiều hay ít.",
+  "lien_he": "Liên hệ quản trị: động cơ làm việc — VTCC BC1 – Công việc và bản thân",
+  "hoi": "",
+  "khai_niem": "động cơ làm việc",
+  "ban_do": {
+   "vi": "B",
+   "nhan": "Móng B · Con người và động lực",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "kho": {
+    "M": [
+     {
+      "id": "khach_hang",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tang_truong_ben_vung",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "gia_tri_vong_doi",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "vai_tro_xa_hoi",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V1": [
+     {
+      "id": "dinh_huong",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "nang_luc_cot_loi",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tam_nhin",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "dai_duong_xanh",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "hieu_qua_truoc_hieu_suat",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "swot",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V2": [
+     {
+      "id": "okr",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "smart",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "5w2h",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "breakdown",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "chinh_sach",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "eisenhower",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "qcdmse",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V3": [
+     {
+      "id": "pdca",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tam_hien",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "5s",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "chi_dan_cong_viec",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "horenso",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kyt",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "loi_nguyen_tri_thuc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_ly_bang_mat",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_ly_tieu_chuan",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "ranh_gioi_nang_luc_cong_nghe_go_ghe",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V4": [
+     {
+      "id": "quan_tri_rui_ro",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "chi_phi_chat_luong",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "dst_pdca",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "goodhart",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kiem_soat_doc_lap",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "lay_mau",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V5": [
+     {
+      "id": "5why",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "pareto",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phat_hien_van_de",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "7qc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "benchmarking",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "bon_buoc_cai_tien",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "brainstorm",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "diem_nghen",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kaizen",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "muda",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "mura",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "muri",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "qc_story",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "A": [
+     {
+      "id": "brooks",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "nguoi_ngoai_cuoc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phong_cach_lanh_dao",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phu_thuoc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "xung_dot",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "y_lai_nhom",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "katz",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "lang_nghe",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_he_cv_tc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "raci",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "teamwork",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "uy_quyen",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "B": [
+     {
+      "id": "diem_manh",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "dong_co",
+      "co": true,
+      "hien": true
+     },
+     {
+      "id": "herzberg",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "maslow",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "thuyet_xy",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "nguyen_ly_peter",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "pygmalion",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "reaching_out",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thu_hut_nhan_tai",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "vong_anh_huong",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "y_thuc_hoan_thanh",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "C": [
+     {
+      "id": "an_toan_tam_ly",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "lanh_dao_quan_ly",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "luat_cai_bua",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "noi_quy_y_thuc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "toi_uu_cuc_bo",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tu_duy_he_thong",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tu_duy_nhom",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "xac_nhan",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "chi_phi_chim",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "cua_so_vo",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "hang_rao_chesterton",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "khong_the_bac_bo",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thien_kien_hien_trang",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thien_kien_song_sot",
+      "co": false,
+      "hien": false
+     }
+    ]
+   }
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

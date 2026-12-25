@@ -1,0 +1,153 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "cho_san",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural Mediterranean hunting dog standing on all four paws and facing frame-right, with its right flank and right dot eye visible. A single elongated pale sandy-beige wedge forms the dominant body mass, exaggerating the deep chest and tucked waist. Use simple compact legs, a long tapered muzzle, folded ears and a thin tail. No collar, clothes or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "tho",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One natural European hare in an alert four-footed crouch facing frame-right, with its right flank and right dot eye visible. A single pale cream oval bulges at the rear to exaggerate the hare's powerful haunches. Use very short simple forelegs, neatly folded long hind feet, a tiny tail and tall narrow ears with small muted gray tips. No clothes or props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nguoi_nha_que",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult woman from the rural ancient Greek Mediterranean, standing naturally and facing frame-left, with her left profile and left dot eye visible. One broad pale flax-beige trapezoid formed by a plain belted linen chiton dominates her silhouette. Give her short simple visible lower legs, plain leather sandals and hair gathered into a compact knot. Her hands rest at her sides and hold nothing., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "nguoi_nha_que_gieu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "nguoi_nha_que",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: gieu. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "cho_tho_nam",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 rural Mediterranean hillside with a solid deep dark olive-green background. Leave the central standing area empty and set the ground contact line at about y=50%. Just to viewer-right of center, a shallow hare resting hollow pressed into low, pale dry grass borders a bright warm ochre dirt trail leading toward frame-right. The trail is the brightest feature. Keep the hollow, trail highlight and all distinct ground features within x=17–83% and above y=50%, with the top 4% clear. Below halfway, carry the same ground naturally to the bottom edge with fine soil and stubble texture, no objects or strong highlights. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "loi_ve",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 view of the same rural Mediterranean hillside on the return stretch, with a solid deep dark slate-teal background. A bright warm ochre dirt trail enters the near ground from viewer-left and curves behind the clear central standing area into the far ground at viewer-right. Its lit surface is the brightest feature. Set ground contact at about y=50%; keep the visible trail bend and distinct ground features within x=17–83% and above y=50%, with the top 4% clear. Below halfway, continue the slope naturally to the bottom edge in textured, subdued earth without objects. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "loi_ve_can",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 closer view of the same return bend on the rural Mediterranean hillside, with a solid deep dark rust-brown background. Preserve the trail direction: near ground at viewer-left, far ground at viewer-right. Keep the center open for two figures with ground contact at about y=50%. The sunlit warm ochre surface of the dirt trail is the brightest feature, visible just behind the standing space. Keep all distinct features within x=17–83% and above y=50%, with the top 4% clear. Below halfway, extend the same earth naturally to the bottom with soft grit and faint worn grooves, without distinct objects or highlights. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "cho_san",
+    "tho"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 view of a dry rural Mediterranean hillside with a solid deep dark indigo-slate background. In the near ground at viewer-left, the pale sandy hunting dog, cho_san, has planted all four paws and stopped, facing frame-right with its right flank and right dot eye visible. Farther uphill at viewer-right, the smaller cream European hare, tho, is caught in one natural running stride heading frame-right, with its right flank and right dot eye visible. The same bright warm ochre dirt trail links them diagonally and is the brightest element in the scene. Soft side light separates both simple geometric silhouettes from the dark hillside. Keep both animals fully inside x=16–84% and y=4–50% of the full image, with the dog's paws just above the halfway line; the outer 16% on each side and the top 4% contain no subjects or important details. Below y=50%, let the near hillside continue naturally to the bottom edge with subtle grit and sparse root texture, without subjects or focal objects. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Chó săn xua thỏ bật khỏi chỗ nằm rồi đuổi theo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Đuổi được một quãng, chó thấy thỏ mỗi lúc một xa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Nó thôi không đuổi nữa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Lúc quay về, chó gặp một người nhà quê đã trông thấy cuộc đuổi bắt.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Người ấy buông lời giễu:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "nguoi_nha_que",
+   "text": "Con thỏ bé tí mà mày cũng chịu thua!",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 0.99,
+    "toc_do": 1.01,
+    "hz": 230
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Chó săn đáp:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "cho_san",
+   "text": "Ờ, nhưng đừng quên: ta chạy kiếm bữa ăn, còn nó chạy để giữ mạng.",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Cùng một việc, lý do làm khác nhau thì sức bỏ ra cũng khác nhau. Động cơ làm việc là lý do khiến ta dốc sức nhiều hay ít.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

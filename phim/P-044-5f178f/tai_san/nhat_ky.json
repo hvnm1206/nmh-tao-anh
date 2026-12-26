@@ -1,0 +1,251 @@
+[
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l01",
+  "ky_tu": 59,
+  "giay": 0.659
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l02",
+  "ky_tu": 91,
+  "giay": 1.236
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l03",
+  "ky_tu": 7,
+  "giay": 0.38
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l04",
+  "ky_tu": 43,
+  "giay": 0.506
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l05",
+  "ky_tu": 9,
+  "giay": 0.351
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l06",
+  "ky_tu": 52,
+  "giay": 0.649
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l07",
+  "ky_tu": 25,
+  "giay": 0.479
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l08",
+  "ky_tu": 25,
+  "giay": 0.454
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l09",
+  "ky_tu": 17,
+  "giay": 0.311
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l10",
+  "ky_tu": 50,
+  "giay": 0.612
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l11",
+  "ky_tu": 63,
+  "giay": 0.699
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l12",
+  "ky_tu": 14,
+  "giay": 0.363
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l13",
+  "ky_tu": 5,
+  "giay": 0.291
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l14",
+  "ky_tu": 22,
+  "giay": 0.399
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "t01",
+  "ky_tu": 153,
+  "giay": 1.405
+ },
+ {
+  "loai": "anh",
+  "ten": "to_dai",
+  "giay": 17.762,
+  "usage": {
+   "input_tokens": 442,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 442
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1891
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "hue_vuong",
+  "giay": 16.146,
+  "usage": {
+   "input_tokens": 441,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 441
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1890
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "co",
+  "giay": 17.148,
+  "usage": {
+   "input_tokens": 458,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 458
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1907
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "trai",
+  "giay": 12.162,
+  "usage": {
+   "input_tokens": 462,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 462
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1911
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "dien_trieu_cham",
+  "giay": 20.07,
+  "usage": {
+   "input_tokens": 612,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 612
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1744
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "bo_song_dich",
+  "giay": 18.488,
+  "usage": {
+   "input_tokens": 657,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 657
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1789
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "dien_trieu_nau_gi",
+  "giay": 21.372,
+  "usage": {
+   "input_tokens": 606,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 606
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1738
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c03",
+  "giay": 24.706,
+  "usage": {
+   "input_tokens": 2892,
+   "input_tokens_details": {
+    "image_tokens": 2048,
+    "text_tokens": 844
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 4024
+  }
+ }
+]

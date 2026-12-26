@@ -1,0 +1,30 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+giọng phim/P-043-0b9715/tai_san/l01.wav Achird
+giọng phim/P-043-0b9715/tai_san/l02.wav Achird
+giọng phim/P-043-0b9715/tai_san/l03.wav Achird
+giọng phim/P-043-0b9715/tai_san/l04.wav Schedar
+giọng phim/P-043-0b9715/tai_san/l05.wav Achird
+giọng phim/P-043-0b9715/tai_san/l06.wav Achird
+giọng phim/P-043-0b9715/tai_san/l07.wav Achird
+giọng phim/P-043-0b9715/tai_san/l08.wav Achird
+giọng phim/P-043-0b9715/tai_san/l09.wav Achird
+giọng phim/P-043-0b9715/tai_san/l10.wav Kore
+giọng phim/P-043-0b9715/tai_san/l11.wav Kore
+giọng phim/P-043-0b9715/tai_san/l12.wav Achird
+giọng phim/P-043-0b9715/tai_san/l13.wav Achird
+giọng phim/P-043-0b9715/tai_san/t01.wav Rasalgethi
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-043-0b9715/tai_san/vua.png 17.2s {"input_tokens":465,"input_tokens_details":{"image_tokens":0,"text_tokens":465},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1914}
+tạo phim/P-043-0b9715/tai_san/khi.png 21.7s {"input_tokens":493,"input_tokens_details":{"image_tokens":0,"text_tokens":493},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1942}
+tạo phim/P-043-0b9715/tai_san/khi_cuoi_mat.png 17.8s {"input_tokens":1384,"input_tokens_details":{"image_tokens":1024,"text_tokens":360},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2833}
+tạo phim/P-043-0b9715/tai_san/hau.png 15.4s {"input_tokens":455,"input_tokens_details":{"image_tokens":0,"text_tokens":455},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1904}
+tạo phim/P-043-0b9715/tai_san/hau_kinh_gian.png 20.0s {"input_tokens":1384,"input_tokens_details":{"image_tokens":1024,"text_tokens":360},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2833}
+tạo phim/P-043-0b9715/tai_san/hien_cung.png 16.1s {"input_tokens":604,"input_tokens_details":{"image_tokens":0,"text_tokens":604},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1736}
+tạo phim/P-043-0b9715/tai_san/bong_cay.png 19.1s {"input_tokens":610,"input_tokens_details":{"image_tokens":0,"text_tokens":610},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1742}
+tạo phim/P-043-0b9715/tai_san/goc_vuon.png 19.7s {"input_tokens":616,"input_tokens_details":{"image_tokens":0,"text_tokens":616},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1748}
+tạo phim/P-043-0b9715/tai_san/c02.png 23.7s {"input_tokens":3834,"input_tokens_details":{"image_tokens":3072,"text_tokens":762},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4966}
+tạo phim/P-043-0b9715/tai_san/c04.png 27.4s {"input_tokens":3849,"input_tokens_details":{"image_tokens":3072,"text_tokens":777},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4981}
+tạo phim/P-043-0b9715/tai_san/c05.png 25.2s {"input_tokens":3854,"input_tokens_details":{"image_tokens":3072,"text_tokens":782},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4986}
+tạo phim/P-043-0b9715/tai_san/c07.png 27.0s {"input_tokens":2775,"input_tokens_details":{"image_tokens":2048,"text_tokens":727},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3907}

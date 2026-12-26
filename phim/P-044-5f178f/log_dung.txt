@@ -1,0 +1,38 @@
+giọng ke: Achird gốc 163 Hz → 163 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 143 Hz → 143 Hz (mục tiêu -), cao độ ×1.00
+giọng to_dai: Iapetus gốc 128 Hz → 127 Hz (mục tiêu 127), cao độ ×0.99
+giọng co: Kore gốc 246 Hz → 250 Hz (mục tiêu 250), cao độ ×1.02
+giọng trai: Sadachbia gốc 189 Hz → 214 Hz (mục tiêu 214), cao độ ×1.13
+giọng hue_vuong: Puck gốc 95 Hz → 133 Hz (mục tiêu 189), cao độ ×1.40
+KIỂM PHÂN BIỆT GIỌNG: CẢNH BÁO các vai gần nhau [('to_dai', 'hue_vuong', 1.05)]
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 48.6s, 5 cảnh, 14 câu
+GiveMotion index.html lần 1: mã 0 sau 86 s
+GiveMotion index_doc.html lần 1: mã 0 sau 79 s
+ffmpeg xong sau 17 s
+nhạc nền: always_elegant
+ffmpeg xong sau 1 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+bản đồ nhỏ Ngôi nhà (bản dọc): hiện 16% thời gian trước lời bình; giây 0,6 không có bản đồ (ảnh bìa lấy từ bản dọc)
+bản đồ nhỏ Ngôi nhà (bản ngang): hiện 88% thời gian trước lời bình; giây 0,6 có bản đồ
+xong /tmp/goc.mp4
+vùng an toàn: 30 khung chữ đều trong x 65–1015, y 269–1248
+doc_916: ghép bản dọc…
+khung hình: 1080x1920, điểm ảnh 1:1
+xong bản dọc /tmp/P-044-5f178f-doc.mp4 17 khung chữ

@@ -1,0 +1,244 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. MUTED, calm earthy palette for characters and props: slate grey, warm ochre, dusty sage, faded terracotta, stone beige, off-white. Each scene has ONE solid background color that is DEEP, dark and rich but muted (never pale or washed out), such as deep olive green, dark slate blue, deep rust brown or charcoal teal; STRONG VALUE CONTRAST is mandatory: characters and key objects are clearly LIGHTER and brighter than the dark background (light ochre, pale stone, warm cream, light grey on a dark ground), never a dark character on a dark background, so the image stays readable on a small phone screen after social-media compression. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "vua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One middle-aged Indian king standing upright in a frame-left-facing three-quarter profile, his left side visible. One dominant broad wedge of a torso gives him a dignified silhouette. His period court dress is a luminous cream draped cotton wrap and a compact pale stone-blue turban, with short, simply drawn legs and dot eyes. The turban and broad shoulders identify him without jewelry. His palette contrasts clearly with muted dark backgrounds., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "khi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One male rhesus macaque in a natural low crouch facing frame-right, its right flank visible, supported by both hind feet and one forehand. One dominant rounded pale buff block exaggerates the arched back and compact torso. Use short simple limbs, dot eyes, a pale pink bare muzzle, small round ears and a medium-length tail. No clothing or adornments. The free hand loosely holds the low sheathed story sword as part of the same silhouette; its bright honey-gold hilt is the only vivid warm accent and brighter than all other props., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "khi_cuoi_mat",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "khi",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: cuoi_mat. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "hau",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult Indian queen standing in a frame-left-facing three-quarter profile, her left side visible. One dominant upright tapered block is formed by a light dusty-rose sari with a simple period drape. Use short, simply drawn legs, dot eyes and a low hair bun as the main identifying silhouette. Keep the garment distinctly lighter than muted dark backgrounds and leave off bright jewelry., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "hau_kinh_gian",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "hau",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: kinh_gian. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "hien_cung",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background with a solid deep dark olive-green tone for a shaded veranda in an ancient Indian royal estate. One pale sandstone column stands on the ground in the background at frame-right, entirely inside the central 66% of the frame width. Leave the middle clear for a large king and a small attendant figure, with the standing line at about 50% of full frame height. Below that line, softly grained sandstone flooring extends naturally to the bottom without objects. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "bong_cay",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background with a solid deep dark moss-green tone in an ancient Indian palace garden. A muted pale-barked shade tree rises in the background, slightly right of center, with its trunk and visible crown fully inside the central 66% of frame width. Its base sits slightly above the standing line at about 50% of full frame height. Leave the center foreground clear for two figures. Below the standing line, fine earth grain and soft dappled shade continue to the bottom without objects. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "goc_vuon",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Background scene only, no characters: Vertical 2:3 reaction background with a solid deep dark muted wine-brown tone under the same shade tree in an ancient Indian palace garden. One narrow patch of muted pale bark in the background, within the central 66% of frame width, locates the scene without pulling attention from the figures. Leave the middle clear for the queen and macaque to face each other, with the standing line at about 50% of full frame height. Below it, soft leaf shadows and finely grained soil extend naturally to the bottom without objects. No characters or lettering. One solid deep dark muted background color, a simple standing surface with natural texture, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "vua",
+    "hau",
+    "khi"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 view of a walled garden in an ancient Indian royal estate, against a solid deep dark indigo-slate background. In the foreground just inside the stone gate, the king in a cream wrap and pale stone-blue turban and the queen in a light dusty-rose sari walk toward frame-left, their left sides visible. The pale buff macaque keeps close behind them, low to the ground, carrying the sheathed sword with its bright honey-gold hilt, the strongest highlight. Beyond the opening, in the background at frame-right, two small plainly dressed attendants wait outside. Soft morning light picks out pale stone and a few leaves. Keep every figure and the entire gate opening within x=16–84% and y=4–50% of the full frame, with empty side and top margins. Below the midpoint, the shaded path continues naturally to the bottom with fine grit and leaf-shadow texture, without focal objects. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "vua",
+    "hau",
+    "khi"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 view beneath the shade tree in an ancient Indian palace garden, with a solid deep dark slate-teal background. The king reclines on a pale woven mat in the middle foreground, eyes shut, face toward frame-left, his left cheek visible beneath his stone-blue turban. The queen in her dusty-rose sari rests beside him, slightly farther back. A single small pale-striped honeybee has returned to the top of the king's turban. At frame-left the pale buff macaque crouches facing frame-right, its right flank visible, shooing the bee with one free hand while keeping the sword sheathed. The bright honey-gold hilt is the strongest highlight in otherwise soft filtered shade. Keep all figures, the bee, the mat and sword fully within x=16–84% and y=4–50% of the full frame, with empty side and top margins. The lower half continues to the bottom as softly textured, root-flecked garden earth with no focal objects. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "khi",
+    "vua",
+    "hau"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 aftermath view under the same palace garden tree, against a solid deep dark plum-indigo background. In the middle foreground at frame-left, the pale buff macaque faces frame-right, its visible right flank held rigid, staring at the king. The unsheathed sword is already lowered clear of everyone, its bright honey-gold hilt the single strongest highlight. At frame-right the king lies motionless on the pale mat with his face turned away and his head seen only from the back; his cream wrap and pale stone-blue turban identify him. The queen lies beside him in the background. A single small pale-striped bee is clear of the figures. Show only the still moment after the event, with no swing, contact, visible wound or blood. Keep every figure, the bee, sword and mat fully within x=16–84% and y=4–50% of the full frame, with empty side and top margins. Dim, textured earth and leaf shadows continue through the lower half to the bottom, without focal objects. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "khi",
+    "hau"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) with the same texture and detail as the rest of the picture, never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 view along a quiet path in the ancient Indian palace garden, against a solid deep dark rust-brown background. Just left of center in the foreground, the pale buff macaque crouches facing frame-right with its right flank visible and its eyes lowered. The sword rests on the earth beside it, the bright honey-gold hilt the strongest highlight. In the background at frame-right, the queen in her light dusty-rose sari and two plainly dressed attendants have turned their backs and are walking away. Keep the figures and the entire sword fully within x=16–84% and y=4–50% of the full frame, with empty side and top margins. Muted late light grazes the pale path, which continues naturally to the bottom as textured earth with faint leaf shadows and no focal objects. No lettering. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Vua cưng con khỉ vẫn quấn quýt bên mình, tin đến nỗi giao gươm cho nó.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Một hôm, vua cùng hoàng hậu vào vườn, để đoàn tùy tùng ngoài cổng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Đi mỏi chân, vua dặn khỉ:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "vua",
+   "text": "Ta chợp mắt, ngươi canh, đừng để ai quấy.",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Vua ngủ, một con ong bay đến đậu trên đầu ngài.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Khỉ đuổi mãi, ong cứ sán lại.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Tức quá, khỉ rút gươm chém ong.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Gươm bổ vỡ đầu vua.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Hoàng hậu nằm bên choàng dậy, thét lên:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "hau",
+   "text": "Đồ khỉ ngu!",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 1.07,
+    "toc_do": 0.93,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "hau",
+   "text": "Vua tin ngươi, sao ngươi làm thế?",
+   "google": {
+    "giong": "Kore",
+    "cao_do": 1.07,
+    "toc_do": 0.93,
+    "hz": 250
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Khỉ kể lại đầu đuôi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ke",
+   "text": "Ai nấy đều mắng rồi lánh mặt nó.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Lòng trung thành không thay được năng lực phán đoán. Trong ủy quyền, người được tin cậy vẫn phải đủ năng lực để tự quyết việc được giao.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

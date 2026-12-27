@@ -77,7 +77,7 @@
    "loi": [
     "l01"
    ],
-   "nen": "loi_mon_rung",
+   "nen": "loi_mon_mat_dau",
    "mo_ta_anh": "",
    "anh_sang": "ngay",
    "nv_trong_tranh": [],
@@ -88,7 +88,7 @@
      "dong": [
       {
        "luc": "l01",
-       "kieu": "cui",
+       "kieu": "lac_dau",
        "tre": 0.2
       }
      ]
@@ -104,7 +104,7 @@
     "l04"
    ],
    "nen": "",
-   "mo_ta_anh": "One full-frame vertical 2:3 geometric illustration of a narrow woodland track pinched by dense native scrub. Lừa (lua) is stopped at the scrub, facing frame left and showing his left flank. Just ahead of him, Cú (cu) flies low over the only usable strip of ground, facing frame left and showing her left flank. A single mound and a single open pit flank that narrow strip. Keep both animals, the mound, and the pit entirely between 16% and 84% of frame width and between 4% and 50% of frame height, measured from the top. Below the midpoint, continue the same terrain to the bottom in broad, flat geometric shapes with sparse ground-grain marks and no subjects or important objects. No lettering.",
+   "mo_ta_anh": "One portrait 2:3 composition in simple geometric flat shapes, set in dense temperate woodland. The blind donkey, matching its reference and facing frame left, stands hemmed in by low brambles. Just ahead on frame left, the reference owl peers down from a low root toward a narrow way between two soil hummocks and a small hole. The owl faces frame left, with its left flank visible. Keep both animals, the brambles that block the donkey, the hummocks and the hole fully within x=16–84% and y=4–50% measured from the full image. Below mid-height, the woodland floor continues to the bottom edge in broad root and earth shapes with sparse flat texture. No lettering.",
    "anh_sang": "dem",
    "nv_trong_tranh": [
     "lua",
@@ -121,7 +121,7 @@
     "l07"
    ],
    "nen": "",
-   "mo_ta_anh": "One full-frame vertical 2:3 geometric illustration of the level woodland trail beyond the thicket. Lừa (lua) stands on all four hooves, facing frame left with his left flank visible. Cú (cu) sits high on his back, talons settled against his coat, also facing frame left with her left side visible. A few simple forms of scrub in the background mark the stretch they have just cleared. Keep both animals and the opening of the level trail entirely between 16% and 84% of frame width and between 4% and 50% of frame height, measured from the top. Below the midpoint, extend the trail and its verges naturally to the bottom in broad flat shapes with sparse earth-grain marks and no subjects or important objects. No lettering.",
+   "mo_ta_anh": "One portrait 2:3 composition in simple geometric flat shapes at the edge of temperate woodland. On a level dirt track, the reference donkey faces frame left with its left flank visible. The reference owl sits high and upright on the donkey’s back, facing frame left, folded wings close to its body and talons resting on the back. The tangled woodland trail they have just left recedes into the background on frame right. Keep the mounted pair and the trail junction fully within x=16–84% and y=4–50% measured from the full image. Continue the level track and its verge naturally through the lower half to the bottom edge with broad flat shapes and sparse ground texture. No lettering.",
    "anh_sang": "dem",
    "nv_trong_tranh": [
     "lua",
@@ -137,7 +137,7 @@
     "l09",
     "l10"
    ],
-   "nen": "duong_bang",
+   "nen": "duong_ben_khe",
    "mo_ta_anh": "",
    "anh_sang": "ngay",
    "nv_trong_tranh": [],
@@ -149,12 +149,12 @@
     },
     {
      "id": "cu",
-     "bieu": "dau_lung_mat_nheo",
+     "bieu": "ngoi_tren_lung_mat_toi",
      "dong": [
       {
        "luc": "l08",
        "kieu": "giat_minh",
-       "tre": 0.3
+       "tre": 1
       }
      ]
     }
@@ -165,9 +165,10 @@
    "kieu": "nv",
    "loi": [
     "l11",
-    "l12"
+    "l12",
+    "l13"
    ],
-   "nen": "duong_bang",
+   "nen": "duong_ben_khe",
    "mo_ta_anh": "",
    "anh_sang": "ngay",
    "nv_trong_tranh": [],
@@ -177,15 +178,15 @@
      "bieu": "thuong",
      "dong": [
       {
-       "luc": "l12",
-       "kieu": "gat_dau",
-       "tre": 1.2
+       "luc": "l13",
+       "kieu": "buoc_toi",
+       "tre": 0.3
       }
      ]
     },
     {
      "id": "cu",
-     "bieu": "dau_lung_mat_nheo",
+     "bieu": "ngoi_tren_lung_mat_toi",
      "dong": []
     }
    ],
@@ -194,27 +195,24 @@
   {
    "kieu": "tranh",
    "loi": [
-    "l13",
     "l14"
    ],
    "nen": "",
-   "mo_ta_anh": "One full-frame vertical 2:3 geometric illustration of a woodland trail at the instant Lừa (lua) and Cú (cu) tumble into a deep natural ravine. The unbroken dry trail remains on the viewer's right in the background, with no puddle. On the viewer's left in the foreground, a jagged lip of exposed terracotta clay marks the drop; make this lip the strongest warm accent and place it just left of center. Lừa has stepped left past the lip: his head and forelegs tip down toward frame left, his left flank visible and his right flank hidden toward the background. Cú pitches off his back directly above him, wings splayed, beak toward frame left and left flank visible. Keep both complete animal silhouettes, the lip, and the opening of the ravine entirely between 16% and 84% of frame width and between 4% and 50% of frame height, measured from the top. Below the midpoint, extend the ravine wall to the bottom in simple flat rock forms with sparse stratum marks and no subjects or important objects. No lettering.",
+   "mo_ta_anh": "One portrait 2:3 composition in simple geometric flat shapes, looking obliquely into a deep narrow ravine beside a level woodland track. On the viewer’s left in the foreground, the reference donkey pitches headfirst off the ravine lip, muzzle pointing down toward frame left and left flank visible. The reference owl tumbles beside it after slipping off its back, left flank visible and wings flared. The continuous dry track remains visible in the background on the viewer’s right, with no puddle. Use rich burnt orange on the exposed clay lip as the single strongest warm accent. Frame the entire falling pair, the lip and the readable depth of the ravine within x=16–84% and y=4–50% of the full image. Below mid-height, the rock face continues naturally to the bottom edge as broad flat strata with sparse texture and no focal detail. No lettering.",
    "anh_sang": "ngay",
    "nv_trong_tranh": [
     "lua",
     "cu"
    ],
    "nv": [],
-   "hieu_ung": [
-    "bui"
-   ]
+   "hieu_ung": []
   }
  ],
  "nhan_vat": [
   {
    "id": "lua",
-   "loai": "Lừa",
-   "mo_ta_hinh": "One natural adult donkey standing on all four legs, facing frame left and showing the left flank. The dominant shape is a long, low barrel with a blunt rump, exaggerated against two tall straight ears. Use a pale ivory coat at least three times as luminous as the backdrop behind it, with short, simple leg shapes and a small dark tail tuft. His permanent blindness is visible as a cloudy pin-dot eye without a distinct pupil on the visible side; keep this feature in every expression. No tack or clothes.",
+   "loai": "Lừa mù",
+   "mo_ta_hinh": "One natural domestic donkey standing on all four hooves, facing frame left with its left flank visible. A single long, low block with a rounded barrel dominates the silhouette; tall paired ears and a short upright mane distinguish it as a donkey. Use pale stone beige for the body, at least three times as luminous as the backdrop directly behind it. Give it four short, simple legs, a small tail tuft and tiny unfocused milky dot eyes that consistently indicate blindness. Use dark accents only on the small mane, hooves and tail tuft. No clothing or tack.",
    "huong": "trai",
    "co": "lon",
    "bieu_cam": [
@@ -223,44 +221,44 @@
    "giong_noi": {
     "gioi": "nam",
     "tuoi": "thanh_nien",
-    "chat": "tram_am"
+    "chat": "diu_dang"
    }
   },
   {
    "id": "cu",
    "loai": "Cú",
-   "mo_ta_hinh": "One natural woodland owl perched upright on two short folded legs, facing frame left with the left flank visible. The dominant shape is a compact pale stone-beige egg, exaggerated at the top into a broad rounded facial disc. Keep the plumage at least three times as luminous as the backdrop behind it. Use a small dot eye, a tiny hooked beak, and simple curved talons. No accessories or clothes.",
+   "mo_ta_hinh": "One natural Eurasian tawny owl perched upright on short simple talons, facing frame left with its left flank visible. One compact, round egg-shaped block dominates the silhouette, with a broad circular facial disc, tucked wings and a tiny hooked beak. Use warm ivory plumage at least three times as luminous as the backdrop directly behind it, with only tiny dark dot eyes and sparse small feather marks. No clothing or human objects.",
    "huong": "trai",
    "co": "nho",
    "bieu_cam": [
     "thuong",
-    "dau_lung_mat_nheo"
+    "ngoi_tren_lung_mat_toi"
    ],
    "giong_noi": {
     "gioi": "nu",
     "tuoi": "thanh_nien",
-    "chat": "manh_me"
+    "chat": "tu_tin"
    }
   }
  ],
  "boi_canh": [
   {
-   "ten": "loi_mon_rung",
-   "mo_ta": "Vertical 2:3 geometric woodland background without characters. Leave a broad, unobstructed central standing space for one large donkey, with its ground contact around 50% of frame height measured from the top. Place a few rooted trunks and plain scrub shapes behind the standing space, all within the central 66% of the frame width and with no props or significant features below the midpoint. Continue the forest floor naturally to the bottom with flat interlocking ground forms and sparse grain marks.",
+   "ten": "loi_mon_mat_dau",
+   "mo_ta": "Portrait 2:3 background in simple geometric flat shapes. A narrow dirt trail in temperate woodland becomes indistinct between a few trunks and low brambles. Keep the trunks and brambles between x=17% and x=83% of the image, rooted above mid-height. Leave the center open for a large standing figure with ground contact at y=50%. Below that line, extend the trail and woodland floor naturally to the bottom edge, with sparse flat ground texture and no separate objects. No animals, people or lettering.",
    "anh_sang": "ngay"
   },
   {
-   "ten": "duong_bang",
-   "mo_ta": "Vertical 2:3 geometric woodland trail background without characters. Leave an unobstructed central standing space and clear space directly above it, with ground contact around 50% of frame height measured from the top. On the viewer's right in the background, show a clearly dry, level continuation of the path, with no puddle. On the viewer's left in the foreground, the near path margin turns out of view. Keep the path cues and the few rooted scrub shapes inside the central 66% of the frame width and at or above the midpoint. Below that, continue the terrain to the bottom with flat interlocking ground shapes and sparse earth-grain marks, without significant objects.",
+   "ten": "duong_ben_khe",
+   "mo_ta": "Portrait 2:3 background in simple geometric flat shapes at the edge of temperate woodland. Leave an open central standing area with ground contact at y=50% and unobstructed space directly above it for a stacked character arrangement. The near side of the track on the viewer’s left leads toward a ravine lip in the left foreground, while the farther side on the viewer’s right stays level and dry in the right background, without a puddle. Mark the exposed clay lip in rich burnt orange as the single strongest warm accent. Keep these features between x=17% and x=83% and above mid-height. Below mid-height, continue the ground and exposed rock naturally to the bottom edge with broad flat forms and sparse texture, without objects. No animals, people or lettering.",
    "anh_sang": "ngay"
   }
  ],
- "moc": "Lừa mù lạc rừng, làm sao tìm được lối ra?",
+ "moc": "Lừa mù tìm lối ra khỏi rừng bằng cách nào?",
  "the": {
   "nhom": "LỜI BÌNH",
-  "tieu_de": "",
-  "doan": "",
-  "lien_he": "",
-  "hoi": ""
+  "tieu_de": "Tạm",
+  "doan": "Tạm",
+  "lien_he": "Tạm",
+  "hoi": "Tạm"
  }
 }

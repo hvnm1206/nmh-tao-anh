@@ -70,5 +70,23 @@
    },
    "total_tokens": 1990
   }
+ },
+ {
+  "loai": "anh",
+  "ten": "khi_goc_vuon",
+  "giay": 17.865,
+  "usage": {
+   "input_tokens": 762,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 762
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1894
+  }
  }
 ]

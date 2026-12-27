@@ -1,0 +1,30 @@
+# 27/12 thử bộ luật ánh sáng mới: phân cảnh thật 2 truyện + vẽ 4 ảnh. Chạy khi đẩy nhánh thu-anh-sang (không phải main).
+name: thu_anh_sang
+on:
+  push:
+    branches: [thu-anh-sang]
+permissions:
+  contents: write
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Phân cảnh theo luật mới
+        env: { OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}" }
+        run: |
+          mkdir -p phim/THU-SANG-27
+          set -o pipefail
+          cd app_day_chuyen && npm ci --silent && npx tsx kiem/thu_anh_sang.mts 2>&1 | tee ../phim/THU-SANG-27/log_phan_canh.txt
+      - name: Vẽ 4 ảnh (chỉ khi phân cảnh đúng luật)
+        env: { OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}" }
+        run: CHI=anh node tao_tai_san.mjs phim/THU-SANG-27 2>&1 | tee phim/THU-SANG-27/log_ve.txt
+      - name: Ghi kết quả
+        if: always()
+        run: |
+          git config user.name "nmh-bot"; git config user.email "nmh-bot@users.noreply.github.com"
+          git add phim/THU-SANG-27; git commit -qm "thu_anh_sang: kết quả" || true
+          git push -q origin HEAD:thu-anh-sang || true

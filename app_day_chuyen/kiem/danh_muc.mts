@@ -16,3 +16,9 @@ kq('SMART: trọng tâm Bầy chó và tấm da là "khả thi"', /khả thi/.te
 const lbMuda = { van_ban: 'Công nhiều mà việc chẳng tiến thêm thì chỉ là bận rộn. Trong Lean, người Nhật gọi phần ấy là Muda, lãng phí.' /* 17/12: lời bình 2 câu */, hoi: '', khai_niem: 'Muda', ung_dung: '', lien_he: '' }
 kq('Lời bình nói tự nhiên về Muda trong Lean qua mã kiểm', A.kiemLoiBinh(lbMuda).length === 0, A.kiemLoiBinh(lbMuda).join('; '))
 console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)
+{ // 27/12 anh Hải chọn cách 2: truyện nhạt vẫn giữ (không ẩn), xếp cuối, có nhãn
+  const { vangTheoKhaiNiem } = await import('../src/du_lieu/danh_sach_vang.ts')
+  const nhat = DANH_SACH_VANG.filter((v) => v.nhat)
+  const sai = [...new Set(DANH_SACH_VANG.map((v) => v.kn))].filter((kn) => { const ds = vangTheoKhaiNiem(kn).filter((v) => v.loai !== 'sang_tac'); const i = ds.findIndex((v) => v.nhat); return i >= 0 && ds.slice(i).some((v) => !v.nhat) })
+  kq('Truyện nhạt (27/12): không ẩn, có lý do, xếp sau truyện không nhạt trong cùng khái niệm', nhat.length > 0 && nhat.every((v) => !v.an && v.nhat!.length > 5) && sai.length === 0, sai.join(','))
+}

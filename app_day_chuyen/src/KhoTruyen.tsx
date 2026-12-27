@@ -23,7 +23,7 @@ export default function KhoTruyen() {
     .filter((v) => !tim.trim() || bo(`${v.ten} ${v.vai} ${timKhaiNiem(v.kn)?.ten ?? ''}`).includes(bo(tim.trim())))
     .filter((v) => loc === 'tat_ca' || (loc === 'xong' ? !!tt[v.id] : !tt[v.id]))
   const nhom = new Map<string, TruyenVang[]>()
-  for (const v of ds) { const k = timKhaiNiem(v.kn)?.ten ?? v.kn; nhom.set(k, [...(nhom.get(k) ?? []), v]) }
+  for (const v of [...ds].sort((a, b) => (a.nhat ? 1 : 0) - (b.nhat ? 1 : 0))) { const k = timKhaiNiem(v.kn)?.ten ?? v.kn; nhom.set(k, [...(nhom.get(k) ?? []), v]) } // 27/12: truyện nhạt xuống cuối mỗi nhóm
   const dem = demKho(hien.map((v) => v.id), kho.tap)
 
   const lam = async (v: TruyenVang) => {
@@ -55,7 +55,7 @@ export default function KhoTruyen() {
             {vs.map((v) => { const s = tt[v.id]; return (
               <div key={v.id} className={the('space-y-2 p-3 text-sm')}>
                 <div className="flex items-start justify-between gap-2">
-                  <div><div className="font-bold">{v.ten}</div><div className="text-xs text-stone-500">{v.vai}</div></div>
+                  <div><div className="font-bold">{v.ten}{v.nhat && <span title={v.nhat} className="ml-2 rounded bg-stone-200 px-1.5 py-0.5 text-xs font-normal text-stone-600">Nhạt</span>}</div><div className="text-xs text-stone-500">{v.vai}</div>{v.nhat && <div className="text-xs italic text-stone-500">Nhạt: {v.nhat}</div>}</div>
                   {s?.loai === 'xong' ? <Nhan mau="xanh">Đã làm · {s.tap!.ma}</Nhan> : s?.loai === 'dang' ? <Nhan mau="vang">Đang làm · {s.tap!.ma}</Nhan> : <Nhan>Chưa làm</Nhan>}
                 </div>
                 <p className="font-serif text-[13px] leading-5 text-stone-700">{v.vi_sao}</p>

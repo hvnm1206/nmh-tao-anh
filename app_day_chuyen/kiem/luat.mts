@@ -187,7 +187,7 @@ kq('Sáng tác: số chữ lấy từ so_lieu.json', /\$\{SO\.sang_tac\.chu_viet
     !/\(cách mở truyện/.test(g('TR-01')) && /TR-08/.test(g('TR-01')) && /KHÔNG phạm TR-01/.test(g('TR-01')) && /vẫn ĐẠT/.test(g('TR-08')) && /không được bịa/.test(g('TR-08')))
   const fs = await import('node:fs'), NV = JSON.parse(fs.readFileSync(new URL('../netlify/lib/nguyen_van.json', import.meta.url), 'utf8'))
   const { DANH_SACH_VANG } = await import('../src/du_lieu/danh_sach_vang.ts')
-  const thieu = DANH_SACH_VANG.filter((v: any) => v.loai !== 'sang_tac' && !v.an).filter((v: any) => { const n = NV[v.id]; const t = n == null ? '' : typeof n === 'string' ? n : JSON.stringify(n); return !t.trim() || /\[…\]|\[Tóm tắt/.test(t) }).map((v: any) => v.id)
+  const thieu = DANH_SACH_VANG.filter((v: any) => v.loai !== 'sang_tac' && !v.an).filter((v: any) => { const n = NV[v.id]; const t = n == null ? '' : typeof n === 'string' ? n : JSON.stringify(n); return !t.trim() || /\[…\]|\[Tóm tắt|…\s*\[[^\]]*\]|\[(?:story|truyện)[^\]]*\]|không đọc được|bị mờ/i.test(t) }).map((v: any) => v.id)
   kq('Danh sách vàng (rà soát 3): mọi truyện sưu tầm còn hiện ở C0 đều có nguyên văn đầy đủ (không rỗng, không bị cắt "[…]", không phải tóm tắt) — giám khảo TR-01/TR-02 có bản gốc thật để chấm', thieu.length === 0, thieu.join(','))
   const vb = await import('../src/du_lieu/danh_sach_vang.ts')
   kq('…không truyện nào bị ẩn (anh Hải 14/12: không bỏ — sửa cho chạy được); truyện ẩn (nếu có) không hiện ở C0', DANH_SACH_VANG.every((v: any) => !v.an || !vb.vangTheoKhaiNiem(v.kn).some((x: any) => x.id === v.id)) && DANH_SACH_VANG.filter((v: any) => v.an).length === 0)

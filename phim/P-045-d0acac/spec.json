@@ -1,0 +1,199 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. Characters' bodies in LIGHT muted tones (off-white, pale cream, light stone beige, pale grey, very light ochre); darker muted tones (slate, terracotta, sage) only for small details and clothing accents. Each scene has ONE calm, muted, solid background color at a MEDIUM-DARK value (never black, never deep murky purple or wine, never pale or washed out), lit by the scene's stated light; THREE FIXED VALUE ZONES: the background directly behind the characters is medium-dark; the ground in front, from the standing line down to the bottom edge, is medium-light and fills the lower part of the picture; characters are LIGHT, clearly lighter than the background behind them, never a dark character on a dark ground, so the image stays clear and readable on a small phone screen after social-media compression. Even light over the whole picture: no shade patterns, no dappled leaf shadows, no dark vignette, no murky haze. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "vua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult king of Warring States China standing upright in three-quarter view, facing screen-left with the left side visible. His broad, floor-length pale-ivory cross-collar court robe forms one dominant upright trapezoid that exaggerates his wide shoulders and grounded bearing. The robe is at least three times as bright as the backdrop immediately behind him. Give him a small warm-ivory face with dot eyes, a simple period court cap, compact hands, and two short simple shoe shapes beneath the hem. Reserve dark tones for small cap and belt details. Flat geometric silhouette with no decorative pattern., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "vua_gian",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "vua",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: gian. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "hau",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One young adult male court attendant of Warring States China standing upright in three-quarter view, facing screen-right with the right side visible. His plain pale stone-beige cross-collar robe forms one dominant narrow tapered block, with close-set shoulders and a cinched waist. The robe is at least three times as bright as the backdrop immediately behind him. Give him a small ivory face with dot eyes, a neat cloth-bound topknot, compact hands and short simple shoe shapes beneath the hem. Reserve dark tones for the topknot and thin sash. Flat geometric silhouette with no ornament., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "dien_vua",
+   "size": "1024x1536",
+   "background": "opaque",
+   "anh_sang": "ngay",
+   "prompt": "Background scene only, no characters: Vertical 2:3, full-bleed empty audience hall of a Warring States Chinese palace, rendered in austere flat geometric shapes. Use two simple timber posts set back within the central 66% of the width and a low stone threshold behind the standing area. Leave the middle clear for a large solo figure or two figures facing each other. The standing plane is at about 50% of frame height. Continue the same packed-earth floor naturally to the bottom with broad flat shapes and restrained earthen texture, without any props below the standing plane. No people, animals or lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. One calm solid background color, a simple flat standing surface, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "dien_co_dau_ngua",
+   "size": "1024x1536",
+   "background": "opaque",
+   "anh_sang": "ngay",
+   "prompt": "Background scene only, no characters: Vertical 2:3, full-bleed audience hall of the same Warring States Chinese palace, with the same simple timber posts and low stone threshold in the background. Leave clear standing space to viewer-left for the attendant and viewer-right for the king, at about 50% frame height. In the gap, just right of center in the foreground of the standing area, put a dry, intact horse skull on a low unadorned wooden stand. Keep the skull and stand within the central 66% of the width; the skull's full silhouette sits above the 50% line, with its long muzzle pointing viewer-left. Rich burnt ochre makes the skull the strongest warm accent, without gore. Below the standing plane, continue the packed-earth floor naturally to the bottom in broad flat shapes with sparse earthen texture and no additional objects. No people or lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. One calm solid background color, a simple flat standing surface, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "hau"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous full-bleed vertical 2:3 scene in the rural foothills of Warring States China. Within the middle 68% of the width and entirely between 4% and 50% of the frame height, the pale-robed servant stands on the left facing viewer-right, looking down at a dead ivory horse lying on its side across the middle and right. The horse has a long, low barrel-shaped body, a fully supported head, relaxed limbs and closed eyes; no wounds or blood. In the background, one broad foothill contour gives the dirt trail its setting. Leave the outer 16% on each side and the top 4% clear of figures and key objects. Below the 50% line, continue the trail and its verge naturally to the bottom edge with broad flat shapes and sparse earth and grass textures. Muted geometric illustration, no lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "hau"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous full-bleed vertical 2:3 scene at a low beaten-earth roadside ledge in the rural foothills of Warring States China. The pale-robed servant stands on the left facing viewer-right, one hand reaching for the dry, intact horse skull and the other setting a few small pieces of gold on the ledge. Place the skull just right of center in the foreground on a folded carrying cloth. Keep its long muzzle and eye socket clearly legible; use rich burnt ochre on the skull as the strongest warm accent, with no blood or flesh. The servant, skull, cloth and payment are fully contained within the middle 68% of the width and between 4% and 50% of the frame height. Keep the outer 16% on each side and the top 4% clear of figures and key objects. From the 50% line to the bottom edge, continue the roadside earth and verge with broad flat shapes and a sparse packed-earth texture, without props. Muted geometric illustration, no lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 4% and 50% of the height from the top: the top 4% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous full-bleed vertical 2:3 scene on the packed-earth approach to a simple timber palace gate in the foothills of Warring States China. Exactly three exceptionally fine horses trot toward viewer-right, from the gate in the left background along the road toward the right foreground. Stagger them diagonally without hiding any horse. Use the same natural adult stallion design for all three: one long low ivory barrel block, compact slender legs in the same trot pose, a tapered head, a short mane, dot eyes and the same alert expression. Vary only the size of a small pale-gray forehead mark. No riders or tack. Keep all three horses and the gate entirely within the middle 68% of the width and between 4% and 50% of the frame height; keep the outer 16% on either side and the top 4% clear of subjects. Below the 50% line the road and grassy verge extend to the bottom edge with broad flat shapes and sparse track and grass textures. Muted geometric illustration, no lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Xưa có vua treo giá nghìn vàng, ba năm vẫn chẳng mua được ngựa thiên lý.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Người hầu thưa:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "hau",
+   "text": "Xin cho tôi đi tìm.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.07,
+    "toc_do": 0.94,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Vua sai đi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Ba tháng sau, tìm được ngựa thì ngựa đã chết.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Người hầu bỏ năm trăm vàng mua đầu ngựa mang về.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Vua nổi giận:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "vua",
+   "text": "Ta cần ngựa sống, phí năm trăm vàng mua ngựa chết làm gì?",
+   "google": {
+    "giong": "Alnilam",
+    "cao_do": 0.9,
+    "toc_do": 1.11,
+    "hz": 115
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Người hầu thưa:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "hau",
+   "text": "Ngựa chết còn mua năm trăm vàng, huống chi ngựa sống?",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.07,
+    "toc_do": 0.94,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "hau",
+   "text": "Thiên hạ ắt biết vua thật lòng mua ngựa. Ngựa sắp đến thôi.",
+   "google": {
+    "giong": "Iapetus",
+    "cao_do": 1.07,
+    "toc_do": 0.94,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Chưa đầy một năm, ba con ngựa thiên lý tìm đến.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Lời mời đáng tin khi người đến trước được coi trọng. Trong quản trị nguồn nhân lực, thu hút nhân tài là khiến người giỏi tìm đến nhờ trọng dụng người đang làm.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

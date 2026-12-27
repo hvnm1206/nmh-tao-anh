@@ -1,0 +1,237 @@
+[
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l01",
+  "ky_tu": 72,
+  "giay": 0.801
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l02",
+  "ky_tu": 15,
+  "giay": 0.392
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l03",
+  "ky_tu": 19,
+  "giay": 0.397
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l04",
+  "ky_tu": 11,
+  "giay": 0.351
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l05",
+  "ky_tu": 45,
+  "giay": 0.563
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l06",
+  "ky_tu": 48,
+  "giay": 0.566
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l07",
+  "ky_tu": 13,
+  "giay": 0.351
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l08",
+  "ky_tu": 57,
+  "giay": 0.629
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l09",
+  "ky_tu": 15,
+  "giay": 0.413
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l10",
+  "ky_tu": 53,
+  "giay": 0.612
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l11",
+  "ky_tu": 59,
+  "giay": 0.76
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "l12",
+  "ky_tu": 47,
+  "giay": 0.569
+ },
+ {
+  "loai": "giong",
+  "nguon": "google",
+  "ten": "t01",
+  "ky_tu": 159,
+  "giay": 1.335
+ },
+ {
+  "loai": "anh",
+  "ten": "vua",
+  "giay": 20.084,
+  "usage": {
+   "input_tokens": 564,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 564
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2013
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "vua_gian",
+  "giay": 17.729,
+  "usage": {
+   "input_tokens": 1446,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 422
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2895
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "hau",
+  "giay": 14.443,
+  "usage": {
+   "input_tokens": 561,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 561
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2010
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "dien_vua",
+  "giay": 31.809,
+  "usage": {
+   "input_tokens": 773,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 773
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1905
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "dien_co_dau_ngua",
+  "giay": 21,
+  "usage": {
+   "input_tokens": 831,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 831
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1963
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c03",
+  "giay": 22.514,
+  "usage": {
+   "input_tokens": 1904,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 880
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 3036
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c04",
+  "giay": 23.044,
+  "usage": {
+   "input_tokens": 1936,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 912
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 3068
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c07",
+  "giay": 23.707,
+  "usage": {
+   "input_tokens": 877,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 877
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 2009
+  }
+ }
+]

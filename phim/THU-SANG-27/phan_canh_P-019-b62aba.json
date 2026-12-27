@@ -1,0 +1,266 @@
+{
+ "loi": [
+  {
+   "ma": "l01",
+   "ai": "ke",
+   "chu": "Có con Lừa mù đi xa, lạc vào rừng."
+  },
+  {
+   "ma": "l02",
+   "ai": "ke",
+   "chu": "Đến đêm, nó sa vào chỗ rậm, tới lui đều không được."
+  },
+  {
+   "ma": "l03",
+   "ai": "ke",
+   "chu": "May có Cú ở gần nhận dẫn đường."
+  },
+  {
+   "ma": "l04",
+   "ai": "ke",
+   "chu": "Đêm tối, Cú trông rõ từng mô đất, từng cái hố."
+  },
+  {
+   "ma": "l05",
+   "ai": "ke",
+   "chu": "Gần sáng, cả hai ra được đường bằng."
+  },
+  {
+   "ma": "l06",
+   "ai": "ke",
+   "chu": "Lừa mời Cú đi cùng cho khắp thế gian."
+  },
+  {
+   "ma": "l07",
+   "ai": "ke",
+   "chu": "Cú ngồi chễm chệ trên lưng Lừa."
+  },
+  {
+   "ma": "l08",
+   "ai": "ke",
+   "chu": "Mặt trời vừa lên, mắt Cú đã tối sầm."
+  },
+  {
+   "ma": "l09",
+   "ai": "ke",
+   "chu": "Nó vẫn quát:"
+  },
+  {
+   "ma": "l10",
+   "ai": "cu",
+   "chu": "Coi chừng! Sang phải là sa vào vũng!"
+  },
+  {
+   "ma": "l11",
+   "ai": "ke",
+   "chu": "Bên phải chẳng có vũng nào, thế mà Cú lại giục:"
+  },
+  {
+   "ma": "l12",
+   "ai": "cu",
+   "chu": "Sang trái nữa! Thêm một bước sang trái!"
+  },
+  {
+   "ma": "l13",
+   "ai": "ke",
+   "chu": "Lừa bước theo."
+  },
+  {
+   "ma": "l14",
+   "ai": "ke",
+   "chu": "Thế là cả Lừa lẫn Cú lăn nhào xuống khe sâu."
+  }
+ ],
+ "canh": [
+  {
+   "kieu": "nv",
+   "loi": [
+    "l01"
+   ],
+   "nen": "loi_mon_rung",
+   "mo_ta_anh": "",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [],
+   "nv": [
+    {
+     "id": "lua",
+     "bieu": "thuong",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "cui",
+       "tre": 0.2
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "loi": [
+    "l02",
+    "l03",
+    "l04"
+   ],
+   "nen": "",
+   "mo_ta_anh": "One full-frame vertical 2:3 geometric illustration of a narrow woodland track pinched by dense native scrub. Lừa (lua) is stopped at the scrub, facing frame left and showing his left flank. Just ahead of him, Cú (cu) flies low over the only usable strip of ground, facing frame left and showing her left flank. A single mound and a single open pit flank that narrow strip. Keep both animals, the mound, and the pit entirely between 16% and 84% of frame width and between 4% and 50% of frame height, measured from the top. Below the midpoint, continue the same terrain to the bottom in broad, flat geometric shapes with sparse ground-grain marks and no subjects or important objects. No lettering.",
+   "anh_sang": "dem",
+   "nv_trong_tranh": [
+    "lua",
+    "cu"
+   ],
+   "nv": [],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "loi": [
+    "l05",
+    "l06",
+    "l07"
+   ],
+   "nen": "",
+   "mo_ta_anh": "One full-frame vertical 2:3 geometric illustration of the level woodland trail beyond the thicket. Lừa (lua) stands on all four hooves, facing frame left with his left flank visible. Cú (cu) sits high on his back, talons settled against his coat, also facing frame left with her left side visible. A few simple forms of scrub in the background mark the stretch they have just cleared. Keep both animals and the opening of the level trail entirely between 16% and 84% of frame width and between 4% and 50% of frame height, measured from the top. Below the midpoint, extend the trail and its verges naturally to the bottom in broad flat shapes with sparse earth-grain marks and no subjects or important objects. No lettering.",
+   "anh_sang": "dem",
+   "nv_trong_tranh": [
+    "lua",
+    "cu"
+   ],
+   "nv": [],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "loi": [
+    "l08",
+    "l09",
+    "l10"
+   ],
+   "nen": "duong_bang",
+   "mo_ta_anh": "",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [],
+   "nv": [
+    {
+     "id": "lua",
+     "bieu": "thuong",
+     "dong": []
+    },
+    {
+     "id": "cu",
+     "bieu": "dau_lung_mat_nheo",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "giat_minh",
+       "tre": 0.3
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "loi": [
+    "l11",
+    "l12"
+   ],
+   "nen": "duong_bang",
+   "mo_ta_anh": "",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [],
+   "nv": [
+    {
+     "id": "lua",
+     "bieu": "thuong",
+     "dong": [
+      {
+       "luc": "l12",
+       "kieu": "gat_dau",
+       "tre": 1.2
+      }
+     ]
+    },
+    {
+     "id": "cu",
+     "bieu": "dau_lung_mat_nheo",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "loi": [
+    "l13",
+    "l14"
+   ],
+   "nen": "",
+   "mo_ta_anh": "One full-frame vertical 2:3 geometric illustration of a woodland trail at the instant Lừa (lua) and Cú (cu) tumble into a deep natural ravine. The unbroken dry trail remains on the viewer's right in the background, with no puddle. On the viewer's left in the foreground, a jagged lip of exposed terracotta clay marks the drop; make this lip the strongest warm accent and place it just left of center. Lừa has stepped left past the lip: his head and forelegs tip down toward frame left, his left flank visible and his right flank hidden toward the background. Cú pitches off his back directly above him, wings splayed, beak toward frame left and left flank visible. Keep both complete animal silhouettes, the lip, and the opening of the ravine entirely between 16% and 84% of frame width and between 4% and 50% of frame height, measured from the top. Below the midpoint, extend the ravine wall to the bottom in simple flat rock forms with sparse stratum marks and no subjects or important objects. No lettering.",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [
+    "lua",
+    "cu"
+   ],
+   "nv": [],
+   "hieu_ung": [
+    "bui"
+   ]
+  }
+ ],
+ "nhan_vat": [
+  {
+   "id": "lua",
+   "loai": "Lừa",
+   "mo_ta_hinh": "One natural adult donkey standing on all four legs, facing frame left and showing the left flank. The dominant shape is a long, low barrel with a blunt rump, exaggerated against two tall straight ears. Use a pale ivory coat at least three times as luminous as the backdrop behind it, with short, simple leg shapes and a small dark tail tuft. His permanent blindness is visible as a cloudy pin-dot eye without a distinct pupil on the visible side; keep this feature in every expression. No tack or clothes.",
+   "huong": "trai",
+   "co": "lon",
+   "bieu_cam": [
+    "thuong"
+   ],
+   "giong_noi": {
+    "gioi": "nam",
+    "tuoi": "thanh_nien",
+    "chat": "tram_am"
+   }
+  },
+  {
+   "id": "cu",
+   "loai": "Cú",
+   "mo_ta_hinh": "One natural woodland owl perched upright on two short folded legs, facing frame left with the left flank visible. The dominant shape is a compact pale stone-beige egg, exaggerated at the top into a broad rounded facial disc. Keep the plumage at least three times as luminous as the backdrop behind it. Use a small dot eye, a tiny hooked beak, and simple curved talons. No accessories or clothes.",
+   "huong": "trai",
+   "co": "nho",
+   "bieu_cam": [
+    "thuong",
+    "dau_lung_mat_nheo"
+   ],
+   "giong_noi": {
+    "gioi": "nu",
+    "tuoi": "thanh_nien",
+    "chat": "manh_me"
+   }
+  }
+ ],
+ "boi_canh": [
+  {
+   "ten": "loi_mon_rung",
+   "mo_ta": "Vertical 2:3 geometric woodland background without characters. Leave a broad, unobstructed central standing space for one large donkey, with its ground contact around 50% of frame height measured from the top. Place a few rooted trunks and plain scrub shapes behind the standing space, all within the central 66% of the frame width and with no props or significant features below the midpoint. Continue the forest floor naturally to the bottom with flat interlocking ground forms and sparse grain marks.",
+   "anh_sang": "ngay"
+  },
+  {
+   "ten": "duong_bang",
+   "mo_ta": "Vertical 2:3 geometric woodland trail background without characters. Leave an unobstructed central standing space and clear space directly above it, with ground contact around 50% of frame height measured from the top. On the viewer's right in the background, show a clearly dry, level continuation of the path, with no puddle. On the viewer's left in the foreground, the near path margin turns out of view. Keep the path cues and the few rooted scrub shapes inside the central 66% of the frame width and at or above the midpoint. Below that, continue the terrain to the bottom with flat interlocking ground shapes and sparse earth-grain marks, without significant objects.",
+   "anh_sang": "ngay"
+  }
+ ],
+ "moc": "Lừa mù lạc rừng, làm sao tìm được lối ra?",
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "",
+  "doan": "",
+  "lien_he": "",
+  "hoi": ""
+ }
+}

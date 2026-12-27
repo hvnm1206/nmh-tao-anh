@@ -1,0 +1,316 @@
+{
+ "loi": [
+  {
+   "ma": "l01",
+   "ai": "ke",
+   "chu": "Vua cưng con khỉ vẫn quấn quýt bên mình, tin đến nỗi giao gươm cho nó."
+  },
+  {
+   "ma": "l02",
+   "ai": "ke",
+   "chu": "Một hôm, vua cùng hoàng hậu vào vườn, để đoàn tùy tùng ngoài cổng."
+  },
+  {
+   "ma": "l03",
+   "ai": "ke",
+   "chu": "Đi mỏi chân, vua dặn khỉ:"
+  },
+  {
+   "ma": "l04",
+   "ai": "vua",
+   "chu": "Ta chợp mắt, ngươi canh, đừng để ai quấy."
+  },
+  {
+   "ma": "l05",
+   "ai": "ke",
+   "chu": "Vua ngủ, một con ong bay đến đậu trên đầu ngài."
+  },
+  {
+   "ma": "l06",
+   "ai": "ke",
+   "chu": "Khỉ đuổi mãi, ong cứ sán lại."
+  },
+  {
+   "ma": "l07",
+   "ai": "ke",
+   "chu": "Tức quá, khỉ rút gươm chém ong."
+  },
+  {
+   "ma": "l08",
+   "ai": "ke",
+   "chu": "Gươm bổ vỡ đầu vua."
+  },
+  {
+   "ma": "l09",
+   "ai": "ke",
+   "chu": "Hoàng hậu nằm bên choàng dậy, thét lên:"
+  },
+  {
+   "ma": "l10",
+   "ai": "hoang_hau",
+   "chu": "Đồ khỉ ngu!"
+  },
+  {
+   "ma": "l11",
+   "ai": "hoang_hau",
+   "chu": "Vua tin ngươi, sao ngươi làm thế?"
+  },
+  {
+   "ma": "l12",
+   "ai": "ke",
+   "chu": "Khỉ kể lại đầu đuôi."
+  },
+  {
+   "ma": "l13",
+   "ai": "ke",
+   "chu": "Ai nấy đều mắng rồi lánh mặt nó."
+  }
+ ],
+ "canh": [
+  {
+   "kieu": "nv",
+   "loi": [
+    "l01"
+   ],
+   "nen": "hien_cung",
+   "mo_ta_anh": "",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [],
+   "nv": [
+    {
+     "id": "vua",
+     "bieu": "thuong",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "gat_dau",
+       "tre": 0.2
+      }
+     ]
+    },
+    {
+     "id": "khi",
+     "bieu": "thuong",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "buoc_toi",
+       "tre": 2.4
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "loi": [
+    "l02"
+   ],
+   "nen": "",
+   "mo_ta_anh": "A single full-frame vertical 2:3 view of a premodern Indian royal garden entrance, built from simple flat geometric shapes. The king and queen walk into the garden along a path at viewer left. Two small attendants stay outside the stone gateway at viewer right, farther back. Keep all figures and the complete gateway within x=16–84% and y=4–50%, measured from the upper-left corner. Below y=50%, continue the same path and bordering ground to the bottom edge in broad irregular patches of flat shapes with subtle surface texture. No lettering.",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [
+    "vua",
+    "hoang_hau"
+   ],
+   "nv": [],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "nen": "khoang_vuon",
+   "mo_ta_anh": "",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [],
+   "nv": [
+    {
+     "id": "vua",
+     "bieu": "thuong",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "cui",
+       "tre": 0.8
+      }
+     ]
+    },
+    {
+     "id": "khi",
+     "bieu": "thuong",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "gat_dau",
+       "tre": 2.5
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "loi": [
+    "l05",
+    "l06"
+   ],
+   "nen": "",
+   "mo_ta_anh": "A single full-frame vertical 2:3 view of a quiet clearing in a premodern Indian royal garden, rendered in simple flat geometric shapes. The king lies asleep across the center-left of the clearing. One small honeybee settles on his head near the center of the image, clearly outlined against his pale turban. At viewer right, the macaque leans toward the king with one forepaw raised to shoo the bee, its other three limbs grounded. The sheathed sword rests within reach of the macaque, its deep vermilion hilt the strongest warm accent. Keep the figures, bee, sword and essential garden shapes within x=16–84% and y=4–50%, measured from the upper-left corner. Continue the clearing all the way to the bottom edge with broad, flat patches of lightly textured earth and grass. No lettering.",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [
+    "vua",
+    "khi"
+   ],
+   "nv": [],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "loi": [
+    "l07",
+    "l08"
+   ],
+   "nen": "",
+   "mo_ta_anh": "A single full-frame vertical 2:3 view of the immediate aftermath in the same premodern Indian royal garden clearing, rendered in simple flat geometric shapes. At viewer right, the macaque freezes and stares down at the motionless king. A near-ground viewpoint lets the king's shoulder naturally hide his head from view. In the foreground near the center, the unsheathed sword lies on the ground with its deep vermilion hilt as the strongest warm accent. Keep the complete figures and sword within x=16–84% and y=4–50%, measured from the upper-left corner. Extend the same clearing to the bottom edge with broad flat grass and earth shapes and restrained surface texture. No blood, visible injury or lettering.",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [
+    "vua",
+    "khi"
+   ],
+   "nv": [],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "loi": [
+    "l09",
+    "l10",
+    "l11"
+   ],
+   "nen": "khoang_vuon",
+   "mo_ta_anh": "",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [],
+   "nv": [
+    {
+     "id": "hoang_hau",
+     "bieu": "gian_du",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "dung_len",
+       "tre": 0.8
+      }
+     ]
+    },
+    {
+     "id": "khi",
+     "bieu": "thuong",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "giat_minh",
+       "tre": 0.15
+      },
+      {
+       "luc": "l11",
+       "kieu": "cui",
+       "tre": 0.6
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "loi": [
+    "l12",
+    "l13"
+   ],
+   "nen": "",
+   "mo_ta_anh": "A single full-frame vertical 2:3 view along the path toward the gate of a premodern Indian royal garden, rendered in simple flat geometric shapes. At viewer right, the macaque lowers its head toward the people leaving. Farther back at viewer left, the queen and two small attendants turn their backs on it and head toward the gateway. The abandoned sword lies apart from the macaque in the foreground near the center, its deep vermilion hilt the strongest warm accent. Keep all figures, the sword and the gateway within x=16–84% and y=4–50%, measured from the upper-left corner. Below y=50%, carry the path and garden ground naturally to the bottom edge in broad, flat shapes with subtle surface texture. No lettering.",
+   "anh_sang": "ngay",
+   "nv_trong_tranh": [
+    "khi",
+    "hoang_hau"
+   ],
+   "nv": [],
+   "hieu_ung": []
+  }
+ ],
+ "nhan_vat": [
+  {
+   "id": "vua",
+   "loai": "người",
+   "mo_ta_hinh": "One adult king of premodern India, standing upright and facing viewer right. His dominant shape is a broad ivory trapezoid formed by a wrapped royal robe, tapering toward simple short legs. A pale stone turban with one small jewel, a neat dark moustache and dot eyes define his silhouette and face. Keep the ivory garment at least three times as luminous as the area directly behind him.",
+   "huong": "phai",
+   "co": "lon",
+   "bieu_cam": [
+    "thuong",
+    "nam_mat_nham"
+   ],
+   "giong_noi": {
+    "gioi": "nam",
+    "tuoi": "trung_nien",
+    "chat": "tram_am"
+   }
+  },
+  {
+   "id": "khi",
+   "loai": "khỉ macaque",
+   "mo_ta_hinh": "One rhesus macaque standing naturally on all fours and facing viewer left. Its dominant shape is a compact pale cream oval for the arched torso, with short simplified limbs in natural macaque proportions. Small rounded ears, a bare light peach muzzle, dot eyes and a gently curved medium-length tail identify the species. No clothing or accessories. Keep the cream torso at least three times as luminous as the area directly behind it.",
+   "huong": "trai",
+   "co": "nho",
+   "bieu_cam": [
+    "thuong"
+   ],
+   "giong_noi": {
+    "gioi": "nam",
+    "tuoi": "thanh_nien",
+    "chat": "tuoi_sang"
+   }
+  },
+  {
+   "id": "hoang_hau",
+   "loai": "người",
+   "mo_ta_hinh": "One adult queen of premodern India, standing upright and facing viewer right. Her dominant shape is a tall pale stone-beige teardrop formed by a draped court sari, with simple short legs mostly concealed by the hem. A compact hair bun, a narrow draped veil and dot eyes distinguish her profile. Keep the main sari shape at least three times as luminous as the area directly behind her.",
+   "huong": "phai",
+   "co": "vua",
+   "bieu_cam": [
+    "thuong",
+    "gian_du"
+   ],
+   "giong_noi": {
+    "gioi": "nu",
+    "tuoi": "thanh_nien",
+    "chat": "manh_me"
+   }
+  }
+ ],
+ "boi_canh": [
+  {
+   "ten": "hien_cung",
+   "mo_ta": "A vertical 2:3 veranda of a premodern Indian palace looking toward the royal garden, composed of simple flat geometric shapes. Leave the middle clear for a large standing figure, with the standing plane at about y=50% from the top. Offset a low stone ledge on the ground at viewer right, inside the central 66% of the frame and just above the standing line. Place a single clearly recognizable sheathed sword on that ledge, with a deep vermilion hilt as the strongest warm accent. Below the standing line, extend the veranda paving naturally to the bottom with broad flat shapes and shallow stone seams. No figures or lettering.",
+   "anh_sang": "ngay"
+  },
+  {
+   "ten": "khoang_vuon",
+   "mo_ta": "A vertical 2:3 clearing in a premodern Indian royal garden, built from simple flat geometric shapes. Leave a clear central standing space with the standing plane at about y=50% from the top. One broad tree trunk at the far side of the clearing marks the resting place; keep its base above the standing line and inside the central 66% of the frame. Below the standing line, continue the same garden floor to the bottom edge with broad irregular patches of flat grass and earth and subtle surface texture. No figures or lettering.",
+   "anh_sang": "ngay"
+  }
+ ],
+ "moc": "Sao vua dám giao gươm cho khỉ?",
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Tạm",
+  "doan": "Tạm",
+  "lien_he": "Tạm",
+  "hoi": "Tạm"
+ }
+}

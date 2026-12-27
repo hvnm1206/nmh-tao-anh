@@ -22,3 +22,11 @@ console.log(`\n${ok} đạt, ${sai} trượt`); if (sai) process.exit(1)
   const sai = [...new Set(DANH_SACH_VANG.map((v) => v.kn))].filter((kn) => { const ds = vangTheoKhaiNiem(kn).filter((v) => v.loai !== 'sang_tac'); const i = ds.findIndex((v) => v.nhat); return i >= 0 && ds.slice(i).some((v) => !v.nhat) })
   kq('Truyện nhạt (27/12): không ẩn, có lý do, xếp sau truyện không nhạt trong cùng khái niệm', nhat.length > 0 && nhat.every((v) => !v.an && v.nhat!.length > 5) && sai.length === 0, sai.join(','))
 }
+{ // 27/12 anh Hải: bảng tin Facebook cắt video dọc 9:16 giữa còn 4:5 → mất (1920 − 1080·5/4)/2 = 285 điểm mỗi đầu (đo khớp ảnh chụp P-045: 14,8%/15,0%)
+  const fs = await import('node:fs'), SO = (await import('../src/du_lieu/so_lieu.json', { with: { type: 'json' } })).default as any
+  const cat = (SO.ban_doc.cao - SO.ban_doc.rong * 5 / 4) / 2, TR = fs.readFileSync(new URL('../../may_2d/trang.html', import.meta.url), 'utf8')
+  const { vungTranhDocGoc } = await import('../src/du_lieu/khung_doc.ts')
+  kq('Mép trên thấy được trên bảng tin (4:5): chữ, bản đồ nhỏ, nhân vật cảnh nv và vùng vẽ tranh đều nằm dưới 285 điểm phim',
+    SO.ban_doc.an_toan.tren >= cat && SO.ban_doc.an_toan.duoi <= SO.ban_doc.cao - cat && SO.nha_phim.nho_doc[1] >= SO.ban_doc.an_toan.tren && SO.nha_phim.lon_doc[1] >= SO.ban_doc.an_toan.tren
+    && /const TOP_DOC = /.test(TR) && /sCao/.test(TR) && /y0 = dd \? TOP_DOC : 0/.test(TR) && vungTranhDocGoc().tren >= Math.ceil(cat / 1920 * 100), `cat=${cat} tren=${SO.ban_doc.an_toan.tren} vungTranh.tren=${vungTranhDocGoc().tren}`)
+}

@@ -59,7 +59,7 @@ export function vungTranhDocGoc() {
   const fx = (x: number, z: number) => .5 + (x - 960) / (tw * k0 * z)
   const fy = (y: number, z: number, day: number) => .5 + (y - tam + day) / (th * k0 * z)
   const traiThay = (1920 - BD.cat_rong) / 2 + BD.an_toan.le / KG
-  const tranThay = G.cat_y                                                  // mép trên phim (như bản cũ: chỉ tính phần bị cắt, hình được nằm dưới thanh trên của Reels)
+  const tranThay = G.cat_y + BD.an_toan.tren / KG                          // 27/12: mép trên THẤY ĐƯỢC trên bảng tin Facebook (cắt 4:5 mất 285 điểm phim đầu trên) — trước đây lấy mép phim y = 0 nên đầu nhân vật trong tranh bị mất
   // mép cho phép phải đúng ở MỌI độ phóng 1 → zMax và mọi mức rung: lấy trường hợp xấu nhất
   const le = Math.ceil(Math.max(fx(traiThay, 1), fx(traiThay, zMax)) * 100 - 1e-9)
   const tren = Math.ceil(Math.max(...[1, zMax].flatMap((z) => [0, RUNG_DAY].map((d) => fy(tranThay, z, d)))) * 100 - 1e-9)

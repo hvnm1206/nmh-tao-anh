@@ -81,8 +81,8 @@
   "ban_doc": {
     "rong": 1080,
     "cao": 1920,
-    "an_toan": { "tren": 269, "duoi": 1248, "le": 65 },
-    "_an_toan": "13/12 (sửa tận gốc lỗi chữ bị giao diện Facebook che, anh Hải nhắc nhiều lần): vùng an toàn Reels theo hướng dẫn quảng cáo của Meta — chừa 14% trên (269), 35% dưới (từ y=1248 trở xuống) và 6% mỗi bên (65). MỌI chữ phải nằm trong khung x 65–1015, y 269–1248; máy dựng tự đo từng khung chữ, sai thì không xuất bản dọc (C3 bị khóa). Chỉ dòng bản quyền được nằm ngoài.",
+    "an_toan": { "tren": 285, "duoi": 1248, "le": 65 },
+    "_an_toan": "27/12 (anh Hải: trên bảng tin Facebook mặc định mất phần trên, phải nhấn mới thấy đủ): bảng tin cắt video 9:16 ở giữa còn 4:5 — mất (1920 − 1080·5/4)/2 = 285 điểm mỗi đầu; đo khớp ảnh chụp P-045 của anh: 14,8% trên, 15,0% dưới. tren nâng 269 → 285 (lấy mép chặt hơn của Reels 14% và bảng tin); đáy bảng tin y = 1635 thấp hơn duoi 1248 nên duoi giữ nguyên. Mép trên này dùng cho cả chữ, nhân vật cảnh nv (trang.html TOP_DOC) và vùng vẽ tranh/nền (khung_doc.ts). 13/12 (sửa tận gốc lỗi chữ bị giao diện Facebook che, anh Hải nhắc nhiều lần): vùng an toàn Reels theo hướng dẫn quảng cáo của Meta — chừa 14% trên (269), 35% dưới (từ y=1248 trở xuống) và 6% mỗi bên (65). MỌI chữ phải nằm trong khung x 65–1015, y 269–1248; máy dựng tự đo từng khung chữ, sai thì không xuất bản dọc (C3 bị khóa). Chỉ dòng bản quyền được nằm ngoài.",
     "goc": {"cat_y": 230, "cat_cao": 1594, "_": "16/12 dọc gốc: khung cắt 896×1594 từ y=230 (trang dọc cao 1824, số chẵn cho bộ mã hóa) phóng thẳng 1080×1920, hinh_y = 0 — nhân vật đứng ĐÚNG chỗ như bản cũ trên màn (cũ: y_phim = −60 + (y − 180)·k ≈ (y − 230)·k), chỉ nền/tranh kéo kín xuống đáy, không còn dải lót."},
     "cat_y": 180,
     "cat_cao": 900,
@@ -106,9 +106,9 @@
     "_nhac": "15/12 (luật DU-03, theo giám sát G-20261215-02: số của nhạc về một nguồn ở đây). Mức nhạc CỐ ĐỊNH suốt phim: volume = muc_nen_lufs − lufs của bản (lufs đo sẵn trong may_2d/nhac/danh_sach.json, đo SAU san_bang trên 60 giây đầu — đổi san_bang thì phải đo lại lufs của cả 5 bản). Không hạ/nâng theo giọng; sau khi cộng chỉ chặn đỉnh, không loudnorm lần hai. Anh Hải nói to hơn/nhỏ hơn thì chỉ đổi muc_nen_lufs. vao_giay/ra_giay: nhạc vào/ra dần."
   },
   "nha_phim": {
-    "nho_doc": [805, 275, 210, 160],
+    "nho_doc": [805, 291, 210, 160],
     "nho_ngang": [1700, 300, 180, 137],
-    "lon_doc": [65, 272, 950, 600],
+    "lon_doc": [65, 288, 950, 600],
     "lon_ngang": [1090, 170, 760, 480],
     "mo_giay": 0.8,
     "khoanh_giay": 1.4,

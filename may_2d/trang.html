@@ -224,6 +224,9 @@ function phu(img, z, ox, oy) { const k = Math.max(1920 / img.width, 1080 / img.h
 // 14/12 (P-031 trên Facebook: đuôi sói, thân chó bị cắt): Facebook phóng phim dọc ~1,15 lần, mất ~49/1080 điểm mỗi bên. Lề cũ 22 điểm sân khấu
 // (~26 điểm phim) nhỏ hơn phần bị cắt. Nhân vật dùng CHUNG lề an toàn với chữ (so_lieu.ban_doc.an_toan.le = 65 điểm phim), một nguồn.
 const KD_LE = D.at_doc ? D.at_doc.le * 896 / 1080 : 22, KD = { l: 512 + KD_LE, r: 1408 - KD_LE };
+// 27/12 (anh Hải: Facebook mặc định mất phần trên, phải nhấn mới thấy đủ): trên bảng tin, video dọc 9:16 bị cắt giữa còn 4:5 → mất 285 điểm phim mỗi đầu
+// (đo khớp ảnh chụp: 14,8% trên, 15,0% dưới). Mép trên THẤY ĐƯỢC = an_toan.tren (đã nâng lên 285) đổi về sân khấu; nhân vật cảnh nv phải nằm dưới mép này.
+const TOP_DOC = D.at_doc ? CAT_Y + (D.at_doc.tren - (D.at_doc.hinh_y || 0)) * 896 / 1080 : 0;
 const AT_L = D.at_doc ? 512 + D.at_doc.le * 896 / 1080 : 512, AT_R = D.at_doc ? 1408 - D.at_doc.le * 896 / 1080 : 1408; // cổng kiểm mép (DU-02), một nguồn an_toan.le
 const Z_DOC = 1.035; // máy quay bản dọc đẩy tối đa 3,5% (mayNV) — xếp nhóm vừa dải an toàn Ở ĐỘ PHÓNG LỚN NHẤT
 function doc(c) {
@@ -239,7 +242,13 @@ function doc(c) {
   const sau = ds.map((n, k) => ds.length > 2 && k % 2 === 1), he = ds.map((n, k) => sau[k] ? .86 : 1);
   const buoc = (k) => rong[k] * he[k] * (ds.length > 2 ? .74 : .9);
   const tong = rong.reduce((a, w, k) => a + (k < rong.length - 1 ? buoc(k) : w * he[k]), 0);
-  const s = Math.min(1, (KD.r - KD.l) / Z_DOC / tong), x = {}, y = {}, sc = {};
+  // 27/12: cỡ nhân vật còn bị chặn theo CHIỀU CAO — đỉnh đầu (kể cả hàng sau đứng cao 0,3·h, nhún/nhảy/giật mình, giãn dọc khi đứng lên) không vượt mép trên thấy được TOP_DOC
+  // ở mọi độ phóng máy quay 1 → Z_DOC (máy dọc: cy = 560, mép trên khung = 540 + (y − 560)·z). Chỗ cho phép tính từ mặt đất: A = (CY − 560) + (540 − TOP_DOC) / Z_DOC.
+  const A = (CY - 560) + (540 - TOP_DOC) / Z_DOC;
+  const sCao = Math.min(1, ...ds.map((n, k) => { const b = B[D.nv[n.id][n.bieu || 'thuong'][0]]; const hh = b ? Math.min(n.h, b.h * 1000 / b.w) : n.h; const ks = (n.dong || []).map(d => d.kieu);
+    const dyMax = Math.max(0, ks.includes('giat_minh') ? 55 : 0, ks.includes('nhay') ? 42 : 0, ks.some(x => /^(vao|ra)_|buoc_toi/.test(x)) ? 16 : 0), syMax = ks.includes('dung_len') ? 1.06 : ks.includes('buoc_toi') ? 1.05 : 1;
+    return (A - dyMax - 12 - 8) /  (hh * he[k] * syMax + (sau[k] ? .3 * n.h : 0)); }));
+  const s = Math.min(1, (KD.r - KD.l) / Z_DOC / tong, sCao), x = {}, y = {}, sc = {};
   let cur = 960 - tong * s / 2;
   ds.forEach((n, k) => { x[n.id] = cur + rong[k] * he[k] * s / 2 - di[k] * he[k] * s / 2; y[n.id] = sau[k] ? -.3 * n.h * s : 0; sc[n.id] = s * he[k]; cur += buoc(k) * s; });
   return (c._doc = { x, y, sc, sau: Object.fromEntries(ds.map((n, k) => [n.id, sau[k]])) });
@@ -343,7 +352,7 @@ function veCanh(c, t, a) {
       if (!o.mat) { const hw = (b.w * k * Math.abs(o.sx) * Math.cos(rr) + b.h * k * Math.abs(o.sy) * Math.sin(rr)) / 2 + (dd ? RUNG : 0), L0 = dd ? M.cx + (KD.l - 960) / M.z : M.cx - 960 / M.z + 8, R0 = dd ? M.cx + (KD.r - 960) / M.z : M.cx + 960 / M.z - 8; /* 14/12: dải an toàn đổi về tọa độ thế giới theo máy quay (trước đây bỏ qua độ phóng) */ if (R0 - L0 > 2 * hw) n._x = cl(n._x, L0 + hw, R0 - hw);
         // Cổng tự kiểm DU-02 (11/12): ghi mọi lần nhân vật ra ngoài khung nhìn thấy (ngang: cả màn; dọc: dải giữa 512–1408, từ y=CAT_Y), trừ lúc cố ý đi vào/ra
         if (!IM) { const sx0 = 960 + (n._x - hw - M.cx) * M.z, sx1 = 960 + (n._x + hw - M.cx) * M.z, hh = b.h * k * Math.abs(o.sy), sy0 = 540 + (CY + NY - nhun + o.dy - hh - M.cy) * M.z, sy1 = 540 + (CY + NY + o.dy - M.cy) * M.z;
-          const x0 = dd ? AT_L : 0, x1 = dd ? AT_R : 1920, /* 14/12: bản dọc đo theo dải an toàn Facebook tính THẲNG từ so_lieu (AT_L/AT_R), độc lập với dải xếp KD — sửa KD sai thì kiểm vẫn bắt */ y0 = dd ? CAT_Y : 0, ra = sx0 < x0 - 2 || sx1 > x1 + 2 || sy0 < y0 - 2 || sy1 > 1082;
+          const x0 = dd ? AT_L : 0, x1 = dd ? AT_R : 1920, /* 14/12: bản dọc đo theo dải an toàn Facebook tính THẲNG từ so_lieu (AT_L/AT_R), độc lập với dải xếp KD — sửa KD sai thì kiểm vẫn bắt */ y0 = dd ? TOP_DOC : 0, ra = sx0 < x0 - 2 || sx1 > x1 + 2 || sy0 < y0 - 2 || sy1 > 1082;
           const khoa = D.canh.indexOf(c) + ':' + n.id; if (ra && !NHA_TRUOC && !MEP.has(khoa)) { MEP.add(khoa); console.log('MEP ' + JSON.stringify({ ban: dd ? 'doc' : 'ngang', canh: D.canh.indexOf(c) + 1, nv: n.id, giay: +t.toFixed(1), x: [Math.round(sx0), Math.round(sx1)], y: [Math.round(sy0), Math.round(sy1)] })); } } }
       { const r2 = Math.abs(o.rot) * Math.PI / 180, hw2 = (b.w * k * Math.abs(o.sx) * Math.cos(r2) + b.h * k * Math.abs(o.sy) * Math.sin(r2)) / 2, hh2 = b.h * k * Math.abs(o.sy);
         NVHOP.push([960 + (n._x - hw2 - M.cx) * M.z, 540 + (CY + NY - nhun + o.dy - hh2 - M.cy) * M.z, 960 + (n._x + hw2 - M.cx) * M.z, 540 + (CY + NY + o.dy - M.cy) * M.z, a]); }

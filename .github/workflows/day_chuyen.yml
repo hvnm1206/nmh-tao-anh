@@ -52,6 +52,8 @@ jobs:
           python3 may_2d/dung_2d.py "$D" /tmp/do.mp4 --chi-do 2>>"$D/log_tai_san.txt" | tail -1 > /tmp/do.json
           if python3 -c "import json,sys; so=json.load(open('app_day_chuyen/src/du_lieu/so_lieu.json')); t=json.load(open('/tmp/do.json'))['tong']; print('đo thật', t, 'giây'); sys.exit(0 if t <= so['phim']['giay_toi_da'] else 1)"; then
             CHI=anh node tao_tai_san.mjs "$D" 2>&1 | tee -a "$D/log_tai_san.txt"
+            # 27/12: cân độ sáng ảnh cảnh (vùng đất trong dải phim sáng đã duyệt; nền cảnh nv đủ tương phản HI-02) — so_lieu.hinh.can_sang
+            python3 may_2d/can_sang.py "$D" > "$D/tai_san/can_sang.json" 2>>"$D/log_tai_san.txt" || echo "can_sang lỗi" | tee -a "$D/log_tai_san.txt"
           else cp /tmp/do.json "$D/tai_san/qua_dai.json"; echo "DỪNG: phim đo thật quá trần, không vẽ ảnh" | tee -a "$D/log_tai_san.txt"; fi
       # ---------- Trạm 6 ----------
       - name: Cài máy dựng
@@ -102,6 +104,10 @@ jobs:
               def _u(u): d = u.get('input_tokens_details') or {}; return u.get('output_tokens', 0) * 30e-6 + d.get('image_tokens', 0) * 8e-6 + d.get('text_tokens', 0) * 5e-6
               r['usd'] = round(sum(_u(u) for u in r['usage_anh'] if u) + r['ky_tu_giong'] * 30e-6, 4)
               if thieu: r['trang_thai'] = 'loi'; r['loi'] = 'Thiếu ' + ', '.join(thieu[:8]) + (' …' if len(thieu) > 8 else '') + ' — xem log_tai_san.txt'
+              cs = os.path.join(ts, 'can_sang.json')
+              if os.path.exists(cs):
+                  try: r['can_sang'] = [x for x in json.load(open(cs)) if x.get('chinh')]
+                  except Exception: r['canh_bao'] = 'Không đọc được kết quả cân độ sáng'
               # HI-02 (11/12): đo tương phản nhân vật / nền trên ảnh thật, báo ở C2
               if ok and 'qua_dai' not in r:
                   import subprocess

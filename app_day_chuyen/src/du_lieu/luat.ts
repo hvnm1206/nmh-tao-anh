@@ -73,7 +73,9 @@ export const LUAT: Luat[] = [
 
   // ---------- Trạm 4–6 · hình, tiếng, dựng (mã kiểm trên GitHub) ----------
   { ma: 'HI-01', tram: 4, ap: ['viet', 'ma'], kiem: 'Câu phong cách gửi kèm mọi ảnh', nguon: 'Chuẩn 1.1 mục 2 (11/12)',
-    noi_dung: 'Phong cách HÌNH KHỐI màu trầm: mỗi nhân vật một khối chủ đạo cường điệu đặc tính loài, màu phẳng, nền một màu sẫm, chỉ vẽ thứ truyện cần, không chữ trong ảnh, không video AI. Loài vật tự nhiên, không quần áo.' },
+    noi_dung: 'Phong cách HÌNH KHỐI màu trầm: mỗi nhân vật một khối chủ đạo cường điệu đặc tính loài, màu phẳng, nền một màu trầm, thân nhân vật màu sáng, chỉ vẽ thứ truyện cần, không chữ trong ảnh, không video AI. Loài vật tự nhiên, không quần áo.' },
+  { ma: 'HI-03', tram: 4, ap: ['viet', 'ma'], kiem: 'Phân cảnh ghi anh_sang; câu ánh sáng cố định trong mã; may_2d/can_sang.py chỉnh sau khi vẽ', nguon: 'Anh Hải 27/12 (phim Vua và con khỉ tối, xỉn)',
+    noi_dung: `ÁNH SÁNG ỔN ĐỊNH: ánh sáng theo thời điểm truyện (ngày / chiều / đêm nhìn rõ), không theo cảm xúc; không bóng râm loang, không nền tím, đỏ rượu u ám; vật mang bài học nổi bằng màu ấm, không làm tối cảnh. Sau khi vẽ, máy đưa vùng đất về dải ${SO.hinh.can_sang.dat_ngay.join('–')}/255 (dải các phim sáng đã duyệt) và giữ nền cảnh nhân vật đủ tương phản HI-02.` },
   { ma: 'HI-02', tram: 4, ap: ['ma'], kiem: 'Mã đo độ sáng sau khi vẽ, báo ở C2', nguon: 'Anh Hải 11/12 (P-024 tối trên Facebook)',
     noi_dung: `TƯƠNG PHẢN: nhân vật sáng hơn nền ít nhất ${SO.hinh.tuong_phan_toi_thieu} : 1 (đo trên ảnh thật). Ảnh không đạt được nêu tên ở C2.` },
   { ma: 'DU-01', tram: 6, ap: ['ma'], kiem: 'Mã đo sau dựng, báo ở C3', nguon: 'Chuẩn 1.1 mục 4e, 4g',

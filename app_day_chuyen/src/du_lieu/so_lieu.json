@@ -73,6 +73,8 @@
     "kho_nen_doc": "1024x1536",
     "_kho_doc": "16/12 (anh Hải: chưa bao giờ dùng bản ngang; Facebook chấm trừ phim có viền): phim mới làm DỌC GỐC — tranh và nền vẽ khổ dọc, máy dựng xuất thẳng 1080×1920 kín hình (kich_ban.kho_doc = true). Phim cũ (không có kho_doc) dựng như cũ.",
     "_kho_tranh": "Khổ cảnh tranh (12/12: vuông, dọc là chính — Reels). Cảnh nv giữ nền 1536x1024.",
+    "can_sang": { "vung_sau_lung": [0.20, 0.52, 0.15, 0.85], "dat_tu": 0.55, "chuyen": [0.46, 0.58], "dat_ngay": [84, 151] },
+    "_can_sang": "27/12 (anh Hải: phim Vua và con khỉ tối, xỉn): may_2d/can_sang.py chỉnh ảnh cảnh sau khi vẽ. Vùng sau lưng nhân vật (20–52% cao, 15–85% ngang, như do_tuong_phan) có trần TÍNH từ tuong_phan_toi_thieu và độ sáng nhân vật — chỉ cho nền cảnh nv (cảnh tranh: nhân vật vẽ liền, không tách được nền). Vùng đất (55–100% cao): trung vị độ sáng 0–255 trong dat_ngay = [tối nhất, sáng nhất] của 16 cảnh 3 phim anh chấp nhận là sáng (P-041, P-042, P-043 Thỏ), đo 27/12. Cảnh đêm: chỉ giữ trần trên, chưa có mức sàn (chờ anh duyệt ảnh đêm). chuyen = dải chuyển mượt giữa hai vùng.",
     "tuong_phan_toi_thieu": 3.0,
     "_tuong_phan": "Tỷ lệ độ sáng (L1+0,05)/(L2+0,05) giữa nhân vật và nền (cách đo WCAG). Đo 11/12 (vùng giữa–dưới của nền, nơi nhân vật đứng): P-024 dê già 1,1 (anh chê tối trên Facebook); THU-HK-HXB 3,4–4,8 đạt; P-025 có Klimých 2,4 và Foka 2,3 dưới ngưỡng."
   },

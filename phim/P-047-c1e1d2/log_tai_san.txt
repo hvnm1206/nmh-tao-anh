@@ -1,0 +1,23 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+giọng phim/P-047-c1e1d2/tai_san/l01.wav Achird
+giọng phim/P-047-c1e1d2/tai_san/l02.wav Achird
+giọng phim/P-047-c1e1d2/tai_san/l03.wav Achird
+giọng phim/P-047-c1e1d2/tai_san/l04.wav Achird
+giọng phim/P-047-c1e1d2/tai_san/l05.wav Achird
+giọng phim/P-047-c1e1d2/tai_san/l06.wav Achernar
+giọng phim/P-047-c1e1d2/tai_san/l07.wav Achird
+giọng phim/P-047-c1e1d2/tai_san/l08.wav Laomedeia
+giọng phim/P-047-c1e1d2/tai_san/l09.wav Laomedeia
+giọng phim/P-047-c1e1d2/tai_san/l10.wav Laomedeia
+giọng phim/P-047-c1e1d2/tai_san/l11.wav Achird
+giọng phim/P-047-c1e1d2/tai_san/t01.wav Rasalgethi
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-047-c1e1d2/tai_san/cao.png 20.5s {"input_tokens":566,"input_tokens_details":{"image_tokens":0,"text_tokens":566},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2015}
+tạo phim/P-047-c1e1d2/tai_san/cao_nam_bep.png 15.8s {"input_tokens":1448,"input_tokens_details":{"image_tokens":1024,"text_tokens":424},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2897}
+tạo phim/P-047-c1e1d2/tai_san/nhim.png 23.5s {"input_tokens":542,"input_tokens_details":{"image_tokens":0,"text_tokens":542},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1991}
+tạo phim/P-047-c1e1d2/tai_san/dong_xiet.png 24.1s {"input_tokens":768,"input_tokens_details":{"image_tokens":0,"text_tokens":768},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1900}
+tạo phim/P-047-c1e1d2/tai_san/bo_soi.png 23.7s {"input_tokens":780,"input_tokens_details":{"image_tokens":0,"text_tokens":780},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1912}
+tạo phim/P-047-c1e1d2/tai_san/c02.png 25.1s {"input_tokens":1925,"input_tokens_details":{"image_tokens":1024,"text_tokens":901},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3057}
+tạo phim/P-047-c1e1d2/tai_san/c03.png 27.6s {"input_tokens":1931,"input_tokens_details":{"image_tokens":1024,"text_tokens":907},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3063}

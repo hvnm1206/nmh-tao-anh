@@ -1,0 +1,162 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. Characters' bodies in LIGHT muted tones (off-white, pale cream, light stone beige, pale grey, very light ochre); darker muted tones (slate, terracotta, sage) only for small details and clothing accents. Each scene has ONE calm, muted, solid background color at a MEDIUM-DARK value (never black, never deep murky purple or wine, never pale or washed out), lit by the scene's stated light; THREE FIXED VALUE ZONES: the background directly behind the characters is medium-dark; the ground in front, from the standing line down to the bottom edge, is medium-light and fills the lower part of the picture; characters are LIGHT, clearly lighter than the background behind them, never a dark character on a dark ground, so the image stays clear and readable on a small phone screen after social-media compression. Even light over the whole picture: no shade patterns, no dappled leaf shadows, no dark vignette, no murky haze. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "nguoi_dat_voi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male elephant handler from an early nineteenth-century provincial Russian town, standing in a natural upright profile facing screen right. His dominant shape is a broad pale-cream trapezoid formed by a period belted linen tunic, above simple legs in plain trousers and soft boots. Pale skin, a small cloth cap and a single dot eye. He holds a short burnt-orange lead rope at waist height, trailing toward screen left., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "voi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One Asian elephant standing naturally on all four feet, facing screen right with its right flank visible. A huge pale stone-gray barrel is its dominant shape, with a domed forehead, a long gently curved trunk, a small rounded ear, four simple pillar legs and a tiny dark dot eye looking straight ahead. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "moxca",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One tiny adult female dog standing naturally on all four paws, facing screen right with her right flank visible. Her dominant shape is a compact ivory wedge with an exaggerated forward-pointing chest, four short simple legs, sharply pointed ears, a narrow muzzle, a small upturned tail and one dark dot eye. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "moxca_venh_mat",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "moxca",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: venh_mat. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "cho_hang_xom",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male village dog standing naturally on all four paws, facing screen left with his left flank visible. His dominant shape is a long, low pale oatmeal-beige lozenge, distinct from Moxca's tiny wedge, with soft folded ears, a blunt muzzle, a low straight tail, four short simple legs and one dark dot eye. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "pho_dat",
+   "size": "1024x1536",
+   "background": "opaque",
+   "anh_sang": "ngay",
+   "prompt": "Background scene only, no characters: A full-frame vertical 2:3 background of a packed-earth street in an early nineteenth-century provincial Russian town, made from broad flat geometric shapes. Place a short timber fence and the plain lower wall of a wooden house on the far side of the street in the upper middle, entirely within the central 66% of the frame width. Leave the central standing area unobstructed, with a near lane for the dogs and a slightly farther lane for the passing elephant. The standing ground is at approximately 50% of frame height. Below that level, continue the same street naturally to the bottom edge with subtle broad shapes for worn earth and shallow wheel ruts, and no objects. No figures, animals or text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. One calm solid background color, a simple flat standing surface, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "moxca",
+    "voi",
+    "nguoi_dat_voi"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. A single full-frame vertical 2:3 illustration of a packed-earth street in an early nineteenth-century provincial Russian town, built from large, simple flat geometric shapes. In the left foreground, tiny Moxca charges toward screen right, mouth open in a bark, chest thrust forward and forepaws braced just short of the elephant's path. Her right flank is visible. Farther back on the right, the elephant shows its right flank as it takes an unhurried step toward screen right, gaze still forward. Its handler walks ahead on the same path, with a short burnt-orange lead rope held at waist height as the only saturated warm accent. A handful of small spectators trail at a distance in the left background beside a low timber fence. The tiny dog and the elephant's great bulk read clearly without overlapping. Every figure and the whole rope stay entirely between 16% and 84% of the frame width and between 18% and 50% of its height, measured from the top. The bottom half continues the same street to the lower edge with sparse, broad, flat shapes suggesting wheel ruts and worn earth, with no figures or important objects. No text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Người ta dắt voi qua phố cho thiên hạ xem, cả đám kéo theo.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Bỗng chó nhỏ Mô-xca xông ra, sủa ré, chực lao vào đánh nhau.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Một con chó bảo:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "cho_hang_xom",
+   "text": "Chị hàng xóm, thôi đừng làm trò cười!",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "cho_hang_xom",
+   "text": "Chị sủa khản cả giọng mà voi cứ đi, chẳng thèm để ý.",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1.03,
+    "toc_do": 0.97,
+    "hz": 138
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Mô-xca đáp:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "moxca",
+   "text": "Thế tôi mới dám!",
+   "google": {
+    "giong": "Laomedeia",
+    "cao_do": 1.1,
+    "toc_do": 0.91,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "moxca",
+   "text": "Chẳng cần đánh nhau, tôi cũng nổi tiếng là tay máu mặt.",
+   "google": {
+    "giong": "Laomedeia",
+    "cao_do": 1.1,
+    "toc_do": 0.91,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "moxca",
+   "text": "Cứ để lũ chó bảo: «Chà, Mô-xca hẳn khỏe lắm, dám sủa cả voi!»",
+   "google": {
+    "giong": "Laomedeia",
+    "cao_do": 1.1,
+    "toc_do": 0.91,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Tiếng to chưa chắc sức lớn. Trong quản lý theo mục tiêu, định luật Goodhart chỉ ra cái bẫy: chỉ số thành đích, số có thể tăng mà điều cần đo không khá hơn.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

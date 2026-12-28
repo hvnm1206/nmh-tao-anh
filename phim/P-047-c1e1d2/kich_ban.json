@@ -1,0 +1,739 @@
+{
+ "ten": "Con cáo không cho đuổi ruồi",
+ "kho_doc": true,
+ "toc_do": 1,
+ "moc": "Cáo có thoát được dòng nước xiết không?",
+ "nv": {
+  "cao": {
+   "thuong": [
+    "cao",
+    null,
+    null
+   ],
+   "nam_bep": [
+    "cao_nam_bep",
+    null,
+    null
+   ]
+  },
+  "nhim": {
+   "thuong": [
+    "nhim",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Cáo bơi qua sông nước xiết, vùng vẫy mãi vẫn bị cuốn đi xa."
+  },
+  "l02": {
+   "ai": "ke",
+   "chu": "Mình mẩy bầm dập, nó cố lết được lên bờ."
+  },
+  "l03": {
+   "ai": "ke",
+   "chu": "Một đàn ruồi trâu xúm vào hút máu."
+  },
+  "l04": {
+   "ai": "ke",
+   "chu": "Cáo nằm bẹp, chẳng còn sức mà giũ chúng ra."
+  },
+  "l05": {
+   "ai": "ke",
+   "chu": "Nhím trông thấy, bèn hỏi:"
+  },
+  "l06": {
+   "ai": "nhim",
+   "chu": "Để tôi đuổi chúng đi nhé?"
+  },
+  "l07": {
+   "ai": "ke",
+   "chu": "Cáo đáp:"
+  },
+  "l08": {
+   "ai": "cao",
+   "chu": "Xin đừng!"
+  },
+  "l09": {
+   "ai": "cao",
+   "chu": "Lũ này đã no, giờ chẳng hút mấy nữa."
+  },
+  "l10": {
+   "ai": "cao",
+   "chu": "Anh đuổi chúng đi, đàn khác đang đói sẽ kéo đến."
+  },
+  "l11": {
+   "ai": "ke",
+   "chu": "Chúng sẽ hút đến giọt máu cuối cùng của tôi."
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "dong_xiet",
+   "loi": [
+    "l01"
+   ],
+   "nv": [
+    {
+     "id": "cao",
+     "x": 960,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "giat_minh",
+       "tre": 0.2
+      }
+     ]
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c02",
+   "anh_sang": "ngay",
+   "loi": [
+    "l02"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "cao"
+   ]
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c03",
+   "anh_sang": "ngay",
+   "loi": [
+    "l03",
+    "l04"
+   ],
+   "may": [
+    1,
+    1.12,
+    0.3,
+    -0.3,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "cao"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_soi",
+   "loi": [
+    "l05",
+    "l06"
+   ],
+   "nv": [
+    {
+     "id": "nhim",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l05",
+       "kieu": "buoc_toi",
+       "tre": 0.4
+      }
+     ]
+    },
+    {
+     "id": "cao",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [],
+     "bieu": "nam_bep"
+    }
+   ],
+   "hieu_ung": [
+    "ruoi"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_soi",
+   "loi": [
+    "l07",
+    "l08",
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "nhim",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "cao",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l08",
+       "kieu": "lac_dau",
+       "tre": 0.1
+      }
+     ],
+     "bieu": "nam_bep"
+    }
+   ],
+   "hieu_ung": [
+    "ruoi"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bo_soi",
+   "loi": [
+    "l10",
+    "l11"
+   ],
+   "nv": [
+    {
+     "id": "nhim",
+     "x": 640,
+     "h": 480,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l10",
+       "kieu": "cui",
+       "tre": 0.5
+      }
+     ]
+    },
+    {
+     "id": "cao",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [],
+     "bieu": "nam_bep"
+    }
+   ],
+   "hieu_ung": [
+    "ruoi"
+   ]
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Thay người chưa chắc giảm được tổn thất.",
+  "doan": "Đó là tư duy hệ thống: tính trước liệu người mới có tận dụng kẽ hở cũ, khiến tổn thất tăng hay không.",
+  "lien_he": "Liên hệ quản trị: tư duy hệ thống — Systems thinking (Peter Senge, Donella Meadows)",
+  "hoi": "",
+  "khai_niem": "tư duy hệ thống",
+  "ban_do": {
+   "vi": "C",
+   "nhan": "Móng C · Lãnh đạo, văn hóa và tư duy",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "kho": {
+    "M": [
+     {
+      "id": "khach_hang",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tang_truong_ben_vung",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "gia_tri_vong_doi",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "vai_tro_xa_hoi",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V1": [
+     {
+      "id": "dai_duong_xanh",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "dinh_huong",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "nang_luc_cot_loi",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tam_nhin",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "hieu_qua_truoc_hieu_suat",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "swot",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V2": [
+     {
+      "id": "okr",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "smart",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "5w2h",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "breakdown",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "chinh_sach",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "eisenhower",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "qcdmse",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V3": [
+     {
+      "id": "pdca",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tam_hien",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "5s",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "chi_dan_cong_viec",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "horenso",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kyt",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "loi_nguyen_tri_thuc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_ly_bang_mat",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_ly_tieu_chuan",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "ranh_gioi_nang_luc_cong_nghe_go_ghe",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V4": [
+     {
+      "id": "goodhart",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "quan_tri_rui_ro",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "chi_phi_chat_luong",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "dst_pdca",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kiem_soat_doc_lap",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "lay_mau",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V5": [
+     {
+      "id": "5why",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "pareto",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phat_hien_van_de",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "7qc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "benchmarking",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "bon_buoc_cai_tien",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "brainstorm",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "diem_nghen",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kaizen",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "muda",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "mura",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "muri",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "qc_story",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "A": [
+     {
+      "id": "brooks",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "nguoi_ngoai_cuoc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phong_cach_lanh_dao",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phu_thuoc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "uy_quyen",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "xung_dot",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "y_lai_nhom",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "katz",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "lang_nghe",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_he_cv_tc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "raci",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "teamwork",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "B": [
+     {
+      "id": "diem_manh",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "herzberg",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "maslow",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "thu_hut_nhan_tai",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "thuyet_xy",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "dong_co",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "nguyen_ly_peter",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "pygmalion",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "reaching_out",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "vong_anh_huong",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "y_thuc_hoan_thanh",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "C": [
+     {
+      "id": "an_toan_tam_ly",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "lanh_dao_quan_ly",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "luat_cai_bua",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "noi_quy_y_thuc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "toi_uu_cuc_bo",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tu_duy_he_thong",
+      "co": true,
+      "hien": true
+     },
+     {
+      "id": "tu_duy_nhom",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "xac_nhan",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "chi_phi_chim",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "cua_so_vo",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "hang_rao_chesterton",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "khong_the_bac_bo",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thien_kien_hien_trang",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thien_kien_song_sot",
+      "co": false,
+      "hien": false
+     }
+    ]
+   }
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}

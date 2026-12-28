@@ -1,0 +1,32 @@
+giọng ke: Achird gốc 167 Hz → 167 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 156 Hz → 156 Hz (mục tiêu -), cao độ ×1.00
+giọng nhim: Achernar gốc 240 Hz → 324 Hz (mục tiêu 324), cao độ ×1.35
+giọng cao: Laomedeia gốc 235 Hz → 245 Hz (mục tiêu 245), cao độ ×1.04
+KIỂM PHÂN BIỆT GIỌNG: đạt
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 37.0s, 6 cảnh, 11 câu
+GiveMotion index.html lần 1: mã 0 sau 61 s
+GiveMotion index_doc.html lần 1: mã 0 sau 45 s
+ffmpeg xong sau 10 s
+nhạc nền: getting_worried
+ffmpeg xong sau 1 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+bản đồ nhỏ Ngôi nhà (bản dọc): hiện 68% thời gian trước lời bình; giây 0,6 có bản đồ (ảnh bìa lấy từ bản dọc)
+bản đồ nhỏ Ngôi nhà (bản ngang): hiện 68% thời gian trước lời bình; giây 0,6 có bản đồ
+xong /tmp/goc.mp4
+vùng an toàn: 26 khung chữ đều trong x 65–1015, y 285–1248
+doc_916: ghép bản dọc…
+khung hình: 1080x1920, điểm ảnh 1:1
+xong bản dọc /tmp/P-047-c1e1d2-doc.mp4 14 khung chữ

@@ -75,5 +75,131 @@
   "ten": "t01",
   "ky_tu": 127,
   "giay": 1.024
+ },
+ {
+  "loai": "anh",
+  "ten": "su_tu",
+  "giay": 21.639,
+  "usage": {
+   "input_tokens": 545,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 545
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1994
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "su_tu_gian",
+  "giay": 19.821,
+  "usage": {
+   "input_tokens": 1446,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 422
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2895
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "cao",
+  "giay": 17.312,
+  "usage": {
+   "input_tokens": 539,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 539
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 1988
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "cao_de_dat",
+  "giay": 17.043,
+  "usage": {
+   "input_tokens": 1447,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 423
+   },
+   "output_tokens": 1449,
+   "output_tokens_details": {
+    "image_tokens": 1449,
+    "text_tokens": 0
+   },
+   "total_tokens": 2896
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "bai_chia_lai",
+  "giay": 23.388,
+  "usage": {
+   "input_tokens": 817,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 817
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1949
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c04",
+  "giay": 26.887,
+  "usage": {
+   "input_tokens": 833,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 833
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 1965
+  }
+ },
+ {
+  "loai": "anh",
+  "ten": "c06",
+  "giay": 24.883,
+  "usage": {
+   "input_tokens": 2973,
+   "input_tokens_details": {
+    "image_tokens": 2048,
+    "text_tokens": 925
+   },
+   "output_tokens": 1132,
+   "output_tokens_details": {
+    "image_tokens": 1132,
+    "text_tokens": 0
+   },
+   "total_tokens": 4105
+  }
  }
 ]

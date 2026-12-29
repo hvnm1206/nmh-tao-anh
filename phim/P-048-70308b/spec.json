@@ -1,0 +1,200 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. Characters' bodies in LIGHT muted tones (off-white, pale cream, light stone beige, pale grey, very light ochre); darker muted tones (slate, terracotta, sage) only for small details and clothing accents. Each scene has ONE calm, muted, solid background color at a MEDIUM-DARK value (never black, never deep murky purple or wine, never pale or washed out), lit by the scene's stated light; THREE FIXED VALUE ZONES: the background directly behind the characters is medium-dark; the ground in front, from the standing line down to the bottom edge, is medium-light and fills the lower part of the picture; characters are LIGHT, clearly lighter than the background behind them, never a dark character on a dark ground, so the image stays clear and readable on a small phone screen after social-media compression. Even light over the whole picture: no shade patterns, no dappled leaf shadows, no dark vignette, no murky haze. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "su_tu",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male lion standing naturally on all four paws, facing screen right with his right flank visible. One dominant oversized rounded chest-and-mane block exaggerates the lion's heavy forequarters, tapering into a compact hindbody. Pale ivory-sand coat and pale wheat mane, with body luminance at least three times that of the backdrop immediately behind him. Short simple legs, small rounded ears, dot eyes and a long tail with a small dark tuft. Flat geometric shapes, no clothing or human objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "su_tu_gian",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "su_tu",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: gian. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "cao",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult female red fox standing naturally on all four paws, facing screen left with her left flank visible. One dominant tapered wedge runs from the high shoulders to the pointed muzzle, exaggerating the fox's narrow profile. Very pale apricot-cream coat with body luminance at least three times that of the backdrop immediately behind her. Short simple legs, upright triangular ears, dot eyes and a bushy tail with an ivory tip. Flat geometric shapes, no clothing or human objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cao_de_dat",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "cao",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: de_dat. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "lua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult donkey standing naturally on all four hooves, facing screen left with its left flank visible. One dominant compact barrel block forms the sturdy torso, with a blunt muzzle and two exaggerated upright ears that make the donkey recognizable. Pale stone-gray coat with body luminance at least three times that of the backdrop immediately behind it. Simple short legs, dot eyes, a small dark mane and a thin tufted tail. Flat geometric shapes, no clothing or human objects., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bai_san",
+   "size": "1024x1536",
+   "background": "opaque",
+   "anh_sang": "ngay",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of a dry Mediterranean scrub clearing, drawn in broad flat geometric shapes. Keep a generous unobstructed central space for the lion to stand large, paws near y=50% measured from the top. Place a low scrub clump and a small limestone outcrop behind and to the sides of the standing area, both wholly within the central 66% of the full image and above y=50%. Below y=50%, extend the clearing naturally with broad, irregular ground shapes and sparse flat texture, without objects. No characters or text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. One calm solid background color, a simple flat standing surface, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "bai_ba_phan",
+   "size": "1024x1536",
+   "background": "opaque",
+   "anh_sang": "ngay",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of the same dry Mediterranean scrub clearing, drawn in broad flat geometric shapes. Leave open standing space on both sides of the center, with the characters' feet near y=50% measured from the top. Set three exactly equal shares of game side by side on the ground in the foreground between those standing positions, fully above y=50% and inside the central 66% of the full image. Use simple non-graphic shapes in rich warm terracotta, the strongest warm accent. Below y=50%, continue the same clearing with broad, irregular ground shapes and sparse flat texture, without objects. No characters or text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. One calm solid background color, a simple flat standing surface, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "bai_chia_lai",
+   "size": "1024x1536",
+   "background": "opaque",
+   "anh_sang": "ngay",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of the same dry Mediterranean scrub clearing, drawn in broad flat geometric shapes. Keep open central standing space for the lion on the viewer's left and the fox on the viewer's right, with their feet near y=50% measured from the top. On the ground in the foreground, place a compact large heap of game just inward from the lion's standing position and a tiny separate morsel just inward from the fox's. Keep both shares completely above y=50% and within the central 66% of the full image. Render the game as simple non-graphic shapes in rich warm terracotta, the strongest warm accent. Below y=50%, carry the clearing naturally to the bottom with broad, irregular ground shapes and sparse flat texture, without objects. No characters or text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. One calm solid background color, a simple flat standing surface, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "su_tu",
+    "cao",
+    "lua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One uninterrupted vertical 2:3 frame in a dry Mediterranean scrub clearing. The lion stands on the viewer's left, facing screen right with his right flank visible. The fox stands toward the upper-right of the group, facing screen left with her left flank visible. The donkey stands on the viewer's right closer to the foreground, facing screen left with its left flank visible, head lowered politely toward the three equal shares laid out in front of the group. Each share has exactly the same size and silhouette. Render the game as simple, non-graphic shapes in rich warm terracotta, the strongest warm accent. Match the three character references and keep every animal, including ears, paws and tails, and all three shares wholly within x=16–84% and y=18–50% of the full image, measured from the upper-left corner. Leave the side margins and top free of focal content. Below y=50%, extend the same clearing naturally to the bottom with broad, irregular flat shapes and sparse ground texture, without important objects. No text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One uninterrupted vertical 2:3 cutaway to the ground in the same dry Mediterranean scrub clearing. The three equal shares of game sit across the middle, still intact, rendered as simple non-graphic shapes in rich warm terracotta, the strongest warm accent. Beside them on the viewer's right, a small puff of dust hangs over scuffed soil at the edge of the gathering. The attack stays entirely off-screen: no animals, bodies, wounds or blood in view. Keep the shares and disturbed patch wholly within x=16–84% and y=18–50% of the full image, measured from the upper-left corner. Leave the side margins and top free of focal content. Below y=50%, carry the same ground naturally to the bottom with broad, irregular flat shapes and sparse ground texture, without important objects. No text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "su_tu",
+    "cao"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One uninterrupted vertical 2:3 frame in the same dry Mediterranean scrub clearing. The lion stands on the viewer's left, facing screen right with his right flank visible. The fox stands on the viewer's right, facing screen left with her left flank visible. In the foreground of the grouping, the fox nudges the last piece onto a large heap in front of the lion, toward the viewer's left. A single tiny morsel remains apart on the right, near the fox's visible forepaw. Render the game as simple, non-graphic shapes in rich warm terracotta, the strongest warm accent, with the large heap unmistakably bigger than the tiny morsel. Match both character references. Keep both animals and both shares wholly within x=16–84% and y=18–50% of the full image, measured from the upper-left corner. Leave the side margins and top free of focal content. Below y=50%, extend the clearing naturally to the bottom with broad, irregular flat shapes and sparse ground texture, without important objects. No text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Sư tử đi săn với cáo và lừa, được nhiều mồi bèn bảo lừa chia.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Lừa chia ba phần bằng nhau, lễ phép mời hai bạn chọn trước.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Sư tử nổi giận.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Nó vồ lấy lừa, xé xác.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Rồi nó trừng mắt, bắt cáo chia lại.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Cáo dồn gần hết mồi thành một đống cho sư tử.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Nó chỉ chừa cho mình một miếng bé tí.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "su_tu",
+   "text": "Bạn quý của ta, sao ngươi chia khéo thế?",
+   "google": {
+    "giong": "Schedar",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 133
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Cáo đáp:",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "cao",
+   "text": "Tôi ư? À, tôi học lừa đấy.",
+   "google": {
+    "giong": "Laomedeia",
+    "cao_do": 1,
+    "toc_do": 1,
+    "hz": 245
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Một người bị phạt vì nói thật, cả nhóm học cách nói cho vừa lòng. Có an toàn tâm lý là dám nói điều trái ý mà không sợ bị phạt.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

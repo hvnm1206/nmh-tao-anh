@@ -1,0 +1,169 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. Characters' bodies in LIGHT muted tones (off-white, pale cream, light stone beige, pale grey, very light ochre); darker muted tones (slate, terracotta, sage) only for small details and clothing accents. Each scene has ONE calm, muted, solid background color at a MEDIUM-DARK value (never black, never deep murky purple or wine, never pale or washed out), lit by the scene's stated light; THREE FIXED VALUE ZONES: the background directly behind the characters is medium-dark; the ground in front, from the standing line down to the bottom edge, is medium-light and fills the lower part of the picture; characters are LIGHT, clearly lighter than the background behind them, never a dark character on a dark ground, so the image stays clear and readable on a small phone screen after social-media compression. Even light over the whole picture: no shade patterns, no dappled leaf shadows, no dark vignette, no murky haze. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "cho_den",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One rural Vietnamese dog standing naturally on all fours, facing frame-right with its right flank visible. Its dominant shape is a broad, heavy wedge of a chest tapering into the hindquarters, emphasizing its sturdy build. The body is pale ash-gray, at least three times as bright as the intended backdrop directly behind the dog. A small charcoal nose patch and charcoal ear tips distinguish the dog called black without darkening the body. Short simple legs, a compact muzzle, upright ears, a low curved tail and a dot eye. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cho_vang",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One rural Vietnamese dog standing naturally on all fours, facing frame-left with its left flank visible. Its dominant shape is a long, low, gently tapered oval torso, making its low stance distinctive. The body is very pale ochre, at least three times as bright as the intended backdrop directly behind the dog. Short simple legs, a narrow muzzle, pointed ears angled outward, a slim curled tail and a dot eye. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "cho_dom",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One rural Vietnamese dog standing naturally on all fours, facing frame-right with its right flank visible. Its dominant shape is a compact bean-shaped torso with a pronounced canine waist. The body is ivory, at least three times as bright as the intended backdrop directly behind the dog. Two small charcoal spots on the visible right shoulder and rump distinguish it at a glance. Short simple legs, a neat muzzle, one folded ear, a slightly raised curved tail and a relaxed dot eye. No clothing or accessories., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "bo_ao",
+   "size": "1024x1536",
+   "background": "opaque",
+   "anh_sang": "ngay",
+   "prompt": "Background scene only, no characters: A vertical 2:3 background of an earthen bank beside a rural Vietnamese pond, without animals or people. Leave a broad clear central standing area on the foreground bank, with paw contact around 50% of frame height. On the ground at the center, between the two open standing positions, place one unmistakable rich burnt-orange, earth-stained bone just above the contact line. Keep the entire bone and the key curve of the pond edge within the central 66% of frame width. The pond lies behind the standing area. Below the contact line, extend the bank naturally to the bottom edge with overlapping flat earth shapes and sparse ground texture, without objects. No text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. One calm solid background color, a simple flat standing surface, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "cho_den",
+    "cho_vang"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 illustration on the earthen edge of a rural Vietnamese pond. Place cho_den at viewer-left facing frame-right, with its right flank visible, and cho_vang at viewer-right facing frame-left, with its left flank visible. Both dogs brace on all fours and pull in opposite directions, gripping opposite knobs of the same rich burnt-orange, earth-stained bone. Their stiff necks and low, spread paws convey tired jaws without breaking their grip. Keep both entire dogs and every part of the bone between 16% and 84% of frame width and between 18% and 50% of frame height, measured from the left and top of the image. Keep both side margins and the top 18% free of focal elements. Continue the bank and pond edge below mid-height with simple, varied flat shapes and sparse ground texture, without significant objects. No text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "cho_den",
+    "cho_vang"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 illustration at the same rural Vietnamese pond bank. In the foreground at viewer-left, cho_den faces frame-right with its right flank visible and its jaws open for a breath. At viewer-right, cho_vang has just toppled onto its back, with its muzzle still pointing frame-left, its left side visible, and its paws in the air. Between them, the rich burnt-orange, earth-stained bone is free of both mouths, tipped toward the pond in the background. Show both dogs whole, with the airborne paws, tails and bone all inside 16–84% of frame width and 18–50% of frame height, measured from the left and top. Leave the side margins and top 18% without focal elements. Below the midpoint, extend the earthen bank with overlapping flat shapes and sparse ground texture, with no important objects. No text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 close view of a rural Vietnamese pond, at the instant the rich burnt-orange, earth-stained bone hits the water. The full contour of the bone is readable at the surface within a small upward splash and its first ring of ripples. Place the entire bone, splash and first ripple inside 16–84% of frame width and 18–50% of frame height, measured from the left and top. Keep both side margins and the top 18% clear of focal elements. A simple curve of the pond bank behind the splash locates it near shore. Continue pond water naturally to the bottom edge with broad, varied flat water shapes and faint surface texture, without focal elements below mid-height. No dogs and no text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners."
+  },
+  {
+   "ten": "c05",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "cho_dom"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 illustration behind a simple rural Vietnamese kitchen. A short earthen path curves from the pond side at viewer-left around the rear corner of the kitchen. In the foreground, cho_dom stands on all fours facing frame-right, its right flank visible, neck extended just enough to sniff the rim of a chipped clay cooking pot on the ground at viewer-right. A small patch of toasted rice crust is visible inside the pot. Keep the whole dog and pot and the identifiable kitchen corner inside 16–84% of frame width and 18–50% of frame height, measured from the left and top. Leave the side margins and top 18% clear of focal elements. Below mid-height, continue the earthen yard with sparse ground texture and overlapping flat shapes, with no objects there. No text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "cho_dom",
+    "cho_den",
+    "cho_vang"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One full-frame vertical 2:3 illustration looking across the yard from behind a rural Vietnamese kitchen toward the nearby pond. At viewer-right in the foreground, cho_dom stands on all fours facing frame-right with its right flank visible, calmly licking its lips beside the chipped clay cooking pot. The tilted rim shows the scraped-clean interior. Across the yard at viewer-left in the background, cho_den and cho_vang still lie beside the pond with jaws open, panting. Keep cho_den facing frame-right with right flank visible and cho_vang facing frame-left with left flank visible. Use depth and position to distinguish the dogs without obscuring any of them. Keep all three dogs whole and the entire pot inside 16–84% of frame width and 18–50% of frame height, measured from the left and top. Leave the side margins and top 18% clear of focal elements. Continue the yard below mid-height to the bottom edge with varied flat ground shapes and sparse earthen texture, without characters or important objects. No text. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Hai con chó vớ được một khúc xương bên bờ ao.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Con đen ngoạm đầu này, con vàng ngoạm đầu kia.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Chúng giằng đến mỏi nhừ cả hàm.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Con đen vừa há miệng lấy hơi, con vàng đã ngã ngửa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Khúc xương văng tõm xuống ao.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "Con chó đốm chẳng chen vào.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Nó vòng ra sau bếp, ngửi thấy mùi cơm cháy trong cái nồi sứt.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Hai con kia còn nằm thở dốc thì nó đã liếm sạch nồi, no bụng.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Mải tranh có khi mất cả phần mình nhắm tới, dù cơ hội còn ở nơi khác. Trong quản trị chiến lược, chiến lược đại dương xanh là tìm giá trị chưa ai tranh.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

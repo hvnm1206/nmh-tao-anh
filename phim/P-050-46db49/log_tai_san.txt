@@ -1,0 +1,31 @@
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+giọng phim/P-050-46db49/tai_san/l01.wav Achird
+giọng phim/P-050-46db49/tai_san/l02.wav Achird
+giọng phim/P-050-46db49/tai_san/l03.wav Achird
+giọng phim/P-050-46db49/tai_san/l04.wav Achird
+giọng phim/P-050-46db49/tai_san/l05.wav Achird
+giọng phim/P-050-46db49/tai_san/l06.wav Achird
+giọng phim/P-050-46db49/tai_san/l07.wav Achird
+giọng phim/P-050-46db49/tai_san/l08.wav Achird
+giọng phim/P-050-46db49/tai_san/l09.wav Achird
+giọng phim/P-050-46db49/tai_san/l10.wav Achird
+giọng phim/P-050-46db49/tai_san/l11.wav Achird
+giọng phim/P-050-46db49/tai_san/l12.wav Achird
+giọng phim/P-050-46db49/tai_san/l13.wav Despina
+giọng phim/P-050-46db49/tai_san/l14.wav Despina
+giọng phim/P-050-46db49/tai_san/l15.wav Despina
+giọng phim/P-050-46db49/tai_san/t01.wav Rasalgethi
+mô hình ảnh/giọng có: gpt-4o-mini-tts, gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15, gpt-image-2, gpt-image-2-2026-04-21, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.6-flare, gpt-image-2.6-sunburst, tts-1, tts-1-1106, tts-1-hd, tts-1-hd-1106
+dùng ảnh: gpt-image-2.6-sunburst · giọng: gpt-4o-mini-tts
+tạo phim/P-050-46db49/tai_san/ngua.png 19.9s {"input_tokens":565,"input_tokens_details":{"image_tokens":0,"text_tokens":565},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2014}
+tạo phim/P-050-46db49/tai_san/ngua_met.png 18.9s {"input_tokens":1446,"input_tokens_details":{"image_tokens":1024,"text_tokens":422},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2895}
+tạo phim/P-050-46db49/tai_san/ruoi.png 19.4s {"input_tokens":539,"input_tokens_details":{"image_tokens":0,"text_tokens":539},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":1988}
+tạo phim/P-050-46db49/tai_san/ruoi_tu_dac.png 16.8s {"input_tokens":1448,"input_tokens_details":{"image_tokens":1024,"text_tokens":424},"output_tokens":1449,"output_tokens_details":{"image_tokens":1449,"text_tokens":0},"total_tokens":2897}
+tạo phim/P-050-46db49/tai_san/doc_cat.png 21.8s {"input_tokens":803,"input_tokens_details":{"image_tokens":0,"text_tokens":803},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1935}
+tạo phim/P-050-46db49/tai_san/dinh_doc.png 20.7s {"input_tokens":796,"input_tokens_details":{"image_tokens":0,"text_tokens":796},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":1928}
+tạo phim/P-050-46db49/tai_san/c02.png 27.3s {"input_tokens":2952,"input_tokens_details":{"image_tokens":2048,"text_tokens":904},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":4084}
+tạo phim/P-050-46db49/tai_san/c03.png 23.7s {"input_tokens":1869,"input_tokens_details":{"image_tokens":1024,"text_tokens":845},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3001}
+tạo phim/P-050-46db49/tai_san/c04.png 24.1s {"input_tokens":1889,"input_tokens_details":{"image_tokens":1024,"text_tokens":865},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3021}
+tạo phim/P-050-46db49/tai_san/c06.png 27.6s {"input_tokens":1909,"input_tokens_details":{"image_tokens":1024,"text_tokens":885},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3041}
+tạo phim/P-050-46db49/tai_san/c07.png 28.2s {"input_tokens":1904,"input_tokens_details":{"image_tokens":1024,"text_tokens":880},"output_tokens":1132,"output_tokens_details":{"image_tokens":1132,"text_tokens":0},"total_tokens":3036}

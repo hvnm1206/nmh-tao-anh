@@ -1,0 +1,257 @@
+{
+ "phong_cach": "Bold shape-language character animation style for adult viewers. Each animal is reduced to ONE dominant signature shape that exaggerates its species trait, with simple short legs, small dot eyes and expressive brows; the character reads instantly from its silhouette. Humans, if any, are simplified the same way and wear clothing of the story's time and place. Flat colors with a subtle hand-printed paper texture, no outlines, no gradients, no realism, no fine detail. Characters' bodies in LIGHT muted tones (off-white, pale cream, light stone beige, pale grey, very light ochre); darker muted tones (slate, terracotta, sage) only for small details and clothing accents. Each scene has ONE calm, muted, solid background color at a MEDIUM-DARK value (never black, never deep murky purple or wine, never pale or washed out), lit by the scene's stated light; THREE FIXED VALUE ZONES: the background directly behind the characters is medium-dark; the ground in front, from the standing line down to the bottom edge, is medium-light and fills the lower part of the picture; characters are LIGHT, clearly lighter than the background behind them, never a dark character on a dark ground, so the image stays clear and readable on a small phone screen after social-media compression. Even light over the whole picture: no shade patterns, no dappled leaf shadows, no dark vignette, no murky haze. Only the few props the story needs, on a simple ground plane. Keep every character and key object inside the central area of the frame with a clear margin from all four edges. Meaning comes from body language and action. Animals are their real species in natural posture, no clothes. No text, no letters, no logo, no watermark, not 3D, not a photo.",
+ "chep_tu_tap_2d_ho": [],
+ "anh": [
+  {
+   "ten": "ngua",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One adult male draft horse in a natural four-hoof pulling stance, facing screen right and showing his right flank. Build the horse around one broad, low pale-ivory barrel block with an exaggerated heavy shoulder. Use a true equine head and neck, compact sturdy legs, simple hooves, a short cream mane, a pale tail and one dot eye on the visible side. Include a fitted early-modern draft collar and plain traces extending toward screen left, with dark tones restricted to thin straps and small buckles. The pale body must read at least three times as bright as the backdrop immediately behind him., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing RIGHT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "ngua_met",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ngua",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: met. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "ruoi",
+   "size": "1024x1024",
+   "background": "transparent",
+   "prompt": "Full body character: One fly hovering naturally in left-facing profile, showing its left side. Use one dominant rounded wedge block for the compact pale stone-gray body, with the anatomical head and abdomen fitted close to that mass. Give it a single spread pair of translucent ivory wings, six short segmented legs tucked underneath and a dot eye on the visible side. Keep the recognizable blunt fly silhouette, with no human limbs or accessories. Keep the body at least three times as bright as the backdrop immediately behind it., in the natural posture of its kind (an animal stands as a real animal of its species does; a human stands as a person), drawn as one bold signature shape in the flat shape-language style, side view facing LEFT so the shape reads clearly, mouth closed. Isolated, no ground, no shadow, no background."
+  },
+  {
+   "ten": "ruoi_tu_dac",
+   "size": "1024x1024",
+   "background": "transparent",
+   "tu": "ruoi",
+   "prompt": "The SAME character from the reference, identical position, size, framing and colors. Change ONLY the facial expression and body language to: tu_dac. MOUTH CLOSED. Isolated, no background."
+  },
+  {
+   "ten": "doc_cat",
+   "size": "1024x1536",
+   "background": "opaque",
+   "anh_sang": "ngay",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of a sandy uphill lane in rural France, rising toward screen right. No characters. Leave a broad clear central stage for one large horse facing screen right, with its hooves at about 50% of frame height, and clear air at the horse's head height on screen right for the fly to face it. Place the empty early-modern coach behind the horse toward screen left, with its shafts aligned toward the horse's traces. Keep the coach within x=17–83% and above the 50% ground line, giving its deep terracotta-red wheel the strongest warm accent. Below the standing line, continue the incline to the bottom in simple flat shapes with sparse sand marks and ruts, without objects. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. One calm solid background color, a simple flat standing surface, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "dinh_doc",
+   "size": "1024x1536",
+   "background": "opaque",
+   "anh_sang": "ngay",
+   "prompt": "Background scene only, no characters: Vertical 2:3 background of the level sandy track just beyond the crest in rural France. No characters. Leave the central standing area open for a right-facing horse with hooves at about 50% of frame height, and reserve clear air to screen right so the left-facing fly can address it. Set the empty early-modern coach back toward screen left, its shafts aligned toward the horse's traces and its deep terracotta-red wheel the strongest warm accent. Keep all coach parts within x=17–83% and at or above the ground line. Extend the level track naturally to the bottom edge in simple flat shapes broken by sparse sand marks and wheel ruts, with no objects in the lower half. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. One calm solid background color, a simple flat standing surface, only the few props the story needs; VERTICAL 2:3 portrait background filling the whole frame; the surface the characters will stand on (ground, floor, deck, riverbank, branch… whatever fits the setting) is at about 50% of the image height from the top, with a clear empty standing area there in the middle; below it the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; no props there (subtitles cover it); every prop and landmark the story needs sits inside the CENTRAL 66% of the width and above the standing surface; outside that only the natural continuation of the setting."
+  },
+  {
+   "ten": "c02",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "ngua",
+    "ruoi"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 composition on a sandy uphill lane in rural France. Two adjacent harnessed horses from the team fill the central view, both facing screen right and showing their right flanks. Match the reference horse exactly in sex, body shape and expression; the second horse differs only in size. The fly, facing screen left, has just landed to bite the nearer horse on its exposed right shoulder in the foreground; the second horse is directly behind it. At screen left, show only the part of the coach needed to establish what they pull, with its deep terracotta-red wheel clearly readable through sparse flat shapes. Keep both horses, the fly and every depicted part of the coach inside x=16–84% and y=18–50% of the full frame. Continue the lane and its rutted sandy verge naturally to the bottom with broad flat shapes and sparse sand marks; leave the lower half free of important subjects. No lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c03",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "ruoi"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 close view beside a horse coach on a sandy rural French incline. The pale fly faces screen left, perched at the seam on top of the near wooden shaft in the foreground, running from the coach at screen left toward screen right. Show the coach body only as far as needed to anchor the shaft, with its deep terracotta-red wheel the strongest warm accent. Keep the entire fly and all depicted coach parts inside x=16–84% and y=18–50% of the full frame, with clear space around the fly. Continue the sandy track and rutted shoulder naturally through the lower half in simple flat shapes with sparse grain marks and no important objects. No lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c04",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "ruoi"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 view beside the coach on a sandy rural French incline. A seated early-modern French coachman in a plain linen shirt, waistcoat and cloth cap faces screen right in profile, showing the right side of his face. The fly faces screen left as it perches on the tip of his nose, fully visible from the foreground. Use a compact view of the front bench and just enough of the coach below it to show the deep terracotta-red wheel as the strongest warm accent. Fit the whole seated figure, the fly and all depicted coach parts inside x=16–84% and y=18–50% of the full frame. Continue the sandy lane below in broad flat shapes with a few ruts and sand marks, with no important subjects in the lower half. No lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c06",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "ruoi"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 scene beside the sandy road in rural France. A monk in an early-modern habit walks uphill alongside a woman in a plain period dress and linen cap. He reads from a small open prayer book with no visible marks; she sings with her mouth open. Use a three-quarter arrangement with the woman closer to the viewer at screen left and the monk slightly behind at screen right, their near ears visible. Place one pale fly in the gap beside the woman's ear, facing screen left toward her. A compact view of the coach farther back on the lane includes its deep terracotta-red wheel as the strongest warm accent. Fit both walking figures, the fly and the visible coach inside x=16–84% and y=18–50% of the full frame. Extend the sandy verge to the bottom in broad flat shapes with sparse footprints and no important subjects in the lower half. No lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  },
+  {
+   "ten": "c07",
+   "size": "1024x1536",
+   "background": "opaque",
+   "tu": [
+    "ngua"
+   ],
+   "prompt": "Single full-frame illustration of one continuous scene (no panels, no grid, no borders, no split screen); VERTICAL 2:3 portrait composition filling the whole frame; every character and the main subject sit ENTIRELY inside the central 68% of the width (leave 16% plain background on the LEFT and 16% on the RIGHT) and between 18% and 50% of the height from the top: the top 18% may be cut off on the phone, so nothing important there; below 50% the same scene simply continues naturally down to the bottom edge (whatever lies in front in this setting: floor, ground, water, grass, branches, sky…) drawn in the same simple flat-color shapes as the rest of the picture (simple masses of ground, grass, water, roots or stones in medium-light tones, no fine texture, no shadow patterns), never an empty flat band of a single color; keep characters and key objects out of it (subtitles and the phone's buttons cover it); within the allowed area the characters are as large as possible. One continuous vertical 2:3 wide view of the crest of a sandy lane in rural France. Exactly six harnessed horses in three clearly staggered pairs pull the coach over the crest from screen left to screen right. Show the right flanks of the foreground horses; offset the farther horses enough to make all six heads and bodies individually readable. Every horse matches the reference in sex, shape and expression, with size as the only small natural variation. The team is still leaning into the pull as the last coach wheel reaches the level track. Its deep terracotta-red wheel is the strongest warm accent. Keep all six horses and the whole coach inside x=16–84% and y=18–50% of the full frame. The near bank and sandy ruts continue naturally to the bottom in broad flat shapes with sparse surface marks; no important subjects below y=50%. No lettering. LIGHT: clear even daylight over the whole scene; the background behind the characters a calm muted medium-dark color; the ground in front, from the standing line down to the bottom edge, in soft medium-light daylight tones; characters light and clearly readable; no shade patterns, no dappled leaf shadows, no dark corners. Same character design as the reference images; several animals of one species all keep that exact design, differing only in size or a small natural marking."
+  }
+ ],
+ "giong": [
+  {
+   "ten": "l01",
+   "ai": "ke",
+   "text": "Sáu con ngựa kéo xe lên dốc cát, mệt đứt hơi.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l02",
+   "ai": "ke",
+   "text": "Khách đã xuống đi bộ cả.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l03",
+   "ai": "ke",
+   "text": "Ruồi bay tới, vo ve thúc ngựa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l04",
+   "ai": "ke",
+   "text": "Nó chích con này, chích con kia.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l05",
+   "ai": "ke",
+   "text": "Thoắt đậu càng xe,",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l06",
+   "ai": "ke",
+   "text": "thoắt đậu mũi bác đánh xe.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l07",
+   "ai": "ke",
+   "text": "Thấy xe nhích, nó nhận hết công.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l08",
+   "ai": "ke",
+   "text": "Nó bay tới bay lui, than chỉ mình nó lo, chẳng ai giúp ngựa.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l09",
+   "ai": "ke",
+   "text": "Thầy tu đọc kinh, một bà cất tiếng hát.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l10",
+   "ai": "ke",
+   "text": "Ruồi lại vo ve bên tai họ.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l11",
+   "ai": "ke",
+   "text": "Sáu con ngựa gắng mãi…",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l12",
+   "ai": "ke",
+   "text": "Xe lên tới đỉnh.",
+   "google": {
+    "giong": "Achird",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  },
+  {
+   "ten": "l13",
+   "ai": "ruoi",
+   "text": "Thở được rồi!",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l14",
+   "ai": "ruoi",
+   "text": "Nhờ ta mà cả đoàn tới đường bằng.",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "l15",
+   "ai": "ruoi",
+   "text": "Nào, các ông ngựa, trả công ta đi!",
+   "google": {
+    "giong": "Despina",
+    "cao_do": 1.13,
+    "toc_do": 0.89,
+    "hz": 270
+   }
+  },
+  {
+   "ten": "t01",
+   "ai": "loi_binh",
+   "text": "Đốc thúc không thay được việc tổ chức và tháo gỡ trở ngại. Trong lãnh đạo và quản lý, giữ nhịp công việc là giúp người làm phối hợp đúng lúc.",
+   "google": {
+    "giong": "Rasalgethi",
+    "toc_do": 1,
+    "cao_do": 1
+   }
+  }
+ ]
+}

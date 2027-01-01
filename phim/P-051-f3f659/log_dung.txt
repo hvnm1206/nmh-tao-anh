@@ -1,0 +1,40 @@
+giọng ke: Achird gốc 156 Hz → 156 Hz (mục tiêu -), cao độ ×1.00
+giọng loi_binh: Rasalgethi gốc 145 Hz → 145 Hz (mục tiêu -), cao độ ×1.00
+giọng co_gai: Zephyr gốc 273 Hz → 250 Hz (mục tiêu 250), cao độ ×0.92
+giọng ban_cu: Orus gốc 156 Hz → 181 Hz (mục tiêu 145), cao độ ×1.16
+giọng dan_ba: Kore gốc 240 Hz → 320 Hz (mục tiêu 320), cao độ ×1.33
+giọng khach: Iapetus gốc 154 Hz → 145 Hz (mục tiêu 116), cao độ ×0.94
+giọng cha: Sadachbia gốc 167 Hz → 206 Hz (mục tiêu 206), cao độ ×1.24
+KIỂM PHÂN BIỆT GIỌNG: CẢNH BÁO các vai gần nhau [('khach', 'ke', 1.08), ('ban_cu', 'cha', 1.14)]
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+ffmpeg xong sau 0 s
+tong 55.9s, 9 cảnh, 16 câu
+GiveMotion index.html lần 1: mã 0 sau 95 s
+GiveMotion index_doc.html lần 1: mã 0 sau 89 s
+ffmpeg xong sau 22 s
+nhạc nền: awakening_nature
+ffmpeg xong sau 2 s
+vùng an toàn câu móc: đạt
+mép khung: không có
+bản đồ nhỏ Ngôi nhà (bản dọc): hiện 0% thời gian trước lời bình; giây 0,6 không có bản đồ (ảnh bìa lấy từ bản dọc)
+bản đồ nhỏ Ngôi nhà (bản ngang): hiện 60% thời gian trước lời bình; giây 0,6 có bản đồ
+xong /tmp/goc.mp4
+vùng an toàn: 33 khung chữ đều trong x 65–1015, y 285–1248
+doc_916: ghép bản dọc…
+khung hình: 1080x1920, điểm ảnh 1:1
+xong bản dọc /tmp/P-051-f3f659-doc.mp4 19 khung chữ

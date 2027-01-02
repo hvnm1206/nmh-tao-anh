@@ -1,0 +1,751 @@
+{
+ "ten": "Chim cu và gà trống khen nhau",
+ "kho_doc": true,
+ "toc_do": 1,
+ "moc": "Sao vừa được khen, gà trống đã khen lại?",
+ "nv": {
+  "chim_cu": {
+   "thuong": [
+    "chim_cu",
+    null,
+    null
+   ],
+   "han_hoan": [
+    "chim_cu_han_hoan",
+    null,
+    null
+   ]
+  },
+  "ga_trong": {
+   "thuong": [
+    "ga_trong",
+    null,
+    null
+   ],
+   "khoai_chi": [
+    "ga_trong_khoai_chi",
+    null,
+    null
+   ]
+  },
+  "chim_se": {
+   "thuong": [
+    "chim_se",
+    null,
+    null
+   ],
+   "thang_than": [
+    "chim_se_thang_than",
+    null,
+    null
+   ]
+  }
+ },
+ "loi": {
+  "l01": {
+   "ai": "ke",
+   "chu": "Chim cu vừa khen gà trống hát vang, hát oai, gà trống đã khen lại:"
+  },
+  "l02": {
+   "ai": "ga_trong",
+   "chu": "Cô ngân nga thế, cả rừng chẳng ai hát bằng!"
+  },
+  "l03": {
+   "ai": "chim_cu",
+   "chu": "Tôi nghe anh hát cả đời cũng được."
+  },
+  "l04": {
+   "ai": "ga_trong",
+   "chu": "Cô vừa im tiếng, tôi đã mong cô hát tiếp."
+  },
+  "l05": {
+   "ai": "ga_trong",
+   "chu": "Bé thế mà giọng trong veo, chẳng kém họa mi!"
+  },
+  "l06": {
+   "ai": "chim_cu",
+   "chu": "Cảm ơn anh!"
+  },
+  "l07": {
+   "ai": "chim_cu",
+   "chu": "Anh hát còn hơn chim thiên đường, cứ hỏi mọi người mà xem!"
+  },
+  "l08": {
+   "ai": "ke",
+   "chu": "Chim sẻ tình cờ nghe được, bèn nói:"
+  },
+  "l09": {
+   "ai": "chim_se",
+   "chu": "Hai bạn có khen nhau đến khản cổ… Tiếng hát vẫn dở!"
+  }
+ },
+ "canh": [
+  {
+   "kieu": "nv",
+   "nen": "bia_rung",
+   "loi": [
+    "l01",
+    "l02"
+   ],
+   "nv": [
+    {
+     "id": "chim_cu",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l01",
+       "kieu": "gat_dau",
+       "tre": 0.2
+      }
+     ]
+    },
+    {
+     "id": "ga_trong",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l02",
+       "kieu": "gat_dau",
+       "tre": 0.3
+      }
+     ],
+     "bieu": "khoai_chi"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bia_rung",
+   "loi": [
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "nv": [
+    {
+     "id": "chim_cu",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l03",
+       "kieu": "gat_dau",
+       "tre": 0.4
+      }
+     ]
+    },
+    {
+     "id": "ga_trong",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l04",
+       "kieu": "buoc_toi",
+       "tre": 0.2
+      }
+     ],
+     "bieu": "khoai_chi"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "nv",
+   "nen": "bia_rung",
+   "loi": [
+    "l06",
+    "l07"
+   ],
+   "nv": [
+    {
+     "id": "chim_cu",
+     "x": 640,
+     "h": 600,
+     "huong": "phai",
+     "dong": [
+      {
+       "luc": "l06",
+       "kieu": "gat_dau",
+       "tre": 0.2
+      }
+     ],
+     "bieu": "han_hoan"
+    },
+    {
+     "id": "ga_trong",
+     "x": 1280,
+     "h": 700,
+     "huong": "trai",
+     "dong": [],
+     "bieu": "khoai_chi"
+    }
+   ],
+   "hieu_ung": []
+  },
+  {
+   "kieu": "tranh",
+   "anh": "c04",
+   "anh_sang": "ngay",
+   "loi": [
+    "l08"
+   ],
+   "may": [
+    1,
+    1.1,
+    -0.4,
+    0.4,
+    0,
+    0
+   ],
+   "hieu_ung": [],
+   "nv_trong_tranh": [
+    "chim_cu",
+    "ga_trong",
+    "chim_se"
+   ]
+  },
+  {
+   "kieu": "nv",
+   "nen": "bia_rung",
+   "loi": [
+    "l09"
+   ],
+   "nv": [
+    {
+     "id": "chim_se",
+     "x": 560,
+     "h": 480,
+     "huong": "trai",
+     "dong": [
+      {
+       "luc": "l09",
+       "kieu": "lac_dau",
+       "tre": 0.6
+      }
+     ],
+     "bieu": "thang_than"
+    },
+    {
+     "id": "chim_cu",
+     "x": 1000,
+     "h": 600,
+     "huong": "phai",
+     "dong": []
+    },
+    {
+     "id": "ga_trong",
+     "x": 1440,
+     "h": 700,
+     "huong": "trai",
+     "dong": []
+    }
+   ],
+   "hieu_ung": []
+  }
+ ],
+ "the": {
+  "nhom": "LỜI BÌNH",
+  "tieu_de": "Khen qua lại dễ làm sai lệch đánh giá.",
+  "doan": "Trong tư duy nhóm, chuộng đồng tình khiến người trong cuộc khó nói thật; người ngoài có thể nói ra điều bị bỏ qua.",
+  "lien_he": "Liên hệ quản trị: tư duy nhóm — Groupthink (Irving Janis, 1972)",
+  "hoi": "",
+  "khai_niem": "tư duy nhóm",
+  "ban_do": {
+   "vi": "C",
+   "nhan": "Móng C · Lãnh đạo, văn hóa và tư duy",
+   "nha": [
+    {
+     "ma": "M",
+     "khu": "mai",
+     "ten": "Khách hàng và kết quả bền vững"
+    },
+    {
+     "ma": "V1",
+     "khu": "vong",
+     "ten": "Định hướng"
+    },
+    {
+     "ma": "V2",
+     "khu": "vong",
+     "ten": "Triển khai"
+    },
+    {
+     "ma": "V3",
+     "khu": "vong",
+     "ten": "Thực thi"
+    },
+    {
+     "ma": "V4",
+     "khu": "vong",
+     "ten": "Kiểm soát kết quả"
+    },
+    {
+     "ma": "V5",
+     "khu": "vong",
+     "ten": "Cải tiến"
+    },
+    {
+     "ma": "A",
+     "khu": "mong",
+     "ten": "Tổ chức và đội ngũ"
+    },
+    {
+     "ma": "B",
+     "khu": "mong",
+     "ten": "Con người và động lực"
+    },
+    {
+     "ma": "C",
+     "khu": "mong",
+     "ten": "Lãnh đạo, văn hóa và tư duy"
+    }
+   ],
+   "kho": {
+    "M": [
+     {
+      "id": "khach_hang",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tang_truong_ben_vung",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "gia_tri_vong_doi",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "vai_tro_xa_hoi",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V1": [
+     {
+      "id": "dai_duong_xanh",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "dinh_huong",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "nang_luc_cot_loi",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tam_nhin",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "hieu_qua_truoc_hieu_suat",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "swot",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V2": [
+     {
+      "id": "okr",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "smart",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "5w2h",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "breakdown",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "chinh_sach",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "eisenhower",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "qcdmse",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V3": [
+     {
+      "id": "pdca",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tam_hien",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "5s",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "chi_dan_cong_viec",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "horenso",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kyt",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "loi_nguyen_tri_thuc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_ly_bang_mat",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_ly_tieu_chuan",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "ranh_gioi_nang_luc_cong_nghe_go_ghe",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V4": [
+     {
+      "id": "goodhart",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "quan_tri_rui_ro",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "chi_phi_chat_luong",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "dst_pdca",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kiem_soat_doc_lap",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "lay_mau",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "V5": [
+     {
+      "id": "5why",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "pareto",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phat_hien_van_de",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "7qc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "benchmarking",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "bon_buoc_cai_tien",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "brainstorm",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "diem_nghen",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "kaizen",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "muda",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "mura",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "muri",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "qc_story",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "A": [
+     {
+      "id": "brooks",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "lang_nghe",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "nguoi_ngoai_cuoc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phong_cach_lanh_dao",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "phu_thuoc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "uy_quyen",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "xung_dot",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "y_lai_nhom",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "katz",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "quan_he_cv_tc",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "raci",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "teamwork",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "B": [
+     {
+      "id": "diem_manh",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "herzberg",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "maslow",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "thu_hut_nhan_tai",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "thuyet_xy",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "dong_co",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "nguyen_ly_peter",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "pygmalion",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "reaching_out",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "vong_anh_huong",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "y_thuc_hoan_thanh",
+      "co": false,
+      "hien": false
+     }
+    ],
+    "C": [
+     {
+      "id": "an_toan_tam_ly",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "lanh_dao_quan_ly",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "luat_cai_bua",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "noi_quy_y_thuc",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "toi_uu_cuc_bo",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tu_duy_he_thong",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "tu_duy_nhom",
+      "co": true,
+      "hien": true
+     },
+     {
+      "id": "xac_nhan",
+      "co": true,
+      "hien": false
+     },
+     {
+      "id": "chi_phi_chim",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "cua_so_vo",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "hang_rao_chesterton",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "khong_the_bac_bo",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thien_kien_hien_trang",
+      "co": false,
+      "hien": false
+     },
+     {
+      "id": "thien_kien_song_sot",
+      "co": false,
+      "hien": false
+     }
+    ]
+   }
+  },
+  "loi": [
+   "t01"
+  ]
+ }
+}
